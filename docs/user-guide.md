@@ -1000,11 +1000,8 @@ and what it may do.
 
 ### Appearance
 
-The app language, **Light & dark** (**System**, **Light** or **Dark**), how much of the desktop
-shows through the window (**Window transparency**), the **Accent color**, and the **Conversation
-view**.
-
-![Settings → Appearance: the app language, System, Light or Dark, window transparency at 20%, the accent colours and the Terminal or Agent chat conversation view.](../public/screenshots/settings.webp)
+Choose the app language, **Light & dark** (**System**, **Light** or **Dark**), the **Accent color**,
+and the **Conversation view** (**Terminal** or **Agent chat**).
 
 ### Storage
 

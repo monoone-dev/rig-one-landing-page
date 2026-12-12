@@ -112,20 +112,6 @@ onBeforeUnmount(() => observer?.disconnect())
         </p>
       </header>
 
-      <nav class="docs-list" :aria-label="c.legal.documentsLabel">
-        <p class="docs-list__label">
-          {{ c.legal.documentsLabel }}
-        </p>
-        <ul>
-          <li v-for="item in nav" :key="item.key">
-            <NuxtLink class="docs-list__link" :to="item.to" :lang="item.lang" :aria-current="item.current ? 'page' : undefined">
-              <UIcon :name="item.key === 'extension-privacy' ? 'i-lucide-puzzle' : 'i-lucide-file-text'" class="size-4 shrink-0" />
-              {{ item.label }}
-            </NuxtLink>
-          </li>
-        </ul>
-      </nav>
-
       <nav class="toc" aria-labelledby="legal-outline-title">
         <p id="legal-outline-title" class="toc__title">
           {{ c.legal.onThisPage }}
@@ -150,6 +136,20 @@ onBeforeUnmount(() => observer?.disconnect())
             ><span class="toc__no">{{ h.no }}.</span><span class="toc__text">{{ h.title }}</span></a>
           </li>
         </ol>
+      </nav>
+
+      <nav class="docs-list" :aria-label="c.legal.documentsLabel">
+        <p class="docs-list__label">
+          {{ c.legal.documentsLabel }}
+        </p>
+        <ul>
+          <li v-for="item in nav" :key="item.key">
+            <NuxtLink class="docs-list__link" :to="item.to" :lang="item.lang" :aria-current="item.current ? 'page' : undefined">
+              <UIcon :name="item.key === 'extension-privacy' ? 'i-lucide-puzzle' : 'i-lucide-file-text'" class="size-4 shrink-0" />
+              {{ item.label }}
+            </NuxtLink>
+          </li>
+        </ul>
       </nav>
 
       <div class="md legal__body">
@@ -205,7 +205,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
   &__layout {
     display: grid;
-    grid-template-columns: 13rem minmax(0, 1fr) 11rem;
+    grid-template-columns: 13rem minmax(0, 1fr) 14rem;
     grid-template-areas:
       'side head outline'
       'side body outline';
@@ -476,12 +476,11 @@ h1 {
 
   &__text {
     min-width: 0;
-    overflow-wrap: anywhere;
-    hyphens: auto;
+    overflow-wrap: break-word;
   }
 }
 
-@container (max-width: 1080px) {
+@container (max-width: 1180px) {
   .legal__layout {
     grid-template-columns: 13rem minmax(0, 1fr);
     grid-template-areas:

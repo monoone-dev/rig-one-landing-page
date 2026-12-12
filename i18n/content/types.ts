@@ -58,6 +58,37 @@ export type Verdict = 'ahead' | 'level' | 'behind'
 /** RigOne, then the seven named products — in the order of `competitors` in app/data/shared.ts. */
 export type ComparisonCells = [string, string, string, string, string, string, string, string]
 
+export type LegalDocumentId = 'eula' | 'terms' | 'privacy' | 'dpa'
+
+export type EulaSectionId =
+  | 'scope' | 'versions' | 'license' | 'limits' | 'components' | 'services' | 'content' | 'telemetry'
+  | 'updates' | 'warranty' | 'liability' | 'term' | 'changes' | 'law' | 'contact'
+
+export type TermsSectionId =
+  | 'scope' | 'definitions' | 'plans' | 'requirements' | 'order' | 'payment' | 'renewal' | 'cancel'
+  | 'refunds' | 'withdrawal' | 'conformity' | 'complaints' | 'changes' | 'use' | 'amendments' | 'disputes'
+
+export type DpaSectionId =
+  | 'conclusion' | 'subject' | 'duration' | 'data' | 'instructions' | 'confidentiality' | 'security'
+  | 'subprocessors' | 'transfers' | 'assistance' | 'breaches' | 'audit' | 'end' | 'final'
+
+export type PrivacySectionId =
+  | 'scope' | 'website' | 'app' | 'providers' | 'account' | 'updates' | 'telemetry' | 'bases'
+  | 'recipients' | 'retention' | 'rights' | 'decisions' | 'paid' | 'changes' | 'contact'
+
+export type LegalBlock = string | string[]
+
+export interface LegalSection {
+  title: string
+  blocks: LegalBlock[]
+}
+
+export type LegalPage<Id extends string> = SubPageMeta & {
+  heading: string
+  lead: string
+  sections: Record<Id, LegalSection>
+}
+
 export interface SiteContent {
   meta: {
     home: PageMeta
@@ -274,6 +305,23 @@ export interface SiteContent {
     englishNote: string
     /** `{issues}` is replaced with the issue tracker URL. */
     helpHtml: string
+  }
+  legal: {
+    eyebrow: string
+    documentsLabel: string
+    onThisPage: string
+    updated: string
+    version: string
+    bindingHtml: string
+    bindingSelf: string
+    extensionPrivacy: string
+    /** `role` names the party shown above each document: licensor, provider, controller or processor. */
+    controller: { role: Record<LegalDocumentId, string>, entity: string, address: string, country: string }
+    documents: Record<LegalDocumentId, { short: string }>
+    eula: LegalPage<EulaSectionId>
+    terms: LegalPage<TermsSectionId>
+    privacy: LegalPage<PrivacySectionId>
+    dpa: LegalPage<DpaSectionId>
   }
   footer: {
     tagline: string

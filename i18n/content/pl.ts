@@ -629,7 +629,7 @@ export default {
       lead: 'RigOne ma węższy zakres niż niektóre z tych narzędzi. Oto, czego dziś nie robi, więc możesz wybrać, wiedząc o tym.',
       items: [
         { title: 'Tylko Mac, tylko Apple Silicon', body: 'Orca, Paseo, Nimbalyst i aplikacja ChatGPT działają też na Windows i Linuksie. Orca obsługuje także Maki z procesorami Intel.' },
-        { title: 'Kod źródłowy nie jest opublikowany', body: 'RigOne jest darmowe, ale nie można czytać ani forkować jego kodu. Orca i Nimbalyst mają licencję MIT, Paseo — Apache 2.0.' },
+        { title: 'Kod źródłowy jest zamknięty', body: 'RigOne jest darmowe, także w firmie. Wersje do 1.53.1 włącznie są na licencji AGPL-3.0; kolejne działają na umowie licencyjnej (EULA) z zamkniętym kodem, więc nie można ich czytać ani forkować. Orca i Nimbalyst mają licencję MIT, Paseo — Apache 2.0.' },
         { title: 'Cztery aplikacje agentów', body: 'Claude Code, Codex, OpenCode i Gemini CLI. Orca, Paseo i Superset uruchamiają dowolnego agenta wiersza poleceń i wymieniają od 20 do 30 lub więcej.' },
         { title: 'Brak wbudowanego edytora i terminala', body: 'RigOne otwiera plik w twoim własnym edytorze. Orca, Paseo i Nimbalyst mają wbudowane jedno i drugie; większość pozostałych ma terminal.' },
         { title: 'Pull requesty tylko przez Auto', body: 'Praca czeka na lokalnej gałęzi; tylko Auto wypycha zmiany i otwiera pull request, gdy na to pozwolisz. Orca, Paseo, Superset, Conductor i Cursor otwierają pull requesty z każdego zadania, a kilka z nich je scala.' },
@@ -674,7 +674,7 @@ export default {
       },
       source: {
         criterion: 'Otwarty kod źródłowy',
-        cells: ['Darmowe; kod źródłowy nieopublikowany', 'MIT', 'Apache 2.0', 'Kod dostępny, Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['Darmowe; kod zamknięty (EULA), do 1.53.1 AGPL-3.0', 'MIT', 'Apache 2.0', 'Kod dostępny, Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: 'Agenci, których może uruchamiać',
@@ -849,6 +849,669 @@ export default {
     pager: 'Poprzednia i następna strona',
     englishNote: 'Dokumentacja jest napisana po angielsku.',
     helpHtml: 'Coś tu jest niejasne lub błędne? <a href="{issues}">Zgłoś problem</a>.',
+  },
+  legal: {
+    eyebrow: 'Dokumenty prawne',
+    documentsLabel: 'Dokumenty prawne',
+    onThisPage: 'Na tej stronie',
+    updated: 'Ostatnia zmiana',
+    version: 'Wersja {version}',
+    bindingHtml: 'To tłumaczenie ma charakter informacyjny. Wiążąca jest <a href="{polish}">wersja polska</a>.',
+    bindingSelf: 'Ta wersja jest wiążąca.',
+    extensionPrivacy: 'Prywatność RigOne for Chrome',
+    controller: {
+      role: {
+        eula: 'Licencjodawca',
+        terms: 'Usługodawca',
+        privacy: 'Administrator',
+        dpa: 'Podmiot przetwarzający',
+      },
+      entity: '{name}, prowadzący działalność gospodarczą pod firmą „{firm}” (marka {brand})',
+      address: 'Adres',
+      country: 'Polska',
+    },
+    documents: {
+      eula: { short: 'Umowa licencyjna (EULA)' },
+      terms: { short: 'Regulamin usług płatnych' },
+      privacy: { short: 'Polityka prywatności' },
+      dpa: { short: 'Umowa powierzenia (DPA)' },
+    },
+    eula: {
+      title: 'Umowa licencyjna (EULA) — RigOne',
+      description: 'Na jakich zasadach możesz bezpłatnie używać aplikacji RigOne na macOS, także w firmie: zakres licencji, wersje na AGPL, telemetria, odpowiedzialność i prawo właściwe.',
+      breadcrumb: 'Umowa licencyjna',
+      heading: 'Umowa licencyjna użytkownika końcowego (EULA)',
+      lead: 'Ta umowa określa, na jakich zasadach możesz używać aplikacji RigOne na macOS. RigOne jest bezpłatne, także do pracy w firmie i dla klientów. Umowę akceptujesz jednym kliknięciem przy pierwszym uruchomieniu wersji wydanej po 1.53.1.',
+      sections: {
+        scope: {
+          title: 'Strony i przedmiot umowy',
+          blocks: [
+            'Umowę zawierają licencjodawca wskazany powyżej, który wydaje RigOne pod marką MonoOne („MonoOne”, „my”), oraz osoba lub firma, która instaluje albo uruchamia RigOne („Ty”). Jeżeli akceptujesz umowę w imieniu firmy lub innej organizacji, oświadczasz, że możesz ją w tym zakresie reprezentować.',
+            'Umowa dotyczy aplikacji RigOne na macOS wraz z jej aktualizacjami, dokumentacją i wtyczkami dołączonymi do aplikacji („Program”). Program jest treścią cyfrową w rozumieniu ustawy o prawach konsumenta, czyli danymi wytwarzanymi i dostarczanymi w postaci cyfrowej. Funkcje konta MonoOne są usługami cyfrowymi; opisuje je punkt 6.',
+            'Umowę zawierasz, klikając <strong>Akceptuję</strong> w oknie, które RigOne pokazuje przy pierwszym uruchomieniu. Okno prowadzi do pełnego tekstu umowy, który jest też na tej stronie i który możesz w każdej chwili zapisać lub wydrukować.',
+          ],
+        },
+        versions: {
+          title: 'Wersje na licencji AGPL i wersje na tej umowie',
+          blocks: [
+            'Wersje RigOne do 1.53.1 włącznie zostały wydane na licencji GNU Affero General Public License w wersji 3 (AGPL-3.0). Te wersje nadal podlegają AGPL-3.0, także po wydaniu nowszych, razem z prawami, które ta licencja daje ich odbiorcom, w tym z prawem do kodu źródłowego tych wersji.',
+            'Ta umowa obowiązuje dla wersji wydanych po 1.53.1. Akceptując ją, korzystasz z takiej wersji na warunkach tej umowy. Nie zmienia to Twoich praw do kopii wersji wydanych na AGPL-3.0.',
+            'Zestaw narzędzi dla autorów wtyczek (SDK) i przykładowe wtyczki są udostępniane na licencji MIT, której tekst jest do nich dołączony. Ta umowa ich nie obejmuje.',
+          ],
+        },
+        license: {
+          title: 'Licencja',
+          blocks: [
+            'Udzielamy Ci niewyłącznej i nieodpłatnej licencji na korzystanie z Programu, bez ograniczeń terytorialnych, na czas trwania umowy (punkt 12). Licencja obejmuje użytek prywatny i komercyjny, także w firmie i przy pracy dla klientów.',
+            'W ramach licencji możesz:',
+            [
+              'pobrać Program ze źródeł wskazanych na tej stronie i zainstalować go na dowolnej liczbie komputerów Mac, z których korzystasz Ty lub Twoja organizacja;',
+              'uruchamiać, wyświetlać i stosować Program, w tym trwale lub czasowo go zwielokrotniać w zakresie, w jakim wymaga tego korzystanie z niego (art. 74 ust. 4 pkt 1 ustawy o prawie autorskim i prawach pokrewnych);',
+              'sporządzić kopię zapasową, jeżeli jest to niezbędne do korzystania z Programu (art. 75 ust. 2 pkt 1 tej ustawy).',
+            ],
+            'Licencja jest niezbywalna i nie obejmuje prawa do udzielania sublicencji. Każda osoba w Twojej organizacji, która używa Programu, akceptuje tę umowę we własnym imieniu przy pierwszym uruchomieniu.',
+            'Prawa, których umowa wyraźnie nie przyznaje, pozostają przy nas. Licencja nie obejmuje nazw i oznaczeń RigOne, MonoOne i IndexOne.',
+          ],
+        },
+        limits: {
+          title: 'Czego licencja nie obejmuje',
+          blocks: [
+            'Bez naszej zgody nie możesz:',
+            [
+              'dekompilować, deasemblować ani w inny sposób odtwarzać kodu źródłowego Programu, z zastrzeżeniem akapitu poniżej;',
+              'tłumaczyć, przystosowywać ani zmieniać Programu, w tym usuwać lub obchodzić jego podpisu i zabezpieczeń;',
+              'rozpowszechniać, najmować ani użyczać Programu lub jego kopii; możesz za to przekazywać odnośnik do tej strony, z której każdy pobiera Program sam;',
+              'usuwać ani zmieniać informacji o prawach autorskich, licencjach i autorach;',
+              'używać Programu w sposób sprzeczny z prawem lub naruszający prawa innych osób.',
+            ],
+            'Ograniczenia nie dotyczą czynności, na które ustawa o prawie autorskim i prawach pokrewnych pozwala bez zgody uprawnionego. Zachowujesz w szczególności prawo do obserwowania, badania i testowania działania Programu w celu poznania jego idei i zasad oraz do zwielokrotniania kodu lub tłumaczenia jego formy, gdy jest to niezbędne do osiągnięcia współdziałania niezależnie stworzonego programu, na warunkach art. 75 ust. 2 i 3 tej ustawy. Postanowienia sprzeczne z tymi przepisami są nieważne (art. 76).',
+            'Ograniczenia nie dotyczą też komponentów open source, do których stosuje się ich własne licencje (punkt 5).',
+          ],
+        },
+        components: {
+          title: 'Komponenty osób trzecich, aplikacje agentów i modele',
+          blocks: [
+            'Program zawiera komponenty open source. Każdy z nich podlega własnej licencji, a ich wykaz z treścią licencji jest dołączony do Programu. Jeżeli licencja komponentu daje Ci szersze prawa niż ta umowa, w zakresie tego komponentu stosuje się jego licencję.',
+            'RigOne uruchamia aplikacje agentów, takie jak Claude Code, Codex, OpenCode czy Gemini CLI, i łączy się z dostawcami modeli oraz usługami, które sam wskazujesz. Instalujesz je, logujesz się do nich i płacisz za nie na podstawie własnych umów z ich dostawcami. Ta umowa nie daje Ci do nich żadnych praw, a my nie odpowiadamy za ich działanie, dostępność ani koszty.',
+          ],
+        },
+        services: {
+          title: 'Konto MonoOne, usługi płatne i dane osobowe',
+          blocks: [
+            'Program działa bez konta. Boards, organizacje, projekty zespołowe, udostępnianie i dostęp zdalny wymagają konta MonoOne. Te funkcje są usługami cyfrowymi, które świadczymy bezpłatnie na warunkach tej umowy.',
+            'Usługi płatne, takie jak plan Team i serwery od MonoOne, świadczymy na podstawie <a href="{terms}">regulaminu usług płatnych</a>. Gdy korzystasz z serwera od MonoOne, przetwarzamy dane Twojej organizacji jako podmiot przetwarzający, na podstawie <a href="{dpa}">umowy powierzenia</a>.',
+            'Jak przetwarzamy dane osobowe, opisuje <a href="{privacy}">polityka prywatności</a>.',
+          ],
+        },
+        content: {
+          title: 'Twój kod i Twoje pliki',
+          blocks: [
+            'Nie nabywamy żadnych praw do kodu, plików i innych treści, nad którymi pracujesz w RigOne, ani do wyników pracy agentów. Program pracuje na Twoim Macu, w folderach, które sam otwierasz.',
+            'Agenci mogą tworzyć, zmieniać i usuwać pliki oraz uruchamiać polecenia w Twoich folderach. RigOne pokazuje te zmiany do przejrzenia, ale to Ty decydujesz, co przyjmujesz i co publikujesz. Zanim agenci zaczną pracę na ważnych danych, zrób ich kopię zapasową.',
+          ],
+        },
+        telemetry: {
+          title: 'Telemetria',
+          blocks: [
+            'Program nie wysyła telemetrii, analityki ani raportów o awariach ani do nas, ani do nikogo innego. Połączenia, które Program nawiązuje, na przykład w celu pobrania aktualizacji i listy wtyczek albo obsługi funkcji konta, opisuje <a href="{privacy}">polityka prywatności</a>.',
+            'Jeżeli Program ma zacząć zbierać dane o użyciu, najpierw opiszemy w nowej wersji tej umowy i polityki prywatności, jakie dane zbiera, kiedy i w jakim celu. Zbieranie nastąpi wyłącznie za Twoją zgodą, a wyłączysz je w dowolnej chwili w ustawieniach aplikacji.',
+          ],
+        },
+        updates: {
+          title: 'Aktualizacje',
+          blocks: [
+            'Aktualizacje publikujemy w wydaniach tej strony w serwisie GitHub, a RigOne pobiera je stamtąd (Settings → About). Co zmienia każda wersja, opisują notatki do wydania na tej stronie.',
+            'Jeżeli jesteś konsumentem, informujemy Cię o aktualizacjach, w tym aktualizacjach zabezpieczeń, niezbędnych do zachowania zgodności Programu z umową, i o skutkach ich niezainstalowania. Nie odpowiadamy za brak zgodności wynikający wyłącznie z tego, że nie zainstalujesz takiej aktualizacji w rozsądnym czasie (art. 43k ust. 3 i 4 ustawy o prawach konsumenta).',
+          ],
+        },
+        warranty: {
+          title: 'Brak gwarancji',
+          blocks: [
+            'Program jest bezpłatny i udostępniamy go w takim stanie, w jakim jest. W zakresie dozwolonym przez prawo nie zapewniamy, że będzie działał bez przerw i błędów, spełni Twoje oczekiwania albo będzie współpracował z każdą aplikacją agenta i każdym modelem.',
+            'Jeżeli jesteś konsumentem albo przedsiębiorcą na prawach konsumenta, zachowujesz wszystkie uprawnienia, których nie można wyłączyć umową, w szczególności uprawnienia z rozdziału 5b ustawy o prawach konsumenta dotyczące zgodności treści cyfrowej i usług cyfrowych z umową. Postanowienia mniej korzystne niż ustawa nie wiążą Cię (art. 7 tej ustawy).',
+          ],
+        },
+        liability: {
+          title: 'Odpowiedzialność',
+          blocks: [
+            'Nie odpowiadamy za szkody wynikające z korzystania z Programu albo z niemożności korzystania z niego, w tym za utratę danych, kodu lub zysków oraz za skutki działań agentów i poleceń, które zatwierdzisz, chyba że szkodę wyrządziliśmy umyślnie.',
+            'To ograniczenie nie dotyczy szkody na osobie ani odpowiedzialności wobec konsumenta lub przedsiębiorcy na prawach konsumenta, której prawo nie pozwala wyłączyć ani istotnie ograniczyć (art. 385³ pkt 1 i 2 oraz art. 385⁵ Kodeksu cywilnego), ani innych przypadków, w których prawo zakazuje ograniczenia odpowiedzialności.',
+          ],
+        },
+        term: {
+          title: 'Czas trwania i zakończenie umowy',
+          blocks: [
+            'Umowa obowiązuje bezterminowo. Możesz ją zakończyć w każdej chwili, usuwając Program ze wszystkich swoich komputerów.',
+            'Możemy wypowiedzieć umowę z ważnego powodu, w szczególności gdy rażąco naruszasz punkt 4, z zachowaniem 30-dniowego terminu wypowiedzenia.',
+            'Po zakończeniu umowy przestajesz używać Programu i usuwasz jego kopie. Pliki, które Program zapisał na Twoim Macu, należą do Ciebie i zostają. Zakończenie umowy nie wpływa na Twoje prawa do wersji wydanych na AGPL-3.0.',
+          ],
+        },
+        changes: {
+          title: 'Wersje umowy i zmiany Programu',
+          blocks: [
+            'Wersja i data ostatniej zmiany umowy są na górze strony. Gdy wydamy nową wersję umowy, RigOne poprosi o jej akceptację przy pierwszym uruchomieniu wersji Programu, której dotyczy. Jeżeli jej nie zaakceptujesz, możesz dalej używać zainstalowanej wersji na dotychczasowych warunkach.',
+            'Program i bezpłatne funkcje konta możemy zmieniać z następujących uzasadnionych przyczyn:',
+            [
+              'aby zapewnić bezpieczeństwo albo usunąć błąd;',
+              'aby dostosować je do zmian prawa, systemu macOS albo usług, z którymi współpracują, w tym aplikacji agentów i dostawców modeli;',
+              'aby je rozwijać, dodając, zmieniając lub wycofując funkcje.',
+            ],
+            'Zmiana nie wiąże się dla Ciebie z kosztami, a informujemy o niej w notatkach do wydania. Jeżeli jesteś konsumentem, a zmiana istotnie i negatywnie wpływa na Twój dostęp do usługi cyfrowej lub korzystanie z niej, poinformujemy Cię o niej z wyprzedzeniem i przysługują Ci prawa z art. 43q ustawy o prawach konsumenta.',
+          ],
+        },
+        law: {
+          title: 'Prawo właściwe i spory',
+          blocks: [
+            'Do umowy stosuje się prawo polskie. Jeżeli jesteś konsumentem i masz miejsce zwykłego pobytu w innym państwie, wybór prawa polskiego nie pozbawia Cię ochrony, którą dają Ci bezwzględnie obowiązujące przepisy prawa tego państwa (art. 6 ust. 2 rozporządzenia Rzym I).',
+            'Spory z przedsiębiorcami rozstrzyga sąd właściwy dla siedziby licencjodawcy w Człuchowie. Nie dotyczy to konsumentów ani przedsiębiorców na prawach konsumenta: ich spory rozstrzyga sąd właściwy według przepisów ustawy, a konsument z innego państwa Unii Europejskiej może pozwać nas także przed sądem miejsca swojego zamieszkania (art. 18 rozporządzenia Bruksela I bis).',
+            'Konsument może też skorzystać z pozasądowych sposobów rozwiązywania sporów. Instytucje, które w tym pomagają, wymienia Urząd Ochrony Konkurencji i Konsumentów na stronie <a href="https://polubowne.uokik.gov.pl">polubowne.uokik.gov.pl</a>.',
+            'Umowa jest sporządzona w języku polskim i ta wersja jest wiążąca. Pozostałe wersje językowe są tłumaczeniami informacyjnymi.',
+          ],
+        },
+        contact: {
+          title: 'Kontakt',
+          blocks: [
+            'W sprawach tej umowy napisz na adres pocztowy licencjodawcy podany na górze strony.',
+            'Pytania bez danych osobowych i zgłoszenia błędów możesz zostawić w <a href="{issues}">publicznym systemie zgłoszeń</a>. Nie umieszczaj tam danych osobowych, danych konta ani sekretów.',
+          ],
+        },
+      },
+    },
+    terms: {
+      title: 'Regulamin usług płatnych — RigOne',
+      description: 'Zasady planu Team i serwerów od MonoOne: plany, płatności, okres i odnowienie, rezygnacja, zwroty, prawo odstąpienia od umowy i reklamacje.',
+      breadcrumb: 'Regulamin usług płatnych',
+      heading: 'Regulamin usług płatnych',
+      lead: 'Regulamin określa zasady usług płatnych RigOne: planu Team i serwerów od MonoOne. Opisuje plany, płatności, okres i odnowienie, rezygnację, zwroty, prawo odstąpienia od umowy i reklamacje. Usługi płatne nie są jeszcze sprzedawane.',
+      sections: {
+        scope: {
+          title: 'Usługodawca i zakres regulaminu',
+          blocks: [
+            'Usługi płatne świadczy usługodawca wskazany powyżej, który wydaje RigOne pod marką MonoOne („MonoOne”, „my”). Regulamin określa zasady świadczenia tych usług drogą elektroniczną i jest częścią umowy, którą z nami zawierasz („Ty”, „Klient”).',
+            'Aplikacja RigOne jest bezpłatna i działa na podstawie <a href="{eula}">umowy licencyjnej (EULA)</a>, której ten regulamin nie zmienia. Przetwarzanie danych osobowych opisuje <a href="{privacy}">polityka prywatności</a>, a przetwarzanie danych organizacji na serwerach od MonoOne — <a href="{dpa}">umowa powierzenia</a>.',
+            'Usługi płatne nie są jeszcze w sprzedaży. Do czasu ich uruchomienia regulamin ma charakter informacyjny i nie jest ofertą. Przed zawarciem umowy zobaczysz go ponownie i zaakceptujesz wersję obowiązującą w tej chwili.',
+          ],
+        },
+        definitions: {
+          title: 'Pojęcia',
+          blocks: [
+            [
+              '<strong>Konsument</strong> — osoba fizyczna zawierająca z nami umowę niezwiązaną bezpośrednio z jej działalnością gospodarczą lub zawodową;',
+              '<strong>Przedsiębiorca na prawach konsumenta</strong> — osoba fizyczna zawierająca umowę bezpośrednio związaną z jej działalnością gospodarczą, gdy z umowy wynika, że nie ma ona dla niej charakteru zawodowego (art. 7aa ustawy o prawach konsumenta, art. 385⁵ Kodeksu cywilnego); ma prawa opisane w punktach 10 i 11;',
+              '<strong>Organizacja</strong> — organizacja w RigOne, dla której Klient kupuje usługę, razem z jej członkami;',
+              '<strong>Treść cyfrowa</strong> — dane wytwarzane i dostarczane w postaci cyfrowej (art. 2 pkt 5 ustawy o prawach konsumenta);',
+              '<strong>Usługa cyfrowa</strong> — usługa pozwalająca na wytwarzanie, przetwarzanie i przechowywanie danych w postaci cyfrowej lub dostęp do nich, na wspólne korzystanie z nich albo na inne formy interakcji za ich pomocą (art. 2 pkt 5a tej ustawy);',
+              '<strong>Okres rozliczeniowy</strong> — miesiąc albo rok, za który płacisz z góry.',
+            ],
+            'Usługi płatne z tego regulaminu są usługami cyfrowymi świadczonymi w sposób ciągły. Treścią cyfrową jest aplikacja RigOne, którą dostarczamy bezpłatnie na podstawie EULA.',
+          ],
+        },
+        plans: {
+          title: 'Plany',
+          blocks: [
+            'Oferujemy plany:',
+            [
+              '<strong>Free</strong> — aplikacja RigOne i funkcje konta MonoOne bez opłat;',
+              '<strong>Team</strong> — plan dla organizacji, rozliczany za każdą osobę w organizacji;',
+              '<strong>Serwer Start, Serwer Biznes i Serwer Pro</strong> — serwer od MonoOne: osobna maszyna wirtualna dla jednej organizacji w Amazon Web Services, w regionie Sztokholm (eu-north-1), na której RigOne wykonuje zadania organizacji. Plany różnią się wielkością maszyny i dysku.',
+            ],
+            'Serwer usypia po 5 minutach bezczynności i budzi się, gdy organizacja kieruje do niego zadanie. Płacimy za maszynę, a Ty płacisz za modele AI, z których korzystają agenci na serwerze, bezpośrednio ich dostawcom, na podstawie własnych kont. Na serwerze możesz zalogować subskrypcję dostawcy albo użyć klucza API; zalecamy klucz API.',
+            'Zakres planów i ceny pokazujemy przed zakupem. Ceny są w euro. Konsumentom pokazujemy cenę z podatkiem VAT. Firmie z innego państwa Unii Europejskiej z ważnym numerem VAT-UE wystawiamy fakturę z odwrotnym obciążeniem.',
+          ],
+        },
+        requirements: {
+          title: 'Wymagania techniczne',
+          blocks: [
+            'Do korzystania z usług płatnych potrzebujesz:',
+            [
+              'komputera Mac z procesorem Apple, systemem macOS 13 lub nowszym i aktualną wersją aplikacji RigOne;',
+              'konta MonoOne i dostępu do internetu;',
+              'przeglądarki internetowej, aby zapłacić na stronie płatności Stripe;',
+              'kont u dostawców aplikacji agentów lub modeli, których chcesz używać, także na serwerze od MonoOne.',
+            ],
+            'Za pośrednictwem usług nie wolno dostarczać treści o charakterze bezprawnym.',
+          ],
+        },
+        order: {
+          title: 'Zawarcie umowy',
+          blocks: [
+            'Umowę zawierasz w aplikacji RigOne:',
+            [
+              'wybierasz plan i okres rozliczeniowy;',
+              'akceptujesz ten regulamin, a przy serwerze od MonoOne także umowę powierzenia; zapisujemy wersję i czas akceptacji;',
+              'jeżeli jesteś konsumentem albo przedsiębiorcą na prawach konsumenta i chcesz, abyśmy zaczęli świadczyć usługę przed upływem terminu na odstąpienie od umowy, wyraźnie o to prosisz (punkt 10);',
+              'płacisz na stronie płatności Stripe, która otwiera się w przeglądarce.',
+            ],
+            'Umowa zostaje zawarta z chwilą potwierdzenia płatności. Potwierdzenie zawarcia umowy, razem z tym regulaminem i informacją o Twoim żądaniu wcześniejszego rozpoczęcia usługi, wysyłamy na adres e-mail konta MonoOne.',
+            'Usługę udostępniamy niezwłocznie po zawarciu umowy, chyba że punkt 10 stanowi inaczej. Serwer od MonoOne pojawia się na liście komputerów organizacji, gdy jest gotowy.',
+          ],
+        },
+        payment: {
+          title: 'Płatności i faktury',
+          blocks: [
+            'Płatności obsługuje Stripe (Stripe Payments Europe, Ltd., Irlandia). Dostępne metody płatności widzisz na stronie płatności. Za okres rozliczeniowy płacisz z góry, na jego początku.',
+            'Stripe oblicza podatek VAT i wystawia fakturę, którą otrzymujesz e-mailem. Jeżeli kupujesz jako firma, podaj na stronie płatności nazwę, adres i numer VAT; numer VAT-UE sprawdzamy w systemie VIES.',
+            'Jeżeli płatność za kolejny okres się nie powiedzie, informujemy Cię o tym e-mailem. Gdy mimo to opłata nie wpłynie, możemy zawiesić usługę płatną do czasu zapłaty. Zawieszenie nie usuwa danych organizacji.',
+          ],
+        },
+        renewal: {
+          title: 'Okres i odnowienie',
+          blocks: [
+            'Plan opłacasz miesięcznie albo rocznie. Przy płatności rocznej cena za miesiąc jest niższa; obie ceny pokazujemy przed zakupem.',
+            'Umowa odnawia się automatycznie na kolejny taki sam okres rozliczeniowy, dopóki z niej nie zrezygnujesz (punkt 8). Datę odnowienia i kwotę widzisz w aplikacji.',
+            'Cenę na kolejne okresy możemy zmienić wyłącznie z powodu zmiany kosztów infrastruktury, podatków lub przepisów. Nową cenę ogłaszamy e-mailem co najmniej 30 dni przed początkiem okresu, którego dotyczy. Jeżeli się na nią nie zgadzasz, możesz bez kosztów zrezygnować przed odnowieniem.',
+          ],
+        },
+        cancel: {
+          title: 'Rezygnacja i zmiana planu',
+          blocks: [
+            'Z planu możesz zrezygnować w każdej chwili w aplikacji albo pisząc na adres pocztowy usługodawcy. Rezygnacja działa na koniec bieżącego okresu rozliczeniowego: do tego dnia korzystasz z opłaconej usługi, potem umowa się nie odnawia, a organizacja przechodzi na plan Free.',
+            'Po zakończeniu planu serwera wyłączamy serwer, a zapisane na nim dane usuwamy na zasadach umowy powierzenia. Przed końcem planu możesz pobrać to, czego potrzebujesz.',
+            'Plan lub liczbę osób zmieniasz w aplikacji. Przed potwierdzeniem zmiany pokazujemy, od kiedy działa i jak zmienia się opłata.',
+          ],
+        },
+        refunds: {
+          title: 'Zwroty',
+          blocks: [
+            'Po rezygnacji nie zwracamy opłaty za niewykorzystaną część opłaconego okresu rozliczeniowego. Zwracamy pieniądze:',
+            [
+              'po odstąpieniu od umowy (punkt 10);',
+              'po obniżeniu ceny albo odstąpieniu od umowy z powodu braku zgodności usługi z umową (punkt 11);',
+              'gdy wypowiesz umowę z powodu zmiany usługi (punkt 13) albo regulaminu (punkt 15) — za niewykorzystaną część okresu;',
+              'gdy zakończymy świadczenie usługi z przyczyn, które nie leżą po Twojej stronie — za niewykorzystaną część okresu.',
+            ],
+            'Zwrotu dokonujemy niezwłocznie, nie później niż w ciągu 14 dni, przy użyciu takiego samego sposobu płatności, jakiego użyto przy zapłacie, chyba że wyraźnie zgodzisz się na inny sposób, który nie wiąże się dla Ciebie z kosztami.',
+          ],
+        },
+        withdrawal: {
+          title: 'Prawo odstąpienia od umowy',
+          blocks: [
+            'Jeżeli jesteś konsumentem albo przedsiębiorcą na prawach konsumenta, możesz odstąpić od umowy zawartej na odległość w ciągu 14 dni od dnia jej zawarcia, bez podawania przyczyny i bez kosztów, z wyjątkiem opisanym niżej (art. 27 i art. 28 pkt 2 ustawy o prawach konsumenta).',
+            'Aby odstąpić od umowy, wyślij nam oświadczenie o odstąpieniu na adres pocztowy usługodawcy podany na górze strony. Możesz, ale nie musisz, skorzystać z wzoru formularza z załącznika nr 2 do ustawy o prawach konsumenta. Do zachowania terminu wystarczy wysłanie oświadczenia przed jego upływem (art. 30).',
+            'Usługi płatne są usługami cyfrowymi. Jeżeli przed upływem 14 dni wyraźnie zażądasz rozpoczęcia usługi i przyjmiesz do wiadomości, że po jej pełnym wykonaniu utracisz prawo odstąpienia (art. 21 ust. 2), zaczniemy ją świadczyć od razu. Gdy po takim żądaniu odstąpisz od umowy, płacisz za usługę świadczoną do chwili odstąpienia, proporcjonalnie do jej zakresu (art. 35). Prawo odstąpienia wygasa, gdy usługa zostanie w pełni wykonana za Twoją wyraźną i uprzednią zgodą (art. 38 ust. 1 pkt 1). Bez takiego żądania zaczniemy świadczyć usługę po upływie 14 dni od zawarcia umowy.',
+            'Inaczej jest z płatną treścią cyfrową niedostarczaną na nośniku materialnym: prawo odstąpienia wygasa, gdy zaczniemy ją dostarczać za Twoją wyraźną i uprzednią zgodą, po poinformowaniu Cię o utracie tego prawa, którą przyjmiesz do wiadomości, i po przesłaniu Ci potwierdzenia (art. 38 ust. 1 pkt 13). Aplikacja RigOne jest bezpłatna, więc ta zasada jej nie dotyczy.',
+            'Zwrot płatności po odstąpieniu opisuje punkt 9.',
+          ],
+        },
+        conformity: {
+          title: 'Zgodność usługi z umową',
+          blocks: [
+            'Odpowiadamy za zgodność usługi płatnej z umową przez cały czas, w którym zgodnie z umową mamy ją świadczyć (art. 43l ust. 3 ustawy o prawach konsumenta).',
+            'Jeżeli jesteś konsumentem albo przedsiębiorcą na prawach konsumenta, a usługa jest niezgodna z umową, możesz:',
+            [
+              'żądać doprowadzenia jej do zgodności z umową; robimy to w rozsądnym czasie, bez nadmiernych niedogodności dla Ciebie i na nasz koszt (art. 43m);',
+              'złożyć oświadczenie o obniżeniu ceny albo o odstąpieniu od umowy w przypadkach z art. 43n, w szczególności gdy nie doprowadzimy usługi do zgodności z umową. Od umowy nie można odstąpić, gdy brak zgodności jest nieistotny.',
+            ],
+            'Kwotę należną po obniżeniu ceny albo odstąpieniu od umowy zwracamy w ciągu 14 dni od otrzymania Twojego oświadczenia (art. 43o ust. 6). Nie żądamy zapłaty za czas, w którym usługa była niezgodna z umową.',
+          ],
+        },
+        complaints: {
+          title: 'Reklamacje',
+          blocks: [
+            'Reklamację wyślij na adres pocztowy usługodawcy podany na górze strony. Opisz, czego dotyczy i czego żądasz, oraz podaj adres e-mail konta MonoOne, abyśmy mogli przypisać ją do umowy.',
+            'Odpowiadamy w ciągu 14 dni od otrzymania reklamacji, na papierze albo e-mailem. Jeżeli jesteś konsumentem, a nie odpowiemy w tym terminie, uważa się, że uznaliśmy reklamację (art. 7a ustawy o prawach konsumenta). Ten sam termin odpowiedzi stosujemy wobec wszystkich Klientów.',
+          ],
+        },
+        changes: {
+          title: 'Zmiany usług',
+          blocks: [
+            'Usługę płatną możemy zmienić, gdy nie jest to niezbędne do zachowania jej zgodności z umową, wyłącznie z następujących uzasadnionych przyczyn:',
+            [
+              'aby zapewnić bezpieczeństwo usługi lub danych;',
+              'z powodu zmiany przepisów albo decyzji organu;',
+              'z powodu zmiany warunków lub oferty dostawców, z których usług korzystamy, w szczególności Amazon Web Services i Stripe;',
+              'aby rozwijać usługę, dodając funkcje albo zmieniając sposób ich działania.',
+            ],
+            'Zmiana nie wiąże się dla Ciebie z żadnymi kosztami, a o każdej informujemy jasno i zrozumiale (art. 43p). Jeżeli zmiana istotnie i negatywnie wpływa na Twój dostęp do usługi lub korzystanie z niej, informujemy Cię o niej e-mailem z odpowiednim wyprzedzeniem. Konsument może wtedy wypowiedzieć umowę bez zachowania terminu wypowiedzenia w ciągu 30 dni od zmiany albo od poinformowania o niej (art. 43q).',
+          ],
+        },
+        use: {
+          title: 'Zasady korzystania',
+          blocks: [
+            'Korzystając z usług płatnych:',
+            [
+              'nie dostarczasz za ich pośrednictwem treści o charakterze bezprawnym i nie używasz ich do naruszania praw innych osób;',
+              'przestrzegasz warunków dostawców aplikacji agentów i modeli, z których korzystasz, także na serwerze od MonoOne;',
+              'chronisz dane logowania do konta oraz klucze i konta dostawców, które konfigurujesz;',
+              'nie próbujesz uzyskać dostępu do serwerów, danych ani kont innych organizacji.',
+            ],
+            'Jeżeli rażąco naruszasz te zasady, wezwiemy Cię do zaprzestania naruszeń, a gdy naruszenia trwają, możemy wypowiedzieć umowę z zachowaniem 14-dniowego terminu wypowiedzenia. Gdy naruszenie bezpośrednio zagraża bezpieczeństwu usługi lub innych organizacji, możemy od razu wstrzymać dostęp w potrzebnym zakresie i niezwłocznie Cię o tym informujemy.',
+          ],
+        },
+        amendments: {
+          title: 'Zmiany regulaminu',
+          blocks: [
+            'Wersja i data ostatniej zmiany regulaminu są na górze strony. Regulamin możemy zmienić z ważnych przyczyn: z powodu zmiany przepisów, zmiany usługi opisanej w punkcie 13 albo zmiany sposobu płatności.',
+            'O zmianie informujemy e-mailem co najmniej 14 dni przed jej wejściem w życie. Jeżeli jej nie akceptujesz, możesz przed tą datą wypowiedzieć umowę ze skutkiem na dzień wejścia zmiany w życie i otrzymasz zwrot za niewykorzystaną część okresu.',
+          ],
+        },
+        disputes: {
+          title: 'Prawo właściwe, spory i kontakt',
+          blocks: [
+            'Do umowy stosuje się prawo polskie. Konsument z innego państwa zachowuje ochronę, którą dają mu bezwzględnie obowiązujące przepisy prawa państwa jego zwykłego pobytu (art. 6 ust. 2 rozporządzenia Rzym I).',
+            'Spory z przedsiębiorcami rozstrzyga sąd właściwy dla siedziby usługodawcy w Człuchowie. Nie dotyczy to konsumentów ani przedsiębiorców na prawach konsumenta: ich spory rozstrzyga sąd właściwy według przepisów ustawy, a konsument z innego państwa Unii Europejskiej może pozwać nas także przed sądem miejsca swojego zamieszkania (art. 18 rozporządzenia Bruksela I bis).',
+            'Konsument może też skorzystać z pozasądowych sposobów rozwiązywania sporów. Instytucje, które w tym pomagają, wymienia Urząd Ochrony Konkurencji i Konsumentów na stronie <a href="https://polubowne.uokik.gov.pl">polubowne.uokik.gov.pl</a>.',
+            'W sprawach usług płatnych napisz na adres pocztowy usługodawcy podany na górze strony. Wiążąca jest polska wersja regulaminu; pozostałe wersje językowe są tłumaczeniami informacyjnymi.',
+          ],
+        },
+      },
+    },
+    privacy: {
+      title: 'Polityka prywatności — RigOne',
+      description: 'Jakie dane przetwarzają strona RigOne, aplikacja na Maca i konto MonoOne, gdzie są przechowywane, kto je otrzymuje i jak skorzystać z praw z RODO.',
+      breadcrumb: 'Polityka prywatności',
+      heading: 'Polityka prywatności',
+      lead: 'Ta polityka wyjaśnia, jakie dane osobowe są przetwarzane, gdy odwiedzasz tę stronę, korzystasz z aplikacji RigOne na Macu albo logujesz się do konta MonoOne: w jakim celu, na jakiej podstawie prawnej, kto je otrzymuje, jak długo są przechowywane i jakie masz prawa.',
+      sections: {
+        scope: {
+          title: 'Kto odpowiada za dane i czego dotyczy polityka',
+          blocks: [
+            'Administratorem Twoich danych osobowych jest przedsiębiorca wskazany powyżej, który wydaje RigOne pod marką MonoOne („MonoOne”, „my”). Polityka obejmuje:',
+            [
+              'tę stronę internetową i jej wersje językowe;',
+              'aplikację RigOne na macOS, w tym funkcje wymagające konta MonoOne: Boards, organizacje i projekty zespołowe, udostępnianie oraz dostęp zdalny (Remote access);',
+              'pliki do pobrania, informacje o wydaniach i zgłoszenia w publicznym repozytorium tej strony w serwisie GitHub.',
+            ],
+            'Rozszerzenie RigOne for Chrome ma własną <a href="{extensionPrivacy}">politykę prywatności</a>, w języku angielskim. Aplikacje agentów, dostawcy modeli i inne podłączone przez Ciebie usługi przetwarzają dane na własnych zasadach (punkt 4).',
+          ],
+        },
+        website: {
+          title: 'Strona internetowa',
+          blocks: [
+            'Ta strona to zestaw statycznych stron udostępnianych przez GitHub w usłudze GitHub Pages. Gdy otwierasz stronę, przeglądarka wysyła do GitHub zwykłe dane żądania: adres IP, adres strony, czas oraz rodzaj przeglądarki i urządzenia.',
+            'GitHub przetwarza te dane, aby dostarczyć i chronić usługę, zgodnie z dokumentem <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. GitHub Pages nie udostępnia nam tych logów.',
+            'Strona nie ma analityki, reklam ani śledzenia. Czcionki, ikony i obrazy pochodzą z samej strony, więc wizyta nie wysyła niczego do innych firm.',
+            'Przeglądarka przechowuje dla tej strony dwa ustawienia:',
+            [
+              'plik cookie <code>rig-one-locale</code> zapamiętuje wybrany język;',
+              'wpis <code>rig-one-theme</code> w pamięci lokalnej przeglądarki zapamiętuje wygląd jasny, ciemny albo systemowy.',
+            ],
+            'Są niezbędne do działania, o które prosisz, więc nie wymagają zgody. Możesz je w każdej chwili usunąć w przeglądarce.',
+            'Pliki do pobrania i informacje o wydaniach udostępnia GitHub. <a href="{issues}">Zgłoszenia</a> są publiczne: to, co tam napiszesz, razem z nazwą użytkownika GitHub, widzi każdy, więc nie umieszczaj tam danych osobowych ani sekretów.',
+          ],
+        },
+        app: {
+          title: 'Aplikacja RigOne na Macu',
+          blocks: [
+            'RigOne działa na Twoim Macu i pracuje w otwieranych przez Ciebie folderach. Agenci, workflow, umiejętności, notatki, ustawienia, historia uruchomień i logi to pliki na Twoim Macu (<a href="{files}">Files on disk</a>).',
+            'Tokeny konta, klucze urządzeń i klucze tablic są przechowywane w pęku kluczy macOS. Nie otrzymujemy żadnych z tych danych, chyba że korzystasz z funkcji opisanych w punkcie 5.',
+            'Ekran Analytics jest liczony na Twoim Macu. <strong>Copy diagnostics</strong> w Settings → About tylko kopiuje raport do schowka; sprawdź go, zanim wkleisz go w publicznym miejscu.',
+            'Tryb głosowy rozpoznaje mowę za pomocą rozpoznawania mowy wbudowanego w macOS, na Twoim Macu. Rozpoznany tekst trafia do używanej aplikacji agenta jak każda inna wiadomość (punkt 4).',
+            'Głosy, którymi mówi RigOne, są pobierane z Hugging Face, który podczas pobierania otrzymuje Twój adres IP.',
+            'Aby usunąć dane aplikacji, usuń foldery wskazane w dokumentacji. Przeniesienie aplikacji do Kosza zostawia Twoje pliki.',
+          ],
+        },
+        providers: {
+          title: 'Aplikacje agentów, dostawcy modeli i połączenia',
+          blocks: [
+            'RigOne uruchamia zainstalowane i zalogowane przez Ciebie aplikacje agentów, takie jak Claude Code, Codex, OpenCode czy Gemini CLI. Wysyłają one to, co czytają, w tym kod i pliki z Twoich folderów, do swoich dostawców modeli w ramach Twoich własnych kont, tak samo jak przy uruchomieniu w terminalu. Dotyczy to również skonfigurowanej przez Ciebie bramki modeli oraz usług, z którymi wyzwalacz albo połączenie łączy się Twoim kluczem, na przykład Linear czy Discord.',
+            'Nie jesteśmy stroną tej wymiany i nie otrzymujemy tych danych. Każdy dostawca przetwarza je na podstawie własnego regulaminu i polityki prywatności, które akceptujesz u tego dostawcy. Model lokalny, na przykład przez Ollama, zostawia polecenia na Twoim Macu.',
+          ],
+        },
+        account: {
+          title: 'Konto MonoOne, Boards, organizacje i dostęp zdalny',
+          blocks: [
+            'Boards, organizacje, projekty zespołowe, udostępnianie i dostęp zdalny wymagają konta MonoOne; reszta RigOne działa bez niego.',
+            'Co udostępniasz i kto może to odczytać:',
+            [
+              'to, co dodajesz do tablicy, organizacji lub projektu zespołowego, widzą członkowie tej tablicy lub organizacji. Serwer MonoOne przechowuje te dane w postaci jawnej, chronione w drodze przez HTTPS, aby każdy członek widział ten sam stan. Nie są szyfrowane end-to-end i serwer może je odczytać;',
+              'wiadomości, które RigOne wymienia między Macami członków organizacji, oraz wiadomości między Twoim Macem a telefonem w dostępie zdalnym mogą odczytać tylko te urządzenia. Są szyfrowane end-to-end: serwer je przekazuje i nie może ich odczytać;',
+              'położenie folderu na Twoim Macu nigdy nie jest udostępniane. Zanim cokolwiek zostanie udostępnione, RigOne zastępuje folder domowy znakiem <code>~</code>, usuwa tekst wyglądający na sekret i pokazuje, co opuści Twojego Maca.',
+            ],
+            'W ramach tych funkcji przetwarzamy:',
+            [
+              'dane konta: adres e-mail, identyfikator użytkownika i kody logowania wysyłane e-mailem oraz, jeśli je włączysz, kody z aplikacji uwierzytelniającej i frazę odzyskiwania;',
+              'Boards: elementy, komentarze, aktywność i ich autorów;',
+              'organizacje i projekty zespołowe: ich nazwy, członków wraz z adresami e-mail i rolami, zaproszenia, ustawienia projektów oraz udostępniane przez Ciebie umiejętności, agentów, workflow, materiały i definicje połączeń;',
+              'wiadomości między Macami członków organizacji, które serwer przechowuje tylko do chwili doręczenia;',
+              'dostęp zdalny: sparowane urządzenia i ich nazwy oraz, jeśli zezwolisz na powiadomienia, token powiadomień push.',
+            ],
+            'Hasło jest sprawdzane protokołem OPAQUE, więc nigdy do nas nie trafia.',
+            'Serwer MonoOne działa w Amazon Web Services w regionie Sztokholm (eu-north-1), w Unii Europejskiej.',
+          ],
+        },
+        updates: {
+          title: 'Aktualizacje, wtyczki i inne pobrania',
+          blocks: [
+            'Gdy sprawdzasz aktualizacje w Settings → About, RigOne pobiera informacje o aktualizacji i samą aktualizację z wydań tej strony w serwisie GitHub. Sklep wtyczek pobiera swoją listę z tej strony, a umiejętność importowana z GitHub jest pobierana z GitHub. Każde takie żądanie przekazuje GitHub Twój adres IP i zwykłe dane żądania, jak na stronie (punkt 2).',
+          ],
+        },
+        telemetry: {
+          title: 'Telemetria',
+          blocks: [
+            'RigOne nie wysyła telemetrii, analityki ani raportów o awariach ani do nas, ani do nikogo innego.',
+            'Jeśli kiedyś zechcemy zbierać dane o użyciu, zrobimy to wyłącznie za Twoją zgodą i po aktualizacji tej polityki, a wyłączysz to w ustawieniach aplikacji.',
+          ],
+        },
+        bases: {
+          title: 'Cele i podstawy prawne',
+          blocks: [
+            [
+              'świadczenie funkcji konta, z których korzystasz (konto, Boards, organizacje, udostępnianie i dostęp zdalny), oraz bezpieczeństwo logowania: wykonanie umowy, art. 6 ust. 1 lit. b RODO;',
+              'płatności i faktury za usługi płatne: wykonanie umowy, art. 6 ust. 1 lit. b RODO, oraz nasze obowiązki prawne wynikające z przepisów podatkowych i o rachunkowości, art. 6 ust. 1 lit. c RODO;',
+              'wysłanie zaproszenia na adres e-mail podany przez członka organizacji i pokazywanie członków sobie nawzajem: prawnie uzasadniony interes organizacji i nasz, polegający na umożliwieniu wspólnej pracy zespołów, art. 6 ust. 1 lit. f RODO;',
+              'udostępnianie strony, aktualizacji i listy wtyczek oraz ich ochrona przed nadużyciami: nasz prawnie uzasadniony interes w działającej i bezpiecznej usłudze, art. 6 ust. 1 lit. f RODO;',
+              'zapamiętanie języka i wyglądu strony: nasz prawnie uzasadniony interes w pokazaniu wybranej przez Ciebie wersji, art. 6 ust. 1 lit. f RODO;',
+              'odpowiadanie na żądania dotyczące Twoich praw i dokumentowanie sposobu ich załatwienia: obowiązek prawny, art. 6 ust. 1 lit. c RODO;',
+              'ustalenie, dochodzenie lub obrona roszczeń: nasz prawnie uzasadniony interes, art. 6 ust. 1 lit. f RODO.',
+            ],
+            'Podanie danych jest dobrowolne. Bez konta nie skorzystasz z funkcji z punktu 5; wszystko inne działa.',
+          ],
+        },
+        recipients: {
+          title: 'Kto otrzymuje dane',
+          blocks: [
+            'Przekazujemy dane osobowe wyłącznie dostawcom, którzy obsługują dla nas części usługi, i tylko w potrzebnym im zakresie:',
+            [
+              'Amazon Web Services: utrzymanie serwera MonoOne w regionie Sztokholm;',
+              'Cloudflare (R2): przechowywanie zaszyfrowanych kopii zapasowych bazy danych serwera MonoOne. Kopie są szyfrowane, zanim opuszczą serwer;',
+              'Resend: wysyłka e-maili, na przykład kodów logowania i zaproszeń;',
+              'Apple (Apple Push Notification service) i Google (Firebase Cloud Messaging): dostarczanie powiadomień na sparowany telefon. Powiadomienie zawiera stały, ogólny tekst i odnośnik, nigdy Twoje treści;',
+              'Stripe: płatności, podatek VAT i faktury za usługi płatne, gdy je uruchomimy i z nich skorzystasz (punkt 13);',
+              'GitHub: utrzymanie tej strony, plików do pobrania, informacji o aktualizacjach i listy wtyczek.',
+            ],
+            'Członkowie organizacji widzą to, co jej udostępniasz (punkt 5). Nie sprzedajemy danych osobowych i nie używamy ich do reklamy.',
+            'GitHub, Resend i Cloudflare mają siedziby w Stanach Zjednoczonych, a Apple, Google i Stripe także mogą przetwarzać tam dane. GitHub przekazuje dane z Unii Europejskiej na podstawie EU–U.S. Data Privacy Framework i standardowych klauzul umownych, jak opisuje to jego oświadczenie o prywatności. Dane opuszczają Europejski Obszar Gospodarczy wyłącznie z zabezpieczeniami wymaganymi przez rozdział V RODO; możesz zapytać nas o nie (punkt 15).',
+          ],
+        },
+        retention: {
+          title: 'Jak długo przechowujemy dane',
+          blocks: [
+            [
+              'pliki na Twoim Macu: do chwili, gdy je usuniesz;',
+              'dane konta, Boards i organizacji: dopóki istnieje Twoje konto i korzystasz z tych funkcji. Po usunięciu konta usuwamy je razem z Twoimi tablicami i tokenami powiadomień push;',
+              'zaszyfrowane kopie zapasowe bazy danych serwera: 30 dni od wykonania kopii, więc dane usunięte z serwera znikają z kopii najpóźniej po tym czasie;',
+              'wiadomości między Macami członków organizacji: do chwili doręczenia, najdłużej 7 dni;',
+              'żądania do strony i pobrania: zgodnie z oświadczeniem o prywatności GitHub;',
+              'korespondencja w sprawie Twoich praw: tak długo, jak potrzebujemy jej do odpowiedzi i obrony przed roszczeniami, w granicach terminów przedawnienia według prawa polskiego.',
+            ],
+            'RigOne nie ma jeszcze przycisku usunięcia konta MonoOne. Aby usunąć konto, napisz do nas (punkt 15).',
+          ],
+        },
+        rights: {
+          title: 'Twoje prawa',
+          blocks: [
+            'Na podstawie RODO masz prawo do:',
+            [
+              'dostępu do swoich danych i otrzymania ich kopii (art. 15);',
+              'ich sprostowania (art. 16);',
+              'ich usunięcia (art. 17);',
+              'ograniczenia ich przetwarzania (art. 18);',
+              'otrzymania przekazanych nam danych w formacie nadającym się do odczytu maszynowego (art. 20);',
+              'wniesienia sprzeciwu, z przyczyn związanych z Twoją szczególną sytuacją, wobec przetwarzania opartego na naszym prawnie uzasadnionym interesie (art. 21).',
+            ],
+            'Aby skorzystać z tych praw, napisz do nas (punkt 15). Odpowiadamy w ciągu miesiąca; w złożonych sprawach możemy przedłużyć ten termin o kolejne dwa miesiące i poinformujemy Cię o przyczynach.',
+            'Możesz wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl">uodo.gov.pl</a>) albo do organu nadzorczego w państwie, w którym mieszkasz lub pracujesz.',
+          ],
+        },
+        decisions: {
+          title: 'Zautomatyzowane decyzje',
+          blocks: [
+            'Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowaniu, które wywołują wobec Ciebie skutki prawne lub w podobny sposób istotnie na Ciebie wpływają.',
+          ],
+        },
+        paid: {
+          title: 'Usługi płatne',
+          blocks: [
+            'RigOne jest bezpłatne. Dziś nie sprzedajemy płatnych planów ani serwerów, więc nie przetwarzamy danych płatniczych. Zasady usług płatnych opisuje <a href="{terms}">regulamin usług płatnych</a>. Dane organizacji na serwerze od MonoOne przetwarzamy w imieniu klienta jako podmiot przetwarzający, na podstawie <a href="{dpa}">umowy powierzenia</a>.',
+            'Płatności za usługi płatne, takie jak plany zespołowe i serwery od MonoOne, będzie obsługiwać Stripe (Stripe Payments Europe, Ltd., Irlandia). Kupując usługę, podajesz na stronie płatności Stripe:',
+            [
+              'dane karty lub innej metody płatności;',
+              'imię i nazwisko albo nazwę firmy oraz adres rozliczeniowy;',
+              'numer VAT, jeśli go podasz.',
+            ],
+            'Stripe przetwarza płatność, oblicza VAT i wystawia fakturę. Pełnych danych karty nie otrzymujemy: widzimy stan płatności i subskrypcji oraz dane potrzebne do faktury. W zakresie własnych obowiązków, na przykład zapobiegania oszustwom, Stripe działa jako odrębny administrator według swojej <a href="https://stripe.com/privacy">polityki prywatności</a>.',
+            'Faktury i inne dokumenty księgowe przechowujemy tak długo, jak wymagają tego przepisy podatkowe i o rachunkowości, co do zasady 5 lat od końca roku kalendarzowego, w którym upłynął termin płatności podatku.',
+          ],
+        },
+        changes: {
+          title: 'Zmiany polityki',
+          blocks: [
+            'Wersja i data ostatniej zmiany są na górze tej strony. Gdy zmienia się sposób przetwarzania danych, publikujemy tutaj nową wersję, zanim zmiana zacznie obowiązywać.',
+            'Polityka jest publikowana w kilku językach. Wiążąca jest wersja polska; pozostałe są tłumaczeniami informacyjnymi.',
+          ],
+        },
+        contact: {
+          title: 'Kontakt',
+          blocks: [
+            'W sprawie tej polityki lub swoich danych napisz na adres pocztowy administratora podany na górze tej strony.',
+            'Pytania bez danych osobowych możesz też zadać w <a href="{issues}">publicznym systemie zgłoszeń</a>. Nie umieszczaj tam danych osobowych, danych konta ani sekretów.',
+          ],
+        },
+      },
+    },
+    dpa: {
+      title: 'Umowa powierzenia przetwarzania danych (DPA) — RigOne',
+      description: 'Wzór umowy powierzenia przetwarzania danych osobowych (art. 28 RODO) dla serwerów od MonoOne: przedmiot, czas, rodzaje danych, środki bezpieczeństwa, podprzetwarzający, audyt i usunięcie danych.',
+      breadcrumb: 'Umowa powierzenia',
+      heading: 'Umowa powierzenia przetwarzania danych osobowych',
+      lead: 'To wzór umowy powierzenia (art. 28 RODO) dla serwerów od MonoOne. Klient, który kupuje serwer dla swojej organizacji, jest administratorem danych przetwarzanych na tym serwerze, a my przetwarzamy je w jego imieniu. Serwery od MonoOne nie są jeszcze sprzedawane; umowę zawiera się przy zakupie serwera.',
+      sections: {
+        conclusion: {
+          title: 'Strony i zawarcie umowy',
+          blocks: [
+            'Umowę zawierają Klient, który kupuje serwer od MonoOne na podstawie <a href="{terms}">regulaminu usług płatnych</a> („Administrator”), oraz usługodawca wskazany powyżej („Podmiot przetwarzający”, „my”).',
+            'Administrator zawiera umowę, akceptując ją w aplikacji RigOne przy zakupie serwera; zapisujemy wersję umowy i czas akceptacji. Umowa ma formę elektroniczną, którą dopuszcza art. 28 ust. 9 RODO.',
+            'Pojęcia takie jak dane osobowe, przetwarzanie, administrator, podmiot przetwarzający i naruszenie ochrony danych osobowych mają znaczenie nadane im w rozporządzeniu (UE) 2016/679 („RODO”).',
+          ],
+        },
+        subject: {
+          title: 'Przedmiot, charakter i cel przetwarzania',
+          blocks: [
+            'Administrator powierza nam przetwarzanie danych osobowych w zakresie potrzebnym do świadczenia usługi serwera od MonoOne opisanej w regulaminie: utrzymania osobnej maszyny wirtualnej dla organizacji Administratora i uruchamiania na niej RigOne, który wykonuje zadania tej organizacji.',
+            'Przetwarzanie obejmuje przechowywanie danych na dysku serwera i w jego kopiach zapasowych, ich odczyt i zmianę przez agentów wykonujących zadania, przesyłanie wyników na urządzenia członków organizacji oraz usuwanie danych. Jedynym celem przetwarzania jest świadczenie tej usługi.',
+            'Zadania na serwerze wykonują aplikacje agentów, które Administrator konfiguruje na własnych kontach u dostawców modeli. Ci dostawcy przetwarzają dane na podstawie umów z Administratorem i nie są naszymi podprzetwarzającymi.',
+          ],
+        },
+        duration: {
+          title: 'Czas trwania',
+          blocks: [
+            'Umowa obowiązuje przez czas świadczenia usługi serwera od MonoOne, a po jej zakończeniu do chwili usunięcia albo zwrotu danych zgodnie z punktem 13.',
+          ],
+        },
+        data: {
+          title: 'Rodzaje danych i kategorie osób',
+          blocks: [
+            'O tym, jakie dane trafiają na serwer, decyduje Administrator. Mogą to być w szczególności:',
+            [
+              'dane członków organizacji: imiona i nazwiska lub nazwy użytkowników, adresy e-mail, role oraz informacje o tym, kto zlecił zadanie;',
+              'dane zawarte w repozytoriach kodu, plikach, zadaniach, wiadomościach i wynikach pracy agentów, w tym dane autorów zmian w historii repozytoriów;',
+              'dane osób, których dotyczą treści przetwarzane przez Administratora, na przykład jego klientów, użytkowników lub pracowników;',
+              'dane uwierzytelniające do usług, które Administrator konfiguruje na serwerze, takie jak klucze API i tokeny.',
+            ],
+            'Kategorie osób to członkowie organizacji Administratora oraz osoby, których dane znajdują się w tych treściach. Administrator nie umieszcza na serwerze szczególnych kategorii danych (art. 9 RODO) ani danych dotyczących wyroków skazujących (art. 10 RODO), chyba że ma do tego podstawę prawną i uzgodni z nami dodatkowe zabezpieczenia.',
+          ],
+        },
+        instructions: {
+          title: 'Polecenia Administratora',
+          blocks: [
+            'Przetwarzamy dane wyłącznie na udokumentowane polecenie Administratora, także w zakresie przekazywania ich do państwa trzeciego, chyba że obowiązek taki nakłada na nas prawo Unii lub państwa członkowskiego. Wtedy przed rozpoczęciem przetwarzania informujemy Administratora o tym obowiązku, o ile prawo tego nie zabrania (art. 28 ust. 3 lit. a RODO).',
+            'Poleceniami są ta umowa, regulamin, ustawienia i działania Administratora oraz członków jego organizacji w RigOne, w tym zadania kierowane na serwer, a także inne polecenia przekazane nam na piśmie lub w postaci dokumentowej.',
+            'Niezwłocznie informujemy Administratora, jeżeli naszym zdaniem jego polecenie narusza RODO lub inne przepisy o ochronie danych.',
+          ],
+        },
+        confidentiality: {
+          title: 'Poufność',
+          blocks: [
+            'Dostęp do danych mają wyłącznie osoby, które potrzebują go do świadczenia usługi oraz utrzymania i ochrony serwera, i tylko w potrzebnym zakresie. Każda z nich zobowiązała się do zachowania tajemnicy albo podlega ustawowemu obowiązkowi zachowania tajemnicy (art. 28 ust. 3 lit. b RODO).',
+            'Nie przeglądamy treści na serwerze, chyba że jest to potrzebne do usunięcia awarii, Administrator o to prosi albo wymaga tego prawo.',
+          ],
+        },
+        security: {
+          title: 'Środki techniczne i organizacyjne',
+          blocks: [
+            'Stosujemy środki zapewniające stopień bezpieczeństwa odpowiadający ryzyku (art. 32 RODO), w szczególności:',
+            [
+              'osobną maszynę wirtualną dla każdej organizacji, z osobną rolą uprawnień i bez dostępu do danych innych organizacji;',
+              'szyfrowanie dysku serwera i jego kopii zapasowych;',
+              'szyfrowanie połączeń; serwer nie przyjmuje połączeń przychodzących z internetu, tylko sam łączy się z serwerem MonoOne;',
+              'przechowywanie kluczy i tokenów w zaszyfrowanym sejfie, którego klucz chroni usługa zarządzania kluczami AWS;',
+              'uprawnienia administracyjne ograniczone do niezbędnego minimum;',
+              'kopie zapasowe dysku, które pozwalają przywrócić dostęp do danych po awarii;',
+              'regularne aktualizacje oprogramowania serwera i ocenę skuteczności tych środków.',
+            ],
+            'Dane organizacji na serwerze nie są szyfrowane end-to-end, bo serwer musi je odczytać, aby wykonywać zadania. Środki możemy zmieniać, o ile nie obniżamy poziomu bezpieczeństwa.',
+          ],
+        },
+        subprocessors: {
+          title: 'Dalsze powierzenie',
+          blocks: [
+            'Administrator udziela nam ogólnej zgody na korzystanie z usług innych podmiotów przetwarzających (art. 28 ust. 2 RODO). Obecnie jest to:',
+            [
+              'Amazon Web Services: maszyna wirtualna serwera, jej dysk i kopie zapasowe oraz zarządzanie kluczami, w regionie Sztokholm (eu-north-1).',
+            ],
+            'O zamiarze dodania lub zastąpienia podprzetwarzającego informujemy Administratora e-mailem co najmniej 30 dni wcześniej. Administrator może w tym czasie zgłosić sprzeciw. Jeżeli nie dojdziemy do porozumienia, może wypowiedzieć umowę o serwer ze skutkiem przed wprowadzeniem zmiany i otrzymuje zwrot za niewykorzystaną część okresu.',
+            'Na każdego podprzetwarzającego nakładamy w umowie te same obowiązki ochrony danych co w tej umowie i odpowiadamy wobec Administratora za ich wykonanie (art. 28 ust. 4 RODO).',
+          ],
+        },
+        transfers: {
+          title: 'Miejsce przetwarzania',
+          blocks: [
+            'Dane na serwerze przechowujemy w Unii Europejskiej, w regionie Sztokholm (eu-north-1). Nie przekazujemy ich poza Europejski Obszar Gospodarczy, chyba że na polecenie Administratora albo z zabezpieczeniami wymaganymi przez rozdział V RODO.',
+            'Gdy zadanie Administratora łączy się z usługą spoza Europejskiego Obszaru Gospodarczego, na przykład z dostawcą modeli, dane są przekazywane na polecenie Administratora i na podstawie jego umowy z tym dostawcą.',
+          ],
+        },
+        assistance: {
+          title: 'Pomoc Administratorowi',
+          blocks: [
+            'Uwzględniając charakter przetwarzania, pomagamy Administratorowi:',
+            [
+              'odpowiadać na żądania osób, których dane dotyczą, w zakresie ich praw z rozdziału III RODO; żądanie, które trafi do nas, przekazujemy Administratorowi bez zbędnej zwłoki i nie odpowiadamy na nie sami (art. 28 ust. 3 lit. e RODO);',
+              'wywiązywać się z obowiązków z art. 32–36 RODO, w tym przy ocenie skutków dla ochrony danych i uprzednich konsultacjach z organem nadzorczym, w zakresie dostępnych nam informacji (art. 28 ust. 3 lit. f RODO).',
+            ],
+          ],
+        },
+        breaches: {
+          title: 'Naruszenia ochrony danych',
+          blocks: [
+            'Po stwierdzeniu naruszenia ochrony danych osobowych zgłaszamy je Administratorowi bez zbędnej zwłoki (art. 33 ust. 2 RODO), tak aby mógł zgłosić je organowi nadzorczemu w terminie 72 godzin.',
+            'Zgłoszenie zawiera, w miarę możliwości, opis charakteru naruszenia, kategorie i przybliżoną liczbę osób i wpisów, których dotyczy, możliwe konsekwencje, zastosowane lub proponowane środki zaradcze oraz punkt kontaktowy. Informacje, których nie da się podać od razu, przekazujemy sukcesywnie.',
+          ],
+        },
+        audit: {
+          title: 'Informacje i audyty',
+          blocks: [
+            'Udostępniamy Administratorowi informacje niezbędne do wykazania spełnienia obowiązków z art. 28 RODO oraz umożliwiamy audyty, w tym inspekcje, przeprowadzane przez Administratora lub upoważnionego przez niego audytora, i współpracujemy przy nich (art. 28 ust. 3 lit. h RODO).',
+            'Audyt zgłasza się co najmniej 14 dni wcześniej, z opisem jego zakresu. Odbywa się w dni robocze, w sposób, który nie zakłóca usług innych klientów i nie ujawnia ich danych, a audytor zobowiązuje się do zachowania poufności. Koszty audytu ponosi Administrator, chyba że audyt wykaże istotne naruszenie tej umowy.',
+          ],
+        },
+        end: {
+          title: 'Zakończenie i usunięcie danych',
+          blocks: [
+            'Po zakończeniu usługi serwera, zależnie od decyzji Administratora, usuwamy albo zwracamy mu wszystkie dane osobowe oraz usuwamy wszystkie ich istniejące kopie, chyba że prawo Unii lub państwa członkowskiego nakazuje ich przechowywanie (art. 28 ust. 3 lit. g RODO).',
+            'Przed końcem usługi Administrator może sam pobrać dane z serwera. Jeżeli nie poleci inaczej, po zakończeniu usługi usuwamy serwer razem z dyskiem, a kopie zapasowe usuwamy, gdy upłynie okres ich przechowywania. Na prośbę Administratora potwierdzamy usunięcie danych.',
+          ],
+        },
+        final: {
+          title: 'Odpowiedzialność i postanowienia końcowe',
+          blocks: [
+            'Strony odpowiadają za szkody spowodowane przetwarzaniem na zasadach art. 82 RODO. W pozostałych sprawach stosuje się regulamin usług płatnych, w tym postanowienia o prawach konsumentów i przedsiębiorców na prawach konsumenta; w sprawach ochrony danych osobowych ta umowa ma pierwszeństwo przed regulaminem.',
+            'Umowę zmieniamy na zasadach zmian regulaminu, a zmiana nie może obniżyć poziomu ochrony danych. Do umowy stosuje się prawo polskie, a spory rozstrzyga sąd wskazany w regulaminie.',
+            'Wiążąca jest polska wersja umowy; pozostałe wersje językowe są tłumaczeniami informacyjnymi. W sprawach tej umowy napisz na adres pocztowy Podmiotu przetwarzającego podany na górze strony.',
+          ],
+        },
+      },
+    },
   },
   footer: {
     tagline: 'najpierw macOS · najpierw lokalnie · IDE dla twoich agentów',

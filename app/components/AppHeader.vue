@@ -6,8 +6,6 @@ const c = useContent()
 const to = useLocalLink()
 const language = useLanguageMenu()
 const theme = useThemeMenu()
-const route = useRoute()
-const onHome = computed(() => route.path.replace(/\/$/, '') === String(to('/')).replace(/\/$/, ''))
 
 const links = computed(() => [
   { label: c.value.nav.features, to: to('/features') },
@@ -27,7 +25,7 @@ const mobileMenuItems = computed<DropdownMenuItem[][]>(() => [
     { label: c.value.common.language, icon: language.icon.value, children: language.items.value },
     { label: c.value.theme.label, icon: theme.icon.value, children: theme.items.value },
   ],
-  [{ label: c.value.nav.download, icon: 'i-lucide-arrow-down-to-line', to: site.links.download, external: true }],
+  [{ label: c.value.nav.download, icon: 'i-lucide-arrow-down-to-line', to: to('/download') }],
 ])
 </script>
 
@@ -51,7 +49,7 @@ const mobileMenuItems = computed<DropdownMenuItem[][]>(() => [
           <UButton :to="site.links.repo" external target="_blank" color="neutral" variant="ghost" icon="i-simple-icons-github" :aria-label="c.nav.github" />
           <LanguageSelect />
           <ThemeMenu />
-          <UButton :to="site.links.download" external target="_blank" icon="i-lucide-arrow-down-to-line" :label="c.nav.download" :color="onHome ? 'neutral' : 'primary'" :variant="onHome ? 'outline' : 'solid'" />
+          <UButton :to="to('/download')" icon="i-lucide-arrow-down-to-line" :label="c.nav.download" color="neutral" variant="outline" />
         </div>
       </div>
     </div>

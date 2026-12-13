@@ -52,6 +52,7 @@ usePageSeo({
     description: page.value.description,
     breadcrumb: page.value.title,
   }),
+  image: 'og/docs.png',
   schema: () => [{
     '@type': 'TechArticle',
     'headline': page.value.title,
@@ -153,9 +154,12 @@ usePageSeo({
 
 h1 {
   margin: 0;
-  font-size: clamp(30px, 4vw, 40px);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 450;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
 }
 
 .meta {

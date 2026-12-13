@@ -7,8 +7,8 @@ export default {
       description: 'Free Mac app that runs Claude Code, Codex, OpenCode, Gemini CLI and Antigravity CLI as one team. RigOne runs the tests; you review every changed line.',
     },
     features: {
-      title: 'RigOne features: workflows, Auto, review, Score and costs',
-      description: 'Visual workflows, Auto goals with plan and design review, parallel runs, checks RigOne runs itself, IDE-style review, a project Score, cost analytics and team boards.',
+      title: 'RigOne features: Auto, workflows, review, organizations and Chrome',
+      description: 'Auto goals that RigOne verifies itself, visual workflows, review like in an IDE, organizations with shared boards, agents in your Chrome tabs, Linear and Discord triggers, and a signed plugin store.',
       breadcrumb: 'Features',
     },
     docs: {
@@ -30,6 +30,11 @@ export default {
       title: 'RigOne changelog: release notes and checksums',
       description: 'Every RigOne release: what changed, what to do when you update, and the checksum of the signed, notarized build.',
       breadcrumb: 'Changelog',
+    },
+    download: {
+      title: 'Download RigOne for macOS: signed build and SHA-256',
+      description: 'Download the signed, notarized RigOne app for Apple Silicon Macs, check its SHA-256 and install it. Free, also for work.',
+      breadcrumb: 'Download',
     },
     ogImageAlt: 'RigOne — The control room for coding agents. Run them as a team, review every line.',
   },
@@ -69,10 +74,9 @@ export default {
     version: 'Version {version}',
     facts: 'Free · macOS 13 or later · Apple Silicon · signed and notarized',
     docs: 'Read the docs',
-    agentsLabel: 'Agent apps RigOne starts for you',
     steps: {
       title: 'One task, start to finish',
-      lead: 'In the demo project client-website, the same email can sign up twice. Five real screens of the app follow the fix. Select a screen to open it full size.',
+      lead: 'In the demo project client-website, the same email can sign up twice. Four real screens and one recording of the app follow the fix. Select a screen to open it full size.',
       label: 'The steps of one task',
       items: {
         goal: {
@@ -82,7 +86,7 @@ export default {
         },
         workflow: {
           title: 'See every step on a canvas',
-          body: 'An arrow means “runs after”: after Fix, the tests and a second opinion from Codex run at the same time.',
+          body: 'An arrow means “runs after”: after Fix, the tests and a second opinion from Codex run at the same time. Select a step to change what it does.',
           where: 'Workflows · Ship a feature',
         },
         run: {
@@ -92,14 +96,19 @@ export default {
         },
         review: {
           title: 'Read every changed line',
-          body: 'Comment on a line and press Send comments to the agent: it gets one message that names each file and line.',
-          where: 'Fix · Changed lines',
+          body: 'The step shows what it cost. Comment on any line and send your comments to the agent.',
+          where: 'Fix · Changed lines · Cost',
         },
         result: {
-          title: 'See the cost, then take the result',
-          body: 'The task shows what it spent, and the changes wait on their own branch until you take them.',
-          where: 'Spent on this task',
+          title: 'Merge the result when you are ready',
+          body: 'Everything the agents changed waits on a branch of its own. Nothing reaches main until you merge it.',
+          where: 'Project branches',
         },
+      },
+      video: {
+        alt: 'Recording: on the canvas of Ship a feature, the Fix step is selected, “Add a test that fails before the fix.” is added to what it does, and the card on the canvas shows the new instruction.',
+        play: 'Play the recording',
+        caption: 'Recording from RigOne {version}, no sound',
       },
     },
     planned: {
@@ -239,10 +248,15 @@ export default {
         body: 'Spent on this task counts every agent turn of the task, including the workflows it started.',
         alt: 'Ship a feature while it runs, with Spent on this task open over the stream: $0.6000 from two agent turns, 231k tokens, 82% from cache and 4 minutes of agent time.',
       },
+      'github-panel': {
+        tab: 'Branches',
+        title: 'Where the result waits',
+        body: 'Project branches lists main and the branches your runs left their changes on.',
+        alt: 'The client-website window with Project branches open at the bottom of the side panel: main and rig-one/ship-a-feature/fix, the branch of the Fix step of Ship a feature, in the copy fix-4c1e.',
+      },
     },
   },
   honest: {
-    eyebrow: 'Built to fail honestly',
     title: 'Failures are product failures, not terminal noise',
     lead: 'What RigOne refuses to do quietly.',
     items: {
@@ -257,12 +271,63 @@ export default {
     },
   },
   features: {
-    eyebrow: 'Features',
     title: 'An IDE for coding agents, in one window',
     lead: 'RigOne builds, runs, reviews and records the work of coding agents. Here is what each part does today.',
+    groupsLabel: 'Feature groups',
+    groups: {
+      auto: {
+        title: 'Auto',
+        lead: 'Give the Lead a goal in one sentence. RigOne decides when the work is verified.',
+        planned: [],
+      },
+      workflows: {
+        title: 'Workflows and runs',
+        lead: 'Lay out the steps once, run them again, and read every run.',
+        planned: [],
+      },
+      review: {
+        title: 'Review and results',
+        lead: 'Read what changed before anything reaches your branch.',
+        planned: [],
+      },
+      project: {
+        title: 'Your project',
+        lead: 'Agents, knowledge, tests on your own code and what it all cost, kept with the project.',
+        planned: [],
+      },
+      organization: {
+        title: 'Organization',
+        lead: 'Share a project, its boards and its setup with the people you work with.',
+        planned: [
+          { title: 'Computers', body: 'Send a task to another Mac in your organization and keep working on yours. The owner of that Mac pays for the models.' },
+          { title: 'A server for your team', body: 'RigOne without a window on a server: your own, or one that MonoOne runs for you.' },
+          { title: 'Paid plans for teams', body: 'Plans for teams and servers. The app itself stays free, also for work.' },
+        ],
+      },
+      chrome: {
+        title: 'Chrome',
+        lead: 'Let agents work in the browser tabs you choose.',
+        planned: [
+          { title: 'Chat in the Chrome panel', body: 'Talk to your agents from the RigOne panel in Chrome, with the tab you are on as context.' },
+        ],
+      },
+      channels: {
+        title: 'Channels and your phone',
+        lead: 'Start work from Linear or Discord, and follow it from your phone.',
+        planned: [
+          { title: 'More messaging channels', body: 'Email, Slack, Telegram and WhatsApp as places where work starts and answers come back, as Discord does today.' },
+        ],
+      },
+      plugins: {
+        title: 'Plugins',
+        lead: 'Install only the parts you use.',
+        planned: [
+          { title: 'Plugins from other publishers', body: 'Plugins from verified publishers beside the ones from MonoOne, and templates for agents, teams, skills and workflows.' },
+        ],
+      },
+    },
     items: {
       canvas: {
-        eyebrow: 'Workflows',
         title: 'Visual workflows',
         body: 'Build a workflow on a canvas and save it as a graph you can run again. A step can be an agent, a check or a checkpoint where you decide.',
         points: [
@@ -273,7 +338,6 @@ export default {
         ],
       },
       parallel: {
-        eyebrow: 'Execution',
         title: 'Real parallel runs',
         body: 'Independent branches overlap in time instead of taking turns behind a single worker.',
         points: [
@@ -284,7 +348,6 @@ export default {
         ],
       },
       run: {
-        eyebrow: 'Run screen',
         title: 'A run you can read',
         body: 'What every agent said, in order, with the question that stopped the run pinned where you will answer it. The plan beside it names the step each card waits for.',
         points: [
@@ -301,7 +364,6 @@ export default {
         ],
       },
       review: {
-        eyebrow: 'Review',
         title: 'Review a step like in an IDE',
         body: 'Open a step and read what it changed as files, hunks and lines. A comment on a line goes back to the agent that wrote it, and a finished step carries on in its own folder.',
         points: [
@@ -313,7 +375,6 @@ export default {
         ],
       },
       preview: {
-        eyebrow: 'Preview',
         title: 'Try the change before you take it',
         body: 'Start the app from the step’s own folder and look at it, see which functions changed and where they are used, and go back to any version of the files.',
         points: [
@@ -324,7 +385,6 @@ export default {
         ],
       },
       projects: {
-        eyebrow: 'Projects',
         title: 'Several projects at once',
         body: 'Open each project as a tab and show up to three side by side, each with its own tasks, runs and questions. Work keeps going in every one of them.',
         points: [
@@ -336,7 +396,6 @@ export default {
         ],
       },
       auto: {
-        eyebrow: 'Auto',
         title: 'From one sentence to a verified result',
         body: 'Give the Lead a goal. Auto picks the roles and skills it needs, builds ordinary workflows for each part and keeps going until checks and reviews prove the work. RigOne decides when a goal is verified, not the Lead.',
         points: [
@@ -351,7 +410,6 @@ export default {
         ],
       },
       plans: {
-        eyebrow: 'Plans',
         title: 'Review the plan before it runs',
         body: 'Before Auto starts, an agent can write the plan as an interactive page beside the conversation. Select text, comment and send your notes back, then build the agreed plan in Auto or break it into tasks.',
         points: [
@@ -362,7 +420,6 @@ export default {
         ],
       },
       design: {
-        eyebrow: 'Design review',
         title: 'Review a screen while the agent changes it',
         body: 'When a part changes the interface, Needs you shows Design review. It opens on the agent’s screenshots, taken signed in with realistic data. Pin comments, and the same agent fixes them while the review stays open.',
         points: [
@@ -373,7 +430,6 @@ export default {
         ],
       },
       agents: {
-        eyebrow: 'Agents',
         title: 'Reusable agents',
         body: 'Define a role once and reuse it in every workflow. The whole role — its words, its model, its file access — is on screen when you open it.',
         points: [
@@ -386,7 +442,6 @@ export default {
         ],
       },
       knowledge: {
-        eyebrow: 'Playbook',
         title: 'Project-scoped knowledge',
         body: 'Notes and skills live on disk with the project. A note an agent suggests waits in Playbook and reaches a future prompt only after you approve it.',
         points: [
@@ -398,7 +453,6 @@ export default {
         ],
       },
       checks: {
-        eyebrow: 'Checks',
         title: 'Checks RigOne runs itself',
         body: 'When a step finishes, RigOne runs the checks — it does not ask the agent whether it worked. What the agent said, what the checks found and what you approved are never confused.',
         points: [
@@ -411,7 +465,6 @@ export default {
         ],
       },
       branches: {
-        eyebrow: 'Workspaces',
         title: 'Changes wait on their own branch',
         body: 'Each step works in its own copy of your code, so agents cannot trip over each other. When the run ends, the work waits on a branch in your project.',
         points: [
@@ -421,7 +474,6 @@ export default {
         ],
       },
       boards: {
-        eyebrow: 'Boards',
         title: 'Shared boards for people and agents',
         body: 'Plan epics, features, user stories, tasks and bugs on a Kanban or sprint board. Start an item as a workflow or an Auto goal on this Mac; its progress, the agents’ replies and its cost show for everyone.',
         points: [
@@ -435,7 +487,6 @@ export default {
         ],
       },
       analytics: {
-        eyebrow: 'Analytics',
         title: 'Know what every task cost',
         body: 'RigOne counts what your agents spend as they work. Each task shows its spend beside the model, and Analytics adds it up over the period you choose.',
         points: [
@@ -447,7 +498,6 @@ export default {
         ],
       },
       triggers: {
-        eyebrow: 'Triggers',
         title: 'Triggers and recovery',
         body: 'Start a workflow when a Linear issue is assigned to you, checked every 1, 5, 15 or 60 minutes, or when someone mentions your bot in a Discord channel. Interrupted work is recovered through the same start path, not a second engine.',
         points: [
@@ -458,7 +508,6 @@ export default {
         ],
       },
       lab: {
-        eyebrow: 'Lab',
         title: 'Try an agent on your own code',
         body: 'Pick an agent, a workflow or a skill and RigOne drafts test cases from your project, so you can see whether a change made the work better.',
         points: [
@@ -469,7 +518,6 @@ export default {
         ],
       },
       rig: {
-        eyebrow: 'Overview',
         title: 'One page for the whole project',
         body: 'Who works in this project, how, what they know and how easily agents find their way. The summary says what needs your attention; tabs hold Score, Repository, Agents, Workflows, Playbook and Automation.',
         points: [
@@ -483,7 +531,6 @@ export default {
         ],
       },
       remote: {
-        eyebrow: 'Remote access',
         title: 'Your runs, from your phone',
         body: 'Pair a phone or tablet with a code and follow your work from anywhere. Each project opens on its Lead conversation: answer what the Lead passes on to you, start an Auto goal, message the Lead or stop work.',
         points: [
@@ -496,7 +543,6 @@ export default {
         ],
       },
       evidence: {
-        eyebrow: 'Evidence',
         title: 'Evidence that outlives the terminal',
         body: 'Every run leaves a folder you can open: what each step handed over, the full answers, logs and a results file.',
         points: [
@@ -505,10 +551,47 @@ export default {
           'A diagnostic bundle you can copy in one click',
         ],
       },
+      organization: {
+        title: 'Organizations and team projects',
+        body: 'Create an organization, invite people by email and connect a folder to one of its projects. Its boards, projects and shared library items are then the same for everyone in it.',
+        points: [
+          'People are Owner, Admin or Member; an invitation joins as a Member',
+          'A folder stays private until you connect it, and where it lives on your Mac is never shared',
+          'Share skills, agent roles, materials, workflows and connection definitions with a project, the organization or selected people',
+          'Review files shows exactly what leaves your Mac: your home folder becomes ~ and text that looks like a secret is removed',
+          'Shared items have versions: a change waits for approval before it is published',
+          'Needs a MonoOne account; a private folder works without one',
+        ],
+      },
+      chrome: {
+        title: 'Agents in your Chrome',
+        body: 'Connect Chrome in Settings → Chrome, then share one tab, a tab group or every tab of a Chrome profile you use for work. Agents act in the tabs you share, with your own sign-ins.',
+        points: [
+          'Choose which team or piece of work may use a shared tab',
+          'Tabs you open later are not shared',
+          'The RigOne panel in Chrome shows the connection, requests, shared tabs and what agents are doing',
+          'Stop sharing from Chrome or take a tab back in RigOne at any time',
+          'When the result of an action is uncertain, RigOne hands the tab back to you and does not repeat it',
+          'One tab needs no access to all sites; a tab group or a whole profile does',
+          'The RigOne extension for Chrome is installed separately; with the standalone Gemini CLI it is not verified yet',
+        ],
+      },
+      store: {
+        title: 'A store of signed plugins',
+        body: 'Settings → Plugins works like a store, with Installed and Store tabs and search. Lab comes installed; Discord is in the store.',
+        points: [
+          'Each plugin has its own page: its author, what it needs, screenshots, and Install or Uninstall',
+          'Packages are signed, and RigOne refuses anything else',
+          'A plugin can have its own settings, give agents tools and feed triggers; its keys stay in its own process',
+          'Turning a plugin off never deletes its files',
+          'The change works after RigOne restarts',
+        ],
+      },
     },
+    chromePrivacy: 'Privacy policy of RigOne for Chrome',
+    storeLink: 'See every plugin',
   },
   plugins: {
-    eyebrow: 'Plugins',
     title: 'Install only what you use',
     lead: 'RigOne does one thing by default: you lay out a graph of agents and run it. Everything else is a plugin you can turn off, and turning one off never deletes its files.',
     howTo: 'Install a plugin from the store in Settings, Plugins. Packages are signed, and RigOne refuses anything else. The change works after RigOne restarts.',
@@ -536,12 +619,10 @@ export default {
     },
   },
   compare: {
-    eyebrow: 'Compare',
     title: 'Built for agent work you run again, and can check',
     lead: 'Orca, Paseo, Superset and the others are good at running many agents side by side. RigOne is built for what comes next: a saved workflow that passes work between vendors, and checks that RigOne runs itself before anything counts as done.',
     actions: { table: 'Compare row by row' },
     strengths: {
-      eyebrow: 'Only in RigOne',
       title: 'What you will not find in the other seven',
       lead: 'Checked against the public documentation of every product on this page.',
       items: [
@@ -573,7 +654,6 @@ export default {
     },
     verdicts: { ahead: 'RigOne ahead', level: 'About level', behind: 'RigOne behind' },
     losses: {
-      eyebrow: 'Trade-offs',
       title: 'When another tool may fit you better',
       lead: 'RigOne is narrower than some of these tools. This is what it does not do today, so you can choose knowing it.',
       items: [
@@ -704,7 +784,6 @@ export default {
     footnoteHtml: 'From each product’s public documentation, README and pricing, checked in October 2026. These products ship every week, so some rows will age. Found a mistake? <a href="{issues}">Tell us</a>.',
   },
   faq: {
-    eyebrow: 'FAQ',
     title: 'Questions people ask',
     leadHtml: 'More in the <a href="{docs}">documentation</a>. Something missing? <a href="{issues}">Open an issue</a>.',
     items: [
@@ -763,7 +842,6 @@ export default {
     note: 'Needs Claude Code, Codex, OpenCode or Gemini CLI installed and signed in.',
   },
   changelog: {
-    eyebrow: 'Changelog',
     title: 'What changed, release by release',
     lead: 'Each release says what changed, what to do when you update, and the checksum of the signed build.',
     download: 'Download the latest',
@@ -781,6 +859,43 @@ export default {
     package: 'Package',
     copyChecksum: 'Copy SHA-256',
     copied: 'Copied',
+  },
+  download: {
+    title: 'Download RigOne',
+    lead: 'One signed and notarized app for Apple Silicon Macs. It is free, also for work, and runs your agent apps on your own plan with each vendor.',
+    released: 'Version {version} · released {date}',
+    requirements: {
+      title: 'What you need',
+      items: [
+        'A Mac with Apple Silicon (M1 or later) and macOS 13 or later. Voice mode needs macOS 26 or later.',
+        'At least one agent app, installed and signed in: Claude Code, Codex, OpenCode, Gemini CLI or Antigravity CLI.',
+        'A project folder on your Mac, usually a Git repository.',
+      ],
+    },
+    verify: {
+      title: 'Check the file in Terminal',
+      lead: 'Run both commands in the folder that holds the DMG:',
+      after: 'The first line must match the SHA-256 above. The second must say accepted and source=Notarized Developer ID.',
+    },
+    updates: {
+      title: 'Updates',
+      body: 'After the first install RigOne updates itself. Settings → About checks for a new version, and every update is verified against the RigOne signing key before it installs.',
+    },
+    license: {
+      body: 'Versions released after 1.53.1 ask you to accept the license agreement the first time you open them.',
+      link: 'Read the license agreement',
+    },
+    chrome: {
+      title: 'RigOne for Chrome',
+      body: 'An optional extension that lets agents work in the tabs you share. It is installed separately; connect it in Settings → Chrome.',
+      privacy: 'Privacy policy',
+    },
+    older: {
+      title: 'Earlier versions',
+      body: 'Every release, with its notes and the SHA-256 of its DMG.',
+      changelog: 'Changelog',
+      github: 'All releases on GitHub',
+    },
   },
   docs: {
     eyebrow: 'Documentation',

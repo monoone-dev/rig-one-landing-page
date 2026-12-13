@@ -1,5 +1,5 @@
 // What does not get translated: ids, icons, link targets and the comparison's yes/no values.
-import type { ComparisonGroupId, ComparisonRowId, CompetitorId, DpaSectionId, EulaSectionId, FeatureId, HomeStepId, HonestId, LegalDocumentId, PluginId, PluginStatus, PrivacySectionId, ScreenId, TermsSectionId, Verdict } from '~~/i18n/content/types'
+import type { ComparisonGroupId, ComparisonRowId, CompetitorId, DpaSectionId, EulaSectionId, FeatureGroupId, FeatureId, HomeStepId, HonestId, LegalDocumentId, PluginId, PluginStatus, PrivacySectionId, ScreenId, TermsSectionId, Verdict } from '~~/i18n/content/types'
 
 export type Support = 'yes' | 'partial' | 'no' | 'unknown' | 'info'
 
@@ -25,6 +25,20 @@ export const features: { id: FeatureId, icon: string, shot?: ScreenId }[] = [
   { id: 'triggers', icon: 'i-lucide-alarm-clock', shot: 'trigger-form' },
   { id: 'lab', icon: 'i-lucide-flask-conical', shot: 'lab' },
   { id: 'evidence', icon: 'i-lucide-receipt-text' },
+  { id: 'organization', icon: 'i-lucide-building-2' },
+  { id: 'chrome', icon: 'i-simple-icons-googlechrome' },
+  { id: 'store', icon: 'i-lucide-package' },
+]
+
+export const featureGroups: { id: FeatureGroupId, features: FeatureId[] }[] = [
+  { id: 'auto', features: ['auto', 'plans', 'design', 'checks'] },
+  { id: 'workflows', features: ['canvas', 'run', 'parallel', 'projects'] },
+  { id: 'review', features: ['review', 'preview', 'branches', 'evidence'] },
+  { id: 'project', features: ['rig', 'agents', 'knowledge', 'lab', 'analytics'] },
+  { id: 'organization', features: ['organization', 'boards'] },
+  { id: 'chrome', features: ['chrome'] },
+  { id: 'channels', features: ['triggers', 'remote'] },
+  { id: 'plugins', features: ['store'] },
 ]
 
 /**
@@ -51,6 +65,7 @@ export const screens: { id: ScreenId, icon: string, width: number, height: numbe
   { id: 'score', icon: 'i-lucide-gauge', width: 1512, height: 950 },
   { id: 'tutorial-ready', icon: 'i-lucide-play', width: 1512, height: 950 },
   { id: 'task-spend', icon: 'i-lucide-receipt-text', width: 1512, height: 950 },
+  { id: 'github-panel', icon: 'i-lucide-git-branch', width: 1512, height: 950 },
 ]
 
 export const homeSteps: { id: HomeStepId, shot: ScreenId }[] = [
@@ -58,12 +73,12 @@ export const homeSteps: { id: HomeStepId, shot: ScreenId }[] = [
   { id: 'workflow', shot: 'canvas' },
   { id: 'run', shot: 'run' },
   { id: 'review', shot: 'review' },
-  { id: 'result', shot: 'task-spend' },
+  { id: 'result', shot: 'github-panel' },
 ]
 
 export const screenTabs: ScreenId[] = homeSteps.map(step => step.shot)
 
-export const homeAgents = ['Claude Code', 'Codex', 'OpenCode', 'Gemini CLI', 'Antigravity CLI'] as const
+export const homeVideo: { step: HomeStepId, file: string, version: string, width: number, height: number } = { step: 'workflow', file: 'canvas-edit', version: '1.53.1', width: 1512, height: 950 }
 
 export const honest: HonestId[] = ['scopes', 'cancel', 'timeouts', 'secrets', 'env', 'unknown', 'green', 'files']
 
@@ -88,8 +103,6 @@ export const comparisonCheckedOn = '2026-10'
 /** Screens beside RigOne's three strengths on the compare page, in the order of `compare.strengths.items`. */
 export const strengthShots: ScreenId[] = ['canvas', 'run', 'agent-detail']
 
-/** Icons of the four smaller reasons on the compare page, in the order of `compare.extras.items`. */
-export const extraIcons = ['i-lucide-badge-check', 'i-lucide-git-branch', 'i-lucide-message-square-text', 'i-lucide-receipt-text'] as const
 
 type Values = [Support, Support, Support, Support, Support, Support, Support, Support]
 
@@ -158,8 +171,8 @@ export const comparison: { group: ComparisonGroupId, rows: { id: ComparisonRowId
  * Parts of RigOne a person can turn on or off in Settings, Plugins: `included` comes installed,
  * `store` is a signed package installed from the store, `soon` is not in a released build yet.
  */
-export const plugins: { id: PluginId, icon: string, status: PluginStatus }[] = [
-  { id: 'lab', icon: 'i-lucide-flask-conical', status: 'included' },
+export const plugins: { id: PluginId, icon: string, status: PluginStatus, shot?: ScreenId }[] = [
+  { id: 'lab', icon: 'i-lucide-flask-conical', status: 'included', shot: 'lab' },
   { id: 'discord', icon: 'i-simple-icons-discord', status: 'store' },
 ]
 

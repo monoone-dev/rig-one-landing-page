@@ -9,6 +9,8 @@ export interface SeoInput {
   path: string
   meta: () => { title: string, description: string, breadcrumb?: string }
   schema?: () => Record<string, unknown>[]
+  /** An Open Graph image in public/, 1200 × 630; the site's own when left out. */
+  image?: string
 }
 
 export const stripTags = (html: string) => html.replace(/<[^>]+>/g, '')
@@ -18,7 +20,7 @@ export function usePageSeo(input: SeoInput) {
   const c = useContent()
   const { locale } = useI18n()
   const { absolute } = useSiteUrl()
-  const image = absolute(site.ogImage)
+  const image = absolute(input.image ?? site.ogImage)
   const url = computed(() => absolute(localePath(input.path)))
 
   useSeoMeta({

@@ -7,8 +7,8 @@ export default {
       description: '免费的 Mac 应用：把 Claude Code、Codex、OpenCode、Gemini CLI 和 Antigravity CLI 组成一个团队。RigOne 运行测试，你审查每一行改动。',
     },
     features: {
-      title: 'RigOne 功能：工作流、Auto、审查、Score 与花费',
-      description: '可视化工作流、带计划评审和设计评审的 Auto 目标、并行运行、由 RigOne 自己运行的检查、IDE 式审查、项目 Score、花费分析和团队看板。',
+      title: 'RigOne 功能：Auto、工作流、审查、组织和 Chrome',
+      description: '由 RigOne 自己验证的 Auto 目标、可视化工作流、像 IDE 一样的审查、共享看板的组织、在你的 Chrome 标签页里工作的智能体、来自 Linear 和 Discord 的触发器，以及签名插件商店。',
       breadcrumb: '功能',
     },
     docs: {
@@ -30,6 +30,11 @@ export default {
       title: 'RigOne 更新日志：版本说明与校验和',
       description: 'RigOne 的每个版本：改了什么，更新时要做什么，以及已签名、已公证安装包的校验和。',
       breadcrumb: '更新日志',
+    },
+    download: {
+      title: '下载 macOS 版 RigOne：已签名的版本和 SHA-256',
+      description: '下载为 Apple Silicon Mac 签名并经过公证的 RigOne 应用，核对 SHA-256 后安装。免费，工作中使用也免费。',
+      breadcrumb: '下载',
     },
     ogImageAlt: 'RigOne — 编码智能体的控制中心。让它们像团队一样协作，审查每一行。',
   },
@@ -69,10 +74,9 @@ export default {
     version: '版本 {version}',
     facts: '免费 · macOS 13 或更高版本 · Apple Silicon · 已签名并经过公证',
     docs: '阅读文档',
-    agentsLabel: 'RigOne 为你启动的智能体应用',
     steps: {
       title: '一个任务，从头到尾',
-      lead: '在演示项目 client-website 中，同一个邮箱可以注册两次。应用的五个真实界面展示了修复过程。选择一个界面即可以全尺寸打开。',
+      lead: '在演示项目 client-website 中，同一个邮箱可以注册两次。应用的四个真实界面和一段录屏展示了修复过程。选择一个界面即可以全尺寸打开。',
       label: '一个任务的步骤',
       items: {
         goal: {
@@ -82,7 +86,7 @@ export default {
         },
         workflow: {
           title: '在画布上查看每个步骤',
-          body: '箭头表示“在之后运行”：Fix 之后，测试和来自 Codex 的第二意见同时运行。',
+          body: '箭头表示“在之后运行”：Fix 之后，测试和来自 Codex 的第二意见同时运行。选中一个步骤即可修改它要做的事。',
           where: 'Workflows · Ship a feature',
         },
         run: {
@@ -92,14 +96,19 @@ export default {
         },
         review: {
           title: '阅读每一行改动',
-          body: '在某一行上评论并按 Send comments to the agent：智能体会收到一条列出每个文件和行号的消息。',
-          where: 'Fix · Changed lines',
+          body: '每一步都显示它花了多少。你可以在任意一行上评论，并把评论发给智能体。',
+          where: 'Fix · Changed lines · Cost',
         },
         result: {
-          title: '查看花费，然后取走结果',
-          body: '任务显示它花了多少，改动在自己的分支上等待，直到你取走它们。',
-          where: 'Spent on this task',
+          title: '准备好后再合并结果',
+          body: '智能体的所有改动都在自己的分支上等待。你合并之前，main 不会有任何变化。',
+          where: 'Project branches',
         },
+      },
+      video: {
+        alt: '录屏：在 Ship a feature 的画布上选中 Fix 步骤，在它的指令中加入“Add a test that fails before the fix.”，画布上的卡片随即显示新的指令。',
+        play: '播放录屏',
+        caption: '来自 RigOne {version} 的录屏，无声音',
       },
     },
     planned: {
@@ -239,10 +248,15 @@ export default {
         body: 'Spent on this task 统计任务中每一轮智能体对话，包括它启动的工作流。',
         alt: '运行中的 Ship a feature，消息流上方打开了 Spent on this task：两轮智能体对话花费 $0.6000，231k token，82% 来自缓存，智能体时间 4 分钟。',
       },
+      'github-panel': {
+        tab: '分支',
+        title: '结果在哪里等待',
+        body: 'Project branches 列出 main 以及各次运行留下改动的分支。',
+        alt: 'client-website 窗口，侧边栏底部打开了 Project branches：main 和 rig-one/ship-a-feature/fix（Ship a feature 中 Fix 步骤的分支，在副本 fix-4c1e 中）。',
+      },
     },
   },
   honest: {
-    eyebrow: '为诚实地失败而造',
     title: '故障是产品故障，而不是终端里的噪音',
     lead: 'RigOne 拒绝悄悄做的事。',
     items: {
@@ -257,12 +271,63 @@ export default {
     },
   },
   features: {
-    eyebrow: '功能',
     title: '面向编程智能体的 IDE，都在一个窗口里',
     lead: 'RigOne 搭建、运行、审查并记录编程智能体的工作。下面是各部分目前能做的事。',
+    groupsLabel: '功能分组',
+    groups: {
+      auto: {
+        title: 'Auto',
+        lead: '用一句话给 Lead 一个目标。工作是否已验证，由 RigOne 判断。',
+        planned: [],
+      },
+      workflows: {
+        title: '工作流与运行',
+        lead: '把步骤编排一次，反复运行，并阅读每一次运行。',
+        planned: [],
+      },
+      review: {
+        title: '审查与结果',
+        lead: '在任何内容进入你的分支之前，先读一遍改了什么。',
+        planned: [],
+      },
+      project: {
+        title: '你的项目',
+        lead: '智能体、知识、在你自己代码上的测试，以及这一切花了多少钱，都和项目放在一起。',
+        planned: [],
+      },
+      organization: {
+        title: '组织',
+        lead: '把项目、它的看板和配置分享给一起工作的人。',
+        planned: [
+          { title: '电脑', body: '把任务发送到你组织中的另一台 Mac，你自己的 Mac 可以继续工作。模型费用由那台 Mac 的所有者支付。' },
+          { title: '为团队准备的服务器', body: '在服务器上无窗口运行 RigOne：可以是你自己的服务器，也可以由 MonoOne 为你运行。' },
+          { title: '面向团队的付费方案', body: '面向团队和服务器的方案。应用本身仍然免费，工作中使用也免费。' },
+        ],
+      },
+      chrome: {
+        title: 'Chrome',
+        lead: '让智能体在你选定的浏览器标签页里工作。',
+        planned: [
+          { title: 'Chrome 面板中的对话', body: '在 Chrome 的 RigOne 面板里与智能体对话，以当前标签页作为上下文。' },
+        ],
+      },
+      channels: {
+        title: '渠道与手机',
+        lead: '从 Linear 或 Discord 启动工作，并在手机上跟进。',
+        planned: [
+          { title: '更多消息渠道', body: '电子邮件、Slack、Telegram 和 WhatsApp 也能发起工作并接收回复，就像现在的 Discord 一样。' },
+        ],
+      },
+      plugins: {
+        title: '插件',
+        lead: '只安装你用得到的部分。',
+        planned: [
+          { title: '其他发布者的插件', body: '除 MonoOne 的插件外，还有经过验证的发布者的插件，以及智能体、团队、技能和工作流的模板。' },
+        ],
+      },
+    },
     items: {
       canvas: {
-        eyebrow: '工作流',
         title: '可视化工作流',
         body: '在画布上搭建工作流，存成一张可以反复运行的图。一个步骤可以是智能体、检查，或由你做决定的检查点。',
         points: [
@@ -273,7 +338,6 @@ export default {
         ],
       },
       parallel: {
-        eyebrow: '执行',
         title: '真正的并行运行',
         body: '互不依赖的分支在时间上重叠，而不是排队等同一个执行者。',
         points: [
@@ -284,7 +348,6 @@ export default {
         ],
       },
       run: {
-        eyebrow: '运行界面',
         title: '读得懂的运行',
         body: '每个智能体说了什么，按顺序排列，让运行停下来的问题就固定在你回答的地方。旁边的计划标出每张卡片在等哪一步。',
         points: [
@@ -301,7 +364,6 @@ export default {
         ],
       },
       review: {
-        eyebrow: '审查',
         title: '像在 IDE 里一样审查步骤',
         body: '打开一个步骤，按文件、代码块和行阅读它改了什么。某一行上的评论会发回写下这段代码的智能体，已完成的步骤会在自己的文件夹里继续工作。',
         points: [
@@ -313,7 +375,6 @@ export default {
         ],
       },
       preview: {
-        eyebrow: '预览',
         title: '先试用改动，再决定是否接收',
         body: '从步骤自己的文件夹启动应用并查看，看哪些函数改了、在哪里被用到，还可以回到文件的任何版本。',
         points: [
@@ -324,7 +385,6 @@ export default {
         ],
       },
       projects: {
-        eyebrow: '项目',
         title: '同时打开多个项目',
         body: '每个项目以标签页打开，最多三个并排显示，每个都有自己的任务、运行和问题。每个项目里的工作都会继续进行。',
         points: [
@@ -336,7 +396,6 @@ export default {
         ],
       },
       auto: {
-        eyebrow: 'Auto',
         title: '从一句话到经过验证的结果',
         body: '给 Lead 一个目标。Auto 选出所需的角色和技能，为每个部分搭建普通的工作流，一直推进到检查和审查证明工作成立。目标是否已验证由 RigOne 判断，而不是 Lead。',
         points: [
@@ -351,7 +410,6 @@ export default {
         ],
       },
       plans: {
-        eyebrow: '计划',
         title: '运行之前先审查计划',
         body: 'Auto 开始之前，智能体可以把计划写成对话旁边的一个交互式页面。选中文字、写评论并把意见发回去，然后在 Auto 中构建商定的计划，或把它拆成任务。',
         points: [
@@ -362,7 +420,6 @@ export default {
         ],
       },
       design: {
-        eyebrow: 'Design review',
         title: '在智能体修改界面时审查它',
         body: '某个部分改动界面时，Needs you 会显示 Design review。它先打开智能体的截图，截图在登录状态下用接近真实的数据拍摄。钉上评论，同一个智能体就会在审查保持打开时修复它们。',
         points: [
@@ -373,7 +430,6 @@ export default {
         ],
       },
       agents: {
-        eyebrow: '智能体',
         title: '可复用的智能体',
         body: '角色只需定义一次，就能在每个工作流里复用。打开它时，整个角色——它的说明、模型和文件权限——都显示在屏幕上。',
         points: [
@@ -386,7 +442,6 @@ export default {
         ],
       },
       knowledge: {
-        eyebrow: 'Playbook',
         title: '属于项目的知识',
         body: '笔记和技能与项目一起存放在磁盘上。智能体建议的笔记会在 Playbook 中等待，只有经你批准后才会进入之后的提示词。',
         points: [
@@ -398,7 +453,6 @@ export default {
         ],
       },
       checks: {
-        eyebrow: '检查',
         title: '由 RigOne 自己运行的检查',
         body: '步骤结束后，RigOne 会运行检查，而不是去问智能体有没有成功。智能体说了什么、检查发现了什么、你批准了什么，三者绝不混淆。',
         points: [
@@ -411,7 +465,6 @@ export default {
         ],
       },
       branches: {
-        eyebrow: '工作区',
         title: '改动留在自己的分支上',
         body: '每个步骤都在自己的一份代码副本里工作，所以智能体之间不会互相干扰。运行结束后，成果留在你项目里的一个分支上。',
         points: [
@@ -421,7 +474,6 @@ export default {
         ],
       },
       boards: {
-        eyebrow: 'Boards',
         title: '人和智能体共用的看板',
         body: '在 Kanban 或冲刺看板上规划史诗、功能、用户故事、任务和缺陷。在这台 Mac 上把条目作为工作流或 Auto 目标启动；进度、智能体的回复和花费所有人都能看到。',
         points: [
@@ -435,7 +487,6 @@ export default {
         ],
       },
       analytics: {
-        eyebrow: 'Analytics',
         title: '清楚每个任务花了多少',
         body: 'RigOne 在智能体工作时统计其花费。每个任务在模型旁边显示花费，Analytics 按你选择的时间段汇总。',
         points: [
@@ -447,7 +498,6 @@ export default {
         ],
       },
       triggers: {
-        eyebrow: '触发器',
         title: '触发器与恢复',
         body: '当有 Linear 问题分配给你时启动工作流，每 1、5、15 或 60 分钟检查一次；也可以在有人于 Discord 频道中提及你的机器人时启动。被中断的工作通过同一条启动路径恢复，而不是靠第二个引擎。',
         points: [
@@ -458,7 +508,6 @@ export default {
         ],
       },
       lab: {
-        eyebrow: '实验室',
         title: '在你自己的代码上试用智能体',
         body: '选择一个智能体、工作流或技能，RigOne 会根据你的项目起草测试用例，让你看出改动是否让工作变好。',
         points: [
@@ -469,7 +518,6 @@ export default {
         ],
       },
       rig: {
-        eyebrow: 'Overview',
         title: '一页掌握整个项目',
         body: '谁在这个项目里工作、如何工作、掌握哪些知识，以及智能体能否轻松上手。摘要列出需要你处理的事项；标签页包括 Score、Repository、Agents、Workflows、Playbook 和 Automation。',
         points: [
@@ -483,7 +531,6 @@ export default {
         ],
       },
       remote: {
-        eyebrow: 'Remote access',
         title: '在手机上看你的运行',
         body: '用一个代码配对手机或平板，随时随地跟进工作。每个项目都会打开它的 Lead 对话：回答 Lead 转给你的事项、启动 Auto 目标、给 Lead 发消息或停止工作。',
         points: [
@@ -496,7 +543,6 @@ export default {
         ],
       },
       evidence: {
-        eyebrow: '证据',
         title: '比终端留存更久的证据',
         body: '每次运行都会留下一个你可以打开的文件夹：每个步骤交接了什么、完整的回答、日志和一份结果文件。',
         points: [
@@ -505,10 +551,47 @@ export default {
           '一键复制的诊断包',
         ],
       },
+      organization: {
+        title: '组织与团队项目',
+        body: '创建组织，通过电子邮件邀请成员，并把文件夹连接到组织的某个项目。之后，它的看板、项目和共享的库条目对组织里的每个人都一样。',
+        points: [
+          '角色有 Owner、Admin 和 Member；受邀者以 Member 身份加入',
+          '在你连接之前，文件夹始终是私有的；它在你 Mac 上的位置从不共享',
+          '可以把技能、智能体角色、资料、工作流和连接定义分享给项目、组织或指定的人',
+          'Review files 会准确显示哪些内容离开你的 Mac：你的主文件夹会替换为 ~，看起来像密钥的文本会被移除',
+          '共享条目有版本：改动在批准后才会发布',
+          '需要 MonoOne 账户；私有文件夹无需账户即可使用',
+        ],
+      },
+      chrome: {
+        title: '在你的 Chrome 里工作的智能体',
+        body: '在 Settings → Chrome 中连接 Chrome，然后分享一个标签页、一个标签页组，或你工作用的 Chrome 个人资料中的所有标签页。智能体在你分享的标签页中操作，使用你自己的登录状态。',
+        points: [
+          '选择哪个团队或哪项工作可以使用分享的标签页',
+          '之后打开的标签页不会被分享',
+          'Chrome 中的 RigOne 面板显示连接状态、请求、已分享的标签页以及智能体正在做什么',
+          '随时可以在 Chrome 中停止分享，或在 RigOne 中收回标签页',
+          '当操作结果不确定时，RigOne 会把标签页交还给你，并且不会重复该操作',
+          '单个标签页不需要访问所有网站的权限；标签页组或整个个人资料需要',
+          'RigOne 的 Chrome 扩展需要单独安装；与独立的 Gemini CLI 搭配尚未验证',
+        ],
+      },
+      store: {
+        title: '签名插件商店',
+        body: 'Settings → Plugins 像商店一样，有 Installed 和 Store 两个标签页以及搜索。Lab 预装，Discord 在商店里。',
+        points: [
+          '每个插件都有自己的页面：作者、所需条件、截图，以及 Install 或 Uninstall',
+          '插件包都经过签名，RigOne 会拒绝其他任何包',
+          '插件可以有自己的设置，为智能体提供工具并为触发器提供事件；它的密钥只留在它自己的进程里',
+          '关闭插件永远不会删除它的文件',
+          '更改在 RigOne 重启后生效',
+        ],
+      },
     },
+    chromePrivacy: 'RigOne for Chrome 隐私政策',
+    storeLink: '查看所有插件',
   },
   plugins: {
-    eyebrow: '插件',
     title: '只安装你用得到的',
     lead: 'RigOne 默认只做一件事：你排好智能体图并运行它。其他一切都是可以关闭的插件，关闭插件绝不会删除它的文件。',
     howTo: '在 设置、插件 的商店中安装插件。插件包都经过签名，RigOne 会拒绝其他任何包。更改在 RigOne 重启后生效。',
@@ -536,12 +619,10 @@ export default {
     },
   },
   compare: {
-    eyebrow: '对比',
     title: '为可以反复运行、可以核查的智能体工作而生',
     lead: 'Orca、Paseo、Superset 等产品擅长并排运行许多智能体。RigOne 面向的是下一步：一个保存好的工作流，在不同服务商之间传递工作，并且在任何结果算作完成之前，由 RigOne 自己运行检查。',
     actions: { table: '逐行对比' },
     strengths: {
-      eyebrow: '只有 RigOne 有',
       title: '其他七款产品里找不到的',
       lead: '已对照本页每款产品的公开文档逐一核对。',
       items: [
@@ -573,7 +654,6 @@ export default {
     },
     verdicts: { ahead: 'RigOne 领先', level: '大致持平', behind: 'RigOne 落后' },
     losses: {
-      eyebrow: '取舍',
       title: '什么时候另一款工具可能更适合你',
       lead: 'RigOne 的范围比其中一些工具窄。下面是它目前做不到的事，让你知情后再选择。',
       items: [
@@ -704,7 +784,6 @@ export default {
     footnoteHtml: '依据各产品公开的文档、README 和价格，于 2026 年 10 月核对。这些产品每周都在更新，有些行会过时。发现错误？<a href="{issues}">告诉我们</a>。',
   },
   faq: {
-    eyebrow: '常见问题',
     title: '大家常问的问题',
     leadHtml: '更多内容见<a href="{docs}">文档</a>。没找到答案？<a href="{issues}">提交一个问题</a>。',
     items: [
@@ -763,7 +842,6 @@ export default {
     note: '需要已安装并登录 Claude Code、Codex、OpenCode 或 Gemini CLI。',
   },
   changelog: {
-    eyebrow: '更新日志',
     title: '每个版本改了什么',
     lead: '每个版本都会说明改了什么、更新时要做什么，以及已签名安装包的校验和。',
     download: '下载最新版',
@@ -781,6 +859,43 @@ export default {
     package: '安装包',
     copyChecksum: '复制 SHA-256',
     copied: '已复制',
+  },
+  download: {
+    title: '下载 RigOne',
+    lead: '一款为 Apple Silicon Mac 签名并经过公证的应用。它免费，工作中使用也免费，并用你在各家供应商的自有套餐运行你的智能体应用。',
+    released: '版本 {version} · 发布于 {date}',
+    requirements: {
+      title: '你需要',
+      items: [
+        '一台搭载 Apple Silicon（M1 或更新）的 Mac，以及 macOS 13 或更高版本。语音模式需要 macOS 26 或更高版本。',
+        '至少一个已安装并登录的智能体应用：Claude Code、Codex、OpenCode、Gemini CLI 或 Antigravity CLI。',
+        '你 Mac 上的一个项目文件夹，通常是 Git 仓库。',
+      ],
+    },
+    verify: {
+      title: '在终端中核对文件',
+      lead: '在存放 DMG 的文件夹中运行下面两条命令：',
+      after: '第一行必须与上面的 SHA-256 一致。第二行必须显示 accepted 和 source=Notarized Developer ID。',
+    },
+    updates: {
+      title: '更新',
+      body: '首次安装后，RigOne 会自动更新。Settings → About 会检查新版本，每次更新在安装前都会用 RigOne 的签名密钥验证。',
+    },
+    license: {
+      body: '1.53.1 之后发布的版本会在你首次打开时请你接受许可协议。',
+      link: '阅读许可协议',
+    },
+    chrome: {
+      title: 'RigOne for Chrome',
+      body: '一个可选扩展，让智能体在你分享的标签页中工作。它需要单独安装，并在 Settings → Chrome 中连接。',
+      privacy: '隐私政策',
+    },
+    older: {
+      title: '早期版本',
+      body: '每个版本及其说明和 DMG 的 SHA-256。',
+      changelog: '更新日志',
+      github: 'GitHub 上的所有版本',
+    },
   },
   docs: {
     eyebrow: '文档',

@@ -31,11 +31,11 @@ const groups = computed(() => comparison
 <template>
   <section id="compare" class="section section--tinted" aria-labelledby="compare-title">
     <div class="wrap wrap--table">
-      <SectionHead id="compare-title" :eyebrow="c.compare.eyebrow" :title="c.compare.table.title">
+      <SectionHead id="compare-title" :title="c.compare.table.title">
         {{ c.compare.table.lead }}
       </SectionHead>
 
-      <div v-reveal class="filters">
+      <div class="filters">
         <div class="filters__group" role="group" :aria-label="c.compare.table.products">
           <span class="filters__label">{{ c.compare.table.products }}</span>
           <button
@@ -69,7 +69,7 @@ const groups = computed(() => comparison
         <p class="filters__note">{{ c.compare.table.note }}</p>
       </div>
 
-      <div v-reveal class="compare">
+      <div class="compare">
         <div class="compare__scroll" tabindex="0" role="region" aria-labelledby="compare-title">
           <table :style="{ minWidth: `${360 + (columns.length - 1) * 140}px` }">
             <caption class="sr-only">{{ c.compare.table.caption }}</caption>
@@ -127,6 +127,17 @@ const groups = computed(() => comparison
 // Eight products fit side by side on a wide screen without scrolling
 .wrap--table {
   max-width: 1440px;
+}
+
+.filters,
+.compare__foot,
+.section-head {
+  overflow-wrap: anywhere;
+}
+
+.chip {
+  max-width: 100%;
+  text-align: left;
 }
 
 .filters {
@@ -230,8 +241,9 @@ const groups = computed(() => comparison
 }
 
 .compare {
-  @include card;
-
+  border: 1px solid var(--border);
+  border-radius: var(--round-md);
+  background: var(--surface-raised);
   overflow: hidden;
 
   &__scroll {

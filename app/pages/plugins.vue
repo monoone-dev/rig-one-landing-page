@@ -4,6 +4,7 @@ const c = useContent()
 usePageSeo({
   path: '/plugins',
   meta: () => c.value.meta.plugins,
+  image: 'og/plugins.png',
 })
 </script>
 

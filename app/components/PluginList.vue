@@ -1,111 +1,220 @@
 <script setup lang="ts">
+import notes from '#release-notes'
 import { plugins } from '~/data/shared'
 
-// Every plugin as a card: what it does, what it gives, and whether it is in the build people
-// download today. The status comes from app/data/shared.ts, never from the translated text.
 const c = useContent()
+const to = useLocalLink()
+const latest = notes[0]
+const plannedTitle = computed(() => latest ? fill(c.value.home.planned.title, { version: latest.version }) : c.value.home.planned.label)
 </script>
 
 <template>
-  <section class="section" aria-labelledby="plugins-title">
+  <div class="plugins">
     <div class="wrap">
-      <SectionHead id="plugins-title" :level="1" :eyebrow="c.plugins.eyebrow" :title="c.plugins.title">
-        {{ c.plugins.lead }}
-      </SectionHead>
+      <PageHead id="plugins-title" :title="c.plugins.title" :lead="c.plugins.lead">
+        <p class="plugins__how">
+          {{ c.plugins.howTo }}
+          <NuxtLink :to="to('/docs/settings#plugins')">{{ c.home.docs }}</NuxtLink>
+        </p>
+      </PageHead>
+    </div>
 
-      <ul class="plugins">
-        <li v-for="(p, i) in plugins" :id="p.id" :key="p.id" v-reveal class="plugin" :style="{ '--reveal-delay': `${i * 70}ms` }">
-          <div class="plugin__head">
-            <span class="icon-tile"><UIcon :name="p.icon" /></span>
-            <UBadge :color="p.status === 'soon' ? 'neutral' : 'primary'" variant="subtle" :label="c.plugins.status[p.status]" />
+    <section class="list" aria-labelledby="plugins-title">
+      <div class="wrap">
+        <article
+          v-for="p in plugins"
+          :id="p.id"
+          :key="p.id"
+          class="plugin"
+          :class="{ 'plugin--shot': p.shot }"
+          :aria-labelledby="`${p.id}-title`"
+        >
+          <div class="plugin__text">
+            <p class="plugin__status" :data-status="p.status">
+              <UIcon :name="p.status === 'soon' ? 'i-lucide-circle-dashed' : 'i-lucide-circle-check'" class="plugin__status-icon" />
+              {{ c.plugins.status[p.status] }}
+            </p>
+            <h2 :id="`${p.id}-title`" class="plugin__title">{{ c.plugins.items[p.id].title }}</h2>
+            <p class="plugin__body">{{ c.plugins.items[p.id].body }}</p>
+            <ul class="plugin__points">
+              <li v-for="point in c.plugins.items[p.id].points" :key="point">{{ point }}</li>
+            </ul>
           </div>
-          <h2>{{ c.plugins.items[p.id].title }}</h2>
-          <p>{{ c.plugins.items[p.id].body }}</p>
-          <ul class="plugin__points">
-            <li v-for="point in c.plugins.items[p.id].points" :key="point">
-              <UIcon name="i-lucide-check" class="plugin__check" />
-              {{ point }}
+          <ScreenShot v-if="p.shot" :id="p.shot" class="plugin__shot" />
+        </article>
+
+        <aside class="planned" aria-labelledby="plugins-planned">
+          <h2 id="plugins-planned" class="planned__title">{{ plannedTitle }}</h2>
+          <ul class="planned__list">
+            <li v-for="item in c.features.groups.plugins.planned" :key="item.title">
+              <p class="planned__name">
+                <UIcon name="i-lucide-circle-dashed" class="planned__icon" />
+                {{ item.title }}
+              </p>
+              <p class="planned__body">{{ item.body }}</p>
             </li>
           </ul>
-        </li>
-      </ul>
-
-      <p v-reveal class="plugins__how">
-        <UIcon name="i-lucide-settings" /> {{ c.plugins.howTo }}
-      </p>
-    </div>
-  </section>
+        </aside>
+      </div>
+    </section>
+  </div>
 </template>
 
 <style lang="scss" scoped>
 @use '~/assets/scss/mixins' as *;
 
 .plugins {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-
-  @include below(md) {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  overflow-wrap: anywhere;
 
   &__how {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 32px;
-    color: var(--text-secondary);
+    max-width: 46em;
+    color: var(--text-muted);
     font-size: 14.5px;
-    text-align: center;
+    line-height: 1.6;
+
+    a {
+      margin-left: 4px;
+      color: var(--accent-text);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 4px;
+
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
   }
 }
 
+.list {
+  padding-bottom: 48px;
+  border-top: 1px solid var(--border);
+}
+
 .plugin {
-  @include card;
+  padding: 40px 0 48px;
+  scroll-margin-top: 72px;
 
-  padding: 28px;
-  border-radius: 24px;
+  & + & {
+    border-top: 1px solid var(--border-subtle);
+  }
 
-  &__head {
-    display: flex;
+  &--shot {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 24px 56px;
+
+    @include below(lg) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__text {
+    max-width: 44em;
+  }
+
+  &__status {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--safe-text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+
+    &[data-status='soon'] {
+      color: var(--text-muted);
+    }
   }
 
-  h2 {
-    margin-bottom: 8px;
-    font-size: 20px;
+  &__status-icon {
+    width: 15px;
+    height: 15px;
   }
 
-  p {
+  &__title {
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: clamp(22px, 2.6vw, 28px);
+    font-weight: 450;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  &__body {
     color: var(--text-secondary);
+    font-size: 15.5px;
+    line-height: 1.65;
   }
 
   &__points {
     display: grid;
     gap: 8px;
     margin: 18px 0 0;
-    padding: 0;
-    list-style: none;
+    padding: 0 0 0 1.1em;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.55;
+    list-style: '–  ';
 
-    li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 14.5px;
+    li::marker {
+      color: var(--text-muted);
     }
   }
 
-  &__check {
-    flex-shrink: 0;
-    margin-top: 3px;
-    color: var(--accent-text);
+  &__shot {
+    align-self: start;
+
+    &:has(:focus-visible) {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+  }
+}
+
+.planned {
+  padding: 24px 0 0;
+  border-top: 1px dashed var(--border-strong);
+
+  &__title {
+    margin-bottom: 14px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 15px;
+  }
+
+  &__icon {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    color: var(--text-muted);
+  }
+
+  &__body {
+    max-width: 44em;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
   }
 }
 </style>

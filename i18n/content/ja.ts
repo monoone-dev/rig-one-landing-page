@@ -7,8 +7,8 @@ export default {
       description: '無料の Mac アプリ：Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI を 1 つのチームとして動かします。テストは RigOne が実行し、変更行はあなたがレビューします。',
     },
     features: {
-      title: 'RigOne の機能：ワークフロー、Auto、レビュー、Score、費用',
-      description: '目に見えるワークフロー、計画レビューとデザインレビュー付きの Auto の目標、並列実行、RigOne 自身が走らせるチェック、IDE のようなレビュー、プロジェクトの Score、費用分析、チームのボード。',
+      title: 'RigOne の機能：Auto、ワークフロー、レビュー、組織、Chrome',
+      description: 'RigOne 自身が検証する Auto のゴール、ビジュアルなワークフロー、IDE のようなレビュー、ボードを共有できる組織、Chrome のタブで動くエージェント、Linear と Discord のトリガー、署名付きプラグインのストア。',
       breadcrumb: '機能',
     },
     docs: {
@@ -30,6 +30,11 @@ export default {
       title: 'RigOne 変更履歴：リリースノートとチェックサム',
       description: 'RigOne の全リリース：何が変わったか、アップデート時にすること、署名・公証済みビルドのチェックサム。',
       breadcrumb: '変更履歴',
+    },
+    download: {
+      title: 'macOS 版 RigOne をダウンロード：署名済みビルドと SHA-256',
+      description: 'Apple Silicon の Mac 向けに署名・公証された RigOne アプリをダウンロードし、SHA-256 を確認してインストールします。仕事での利用も無料です。',
+      breadcrumb: 'ダウンロード',
     },
     ogImageAlt: 'RigOne — コーディングエージェントのためのコントロールルーム。チームとして動かし、すべての行をレビュー。',
   },
@@ -69,10 +74,9 @@ export default {
     version: 'バージョン {version}',
     facts: '無料 · macOS 13 以降 · Apple Silicon · 署名・公証済み',
     docs: 'ドキュメントを読む',
-    agentsLabel: 'RigOne が起動するエージェントアプリ',
     steps: {
       title: '1 つのタスクを、最初から最後まで',
-      lead: 'デモプロジェクト client-website では、同じメールアドレスで 2 回登録できてしまいます。アプリの実際の 5 画面でその修正を追います。画面を選ぶと実寸で開きます。',
+      lead: 'デモプロジェクト client-website では、同じメールアドレスで 2 回登録できてしまいます。アプリの実際の 4 画面と 1 本の録画でその修正を追います。画面を選ぶと実寸で開きます。',
       label: '1 つのタスクのステップ',
       items: {
         goal: {
@@ -82,7 +86,7 @@ export default {
         },
         workflow: {
           title: 'すべてのステップをキャンバスで見る',
-          body: '矢印の意味は「後に実行」。Fix の後、テストと Codex によるセカンドオピニオンが同時に動きます。',
+          body: '矢印の意味は「後に実行」。Fix の後、テストと Codex によるセカンドオピニオンが同時に動きます。ステップを選ぶと、その内容を変更できます。',
           where: 'Workflows · Ship a feature',
         },
         run: {
@@ -92,14 +96,19 @@ export default {
         },
         review: {
           title: '変更された行をすべて読む',
-          body: '行にコメントして Send comments to the agent を押すと、エージェントは各ファイルと行を示す 1 通のメッセージを受け取ります。',
-          where: 'Fix · Changed lines',
+          body: 'ステップにはかかった費用が表示されます。どの行にもコメントでき、そのコメントをエージェントに送れます。',
+          where: 'Fix · Changed lines · Cost',
         },
         result: {
-          title: '費用を確認し、結果を受け取る',
-          body: 'タスクはかかった費用を表示し、変更はあなたが受け取るまで専用のブランチで待ちます。',
-          where: 'Spent on this task',
+          title: '準備ができたら結果をマージする',
+          body: 'エージェントの変更はすべて専用のブランチで待ちます。マージするまで main には何も入りません。',
+          where: 'Project branches',
         },
+      },
+      video: {
+        alt: '録画：Ship a feature のキャンバスで Fix ステップを選び、指示に「Add a test that fails before the fix.」を追加すると、キャンバス上のカードに新しい指示が表示されます。',
+        play: '録画を再生',
+        caption: 'RigOne {version} の録画（音声なし）',
       },
     },
     planned: {
@@ -239,10 +248,15 @@ export default {
         body: 'Spent on this task は、タスクが起動したワークフローも含め、すべてのエージェントのターンを数えます。',
         alt: '実行中の Ship a feature。ストリームの上に Spent on this task が開き、2 回のエージェントのターンで $0.6000、231k トークン、キャッシュから 82%、エージェント時間 4 分。',
       },
+      'github-panel': {
+        tab: 'ブランチ',
+        title: '結果が待つ場所',
+        body: 'Project branches には main と、実行が変更を残したブランチが表示されます。',
+        alt: 'client-website のウィンドウ。サイドパネル下部で Project branches が開き、main と、Ship a feature の Fix ステップのブランチ rig-one/ship-a-feature/fix（コピー fix-4c1e）が並ぶ。',
+      },
     },
   },
   honest: {
-    eyebrow: '正直に失敗するための設計',
     title: '失敗はターミナルの雑音ではなく、製品の失敗として扱う',
     lead: 'RigOne が黙ってはやらないこと。',
     items: {
@@ -257,12 +271,63 @@ export default {
     },
   },
   features: {
-    eyebrow: '機能',
     title: 'コーディングエージェントの IDE を、ひとつのウィンドウに',
     lead: 'RigOne はコーディングエージェントの仕事を組み、実行し、レビューし、記録します。各部分がいま何をするのかを紹介します。',
+    groupsLabel: '機能のグループ',
+    groups: {
+      auto: {
+        title: 'Auto',
+        lead: 'Lead にゴールを一文で伝えます。作業が検証済みかどうかは RigOne が判断します。',
+        planned: [],
+      },
+      workflows: {
+        title: 'ワークフローと実行',
+        lead: '手順を一度組めば何度でも実行でき、どの実行も読み返せます。',
+        planned: [],
+      },
+      review: {
+        title: 'レビューと結果',
+        lead: 'ブランチに何かが入る前に、変わった内容を読めます。',
+        planned: [],
+      },
+      project: {
+        title: 'プロジェクト',
+        lead: 'エージェント、ナレッジ、自分のコードでのテスト、そしてかかった費用を、プロジェクトと一緒に保管します。',
+        planned: [],
+      },
+      organization: {
+        title: '組織',
+        lead: 'プロジェクトとそのボード、設定を一緒に働く人と共有します。',
+        planned: [
+          { title: 'コンピューター', body: 'タスクを組織内の別の Mac に送り、自分の Mac では作業を続けられます。モデルの費用はその Mac の所有者が支払います。' },
+          { title: 'チーム向けサーバー', body: 'ウィンドウなしの RigOne をサーバーで。自前のサーバーでも、MonoOne が運用するサーバーでも。' },
+          { title: 'チーム向け有料プラン', body: 'チームとサーバー向けのプラン。アプリ自体は、仕事での利用も含めて無料のままです。' },
+        ],
+      },
+      chrome: {
+        title: 'Chrome',
+        lead: '選んだブラウザのタブでエージェントに作業させます。',
+        planned: [
+          { title: 'Chrome パネルでのチャット', body: 'Chrome の RigOne パネルから、開いているタブを文脈にしてエージェントと話せます。' },
+        ],
+      },
+      channels: {
+        title: 'チャンネルとスマートフォン',
+        lead: 'Linear や Discord から作業を始め、スマートフォンで進み具合を追えます。',
+        planned: [
+          { title: 'メッセージチャンネルの追加', body: 'メール、Slack、Telegram、WhatsApp から作業を始め、そこに返事が戻るようにします。いまの Discord と同じ形です。' },
+        ],
+      },
+      plugins: {
+        title: 'プラグイン',
+        lead: '使う部分だけをインストールします。',
+        planned: [
+          { title: '他の発行者のプラグイン', body: 'MonoOne のものに加えて、確認済みの発行者のプラグインと、エージェント、チーム、スキル、ワークフローのテンプレート。' },
+        ],
+      },
+    },
     items: {
       canvas: {
-        eyebrow: 'ワークフロー',
         title: '目に見えるワークフロー',
         body: 'キャンバスでワークフローを組み、何度でも実行できるグラフとして保存します。ステップにはエージェント、チェック、あなたが判断するチェックポイントを置けます。',
         points: [
@@ -273,7 +338,6 @@ export default {
         ],
       },
       parallel: {
-        eyebrow: '実行',
         title: '本物の並列実行',
         body: '依存しない枝は、ひとりの実行者の後ろで順番待ちをせず、時間の上で重なって進みます。',
         points: [
@@ -284,7 +348,6 @@ export default {
         ],
       },
       run: {
-        eyebrow: '実行画面',
         title: '読める実行',
         body: '各エージェントの発言を順番に、実行を止めた質問は答える場所に固定して表示します。横の計画には、各カードが待っているステップが示されます。',
         points: [
@@ -301,7 +364,6 @@ export default {
         ],
       },
       review: {
-        eyebrow: 'レビュー',
         title: 'IDE のようにステップをレビュー',
         body: 'ステップを開き、変更をファイル、ハンク、行として読みます。行へのコメントはそれを書いたエージェントに戻り、完了したステップは専用のフォルダで作業を続けます。',
         points: [
@@ -313,7 +375,6 @@ export default {
         ],
       },
       preview: {
-        eyebrow: 'プレビュー',
         title: '取り込む前に変更を試す',
         body: 'ステップ専用のフォルダからアプリを起動して確かめ、どの関数が変わってどこで使われているかを見て、ファイルのどのバージョンにも戻れます。',
         points: [
@@ -324,7 +385,6 @@ export default {
         ],
       },
       projects: {
-        eyebrow: 'プロジェクト',
         title: '複数のプロジェクトを同時に',
         body: 'プロジェクトをそれぞれタブで開き、最大 3 つを並べて表示。それぞれに専用のタスク、実行、質問があり、どのプロジェクトでも作業は続きます。',
         points: [
@@ -336,7 +396,6 @@ export default {
         ],
       },
       auto: {
-        eyebrow: 'Auto',
         title: 'ひと言から、検証済みの結果まで',
         body: 'Lead にゴールを伝えます。Auto は必要な役割とスキルを選び、各部分のために普通のワークフローを組み、チェックとレビューが成果を証明するまで続けます。ゴールが検証済みかどうかを決めるのは Lead ではなく RigOne です。',
         points: [
@@ -351,7 +410,6 @@ export default {
         ],
       },
       plans: {
-        eyebrow: '計画',
         title: '実行の前に計画をレビュー',
         body: 'Auto が始まる前に、エージェントは計画を会話の横のインタラクティブなページとして書けます。テキストを選んでコメントし、メモを送り返したら、合意した計画を Auto で組むか、タスクに分けます。',
         points: [
@@ -362,7 +420,6 @@ export default {
         ],
       },
       design: {
-        eyebrow: 'Design review',
         title: 'エージェントが変えている画面をレビュー',
         body: '部分がインターフェースを変えると、Needs you に Design review が表示されます。開くとエージェントのスクリーンショットがあり、サインインした状態で現実に近いデータを使って撮られています。コメントをピン留めすると、レビューを開いたまま同じエージェントが直します。',
         points: [
@@ -373,7 +430,6 @@ export default {
         ],
       },
       agents: {
-        eyebrow: 'エージェント',
         title: '使い回せるエージェント',
         body: '役割は一度定義すれば、どのワークフローでも再利用できます。開くと、その役割のすべて（指示、モデル、ファイル権限）が画面に表示されます。',
         points: [
@@ -386,7 +442,6 @@ export default {
         ],
       },
       knowledge: {
-        eyebrow: 'Playbook',
         title: 'プロジェクトに属する知識',
         body: 'メモとスキルはプロジェクトと一緒にディスクに置かれます。エージェントが提案したメモは Playbook で待ち、あなたが承認して初めて以後のプロンプトに入ります。',
         points: [
@@ -398,7 +453,6 @@ export default {
         ],
       },
       checks: {
-        eyebrow: 'チェック',
         title: 'RigOne 自身が走らせるチェック',
         body: 'ステップが終わると、RigOne はうまくいったかをエージェントに尋ねるのではなく、チェックを走らせます。エージェントの発言、チェックの結果、あなたの承認が混ざることはありません。',
         points: [
@@ -411,7 +465,6 @@ export default {
         ],
       },
       branches: {
-        eyebrow: 'ワークスペース',
         title: '変更は専用のブランチで待つ',
         body: '各ステップはコードの専用コピーで作業するので、エージェント同士がぶつかりません。実行が終わると、成果はプロジェクト内のブランチで待っています。',
         points: [
@@ -421,7 +474,6 @@ export default {
         ],
       },
       boards: {
-        eyebrow: 'Boards',
         title: '人とエージェントのための共有ボード',
         body: 'Kanban またはスプリントのボードで、エピック、機能、ユーザーストーリー、タスク、バグを計画します。この Mac で項目をワークフローか Auto のゴールとして開始すると、進み具合、エージェントの返信、費用がメンバー全員に表示されます。',
         points: [
@@ -435,7 +487,6 @@ export default {
         ],
       },
       analytics: {
-        eyebrow: 'Analytics',
         title: 'タスクごとの費用がわかる',
         body: 'RigOne はエージェントが作業する間の費用を数えます。各タスクはモデルの横に費用を表示し、Analytics は選んだ期間で合計します。',
         points: [
@@ -447,7 +498,6 @@ export default {
         ],
       },
       triggers: {
-        eyebrow: 'トリガー',
         title: 'トリガーと復旧',
         body: 'Linear の課題があなたに割り当てられたらワークフローを開始します。確認は 1、5、15、60 分ごとから選べます。Discord のチャンネルでボットがメンションされたときにも開始できます。中断した作業は、別のエンジンではなく同じ開始経路で復旧します。',
         points: [
@@ -458,7 +508,6 @@ export default {
         ],
       },
       lab: {
-        eyebrow: 'ラボ',
         title: '自分のコードでエージェントを試す',
         body: 'エージェント、ワークフロー、スキルのいずれかを選ぶと、RigOne がプロジェクトからテストケースを起こし、変更で仕事が良くなったかを確かめられます。',
         points: [
@@ -469,7 +518,6 @@ export default {
         ],
       },
       rig: {
-        eyebrow: 'Overview',
         title: 'プロジェクト全体を 1 ページで',
         body: 'このプロジェクトで誰がどう働き、何を知っていて、エージェントがどれだけ迷わず動けるか。概要は対応が必要な項目を示し、タブには Score、Repository、Agents、Workflows、Playbook、Automation があります。',
         points: [
@@ -483,7 +531,6 @@ export default {
         ],
       },
       remote: {
-        eyebrow: 'Remote access',
         title: '実行をスマートフォンから',
         body: 'スマートフォンやタブレットをコードでペアリングし、どこからでも作業を追えます。各プロジェクトは Lead との会話で開きます。Lead から回ってきたことに答え、Auto のゴールを始め、Lead にメッセージを送り、作業を止められます。',
         points: [
@@ -496,7 +543,6 @@ export default {
         ],
       },
       evidence: {
-        eyebrow: '証拠',
         title: 'ターミナルより長く残る証拠',
         body: 'どの実行も、開いて確かめられるフォルダを残します。各ステップが引き継いだもの、回答の全文、ログ、結果ファイルです。',
         points: [
@@ -505,10 +551,47 @@ export default {
           'ワンクリックでコピーできる診断一式',
         ],
       },
+      organization: {
+        title: '組織とチームのプロジェクト',
+        body: '組織を作り、メールで人を招待し、フォルダを組織のプロジェクトにつなぎます。すると、そのボード、プロジェクト、共有したライブラリ項目が全員に同じように見えます。',
+        points: [
+          'ロールは Owner、Admin、Member。招待された人は Member として参加します',
+          'フォルダはつなぐまで非公開のままで、Mac 上の場所は共有されません',
+          'スキル、エージェントの役割、マテリアル、ワークフロー、接続の定義を、プロジェクト、組織、または選んだ人と共有できます',
+          'Review files で Mac から出ていくものを正確に確認できます。ホームフォルダは ~ に置き換わり、秘密情報に見えるテキストは取り除かれます',
+          '共有項目にはバージョンがあり、変更は承認されてから公開されます',
+          'MonoOne アカウントが必要です。非公開のフォルダはアカウントなしで使えます',
+        ],
+      },
+      chrome: {
+        title: 'Chrome で動くエージェント',
+        body: 'Settings → Chrome で Chrome をつなぎ、1 つのタブ、タブグループ、または仕事用の Chrome プロフィールのすべてのタブを共有します。エージェントは共有されたタブで、あなたのログイン状態のまま操作します。',
+        points: [
+          '共有したタブを使えるチームや作業を選べます',
+          'あとで開いたタブは共有されません',
+          'Chrome の RigOne パネルに、接続状態、リクエスト、共有中のタブ、エージェントの動きが表示されます',
+          'いつでも Chrome で共有を止めたり、RigOne でタブを取り戻したりできます',
+          '操作の結果が不確かなときは、RigOne がタブをあなたに戻し、操作を繰り返しません',
+          'タブ 1 つならすべてのサイトへのアクセスは不要です。タブグループやプロフィール全体では必要です',
+          'Chrome 用の RigOne 拡張機能は別途インストールします。単体の Gemini CLI との組み合わせはまだ検証されていません',
+        ],
+      },
+      store: {
+        title: '署名付きプラグインのストア',
+        body: 'Settings → Plugins はストアのように動き、Installed と Store のタブと検索があります。Lab は最初から入っていて、Discord はストアにあります。',
+        points: [
+          'プラグインごとに専用ページがあり、作者、必要なもの、スクリーンショット、Install または Uninstall が並びます',
+          'パッケージは署名済みで、それ以外は RigOne が受け付けません',
+          'プラグインは独自の設定を持ち、エージェントにツールを渡し、トリガーを供給できます。キーはプラグイン自身のプロセスにとどまります',
+          'プラグインをオフにしてもファイルは削除されません',
+          '変更は RigOne の再起動後に有効になります',
+        ],
+      },
     },
+    chromePrivacy: 'RigOne for Chrome のプライバシーポリシー',
+    storeLink: 'すべてのプラグインを見る',
   },
   plugins: {
-    eyebrow: 'プラグイン',
     title: '使うものだけをインストール',
     lead: 'RigOne の基本はひとつ。エージェントのグラフを組んで実行することです。それ以外はすべてオフにできるプラグインで、オフにしてもファイルが消えることはありません。',
     howTo: '設定 › プラグイン のストアからプラグインをインストールします。パッケージは署名済みで、それ以外は RigOne が受け付けません。変更は RigOne の再起動後に有効になります。',
@@ -536,12 +619,10 @@ export default {
     },
   },
   compare: {
-    eyebrow: '比較',
     title: '何度も実行し、確かめられるエージェントの仕事のために',
     lead: 'Orca、Paseo、Superset などは、多くのエージェントを並べて動かすのが得意です。RigOne はその先のためにあります。提供元をまたいで作業を受け渡す保存済みのワークフローと、何かが完了とみなされる前に RigOne 自身が走らせるチェックです。',
     actions: { table: '1 行ずつ比べる' },
     strengths: {
-      eyebrow: 'RigOne だけ',
       title: 'ほかの 7 製品にはないもの',
       lead: 'このページのすべての製品の公開ドキュメントと照らし合わせて確認しました。',
       items: [
@@ -573,7 +654,6 @@ export default {
     },
     verdicts: { ahead: 'RigOne が上', level: 'ほぼ互角', behind: 'RigOne が下' },
     losses: {
-      eyebrow: 'トレードオフ',
       title: 'ほかのツールのほうが合うかもしれないとき',
       lead: 'RigOne は、これらのツールの一部より守備範囲が狭いです。今できないことを挙げておくので、知ったうえで選んでください。',
       items: [
@@ -704,7 +784,6 @@ export default {
     footnoteHtml: '各製品の公開ドキュメント、README、価格をもとに、2026 年 10 月に確認しました。これらの製品は毎週更新されるため、古くなる行もあります。誤りを見つけたら<a href="{issues}">お知らせください</a>。',
   },
   faq: {
-    eyebrow: 'よくある質問',
     title: 'よく聞かれること',
     leadHtml: '詳しくは<a href="{docs}">ドキュメント</a>へ。載っていないことは<a href="{issues}">課題を作成</a>してください。',
     items: [
@@ -763,7 +842,6 @@ export default {
     note: 'Claude Code、Codex、OpenCode または Gemini CLI のインストールとサインインが必要です。',
   },
   changelog: {
-    eyebrow: '変更履歴',
     title: 'リリースごとの変更点',
     lead: '各リリースには、何が変わったか、アップデート時にすること、署名済みビルドのチェックサムが書かれています。',
     download: '最新版をダウンロード',
@@ -781,6 +859,43 @@ export default {
     package: 'パッケージ',
     copyChecksum: 'SHA-256 をコピー',
     copied: 'コピーしました',
+  },
+  download: {
+    title: 'RigOne をダウンロード',
+    lead: 'Apple Silicon の Mac 向けに署名・公証された 1 つのアプリです。仕事での利用も無料で、各ベンダーとのあなた自身のプランでエージェントアプリを動かします。',
+    released: 'バージョン {version} · {date} 公開',
+    requirements: {
+      title: '必要なもの',
+      items: [
+        'Apple Silicon（M1 以降）の Mac と macOS 13 以降。音声モードには macOS 26 以降が必要です。',
+        'インストールしてログイン済みのエージェントアプリを 1 つ以上：Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI のいずれか。',
+        'Mac 上のプロジェクトフォルダ。通常は Git リポジトリです。',
+      ],
+    },
+    verify: {
+      title: 'ターミナルでファイルを確認',
+      lead: 'DMG があるフォルダで、次の 2 つのコマンドを実行します。',
+      after: '1 行目は上の SHA-256 と一致する必要があります。2 行目には accepted と source=Notarized Developer ID が表示される必要があります。',
+    },
+    updates: {
+      title: 'アップデート',
+      body: '最初のインストール後、RigOne は自動でアップデートされます。Settings → About で新しいバージョンを確認でき、すべてのアップデートはインストール前に RigOne の署名鍵で検証されます。',
+    },
+    license: {
+      body: '1.53.1 より後に公開されたバージョンは、初めて開いたときにライセンス契約への同意を求めます。',
+      link: 'ライセンス契約を読む',
+    },
+    chrome: {
+      title: 'RigOne for Chrome',
+      body: '共有したタブでエージェントが作業できるようにする任意の拡張機能です。別途インストールし、Settings → Chrome でつなぎます。',
+      privacy: 'プライバシーポリシー',
+    },
+    older: {
+      title: '以前のバージョン',
+      body: 'すべてのリリースを、リリースノートと DMG の SHA-256 とともに掲載しています。',
+      changelog: '更新履歴',
+      github: 'GitHub のすべてのリリース',
+    },
   },
   docs: {
     eyebrow: 'ドキュメント',

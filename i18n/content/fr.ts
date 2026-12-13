@@ -658,7 +658,7 @@ export default {
       lead: 'RigOne fait moins de choses que certains de ces outils. Voici ce qu’il ne fait pas aujourd’hui, pour que vous choisissiez en connaissance de cause.',
       items: [
         { title: 'Mac uniquement, Apple Silicon uniquement', body: 'OpenBot, Orca, Paseo, Nimbalyst et l’app ChatGPT tournent aussi sous Windows et Linux. OpenBot et Orca prennent aussi en charge les Mac Intel.' },
-        { title: 'Le code source n’est pas public', body: 'RigOne est gratuit, y compris en entreprise. Les versions jusqu’à la 1.53.2 incluse sont sous AGPL-3.0. À partir de la première version qui vous demande d’accepter un contrat de licence (EULA), ce contrat s’applique et le code est fermé : vous ne pouvez ni lire ni forker ces versions. Orca et Nimbalyst sont sous licence MIT, Paseo sous Apache 2.0, et OpenBot publie son code sous une licence non commerciale.' },
+        { title: 'Quand le code source devient fermé', body: 'RigOne est gratuit, y compris en entreprise. Les versions jusqu’à la 1.53.2 incluse restent sous licence AGPL-3.0. Dès la première version qui exige d’accepter le contrat de licence (EULA) à l’écran, ce contrat s’applique et le code source est fermé. Orca et Nimbalyst sont sous licence MIT, Paseo sous Apache 2.0, et OpenBot publie son code sous une licence non commerciale.' },
         { title: 'Moins d’agents', body: 'Claude Code, Codex, OpenCode, Gemini CLI, Antigravity CLI et les agents compatibles ACP. OpenBot, Orca, Paseo et Superset en lancent ou en listent bien davantage.' },
         { title: 'Ni éditeur ni terminal intégrés', body: 'RigOne ouvre le fichier dans votre propre éditeur. Orca, Paseo et Nimbalyst intègrent les deux ; OpenBot et la plupart des autres ont un terminal.' },
         { title: 'Des pull requests surtout via Auto', body: 'Le travail attend sur une branche locale ; Auto peut pousser sa propre branche et ouvrir une pull request. Une exécution ordinaire n’a pas de bouton pour cela. Orca, Paseo, Superset, Conductor et Cursor ouvrent des pull requests depuis n’importe quelle tâche, et plusieurs les fusionnent.' },
@@ -703,7 +703,7 @@ export default {
       },
       source: {
         criterion: 'Open source',
-        cells: ['Gratuit ; AGPL‑3.0 jusqu’à la 1.53.2 ; EULA et code fermé dès la première version qui demande de l’accepter', 'Code disponible, PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'Code consultable, Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['Gratuit. AGPL-3.0 jusqu’à la 1.53.2 incluse. EULA et code source fermé dès la première version avec un écran d’acceptation', 'Code disponible, PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'Code consultable, Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: 'Agents qu’il peut lancer',
@@ -797,8 +797,8 @@ export default {
         answer: 'RigOne lui-même tourne sur votre Mac et travaille dans votre dossier. Les agents que vous lancez, comme Claude Code, Codex, OpenCode, Gemini CLI ou Antigravity CLI, envoient le code qu’ils lisent à leurs fournisseurs exactement comme si vous les lanciez dans un terminal. Boards, les organisations et Remote access sont les seules parties qui demandent un compte ; les tâches et commentaires des tableaux sont gardés sur le serveur MonoOne, pour que toute personne ayant accès voie le même tableau.',
       },
       {
-        question: 'Combien ça coûte ?',
-        answer: 'RigOne est gratuit à télécharger et à utiliser. Les exécutions utilisent votre propre forfait Claude Code, Codex, OpenCode, Gemini CLI ou Antigravity CLI. RigOne affiche ce que chaque tâche a dépensé et peut vous prévenir quand une exécution atteint un montant choisi.',
+        question: 'Combien coûte RigOne et quelle licence s’applique ?',
+        answer: 'RigOne est gratuit à télécharger et à utiliser. Les exécutions utilisent votre propre forfait Claude Code, Codex, OpenCode, Gemini CLI ou Antigravity CLI. RigOne affiche ce que chaque tâche a dépensé et peut vous prévenir quand une exécution atteint un montant choisi. Les versions jusqu’à la 1.53.2 incluse restent sous licence AGPL-3.0. Le contrat de licence (EULA) s’applique dès la première version qui exige de l’accepter à l’écran au premier lancement.',
       },
       {
         question: 'RigOne est-il un IDE ?',
@@ -883,7 +883,7 @@ export default {
       body: 'Après la première installation, RigOne se met à jour tout seul. Settings → About cherche une nouvelle version, et chaque mise à jour est vérifiée avec la clé de signature de RigOne avant de s’installer.',
     },
     license: {
-      body: 'Les versions publiées après 1.53.1 vous demandent d’accepter le contrat de licence à la première ouverture.',
+      body: 'Les versions jusqu’à la 1.53.2 incluse restent sous licence AGPL-3.0. Le contrat de licence (EULA) s’applique dès la première version qui exige de l’accepter à l’écran au premier lancement.',
       link: 'Lire le contrat de licence',
     },
     chrome: {
@@ -946,7 +946,7 @@ export default {
       description: 'Les conditions auxquelles vous pouvez utiliser gratuitement l’app RigOne pour macOS, y compris en entreprise : étendue de la licence, versions sous AGPL, télémétrie, responsabilité et droit applicable.',
       breadcrumb: 'Contrat de licence',
       heading: 'Contrat de licence utilisateur final (EULA)',
-      lead: 'Ce contrat fixe les conditions auxquelles vous pouvez utiliser l’app RigOne pour macOS. RigOne est gratuit, y compris pour travailler en entreprise et pour des clients. Vous acceptez le contrat d’un clic la première fois que vous ouvrez une version publiée après la 1.53.1.',
+      lead: 'Ce contrat fixe les conditions auxquelles vous pouvez utiliser l’app RigOne pour macOS. RigOne est gratuit, y compris pour travailler en entreprise et pour des clients. Vous acceptez le contrat d’un clic sur l’écran d’acceptation au premier lancement d’une version couverte par ce contrat.',
       sections: {
         scope: {
           title: 'Parties et objet du contrat',
@@ -959,8 +959,8 @@ export default {
         versions: {
           title: 'Versions sous AGPL et versions sous ce contrat',
           blocks: [
-            'Les versions de RigOne jusqu’à la 1.53.1 incluse ont été publiées sous la GNU Affero General Public License version 3 (AGPL-3.0). Ces versions restent sous AGPL-3.0, y compris après la publication de versions plus récentes, avec les droits que cette licence donne à leurs destinataires, dont le droit au code source de ces versions.',
-            'Ce contrat s’applique aux versions publiées après la 1.53.1. En l’acceptant, vous utilisez une telle version aux conditions de ce contrat. Cela ne modifie pas vos droits sur les copies des versions publiées sous AGPL-3.0.',
+            'Les versions de RigOne jusqu’à la 1.53.2 incluse ont été publiées sous la GNU Affero General Public License version 3 (AGPL-3.0). Ces versions restent sous AGPL-3.0, y compris après la publication de versions plus récentes, avec les droits que cette licence donne à leurs destinataires, dont le droit au code source de ces versions.',
+            'Ce contrat s’applique dès la première version qui exige de l’accepter à l’écran au premier lancement. En l’acceptant, vous utilisez une telle version aux conditions de ce contrat. Cela ne modifie pas vos droits sur les copies des versions publiées sous AGPL-3.0.',
             'La boîte à outils pour les auteurs de plugins (SDK) et les plugins d’exemple sont mis à disposition sous la licence MIT, dont le texte les accompagne. Ce contrat ne les couvre pas.',
           ],
         },
@@ -1093,7 +1093,7 @@ export default {
           title: 'Prestataire et champ d’application',
           blocks: [
             'Les services payants sont fournis par le prestataire indiqué ci-dessus, qui publie RigOne sous la marque MonoOne (« MonoOne », « nous »). Ces conditions fixent les règles de fourniture de ces services par voie électronique et font partie du contrat que vous concluez avec nous (« vous », le « Client »).',
-            'L’app RigOne est gratuite et régie par le <a href="{eula}">contrat de licence (EULA)</a>, que ces conditions ne modifient pas. Le traitement des données personnelles est décrit dans la <a href="{privacy}">politique de confidentialité</a>, et le traitement des données des organisations sur les serveurs fournis par MonoOne dans le <a href="{dpa}">contrat de sous-traitance</a>.',
+            'L’app RigOne est gratuite. Le <a href="{eula}">contrat de licence (EULA)</a> s’applique dès la première version avec un écran d’acceptation. Les présentes conditions ne modifient pas ce contrat. Le traitement des données personnelles est décrit dans la <a href="{privacy}">politique de confidentialité</a>, et le traitement des données des organisations sur les serveurs fournis par MonoOne dans le <a href="{dpa}">contrat de sous-traitance</a>.',
             'Les services payants ne sont pas encore en vente. Jusqu’à leur lancement, ces conditions sont fournies à titre d’information et ne constituent pas une offre. Avant de conclure un contrat, vous les verrez à nouveau et accepterez la version en vigueur à ce moment-là.',
           ],
         },
@@ -1108,7 +1108,7 @@ export default {
               '<strong>Service numérique</strong> — un service permettant de créer, de traiter ou de stocker des données sous forme numérique ou d’y accéder, de partager ces données ou d’interagir d’une autre manière avec elles (article 2, point 5a, de cette loi) ;',
               '<strong>Période de facturation</strong> — un mois ou une année, que vous payez d’avance.',
             ],
-            'Les services payants visés par ces conditions sont des services numériques fournis de manière continue. L’app RigOne est un contenu numérique, que nous fournissons gratuitement dans le cadre de l’EULA.',
+            'Les services payants visés par ces conditions sont des services numériques fournis de manière continue. L’app RigOne est un contenu numérique que nous fournissons gratuitement.',
           ],
         },
         plans: {

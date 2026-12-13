@@ -5,6 +5,7 @@
 const repo = 'https://github.com/monoone-dev/rig-one-landing-page'
 
 export const site = {
+  contactEmail: 'one@monoone.dev',
   name: 'RigOne',
   organization: 'MonoOne',
   organizationUrl: 'https://monoone.dev',

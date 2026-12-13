@@ -25,6 +25,10 @@ const legal = computed(() => fill(c.value.footer.legalHtml, { year: 2026, org: s
         <div class="foot__brand">
           <BrandMark :size="28" />
           <p>{{ c.footer.tagline }}</p>
+          <a class="foot__mail" :href="`mailto:${site.contactEmail}`">
+            <UIcon name="i-lucide-mail" aria-hidden="true" />
+            {{ site.contactEmail }}
+          </a>
         </div>
         <nav class="foot__links" :aria-label="c.common.footerNav">
           <NuxtLink v-for="link in links" :key="link.label" :to="link.to" :external="link.external" :target="link.external ? '_blank' : undefined">
@@ -81,6 +85,35 @@ const legal = computed(() => fill(c.value.footer.legalHtml, { year: 2026, org: s
       @include coarse-pointer {
         padding: 12px 4px;
       }
+    }
+  }
+
+  &__mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 6px;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 550;
+    overflow-wrap: anywhere;
+
+    :deep(svg) {
+      flex-shrink: 0;
+      color: var(--accent-text);
+      font-size: 17px;
+    }
+
+    &:hover,
+    &:active {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
     }
   }
 

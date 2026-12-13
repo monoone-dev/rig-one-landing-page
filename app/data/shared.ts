@@ -89,6 +89,7 @@ export const honest: HonestId[] = ['scopes', 'cancel', 'timeouts', 'secrets', 'e
  * Crystal (replaced by Nimbalyst). The Codex app is now Codex inside the ChatGPT desktop app.
  */
 export const competitors: { id: CompetitorId, name: string, url: string }[] = [
+  { id: 'openbot', name: 'OpenBot', url: 'https://openbot.run' },
   { id: 'orca', name: 'Orca', url: 'https://onorca.dev' },
   { id: 'paseo', name: 'Paseo', url: 'https://paseo.sh' },
   { id: 'superset', name: 'Superset', url: 'https://superset.sh' },
@@ -104,7 +105,7 @@ export const comparisonCheckedOn = '2026-10'
 export const strengthShots: ScreenId[] = ['canvas', 'run', 'agent-detail']
 
 
-type Values = [Support, Support, Support, Support, Support, Support, Support, Support]
+type Values = [Support, Support, Support, Support, Support, Support, Support, Support, Support]
 
 /**
  * Column order: RigOne, then `competitors`. `verdict` judges RigOne against the strongest of the
@@ -114,55 +115,55 @@ export const comparison: { group: ComparisonGroupId, rows: { id: ComparisonRowId
   {
     group: 'where',
     rows: [
-      { id: 'platforms', verdict: 'behind', values: ['partial', 'yes', 'yes', 'partial', 'partial', 'yes', 'yes', 'yes'] },
-      { id: 'local', verdict: 'level', values: ['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'partial'] },
-      { id: 'remote', verdict: 'behind', values: ['partial', 'partial', 'yes', 'partial', 'partial', 'yes', 'yes', 'yes'] },
-      { id: 'source', verdict: 'behind', values: ['no', 'yes', 'yes', 'partial', 'no', 'yes', 'no', 'no'] },
+      { id: 'platforms', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'partial', 'partial', 'yes', 'yes', 'yes'] },
+      { id: 'local', verdict: 'level', values: ['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'partial'] },
+      { id: 'remote', verdict: 'behind', values: ['partial', 'yes', 'partial', 'yes', 'partial', 'partial', 'yes', 'yes', 'yes'] },
+      { id: 'source', verdict: 'behind', values: ['no', 'partial', 'yes', 'yes', 'partial', 'no', 'yes', 'no', 'no'] },
     ],
   },
   {
     group: 'agents',
     rows: [
-      { id: 'agents', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'partial', 'partial', 'no', 'no'] },
-      { id: 'mix', verdict: 'level', values: ['yes', 'partial', 'yes', 'partial', 'partial', 'partial', 'no', 'no'] },
+      { id: 'agents', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'yes', 'partial', 'partial', 'no', 'no'] },
+      { id: 'mix', verdict: 'level', values: ['yes', 'yes', 'partial', 'yes', 'partial', 'partial', 'partial', 'no', 'no'] },
     ],
   },
   {
     group: 'workflows',
     rows: [
-      { id: 'graph', verdict: 'ahead', values: ['yes', 'partial', 'partial', 'no', 'no', 'no', 'no', 'no'] },
-      { id: 'triggers', verdict: 'behind', values: ['partial', 'yes', 'yes', 'partial', 'unknown', 'unknown', 'yes', 'yes'] },
-      { id: 'concurrency', verdict: 'ahead', values: ['yes', 'unknown', 'unknown', 'unknown', 'unknown', 'unknown', 'unknown', 'no'] },
-      { id: 'spend', verdict: 'behind', values: ['partial', 'partial', 'partial', 'unknown', 'unknown', 'unknown', 'partial', 'yes'] },
+      { id: 'graph', verdict: 'level', values: ['yes', 'yes', 'partial', 'partial', 'no', 'no', 'no', 'no', 'no'] },
+      { id: 'triggers', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'partial', 'unknown', 'unknown', 'yes', 'yes'] },
+      { id: 'concurrency', verdict: 'level', values: ['yes', 'yes', 'unknown', 'unknown', 'unknown', 'unknown', 'unknown', 'unknown', 'no'] },
+      { id: 'spend', verdict: 'behind', values: ['partial', 'partial', 'partial', 'partial', 'unknown', 'unknown', 'unknown', 'partial', 'yes'] },
     ],
   },
   {
     group: 'verify',
     rows: [
-      { id: 'checks', verdict: 'ahead', values: ['yes', 'partial', 'partial', 'unknown', 'partial', 'unknown', 'unknown', 'partial'] },
+      { id: 'checks', verdict: 'ahead', values: ['yes', 'partial', 'partial', 'partial', 'unknown', 'partial', 'unknown', 'unknown', 'partial'] },
     ],
   },
   {
     group: 'review',
     rows: [
-      { id: 'review', verdict: 'level', values: ['yes', 'yes', 'partial', 'yes', 'partial', 'partial', 'yes', 'partial'] },
-      { id: 'preview', verdict: 'level', values: ['yes', 'yes', 'yes', 'yes', 'unknown', 'yes', 'yes', 'yes'] },
-      { id: 'editor', verdict: 'behind', values: ['no', 'yes', 'yes', 'no', 'unknown', 'yes', 'unknown', 'yes'] },
-      { id: 'terminal', verdict: 'behind', values: ['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'partial'] },
-      { id: 'prs', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'yes', 'partial', 'partial', 'yes'] },
+      { id: 'review', verdict: 'level', values: ['yes', 'partial', 'yes', 'partial', 'yes', 'partial', 'partial', 'yes', 'partial'] },
+      { id: 'preview', verdict: 'level', values: ['yes', 'yes', 'yes', 'yes', 'yes', 'unknown', 'yes', 'yes', 'yes'] },
+      { id: 'editor', verdict: 'behind', values: ['no', 'no', 'yes', 'yes', 'no', 'unknown', 'yes', 'unknown', 'yes'] },
+      { id: 'terminal', verdict: 'behind', values: ['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'partial'] },
+      { id: 'prs', verdict: 'behind', values: ['partial', 'partial', 'yes', 'yes', 'yes', 'yes', 'partial', 'partial', 'yes'] },
     ],
   },
   {
     group: 'team',
     rows: [
-      { id: 'trackers', verdict: 'behind', values: ['partial', 'yes', 'partial', 'partial', 'yes', 'partial', 'yes', 'yes'] },
-      { id: 'boards', verdict: 'level', values: ['yes', 'partial', 'partial', 'unknown', 'partial', 'yes', 'no', 'unknown'] },
+      { id: 'trackers', verdict: 'behind', values: ['partial', 'yes', 'yes', 'partial', 'partial', 'yes', 'partial', 'yes', 'yes'] },
+      { id: 'boards', verdict: 'level', values: ['yes', 'partial', 'partial', 'partial', 'unknown', 'partial', 'yes', 'no', 'unknown'] },
     ],
   },
   {
     group: 'cost',
     rows: [
-      { id: 'price', verdict: 'level', values: ['info', 'info', 'info', 'info', 'info', 'info', 'info', 'info'] },
+      { id: 'price', verdict: 'level', values: ['info', 'info', 'info', 'info', 'info', 'info', 'info', 'info', 'info'] },
     ],
   },
 ]

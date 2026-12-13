@@ -658,7 +658,7 @@ export default {
       lead: 'RigOne 的范围比其中一些工具窄。下面是它目前做不到的事，让你知情后再选择。',
       items: [
         { title: '只支持 Mac，且只支持 Apple Silicon', body: 'OpenBot、Orca、Paseo、Nimbalyst 和 ChatGPT 应用也能在 Windows 和 Linux 上运行。OpenBot 和 Orca 还支持 Intel Mac。' },
-        { title: '源代码未公开', body: 'RigOne 是免费的，在工作中使用也免费。1.53.2 及之前的版本采用 AGPL-3.0 许可。从第一个要求你接受许可协议（EULA）的版本起，适用该协议且源代码不开放，这些版本无法阅读或分叉源码。Orca 和 Nimbalyst 采用 MIT，Paseo 采用 Apache 2.0，OpenBot 以非商业许可证公开代码。' },
+        { title: '源代码从哪个版本起不再公开', body: 'RigOne 可免费使用，包括用于工作。1.53.2 及更早的版本继续采用 AGPL-3.0 许可。从首个要求在确认界面接受许可协议（EULA）的版本起，适用该协议且源代码不再公开。Orca 和 Nimbalyst 采用 MIT，Paseo 采用 Apache 2.0，OpenBot 以非商业许可证公开代码。' },
         { title: '智能体较少', body: 'Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI，以及支持 ACP 的智能体。OpenBot、Orca、Paseo 和 Superset 能运行或列出的要多得多。' },
         { title: '没有内置编辑器或终端', body: 'RigOne 在你自己的编辑器里打开文件。Orca、Paseo 和 Nimbalyst 两者都内置；OpenBot 和其他大多数有终端。' },
         { title: '拉取请求主要靠 Auto', body: '工作结果留在本地分支上；Auto 可以推送它自己的分支并创建拉取请求。普通运行没有这个按钮。Orca、Paseo、Superset、Conductor 和 Cursor 可以从任何任务创建拉取请求，其中几款还能合并。' },
@@ -703,7 +703,7 @@ export default {
       },
       source: {
         criterion: '开源',
-        cells: ['免费；1.53.2 及之前为 AGPL‑3.0；从第一个要求接受协议的版本起适用 EULA、闭源', '源码可见，PolyForm Noncommercial', 'MIT', 'Apache 2.0', '源码可见，Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['免费。1.53.2 及更早的版本采用 AGPL-3.0。自首个带有许可确认界面的版本起适用 EULA，源代码不再公开', '源码可见，PolyForm Noncommercial', 'MIT', 'Apache 2.0', '源码可见，Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: '可运行的智能体',
@@ -797,8 +797,8 @@ export default {
         answer: 'RigOne 本身在你的 Mac 上运行，在你的文件夹里工作。你启动的智能体，如 Claude Code、Codex、OpenCode、Gemini CLI 或 Antigravity CLI，会像你在终端里运行它们时一样，把读取的代码发送给各自的提供方。只有 Boards、组织和 Remote access 需要账户；看板的任务和评论保存在 MonoOne 服务器上，所以每个有权限的人看到的都是同一个看板。',
       },
       {
-        question: '要花多少钱？',
-        answer: 'RigOne 可免费下载和使用。运行使用你自己的 Claude Code、Codex、OpenCode、Gemini CLI 或 Antigravity CLI 套餐。RigOne 会显示每个任务的花费，并可在运行花费达到你设定的金额时提醒你。',
+        question: 'RigOne 收费吗？适用哪种许可？',
+        answer: 'RigOne 可免费下载和使用。运行使用你自己的 Claude Code、Codex、OpenCode、Gemini CLI 或 Antigravity CLI 套餐。RigOne 会显示每个任务的花费，并可在运行花费达到你设定的金额时提醒你。1.53.2 及更早的版本继续采用 AGPL-3.0 许可。从首个在首次启动时要求在确认界面接受许可协议（EULA）的版本起，适用该协议。',
       },
       {
         question: 'RigOne 是 IDE 吗？',
@@ -883,7 +883,7 @@ export default {
       body: '首次安装后，RigOne 会自动更新。Settings → About 会检查新版本，每次更新在安装前都会用 RigOne 的签名密钥验证。',
     },
     license: {
-      body: '1.53.1 之后发布的版本会在你首次打开时请你接受许可协议。',
+      body: '1.53.2 及更早的版本继续采用 AGPL-3.0 许可。从首个在首次启动时要求在确认界面接受许可协议（EULA）的版本起，适用该协议。',
       link: '阅读许可协议',
     },
     chrome: {
@@ -946,7 +946,7 @@ export default {
       description: '你可以按哪些条件免费使用 macOS 版 RigOne 应用（包括在工作中使用）：许可范围、AGPL 版本、遥测、责任和适用法律。',
       breadcrumb: '许可协议',
       heading: '最终用户许可协议（EULA）',
-      lead: '本协议规定你可以按哪些条件使用 macOS 版 RigOne 应用。RigOne 是免费的，在公司工作和为客户工作时也同样免费。首次打开 1.53.1 之后发布的版本时，你只需点击一次即可接受本协议。',
+      lead: '本协议规定你可以按哪些条件使用 macOS 版 RigOne 应用。RigOne 是免费的，在公司工作和为客户工作时也同样免费。首次启动适用本协议的版本时，只需在确认界面点击一次即可接受本协议。',
       sections: {
         scope: {
           title: '协议双方和协议标的',
@@ -959,8 +959,8 @@ export default {
         versions: {
           title: 'AGPL 许可下的版本和本协议下的版本',
           blocks: [
-            'RigOne 1.53.1 及之前的版本按照 GNU Affero General Public License 第 3 版（AGPL-3.0）发布。即使发布了更新的版本，这些版本仍受 AGPL-3.0 约束，其接收者仍享有该许可赋予的权利，包括获取这些版本源代码的权利。',
-            '本协议适用于 1.53.1 之后发布的版本。接受本协议后，你按照本协议的条款使用此类版本。这不会改变你对按 AGPL-3.0 发布的版本副本所享有的权利。',
+            'RigOne 1.53.2 及之前的版本按照 GNU Affero General Public License 第 3 版（AGPL-3.0）发布。即使发布了更新的版本，这些版本仍受 AGPL-3.0 约束，其接收者仍享有该许可赋予的权利，包括获取这些版本源代码的权利。',
+            '本协议从首个在首次启动时要求在确认界面接受本协议的版本起适用。接受本协议后，你按照本协议的条款使用此类版本。这不会改变你对按 AGPL-3.0 发布的版本副本所享有的权利。',
             '面向插件作者的工具包（SDK）和示例插件按照 MIT License 提供，其许可文本随附于它们。本协议不涵盖它们。',
           ],
         },
@@ -1093,7 +1093,7 @@ export default {
           title: '服务提供方和适用范围',
           blocks: [
             '付费服务由上方列明的服务提供方提供，该服务提供方以 MonoOne 品牌发布 RigOne（下称“MonoOne”或“我们”）。本条款规定以电子方式提供这些服务的规则，并构成你（下称“你”或“客户”）与我们订立的协议的一部分。',
-            'RigOne 应用是免费的，受<a href="{eula}">许可协议（EULA）</a>约束，本条款不改变该协议。个人数据的处理见<a href="{privacy}">隐私政策</a>，MonoOne 提供的服务器上组织数据的处理见<a href="{dpa}">数据处理协议</a>。',
+            'RigOne 应用可免费使用。自首个带有许可确认界面的版本起，适用<a href="{eula}">许可协议（EULA）</a>。本条款不改变该协议。个人数据的处理见<a href="{privacy}">隐私政策</a>，MonoOne 提供的服务器上组织数据的处理见<a href="{dpa}">数据处理协议</a>。',
             '付费服务尚未开售。在推出之前，本条款仅供参考，不构成要约。在你订立协议之前，你会再次看到本条款，并接受届时有效的版本。',
           ],
         },
@@ -1108,7 +1108,7 @@ export default {
               '<strong>数字服务</strong>：允许以数字形式生成、处理、存储或访问数据，共享此类数据，或以其他方式与此类数据交互的服务（该法第2条第5a项）；',
               '<strong>计费周期</strong>：预先付费的一个月或一年。',
             ],
-            '本条款中的付费服务是持续提供的数字服务。RigOne 应用是数字内容，我们依据 EULA 免费提供。',
+            '本条款中的付费服务是持续提供的数字服务。RigOne 应用是我们免费提供的数字内容。',
           ],
         },
         plans: {

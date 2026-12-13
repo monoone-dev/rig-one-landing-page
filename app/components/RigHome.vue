@@ -89,9 +89,30 @@ function track() {
 onMounted(() => {
   const el = root.value!
   const { signal } = ctrl
-  if (latest && /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2)
-    download.value =
-      site.links.releases + '/download/' + latest.tag + '/RigOne_' + latest.version + '_aarch64.dmg'
+  if (latest?.package) {
+    const { file, windowsFile } = latest.package
+    const base = `${site.links.releases}/download/${latest.tag}/`
+    if (/^Win/.test(navigator.platform) && windowsFile) {
+      download.value = base + windowsFile
+    } else if (
+      /^Mac/.test(navigator.platform) &&
+      navigator.maxTouchPoints < 2 &&
+      file === `RigOne_${latest.version}_aarch64.dmg`
+    ) {
+      download.value = base + file
+      // Chromium reports MacIntel even on Apple Silicon. Only exclude a confirmed Intel Mac.
+      const ua = (
+        navigator as Navigator & {
+          userAgentData?: { getHighEntropyValues(keys: string[]): Promise<{ architecture?: string }> }
+        }
+      ).userAgentData
+      ua?.getHighEntropyValues?.(['architecture'])
+        .then(({ architecture }) => {
+          if (architecture === 'x86') download.value = site.links.download
+        })
+        .catch(() => {})
+    }
+  }
   const size = new ResizeObserver(track)
   size.observe(reel.value!)
   signal.addEventListener('abort', () => size.disconnect())

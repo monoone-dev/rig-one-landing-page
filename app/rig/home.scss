@@ -475,6 +475,15 @@
     --muted: #58556a;
     --nav: 76px;
     --lav: #f3f1fc;
+    --panel: #fff;
+    --band: #f6f5fb;
+    --mast: #fffdfc;
+    --sky: #e9e5fc;
+    --horizon: #d1c9fc;
+    --dusk: #f4f2fe;
+    --success: #176348;
+    --alert: #943b4d;
+    --dot-grid: #dedce8;
     scroll-margin-top: var(--nav);
   }
   & {
@@ -484,7 +493,7 @@
     position: sticky;
     top: 0;
     z-index: 10;
-    background: #fffdfc;
+    background: var(--mast);
   }
   .mast.scrolled {
     border-bottom: 1px solid var(--line);
@@ -497,7 +506,7 @@
     isolation: isolate;
     --fg: var(--ink);
     --primary: var(--ink);
-    --back: linear-gradient(#fffdfc, #e9e5fc 52%, #d1c9fc 75%, white);
+    --back: linear-gradient(var(--mast), var(--sky) 52%, var(--horizon) 75%, var(--paper));
     min-height: 0;
   }
   & .hero {
@@ -714,7 +723,7 @@
   }
   .sample {
     min-width: 0;
-    background: white;
+    background: var(--panel);
     box-shadow: 0 12px 35px #25184617;
     border-radius: 20px;
     margin: 8% 10% 8% 8%;
@@ -726,7 +735,7 @@
     display: block;
     width: 100%;
     padding: 16px 6%;
-    background: #f6f5fb;
+    background: var(--band);
     text-align: left;
     font-size: 14px;
     font-weight: 700;
@@ -790,7 +799,7 @@
     border-left-color: #d3c9f8;
   }
   .miniPlan li:first-child small {
-    color: #176348;
+    color: var(--success);
   }
   .miniPlan li:nth-child(2) small {
     color: #604296;
@@ -818,18 +827,18 @@
     justify-items: center;
     gap: 24px;
     padding: 24px 6%;
-    background: radial-gradient(#dedce8 0.95px, transparent 1px) center/14px 14px;
+    background: radial-gradient(var(--dot-grid) 0.95px, transparent 1px) center/14px 14px;
   }
   .miniFlow b {
     position: relative;
     text-align: center;
-    background: white;
+    background: var(--panel);
     border-radius: 9px;
     padding: 10px 6px;
     width: 50%;
     box-shadow:
       0 2px 6px #26203f10,
-      0 0 0 1px #dedce8;
+      0 0 0 1px var(--dot-grid);
   }
   .miniFlow > b:nth-child(2) {
     background: #302d49;
@@ -907,7 +916,7 @@
   }
   .walk,
   .priceBand {
-    background: #f6f5fb;
+    background: var(--band);
   }
   .heading {
     max-width: 870px;
@@ -1183,7 +1192,7 @@
   }
   #simulate {
     background: white;
-    color: var(--ink);
+    color: #26203f;
     padding: 13px 22px;
     border-radius: 10px;
     font-weight: 730;
@@ -1232,7 +1241,7 @@
     position: absolute;
     right: 32px;
     background: var(--ink);
-    color: white;
+    color: var(--on);
     padding: 5px 13px;
     border-radius: 8px;
   }
@@ -1406,7 +1415,7 @@
   }
   .close {
     text-align: center;
-    background: #f4f2fe center bottom / 100% auto no-repeat;
+    background: var(--dusk) center bottom / 100% auto no-repeat;
     position: relative;
     isolation: isolate;
     padding: 100px 5% 130px;
@@ -1417,8 +1426,8 @@
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(white, transparent 40%, transparent 83%, white),
-      linear-gradient(90deg, transparent 0%, #f4f2fe 33% 67%, transparent 100%);
+      linear-gradient(var(--paper), transparent 40%, transparent 83%, var(--paper)),
+      linear-gradient(90deg, transparent 0%, var(--dusk) 33% 67%, transparent 100%);
   }
   .close p {
     margin: 20px auto 28px;
@@ -1438,7 +1447,7 @@
       padding: 60px 5% 134px;
     }
     .close:before {
-      background: linear-gradient(white, #f4f2fe 73%, transparent);
+      background: linear-gradient(var(--paper), var(--dusk) 73%, transparent);
     }
     .compat {
       display: grid;
@@ -1957,7 +1966,7 @@
     margin: 8% 10% 8% 8%;
     border-radius: 20px;
     box-shadow: 0 12px 35px #4c16401c;
-    background: white;
+    background: var(--panel);
     text-align: left;
     overflow: hidden;
     font-size: 15px;
@@ -2031,7 +2040,7 @@
     width: 16px;
     border: 2px solid #d5d3e2;
     border-radius: 50%;
-    background: white;
+    background: var(--panel);
     flex: none;
   }
   .modelPath:after {
@@ -2052,14 +2061,14 @@
   }
   #modelPreview[data-state='1'] .modelPath > div:last-child span,
   #modelPreview:not([data-state='1']) .modelPath > div:first-child span {
-    color: #176348;
+    color: var(--success);
     font-weight: 760;
   }
   #modelPreview[data-state='1'] .modelPath > div:first-child span {
-    color: #943b4d;
+    color: var(--alert);
   }
   .modelNote {
-    background: #f6f5fb;
+    background: var(--band);
     padding: 14px 6%;
     margin-top: 10px;
     font-size: 14px;
@@ -2151,7 +2160,7 @@
   .mast .locale {
     display: flex;
     align-items: center;
-    margin-inline: 0 10px;
+    margin-inline: 0;
   }
   .locale button {
     padding: 5px;
@@ -2218,17 +2227,21 @@
     white-space: normal;
   }
   .modelPath .chosen span {
-    color: #176348;
+    color: var(--success);
     font-weight: 720;
   }
   .modelPath .exhausted span {
-    color: #943b4d;
+    color: var(--alert);
   }
   #modelPreview small {
     line-height: 1.55;
   }
   .movePanel button {
     background: #433c5c;
+  }
+  @media (min-width: 1181px) and (max-width: 1320px) {
+    .mast header { gap: 16px; }
+    .mast nav { gap: 18px; }
   }
   @media (max-width: 1180px) {
     .menu {
@@ -2240,7 +2253,7 @@
       top: 100%;
       left: 0;
       right: 0;
-      background: #fff;
+      background: var(--panel);
       color: var(--ink);
       padding: 22px;
       border-radius: 12px;
@@ -2298,6 +2311,48 @@
     }
     .mast .download {
       font-size: 11px;
+    }
+  }
+}
+
+.dark .rigHome {
+  --ink: var(--text-primary);
+  --paper: var(--surface-base);
+  --muted: #c1bece;
+  --line: var(--border);
+  --on: #181620;
+  --panel: var(--surface-raised);
+  --band: #14141a;
+  --mast: #101015;
+  --sky: #181824;
+  --horizon: #2a2840;
+  --dusk: #191822;
+  --lav: #2a2936;
+  --success: #87e5bd;
+  --alert: #ffacba;
+  --dot-grid: #464551;
+
+  .reel article { --bg: #282638; }
+  .reel article:nth-child(2) { --bg: #342926; }
+  .reel article:nth-child(3) { --bg: #1d312e; }
+  .reel article:nth-child(4) { --bg: #352633; }
+  .modelTop, .miniFlow > b:nth-child(2), .request { background: #38354d; }
+  .miniPlan li + li, .roster > div + div { border-color: var(--line); }
+  .miniPlan li:nth-child(2) small,
+  .arrows button:hover:not(:disabled), .link:hover { color: #d0bdff; }
+  .teamGrid .shot, .progress { background: var(--lav); }
+  .night { background: #1a1924; }
+  .download:hover { filter: brightness(.9); }
+  .rail a:after { border-color: var(--paper); }
+}
+@media (max-width: 440px) {
+  .rigHome .mast .wrap { gap: 4px; width: 96%; }
+  .rigHome .mast .download { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.rig-switching) .rigHome {
+    &, .mast, .reel article, .sample, #modelPreview, .walk, .priceBand, .close, .night {
+      transition: background-color 300ms, color 240ms;
     }
   }
 }

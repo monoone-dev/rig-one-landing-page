@@ -10,11 +10,6 @@ export interface SubPageMeta extends PageMeta {
   breadcrumb: string
 }
 
-export interface Problem {
-  problem: string
-  answer: string
-}
-
 export interface Strength {
   title: string
   body: string
@@ -26,7 +21,7 @@ export interface Card {
   body: string
 }
 
-export type DifferentiatorId = 'ide' | 'projects' | 'graph' | 'peers' | 'parallel' | 'checks' | 'branches' | 'evidence'
+export type HomeStepId = 'goal' | 'workflow' | 'run' | 'review' | 'result'
 
 export type FeatureId =
   | 'canvas' | 'parallel' | 'run' | 'review' | 'preview' | 'projects' | 'auto' | 'agents' | 'rig'
@@ -35,7 +30,7 @@ export type FeatureId =
 
 /** The app screenshots in public/screenshots/<id>.webp, in the order of `screens` in app/data/shared.ts. */
 export type ScreenId = 'run' | 'run-panel' | 'review' | 'review-tools' | 'projects' | 'canvas' | 'project' | 'agent-detail' | 'knowledge' | 'settings'
-  | 'boards' | 'analytics' | 'trigger-form' | 'lab' | 'settings-remote' | 'score'
+  | 'boards' | 'analytics' | 'trigger-form' | 'lab' | 'settings-remote' | 'score' | 'tutorial-ready' | 'task-spend'
 
 export type PluginId = 'lab' | 'discord'
 
@@ -128,58 +123,41 @@ export interface SiteContent {
     dark: string
     system: string
   }
-  hero: {
-    badgePlatform: string
-    badgeAgents: string
-    /** `{version}` is replaced with the latest release tag. */
-    badgeRelease: string
-    /** Who RigOne is for, above the title. */
-    audience: string
+  home: {
     titleStrong: string
     titleSoft: string
     sub: string
-    /** Label of the problem → answer list. */
-    problemsLabel: string
-    problems: [Problem, Problem, Problem]
     download: string
-    docsCta: string
-    note: string
-    /** Short true statements floating over the screenshot; decorative, hidden from screen readers. */
-    chips: [string, string, string]
-  }
-
-  trust: {
-    aria: string
-    items: [string, string, string, string]
-  }
-  unique: {
-    eyebrow: string
-    title: string
-    lead: string
-    items: Record<DifferentiatorId, Card & { link: string }>
-    seeAll: string
-  }
-  /** The IDE section on the home page: a step's review, then several projects side by side. */
-  ide: {
-    eyebrow: string
-    title: string
-    lead: string
-    /** What the review screen does, beside its screenshot. */
-    review: [Card, Card, Card, Card]
-    projects: Card & { points: [string, string, string] }
-  }
-  how: {
-    eyebrow: string
-    title: string
-    lead: string
-    steps: [Card, Card, Card]
+    version: string
+    facts: string
+    docs: string
+    agentsLabel: string
+    steps: {
+      title: string
+      lead: string
+      label: string
+      items: Record<HomeStepId, Card & { where: string }>
+    }
+    planned: {
+      label: string
+      title: string
+      lead: string
+      items: [Card, Card, Card]
+    }
+    install: {
+      title: string
+      lead: string
+      steps: [string, string, string]
+      file: string
+      checksum: string
+      copy: string
+      copied: string
+      copyFailed: string
+      changelog: string
+      features: string
+    }
   }
   screens: {
-    eyebrow: string
-    title: string
-    lead: string
-    /** Label of the tab list. */
-    label: string
     /** `tab` names the button, `alt` describes the picture. */
     items: Record<ScreenId, Card & { tab: string, alt: string }>
   }

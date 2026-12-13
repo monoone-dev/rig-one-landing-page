@@ -187,7 +187,7 @@ export function scene(rootEl, signal) {
     from = 1,
     to = 1,
     start = 0,
-    duration = 1.1,
+    duration = 0.85,
     inView = true,
     last = 0,
     raf = 0
@@ -333,7 +333,7 @@ export function scene(rootEl, signal) {
     const settle = Math.sin(Math.PI * ease(t, 0.79, 1))
     if (v === 1) {
       const pull = entry
-        ? 121 * (1 - ease(t, 0.16, 0.82)) - 10 * settle
+        ? 0
         : 3 * Math.sin(Math.PI * ease(t, 0.1, 0.76)) - settle
       move('#rail', 0, pull)
       $('.window').style.transform = 'translateY(' + (pull / H) * box.clientHeight + 'px)'

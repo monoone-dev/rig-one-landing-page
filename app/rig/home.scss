@@ -509,14 +509,42 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: url('/rig/blocks.webp') center bottom / 100% 100% no-repeat;
+    background:
+      repeating-linear-gradient(26.565deg, #8274c522 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(-26.565deg, #8274c522 0 1px, transparent 1px 42px);
     mask-image: linear-gradient(transparent 9%, black 38%, black 73%, transparent 98%);
   }
-  .painted .firstCity {
-    display: none;
-  }
   & .opening > .backdrop {
+    opacity: 0;
     mask-image: linear-gradient(transparent, black 16%, black 73%, transparent 98%);
+  }
+  .painted .firstCity {
+    opacity: 0;
+  }
+  & .opening.painted > .backdrop {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .firstCity,
+    & .opening > .backdrop {
+      transition: opacity 380ms ease-out;
+    }
+    .picture {
+      animation: rig-arrive 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .picture[data-phase] canvas {
+      animation: rig-reveal 220ms ease-out;
+    }
+  }
+  @keyframes rig-arrive {
+    from {
+      translate: 0 7%;
+    }
+  }
+  @keyframes rig-reveal {
+    from {
+      opacity: 0;
+    }
   }
   & .copy > p {
     margin: 18px auto clamp(28px, 4vw, 54px);
@@ -2132,20 +2160,33 @@
   .priceBand a {
     display: inline-flex;
   }
-  .picture:not([data-phase]) .flatRig {
-    display: block;
-    width: 17%;
-    top: 0;
-    position: absolute;
+  @mixin resting-agents {
+    .flatRig {
+      display: block;
+      width: 17%;
+      top: 5%;
+      clip-path: inset(0 0 36%);
+    }
+    .flatRig:nth-of-type(1) {
+      left: 40.6%;
+    }
+    .flatRig:nth-of-type(2) {
+      left: 70%;
+    }
+    .flatRig:nth-of-type(3) {
+      left: 12%;
+    }
   }
-  .flatRig:nth-of-type(1) {
-    left: 41%;
+  .picture.flat:not([data-phase]) {
+    @include resting-agents;
   }
-  .flatRig:nth-of-type(2) {
-    left: 69%;
-  }
-  .flatRig:nth-of-type(3) {
-    left: 12%;
+  @media (scripting: none) {
+    .firstCity {
+      background: url('/rig/blocks.webp') center bottom / 100% 100% no-repeat;
+    }
+    .picture {
+      @include resting-agents;
+    }
   }
   .enlarge {
     min-height: 44px;

@@ -505,6 +505,16 @@
     margin-block: 0;
     padding-top: clamp(35px, 6vh, 92px);
   }
+  .firstCity {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url('/rig/blocks.webp') center bottom / 100% 100% no-repeat;
+    mask-image: linear-gradient(transparent 9%, black 38%, black 73%, transparent 98%);
+  }
+  .painted .firstCity {
+    display: none;
+  }
   & .opening > .backdrop {
     mask-image: linear-gradient(transparent, black 16%, black 73%, transparent 98%);
   }

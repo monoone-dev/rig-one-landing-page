@@ -1,3 +1,12 @@
+export function boardData(t) {
+  return {
+    taskNames: [t.search, t.mobile, t.login, t.theme, t.menu],
+    owners: ['mika', 'iris', 'orion', 'mika', 'iris'],
+    lanes: [t.todo, t.running, t.done],
+    initial: [0, 0, 1, 1, 2],
+  }
+}
+
 export function board(root, signal, t, avatar) {
   const $ = (q) => root.querySelector(q),
     $$ = (q) => Array.from(root.querySelectorAll(q))
@@ -7,11 +16,8 @@ export function board(root, signal, t, avatar) {
   }
   const walk = $('.walk'),
     steps = $$('.steps>div>button')
-  const taskNames = [t.search, t.mobile, t.login, t.theme, t.menu]
-  const owners = ['mika', 'iris', 'orion', 'mika', 'iris']
-  const lanes = [t.todo, t.running, t.done]
-  const initial = [0, 0, 1, 1, 2],
-    states = [...initial]
+  const { taskNames, owners, lanes, initial } = boardData(t)
+  const states = [...initial]
   const area = $('.workItems'),
     views = $$('.views button'),
     panel = $('.movePanel'),

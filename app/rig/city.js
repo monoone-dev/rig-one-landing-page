@@ -25,7 +25,9 @@ export function city(rootEl, signal) {
   }
   const base = addLayer(),
     live = addLayer()
+  if (!base || !live) return
   const safe = document.createElement('canvas').getContext('2d')
+  if (!safe) return
   let pen = base
   const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
   const clamp = (t, min = 0, max = 1) => Math.max(min, Math.min(t, max))
@@ -307,6 +309,7 @@ export function city(rootEl, signal) {
     boundaries()
     fixed()
     pulse(clock)
+    root.classList.add('painted')
     wake()
   }
   const stopped = () => rootEl.classList.contains('still')

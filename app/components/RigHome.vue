@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import notes from '#release-notes'
 import { site } from '~/data/site'
-import { board } from '~/rig/board.js'
+import heroScreen from '~~/public/screenshots/run-panel.webp?inline'
+import logo from '~~/public/rig/rig.svg?inline'
+import { board, boardData } from '~/rig/board.js'
 import { city } from '~/rig/city.js'
 import '~/rig/home.scss'
 
@@ -16,8 +18,8 @@ const t = useContent().value.tour
 const c = useContent()
 const { asset } = useSiteUrl()
 const avatar = (name: string) => asset('rig/' + name.toLowerCase() + '.webp')
-const logo = asset('rig/rig.svg')
-const screen = (name: string) => asset('screenshots/' + name + '.webp')
+const { taskNames, owners, lanes, initial } = boardData(t)
+const screen = (name: string) => (name === 'run-panel' ? heroScreen : asset('screenshots/' + name + '.webp'))
 const to = useLocalLink()
 const preview = useImagePreview()
 const download = ref(site.links.download as string)
@@ -124,12 +126,12 @@ onMounted(() => {
     },
     { signal },
   )
-  city(el, signal)
   import('~/rig/scene.js')
     .then(({ scene }) => {
       if (!signal.aborted) scene(el, signal)
     })
     .catch(() => el.querySelector('.picture')?.classList.add('flat'))
+  city(el, signal)
 })
 onBeforeUnmount(() => {
   ctrl.abort()
@@ -159,6 +161,7 @@ onBeforeUnmount(() => {
     </div>
     <main id="main">
       <div class="opening">
+        <div class="firstCity" aria-hidden="true" />
         <div class="hero wrap">
           <div class="copy">
             <h1>{{ t.title }}</h1>
@@ -366,17 +369,33 @@ onBeforeUnmount(() => {
                   <div class="workTop">
                     <strong>{{ t.product }}</strong>
                     <div class="views">
-                      <button>{{ t.list }}</button><button>{{ t.board }}</button>
+                      <button aria-pressed="true">{{ t.list }}</button
+                      ><button aria-pressed="false">{{ t.board }}</button>
                     </div>
                   </div>
-                  <div class="workItems" />
+                  <!-- Prerender the list. The board takes over these nodes on mount. -->
+                  <div v-once class="workItems" data-layout="list">
+                    <button
+                      v-for="(task, i) in taskNames"
+                      :key="i"
+                      class="workCard"
+                      disabled
+                      :data-col="initial[i]"
+                    >
+                      <small>#0{{ i + 1 }}</small
+                      ><b>{{ task }}</b>
+                      <span><i />{{ lanes[initial[i]!] }}</span>
+                      <img alt="" :src="avatar(owners[i]!)" />
+                    </button>
+                  </div>
                   <div class="movePanel" hidden>
                     <b />
                     <div />
                   </div>
                 </div>
                 <div class="workFoot">
-                  <img alt="" :src="avatar('Orion')" /><span role="status" /><button>{{ t.next }}</button>
+                  <img alt="" :src="avatar('Orion')" /><span role="status">{{ t.plan }}</span
+                  ><button>{{ t.board }} →</button>
                 </div>
               </div>
             </div>

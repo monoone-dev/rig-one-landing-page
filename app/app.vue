@@ -3,6 +3,8 @@ import * as uiLocales from '@nuxt/ui/locale'
 import { site } from '~/data/site'
 
 const { locale } = useI18n()
+const currentRoute = useRoute()
+const baseName = useRouteBaseName()
 const c = useContent()
 const { asset } = useSiteUrl()
 
@@ -40,7 +42,7 @@ const uiLocale = computed(() => {
 <template>
   <UApp :locale="uiLocale">
     <a class="skip-link" href="#main">{{ c.common.skipToContent }}</a>
-    <AppHeader />
+    <AppHeader v-if="baseName(currentRoute) !== 'index'" />
     <NuxtPage />
     <AppFooter />
     <ImagePreview />

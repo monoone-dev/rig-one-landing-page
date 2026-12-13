@@ -17,8 +17,8 @@ export default {
       breadcrumb: '文档',
     },
     compare: {
-      title: 'RigOne 与 Orca、Paseo、Superset、Conductor 等产品对比',
-      description: 'RigOne 能做而 Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT 应用和 Cursor Cloud Agents 做不到的事：保存的工作流、由它自己运行的检查，以及在一次运行中使用多家服务商。',
+      title: 'RigOne 与 OpenBot、Orca、Paseo、Superset 等产品对比',
+      description: 'RigOne 与 OpenBot、Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT 应用和 Cursor Cloud Agents 的对比：它能做什么，以及什么时候其他工具更合适。',
       breadcrumb: '对比',
     },
     plugins: {
@@ -619,17 +619,17 @@ export default {
     },
   },
   compare: {
-    title: '为可以反复运行、可以核查的智能体工作而生',
-    lead: 'Orca、Paseo、Superset 等产品擅长并排运行许多智能体。RigOne 面向的是下一步：一个保存好的工作流，在不同服务商之间传递工作，并且在任何结果算作完成之前，由 RigOne 自己运行检查。',
+    title: 'RigOne 与 OpenBot 对比',
+    lead: 'OpenBot、Orca、Paseo 等产品擅长让许多智能体同时忙起来。RigOne 面向的是下一步：一个保存好的工作流，在不同服务商之间传递工作，并且在任何结果算作完成之前，由 RigOne 自己运行检查。',
     actions: { table: '逐行对比' },
     strengths: {
-      title: '其他七款产品里找不到的',
-      lead: '已对照本页每款产品的公开文档逐一核对。',
+      title: 'RigOne 的不同之处',
+      lead: '我们比较的是各产品公开文档中描述的功能。',
       items: [
         {
           title: '搭建一次、反复运行的工作流',
           body: '在画布上画出步骤：智能体、检查，以及由你做决定的检查点。循环、条件和有次数上限的重试都是图的一部分，所以下一次运行会走同样的路径。',
-          others: '其他产品：每个任务一个智能体，外面再套脚本。Orca 只在实验性的命令行模式里有任务图。',
+          others: '其他产品：OpenBot 也能保存带条件、循环和审批的可视化工作流，但没有运行你的命令的步骤。Orca 只在实验性的命令行模式里有任务图。',
         },
         {
           title: '完成意味着已检查，而不是自称完成',
@@ -639,7 +639,7 @@ export default {
         {
           title: '一次运行中使用多家服务商，节奏由你定',
           body: '让 Claude Code 写代码、Codex 审查、OpenCode 测试，在一次运行中依次把工作交给下一个。你可以选择同时有多少个智能体工作，并在运行达到你设定的金额时收到提醒。',
-          others: '其他产品：智能体并排摆放，每个工作区一个。只有 Paseo 也能在服务商之间交接工作，没有其他产品说明同时工作的智能体数量上限。',
+          others: '其他产品：常常是智能体并排摆放，每个工作区一个。Paseo 和 OpenBot 也能在服务商之间交接工作，OpenBot 还能限制同时运行的线程数。',
         },
       ],
     },
@@ -647,7 +647,7 @@ export default {
       title: '还包括',
       items: [
         { title: '免费、已签名并经过公证', body: '免费下载和使用。使用 Apple Developer ID 签名，并经 Apple 公证。运行使用你自己的智能体套餐。' },
-        { title: '没有你，什么都不会被推送', body: '每个步骤都在自己的一份代码副本里工作。结果留在一个分支上，直到你取用。' },
+        { title: '结果等你来取', body: '步骤在各自的代码副本里工作，结果留在一个分支上，直到你取用。Auto 也可以推送它自己的分支并创建拉取请求。' },
         { title: '像在 IDE 里一样审查步骤', body: '在改动的行上留下评论，评论会回到写这段代码的智能体那里。' },
         { title: '每次运行后都有证据', body: '一个文件夹，里面有每个步骤交接的内容、完整回答、日志和一个结果文件。' },
       ],
@@ -657,25 +657,25 @@ export default {
       title: '什么时候另一款工具可能更适合你',
       lead: 'RigOne 的范围比其中一些工具窄。下面是它目前做不到的事，让你知情后再选择。',
       items: [
-        { title: '只支持 Mac，且只支持 Apple Silicon', body: 'Orca、Paseo、Nimbalyst 和 ChatGPT 应用也能在 Windows 和 Linux 上运行。Orca 还支持 Intel Mac。' },
-        { title: '源代码闭源', body: 'RigOne 是免费的，在工作中使用也免费。1.53.1 及之前的版本采用 AGPL-3.0；之后的版本采用闭源的许可协议（EULA），因此你无法阅读或 fork 它们的代码。Orca 和 Nimbalyst 采用 MIT，Paseo 采用 Apache 2.0。' },
-        { title: '四款智能体应用', body: 'Claude Code、Codex、OpenCode 和 Gemini CLI。Orca、Paseo 和 Superset 能运行任何命令行智能体，列出了 20 到 30 款甚至更多。' },
-        { title: '没有内置编辑器或终端', body: 'RigOne 在你自己的编辑器里打开文件。Orca、Paseo 和 Nimbalyst 两者都内置；其他大多数有终端。' },
-        { title: '只有 Auto 能创建拉取请求', body: '工作结果留在本地分支上；只有在你允许时，Auto 才会推送并创建拉取请求。Orca、Paseo、Superset、Conductor 和 Cursor 可以从任何任务创建拉取请求，其中几款还能合并。' },
-        { title: '集成少，没有定时运行', body: '只有分配给你的 Linear 问题或对你的 Discord 机器人的提及能启动运行。其他产品可以定时运行，或由 GitHub、Slack 或 Jira 触发。' },
-        { title: '手机上通过网页访问', body: '需要 MonoOne 账户。Paseo 有无需账户的 iOS 和 Android 应用；Nimbalyst、ChatGPT 和 Cursor 也有应用。' },
+        { title: '只支持 Mac，且只支持 Apple Silicon', body: 'OpenBot、Orca、Paseo、Nimbalyst 和 ChatGPT 应用也能在 Windows 和 Linux 上运行。OpenBot 和 Orca 还支持 Intel Mac。' },
+        { title: '源代码未公开', body: 'RigOne 是免费的，在工作中使用也免费。1.53.2 及之前的版本采用 AGPL-3.0 许可。从第一个要求你接受许可协议（EULA）的版本起，适用该协议且源代码不开放，这些版本无法阅读或分叉源码。Orca 和 Nimbalyst 采用 MIT，Paseo 采用 Apache 2.0，OpenBot 以非商业许可证公开代码。' },
+        { title: '智能体较少', body: 'Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI，以及支持 ACP 的智能体。OpenBot、Orca、Paseo 和 Superset 能运行或列出的要多得多。' },
+        { title: '没有内置编辑器或终端', body: 'RigOne 在你自己的编辑器里打开文件。Orca、Paseo 和 Nimbalyst 两者都内置；OpenBot 和其他大多数有终端。' },
+        { title: '拉取请求主要靠 Auto', body: '工作结果留在本地分支上；Auto 可以推送它自己的分支并创建拉取请求。普通运行没有这个按钮。Orca、Paseo、Superset、Conductor 和 Cursor 可以从任何任务创建拉取请求，其中几款还能合并。' },
+        { title: '触发方式少，且须保持应用打开', body: 'Linear 问题、1 分钟到 5 小时的重复间隔，或装了插件后的 Discord 提及可以启动工作流，但 RigOne 必须开着。OpenBot、Paseo 和 Cursor 还能按指定时间启动，或由 GitHub 和 Slack 触发，OpenBot 还能在服务器上这样做。' },
+        { title: '手机上通过网页访问', body: '需要 MonoOne 账户。Paseo 有无需账户的 iOS 和 Android 应用；OpenBot、Nimbalyst、ChatGPT 和 Cursor 也有应用。' },
         { title: '只有花费提醒，没有上限', body: 'RigOne 显示每个任务的花费，运行达到某个金额时会提醒，但不会停止运行。Cursor 会在达到花费上限时停止。' },
       ],
     },
     table: {
       title: '逐行对比',
       lead: '隐藏你不关心的产品，或只显示 RigOne 领先或落后的行。',
-      caption: 'RigOne 与 Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT 应用和 Cursor Cloud Agents 的对比',
+      caption: 'RigOne 与 OpenBot、Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT 应用和 Cursor Cloud Agents 的对比',
       capability: '能力',
       products: '产品',
       rows: '行',
       all: '全部',
-      note: '每一行都把 RigOne 与其他七款中最强的一款相比。只有在没有其他产品公开说明同样能力时，才算领先；“未说明”不算作否。',
+      note: '每一行都把 RigOne 与其他八款中最强的一款相比。只有在没有其他产品公开说明同样能力时，才算领先；“未说明”不算作否。',
     },
     labels: { yes: '是', partial: '部分', no: '否', unknown: '未说明' },
     notStated: '未公开说明',
@@ -691,79 +691,79 @@ export default {
     rows: {
       platforms: {
         criterion: '平台',
-        cells: ['macOS 13+，仅 Apple Silicon', 'macOS、Windows、Linux', 'macOS、Windows、Linux、网页', 'macOS；Linux 为实验性', 'macOS', 'macOS、Windows、Linux', 'macOS、Windows；Linux 为预览版', '云端；桌面、网页和手机'],
+        cells: ['macOS 13+，仅 Apple Silicon', 'macOS、Windows、Linux；也可用服务器和 Docker', 'macOS、Windows、Linux', 'macOS、Windows、Linux、网页', 'macOS；Linux 为实验性', 'macOS', 'macOS、Windows、Linux', 'macOS、Windows；Linux 为预览版', '云端；桌面、网页和手机'],
       },
       local: {
         criterion: '在你自己的机器和文件夹上工作',
-        cells: ['', '也可通过 SSH 和在云端虚拟机上', '或在任意机器上运行守护进程', 'Team 提供云端工作区', 'Pro 提供云端工作区', '', '另有云端对话', '云端虚拟机，或你自己的机器'],
+        cells: ['', '每个智能体有自己的文件夹。可以添加其他文件夹，或在服务器上工作', '也可通过 SSH 和在云端虚拟机上', '或在任意机器上运行守护进程', 'Team 提供云端工作区', 'Pro 提供云端工作区', '', '另有云端对话', '云端虚拟机，或你自己的机器'],
       },
       remote: {
         criterion: '在手机上跟进和操控',
-        cells: ['网页；需要账户', 'iOS 和 Android 配套应用，测试版', 'iOS、Android 和网页；无需账户', 'Pro 提供 iOS 应用', 'Pro 提供移动应用', 'iOS 应用', 'ChatGPT iOS 应用', '网页、iOS 和 Android'],
+        cells: ['网页；需要账户', 'iPhone、Android 应用和网页版；需要账户', 'iOS 和 Android 配套应用，测试版', 'iOS、Android 和网页；无需账户', 'Pro 提供 iOS 应用', 'Pro 提供移动应用', 'iOS 应用', 'ChatGPT iOS 应用', '网页、iOS 和 Android'],
       },
       source: {
         criterion: '开源',
-        cells: ['免费；闭源（EULA），1.53.1 及之前为 AGPL-3.0','MIT', 'Apache 2.0', '源码可见，Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['免费；1.53.2 及之前为 AGPL‑3.0；从第一个要求接受协议的版本起适用 EULA、闭源', '源码可见，PolyForm Noncommercial', 'MIT', 'Apache 2.0', '源码可见，Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: '可运行的智能体',
-        cells: ['Claude Code、Codex、OpenCode、Gemini CLI；通过 Ollama 使用本地模型', '任何 CLI 智能体；列出约 30 款', '内置 7 款，通过 ACP 支持 30 款以上', '列出 21 款，另支持任何 CLI 智能体', 'Claude Code、Codex、Cursor、OpenCode', 'Claude Code、Codex；OpenCode 和 Copilot 为 alpha 版', '仅 Codex', 'Cursor 自己的智能体'],
+        cells: ['Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI 和 ACP 智能体；通过 Ollama 使用本地模型', 'Claude、Codex、Grok、OpenCode、Gemini、Cursor 等，也支持 ACP；Ollama、LM Studio', '任何 CLI 智能体；列出约 30 款', '内置 7 款，通过 ACP 支持 30 款以上', '列出 21 款，另支持任何 CLI 智能体', 'Claude Code、Codex、Cursor、OpenCode', 'Claude Code、Codex；OpenCode 和 Copilot 为 alpha 版', '仅 Codex', 'Cursor 自己的智能体'],
       },
       mix: {
         criterion: '不同服务商之间相互交接工作',
-        cells: ['一次运行中的步骤可来自不同服务商', '一个提示发给多个智能体；实验性编排中按工作者分配', '智能体可启动其他服务商的智能体并向其发消息', '在同一工作区并排运行', '每个工作区多个，每个对话标签页一个', '并行会话，每个会话一个智能体', '', ''],
+        cells: ['一次运行中的步骤可来自不同服务商', '不同服务商的智能体互发消息、委派工作', '一个提示发给多个智能体；实验性编排中按工作者分配', '智能体可启动其他服务商的智能体并向其发消息', '在同一工作区并排运行', '每个工作区多个，每个对话标签页一个', '并行会话，每个会话一个智能体', '', ''],
       },
       graph: {
         criterion: '可保存并反复运行的多步骤工作流',
-        cells: ['带循环、条件和重试的可视化图', '实验性 CLI 编排中的任务图', '由一个智能体根据提示编排；不保存', '预设和准备脚本', '准备、运行和归档脚本', '斜杠命令和技能', '定时任务和准备脚本', '一个自动化运行一个智能体'],
+        cells: ['带循环、条件和重试的可视化图', '带条件、循环和审批步骤的可视化工作流', '实验性 CLI 编排中的任务图', '由一个智能体根据提示编排；不保存', '预设和准备脚本', '准备、运行和归档脚本', '斜杠命令和技能', '定时任务和准备脚本', '一个自动化运行一个智能体'],
       },
       triggers: {
         criterion: '定时或由事件触发运行',
-        cells: ['Linear 问题或 Discord 提及；没有按时钟定时', '定时运行，每次运行前先检查', '定时运行；GitHub、Slack 和 Discord 提及为测试版', 'Pro 提供自动化', '', '', '定时任务；Linear 和 Slack 可启动云端对话', '定时运行，以及来自 GitHub、Slack、Linear 等的事件'],
+        cells: ['Linear 问题、每 1 分钟到 5 小时、Discord（插件）；仅在应用打开时', '定时、Webhook、GitHub、Slack、Discord、Telegram', '定时运行，每次运行前先检查', '定时运行；GitHub、Slack 和 Discord 提及为测试版', 'Pro 提供自动化', '', '', '定时任务；Linear 和 Slack 可启动云端对话', '定时运行，以及来自 GitHub、Slack、Linear 等的事件'],
       },
       concurrency: {
         criterion: '限制同时工作的智能体数量',
-        cells: ['每次运行单独设定', '', '', '', '', '', '', '想并行多少就并行多少'],
+        cells: ['每次运行单独设定', '可限制同时运行的线程数', '', '', '', '', '', '', '想并行多少就并行多少'],
       },
       spend: {
         criterion: '花费提醒或上限',
-        cells: ['每个任务和看板条目的花费、Analytics、每次运行一个提醒；没有上限', '速率限制提醒，预估费用', '配额和余额', '', '', '', '套餐限额，额外额度', '花费上限'],
+        cells: ['每个任务和看板条目的花费、Analytics、每次运行一个提醒；单次运行没有上限', '按模型、智能体和日期估算费用', '速率限制提醒，预估费用', '配额和余额', '', '', '', '套餐限额，额外额度', '花费上限'],
       },
       checks: {
         criterion: '由工具运行的检查，与智能体的说法分开',
-        cells: ['“什么都没运行”绝不算通过', '显示 CI 状态；定时运行前先检查', '运行指定脚本；显示拉取请求检查', '', '显示 CI 和拉取请求检查', '', '', '由智能体测试自己的工作并发送视频'],
+        cells: ['“什么都没运行”绝不算通过', '定时例行任务前运行脚本；工作流里有审批步骤', '显示 CI 状态；定时运行前先检查', '运行指定脚本；显示拉取请求检查', '', '显示 CI 和拉取请求检查', '', '', '由智能体测试自己的工作并发送视频'],
       },
       review: {
         criterion: '逐行审查，评论发回给智能体',
-        cells: ['评论发回给写下那一行的智能体', '评论发回给智能体', '差异审查；未说明行内评论', '评论、编辑和提交', '差异查看器', '行内差异，拉取请求审查', '行内评论，暂存和还原', '审查拉取请求'],
+        cells: ['评论发回给写下那一行的智能体', '聊天中显示差异；未说明行内评论', '评论发回给智能体', '差异审查；未说明行内评论', '评论、编辑和提交', '差异查看器', '行内差异，拉取请求审查', '行内评论，暂存和还原', '审查拉取请求'],
       },
       preview: {
         criterion: '预览应用',
-        cells: ['在空闲端口上启动你的应用', '内置浏览器，带设计模式', '内置浏览器', '浏览器面板', '', '浏览器面板', '浏览器和电脑操作', '截图、视频、远程桌面'],
+        cells: ['在空闲端口上启动你的应用', '由智能体操控的内置浏览器', '内置浏览器，带设计模式', '内置浏览器', '浏览器面板', '', '浏览器面板', '浏览器和电脑操作', '截图、视频、远程桌面'],
       },
       editor: {
         criterion: '内置代码编辑器',
-        cells: ['在你自己的编辑器中打开并定位到那一行', 'VS Code 风格的编辑器', '文件编辑', '交给你的 IDE', '', '代码编辑器和可视化编辑器', '', 'Cursor 编辑器'],
+        cells: ['在你自己的编辑器中打开并定位到那一行', '只读的文件预览', 'VS Code 风格的编辑器', '文件编辑', '交给你的 IDE', '', '代码编辑器和可视化编辑器', '', 'Cursor 编辑器'],
       },
       terminal: {
         criterion: '内置终端',
-        cells: ['智能体输出以日志显示，没有 shell', 'GPU 加速的终端', '分栏终端', '标签页、分栏、保留会话', '每个工作区一个', '', '', '虚拟机的远程桌面'],
+        cells: ['智能体输出以日志显示，没有 shell', '侧边面板里的终端', 'GPU 加速的终端', '分栏终端', '标签页、分栏、保留会话', '每个工作区一个', '', '', '虚拟机的远程桌面'],
       },
       prs: {
         criterion: '创建和合并拉取请求',
-        cells: ['仅 Auto 在获准后推送并创建；否则留在本地分支', '创建、合并、自动合并', 'GitHub、GitLab、Gitea 等', '智能体用 gh 创建', '创建、合并和归档', '拉取请求审查', '提交和推送', '可直接合并的拉取请求'],
+        cells: ['Auto 推送自己的分支并可创建；否则留在本地分支', '智能体使用 git 和 gh；工作流可评论和审查', '创建、合并、自动合并', 'GitHub、GitLab、Gitea 等', '智能体用 gh 创建', '创建、合并和归档', '拉取请求审查', '提交和推送', '可直接合并的拉取请求'],
       },
       trackers: {
         criterion: '问题跟踪和聊天工具',
-        cells: ['Linear 和 Discord，作为触发器', 'GitHub、GitLab、Linear、Jira', 'GitHub 问题；通过 Hub 支持 Slack 和 Discord', 'Pro 支持 Linear 和 Slack', 'Linear 和 GitHub 问题', '通过 MCP 服务器', 'Linear、Slack、GitHub', 'Linear、GitHub、Slack、Bitbucket'],
+        cells: ['Linear 和 Discord，作为触发器', 'GitHub、Slack、Discord、Telegram、WhatsApp；Linear 和 Jira 以应用接入', 'GitHub、GitLab、Linear、Jira', 'GitHub 问题；通过 Hub 支持 Slack 和 Discord', 'Pro 支持 Linear 和 Slack', 'Linear 和 GitHub 问题', '通过 MCP 服务器', 'Linear、Slack、GitHub', 'Linear、GitHub、Slack、Bitbucket'],
       },
       boards: {
         criterion: '共享任务看板',
-        cells: ['从史诗到缺陷、冲刺、每个条目的花费、组织看板；需要账户', '应用内的 Jira 看板', '通过插件', '', 'Pro 支持多人协作', '会话看板、任务跟踪、团队 wiki', '', ''],
+        cells: ['从史诗到缺陷、冲刺、每个条目的花费、组织看板；需要账户', '共享频道，以及显示哪些事项在等你的线程列表', '应用内的 Jira 看板', '通过插件', '', 'Pro 支持多人协作', '会话看板、任务跟踪、团队 wiki', '', ''],
       },
       price: {
         criterion: '价格',
-        cells: ['免费；使用你自己的智能体套餐', '免费；Enterprise 需咨询', '免费；Hub Pro 每席位每月 15 美元', '免费；Pro 每人每月 20 美元，Team 每人每月 60 美元', '免费；Pro 每月 50 美元，Teams 每人 60 美元', '免费；团队 wiki 每人 20 美元，测试期间免费', '包含在所有 ChatGPT 套餐中，包括 Free', 'Cursor 套餐；用量按模型价格计费'],
+        cells: ['免费；使用你自己的智能体套餐', '个人使用免费；按月付费时，工作许可每月 10 欧元起，服务器每月 30 欧元起', '免费；Enterprise 需咨询', '免费；Hub Pro 每席位每月 15 美元', '免费；Pro 每人每月 20 美元，Team 每人每月 60 美元', '免费；Pro 每月 50 美元，Teams 每人 60 美元', '免费；团队 wiki 每人 20 美元，测试期间免费', '包含在所有 ChatGPT 套餐中，包括 Free', 'Cursor 套餐；用量按模型价格计费'],
       },
     },
     picks: {
@@ -773,6 +773,7 @@ export default {
       website: '网站',
     },
     products: {
+      openbot: { kind: '桌面应用和服务器，源码可见', pick: '如果需要在 macOS、Windows、Linux 或服务器上长期运行的智能体，并配有手机应用以及 Slack、WhatsApp 等聊天渠道，选 OpenBot。在工作中使用需要付费许可。' },
       orca: { kind: '桌面应用，MIT', pick: '想要最广泛的智能体支持、Windows 和 Linux、内置编辑器和终端，以及在应用里合并拉取请求，就选 Orca。' },
       paseo: { kind: '桌面、手机和网页，Apache 2.0', pick: '想无需账户就用原生手机应用或网页操控智能体、在任意机器上运行它们，并且全部开源，就选 Paseo。' },
       superset: { kind: '桌面应用，源码可见', pick: '想在 worktree 中运行多种不同的命令行智能体，并配有 CLI、SDK 和 MCP 服务器，就选 Superset。' },
@@ -781,7 +782,7 @@ export default {
       chatgpt: { kind: 'ChatGPT 桌面应用中的 Codex', pick: '如果你已经在用 Codex，就选 ChatGPT 应用：所有 ChatGPT 套餐都包含它，还支持电脑操作和用手机控制。' },
       cursor: { kind: 'Cursor 中的云端智能体', pick: '想让智能体在云端虚拟机中运行、由 GitHub、Slack 或 Linear 事件启动，并发回工作视频，就选 Cursor Cloud Agents。' },
     },
-    footnoteHtml: '依据各产品公开的文档、README 和价格，于 2026 年 10 月核对。这些产品每周都在更新，有些行会过时。发现错误？<a href="{issues}">告诉我们</a>。',
+    footnoteHtml: '依据各产品公开的文档、README 和价格，于 2026 年 10 月核对；OpenBot（0.88.0 版，含源码）于 2026 年 12 月核对。这些产品每周都在更新，有些行会过时。发现错误？<a href="{issues}">告诉我们</a>。',
   },
   faq: {
     title: '大家常问的问题',
@@ -789,15 +790,15 @@ export default {
     items: [
       {
         question: '运行 RigOne 需要什么？',
-        answer: '一台搭载 Apple Silicon、macOS 13 或更高版本的 Mac，以及至少一个已安装并登录的智能体应用：Claude Code、Codex、OpenCode 或 Gemini CLI。',
+        answer: '一台搭载 Apple Silicon、macOS 13 或更高版本的 Mac，以及至少一个已安装并登录的智能体应用：Claude Code、Codex、OpenCode、Gemini CLI 或 Antigravity CLI。',
       },
       {
         question: 'RigOne 会把我的代码发送到别处吗？',
-        answer: 'RigOne 本身在你的 Mac 上运行，在你的文件夹里工作。你启动的智能体是 Claude Code、Codex、OpenCode 或 Gemini CLI，所以它们读取的代码会像你在终端里运行它们时一样发送给各自的提供方。只有 Boards、组织和 Remote access 需要账户；看板的任务和评论保存在 MonoOne 服务器上，所以每个有权限的人看到的都是同一个看板。',
+        answer: 'RigOne 本身在你的 Mac 上运行，在你的文件夹里工作。你启动的智能体，如 Claude Code、Codex、OpenCode、Gemini CLI 或 Antigravity CLI，会像你在终端里运行它们时一样，把读取的代码发送给各自的提供方。只有 Boards、组织和 Remote access 需要账户；看板的任务和评论保存在 MonoOne 服务器上，所以每个有权限的人看到的都是同一个看板。',
       },
       {
         question: '要花多少钱？',
-        answer: 'RigOne 可免费下载和使用。运行使用你自己的 Claude Code、Codex、OpenCode 或 Gemini CLI 套餐。RigOne 会显示每个任务的花费，并可在运行花费达到你设定的金额时提醒你。',
+        answer: 'RigOne 可免费下载和使用。运行使用你自己的 Claude Code、Codex、OpenCode、Gemini CLI 或 Antigravity CLI 套餐。RigOne 会显示每个任务的花费，并可在运行花费达到你设定的金额时提醒你。',
       },
       {
         question: 'RigOne 是 IDE 吗？',
@@ -813,11 +814,11 @@ export default {
       },
       {
         question: '智能体会推送到我的仓库吗？',
-        answer: '不会自行推送。每个步骤都在自己的代码副本中工作，结果留在你项目的一个分支上。只有 Auto 能推送并创建拉取请求，而且必须经你允许；在你采纳之前，没有任何内容会进入你自己的分支。',
+        answer: '结果留在你项目的一个分支上，何时取用由你决定。Auto 也可以不再询问就把这些工作推送到 GitHub 上它自己的分支并创建拉取请求；这种发布绝不会指向你的默认分支。智能体以你的权限和登录身份运行，请把它们当作一个终端会话来对待。',
       },
       {
         question: '可以只用 Claude Code，或只用 Codex 吗？',
-        answer: '可以。一个已安装并登录的智能体应用就够了：Claude Code、Codex、OpenCode 或 Gemini CLI。想让一家写代码、另一家给出第二意见时，混用会很有帮助。',
+        answer: '可以。一个已安装并登录的智能体应用就够了：Claude Code、Codex、OpenCode、Gemini CLI 或 Antigravity CLI。想让一家写代码、另一家给出第二意见时，混用会很有帮助。',
       },
       {
         question: '应用有我的语言吗？',

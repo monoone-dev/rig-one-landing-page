@@ -41,7 +41,7 @@ export type PluginStatus = 'included' | 'store' | 'soon'
 export type HonestId = 'scopes' | 'cancel' | 'timeouts' | 'secrets' | 'env' | 'unknown' | 'green' | 'files'
 
 /** The products RigOne is compared with, in the order of `competitors` in app/data/shared.ts. */
-export type CompetitorId = 'orca' | 'paseo' | 'superset' | 'conductor' | 'nimbalyst' | 'chatgpt' | 'cursor'
+export type CompetitorId = 'openbot' | 'orca' | 'paseo' | 'superset' | 'conductor' | 'nimbalyst' | 'chatgpt' | 'cursor'
 
 export type ComparisonGroupId = 'where' | 'agents' | 'workflows' | 'verify' | 'review' | 'team' | 'cost'
 
@@ -52,8 +52,8 @@ export type ComparisonRowId =
 /** How RigOne stands on a row against the strongest of the other products. */
 export type Verdict = 'ahead' | 'level' | 'behind'
 
-/** RigOne, then the seven named products — in the order of `competitors` in app/data/shared.ts. */
-export type ComparisonCells = [string, string, string, string, string, string, string, string]
+/** RigOne, then the eight named products — in the order of `competitors` in app/data/shared.ts. */
+export type ComparisonCells = [string, string, string, string, string, string, string, string, string]
 
 export type LegalDocumentId = 'eula' | 'terms' | 'privacy' | 'dpa'
 

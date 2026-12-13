@@ -17,8 +17,8 @@ export default {
       breadcrumb: 'Documentation',
     },
     compare: {
-      title: 'RigOne face à Orca, Paseo, Superset, Conductor et d’autres',
-      description: 'Ce que RigOne fait et qu’Orca, Paseo, Superset, Conductor, Nimbalyst, l’app ChatGPT et Cursor Cloud Agents ne font pas : des flux enregistrés, des vérifications qu’il lance lui-même et plusieurs fournisseurs dans une même exécution.',
+      title: 'RigOne face à OpenBot, Orca, Paseo, Superset et d’autres',
+      description: 'RigOne comparé à OpenBot, Orca, Paseo, Superset, Conductor, Nimbalyst, l’app ChatGPT et Cursor Cloud Agents : ce qu’il fait, et quand un autre outil convient mieux.',
       breadcrumb: 'Comparer',
     },
     plugins: {
@@ -619,17 +619,17 @@ export default {
     },
   },
   compare: {
-    title: 'Conçu pour le travail d’agents que vous relancez, et que vous pouvez vérifier',
-    lead: 'Orca, Paseo, Superset et les autres savent bien faire tourner de nombreux agents côte à côte. RigOne est conçu pour la suite : un flux enregistré qui fait passer le travail d’un fournisseur à l’autre, et des vérifications que RigOne lance lui-même avant que quoi que ce soit compte comme terminé.',
+    title: 'RigOne et OpenBot : le comparatif',
+    lead: 'OpenBot, Orca, Paseo et les autres savent bien occuper de nombreux agents. RigOne est conçu pour la suite : un flux enregistré qui fait passer le travail d’un fournisseur à l’autre, et des vérifications que RigOne lance lui-même avant que quoi que ce soit compte comme terminé.',
     actions: { table: 'Comparer ligne par ligne' },
     strengths: {
-      title: 'Ce que vous ne trouverez pas chez les sept autres',
-      lead: 'Vérifié d’après la documentation publique de chaque produit de cette page.',
+      title: 'Ce qui distingue RigOne',
+      lead: 'Nous comparons les fonctions décrites dans la documentation publique de chaque produit.',
       items: [
         {
           title: 'Des flux que vous construisez une fois et relancez',
           body: 'Dessinez les étapes sur une toile : agents, vérifications et points de contrôle où vous décidez. Boucles, conditions et reprises limitées font partie du graphe, donc l’exécution suivante suit le même chemin.',
-          others: 'Ailleurs : un agent par tâche, avec des scripts autour. Orca n’a des graphes de tâches que dans un mode expérimental en ligne de commande.',
+          others: 'Ailleurs : OpenBot enregistre aussi des flux visuels avec conditions, boucles et validations, mais sans étape qui lance vos commandes. Orca n’a des graphes de tâches que dans un mode expérimental en ligne de commande.',
         },
         {
           title: 'Terminé veut dire vérifié, pas seulement annoncé',
@@ -639,7 +639,7 @@ export default {
         {
           title: 'Plusieurs fournisseurs dans une exécution, au rythme que vous fixez',
           body: 'Laissez Claude Code écrire, Codex relire et OpenCode tester, chacun passant son travail au suivant dans une seule exécution. Choisissez combien d’agents travaillent à la fois, et recevez un avertissement quand une exécution atteint un montant que vous avez fixé.',
-          others: 'Ailleurs : des agents côte à côte, un par espace de travail. Seul Paseo fait aussi passer le travail d’un fournisseur à l’autre, et aucun autre n’annonce de limite d’agents en même temps.',
+          others: 'Ailleurs : souvent des agents côte à côte, un par espace de travail. Paseo et OpenBot font aussi passer le travail d’un fournisseur à l’autre, et OpenBot permet en plus de limiter le nombre de fils actifs en même temps.',
         },
       ],
     },
@@ -647,7 +647,7 @@ export default {
       title: 'Aussi inclus',
       items: [
         { title: 'Gratuit, signé et notarisé', body: 'Gratuit à télécharger et à utiliser. Signé avec un Apple Developer ID et notarisé par Apple. Les exécutions utilisent vos propres abonnements d’agent.' },
-        { title: 'Rien n’est poussé sans vous', body: 'Chaque étape travaille dans sa propre copie du code. Le résultat attend sur une branche jusqu’à ce que vous le preniez.' },
+        { title: 'Le résultat vous attend', body: 'Les étapes travaillent dans leur propre copie du code et le résultat attend sur une branche jusqu’à ce que vous le preniez. Auto peut aussi pousser sa propre branche et ouvrir une pull request.' },
         { title: 'Relire une étape comme dans un IDE', body: 'Commentez une ligne modifiée et le commentaire revient à l’agent qui l’a écrite.' },
         { title: 'Des preuves après chaque exécution', body: 'Un dossier avec ce que chaque étape a transmis, les réponses complètes, les journaux et un fichier de résultats.' },
       ],
@@ -657,25 +657,25 @@ export default {
       title: 'Quand un autre outil peut mieux vous convenir',
       lead: 'RigOne fait moins de choses que certains de ces outils. Voici ce qu’il ne fait pas aujourd’hui, pour que vous choisissiez en connaissance de cause.',
       items: [
-        { title: 'Mac uniquement, Apple Silicon uniquement', body: 'Orca, Paseo, Nimbalyst et l’app ChatGPT tournent aussi sous Windows et Linux. Orca prend aussi en charge les Mac Intel.' },
-        { title: 'Le code source est fermé', body: 'RigOne est gratuit, y compris en entreprise. Les versions jusqu’à la 1.53.1 incluse sont sous AGPL-3.0 ; les suivantes relèvent d’un contrat de licence (EULA) avec un code source fermé : vous ne pouvez donc ni les lire ni les forker. Orca et Nimbalyst sont sous licence MIT, Paseo sous Apache 2.0.' },
-        { title: 'Quatre apps d’agent', body: 'Claude Code, Codex, OpenCode et Gemini CLI. Orca, Paseo et Superset lancent n’importe quel agent en ligne de commande et en listent de 20 à 30, ou plus.' },
-        { title: 'Ni éditeur ni terminal intégrés', body: 'RigOne ouvre le fichier dans votre propre éditeur. Orca, Paseo et Nimbalyst intègrent les deux ; la plupart des autres ont un terminal.' },
-        { title: 'Des pull requests seulement via Auto', body: 'Le travail attend sur une branche locale ; seul Auto pousse et ouvre une pull request, quand vous l’autorisez. Orca, Paseo, Superset, Conductor et Cursor ouvrent des pull requests depuis n’importe quelle tâche, et plusieurs les fusionnent.' },
-        { title: 'Peu d’intégrations, pas de planification', body: 'Seul un ticket Linear qui vous est assigné ou une mention de votre bot Discord peut lancer une exécution. D’autres tournent selon un planning ou démarrent depuis GitHub, Slack ou Jira.' },
-        { title: 'Accès depuis le téléphone par une page web', body: 'Il faut un compte MonoOne. Paseo a des apps iOS et Android sans compte ; Nimbalyst, ChatGPT et Cursor ont aussi des apps.' },
+        { title: 'Mac uniquement, Apple Silicon uniquement', body: 'OpenBot, Orca, Paseo, Nimbalyst et l’app ChatGPT tournent aussi sous Windows et Linux. OpenBot et Orca prennent aussi en charge les Mac Intel.' },
+        { title: 'Le code source n’est pas public', body: 'RigOne est gratuit, y compris en entreprise. Les versions jusqu’à la 1.53.2 incluse sont sous AGPL-3.0. À partir de la première version qui vous demande d’accepter un contrat de licence (EULA), ce contrat s’applique et le code est fermé : vous ne pouvez ni lire ni forker ces versions. Orca et Nimbalyst sont sous licence MIT, Paseo sous Apache 2.0, et OpenBot publie son code sous une licence non commerciale.' },
+        { title: 'Moins d’agents', body: 'Claude Code, Codex, OpenCode, Gemini CLI, Antigravity CLI et les agents compatibles ACP. OpenBot, Orca, Paseo et Superset en lancent ou en listent bien davantage.' },
+        { title: 'Ni éditeur ni terminal intégrés', body: 'RigOne ouvre le fichier dans votre propre éditeur. Orca, Paseo et Nimbalyst intègrent les deux ; OpenBot et la plupart des autres ont un terminal.' },
+        { title: 'Des pull requests surtout via Auto', body: 'Le travail attend sur une branche locale ; Auto peut pousser sa propre branche et ouvrir une pull request. Une exécution ordinaire n’a pas de bouton pour cela. Orca, Paseo, Superset, Conductor et Cursor ouvrent des pull requests depuis n’importe quelle tâche, et plusieurs les fusionnent.' },
+        { title: 'Peu de déclencheurs, app ouverte seulement', body: 'Un ticket Linear, un intervalle d’une minute à cinq heures ou une mention Discord avec son plugin peuvent lancer un flux, tant que RigOne est ouvert. OpenBot, Paseo et Cursor démarrent aussi à heures fixes ou depuis GitHub et Slack, et OpenBot peut le faire sur un serveur.' },
+        { title: 'Accès depuis le téléphone par une page web', body: 'Il faut un compte MonoOne. Paseo a des apps iOS et Android sans compte ; OpenBot, Nimbalyst, ChatGPT et Cursor ont aussi des apps.' },
         { title: 'Un avertissement de dépense, pas une limite', body: 'RigOne affiche le coût de chaque tâche et prévient quand une exécution atteint un montant, sans l’arrêter. Cursor s’arrête à une limite de dépense.' },
       ],
     },
     table: {
       title: 'Ligne par ligne',
       lead: 'Masquez les produits qui ne vous intéressent pas, ou n’affichez que les lignes où RigOne est devant ou derrière.',
-      caption: 'RigOne comparé à Orca, Paseo, Superset, Conductor, Nimbalyst, l’app ChatGPT et Cursor Cloud Agents',
+      caption: 'RigOne comparé à OpenBot, Orca, Paseo, Superset, Conductor, Nimbalyst, l’app ChatGPT et Cursor Cloud Agents',
       capability: 'Fonction',
       products: 'Produits',
       rows: 'Lignes',
       all: 'Tout',
-      note: 'Chaque ligne compare RigOne au plus fort des sept autres. Elle ne compte comme « devant » que si aucun autre produit ne documente la même chose ; « Non précisé » ne compte pas comme un non.',
+      note: 'Chaque ligne compare RigOne au plus fort des huit autres. Elle ne compte comme « devant » que si aucun autre produit ne documente la même chose ; « Non précisé » ne compte pas comme un non.',
     },
     labels: { yes: 'Oui', partial: 'En partie', no: 'Non', unknown: 'Non précisé' },
     notStated: 'Non précisé publiquement',
@@ -691,79 +691,79 @@ export default {
     rows: {
       platforms: {
         criterion: 'Plateformes',
-        cells: ['macOS 13+, Apple Silicon uniquement', 'macOS, Windows, Linux', 'macOS, Windows, Linux, web', 'macOS ; Linux expérimental', 'macOS', 'macOS, Windows, Linux', 'macOS, Windows ; Linux en préversion', 'Cloud ; bureau, web et téléphone'],
+        cells: ['macOS 13+, Apple Silicon uniquement', 'macOS, Windows, Linux ; aussi serveur et Docker', 'macOS, Windows, Linux', 'macOS, Windows, Linux, web', 'macOS ; Linux expérimental', 'macOS', 'macOS, Windows, Linux', 'macOS, Windows ; Linux en préversion', 'Cloud ; bureau, web et téléphone'],
       },
       local: {
         criterion: 'Fonctionne sur votre propre machine et dans votre dossier',
-        cells: ['', 'Aussi via SSH et sur des VM cloud', 'Ou un daemon sur n’importe quelle machine', 'Espaces cloud avec Team', 'Espaces cloud avec Pro', '', 'Plus des discussions cloud', 'VM cloud, ou votre propre machine'],
+        cells: ['', 'Chaque agent a son dossier. Vous pouvez en ajouter d’autres ou travailler sur un serveur', 'Aussi via SSH et sur des VM cloud', 'Ou un daemon sur n’importe quelle machine', 'Espaces cloud avec Team', 'Espaces cloud avec Pro', '', 'Plus des discussions cloud', 'VM cloud, ou votre propre machine'],
       },
       remote: {
         criterion: 'Suivre et piloter depuis un téléphone',
-        cells: ['Une page web ; demande un compte', 'Compagnon iOS et Android, en bêta', 'iOS, Android et web ; sans compte', 'App iOS avec Pro', 'App mobile avec Pro', 'App iOS', 'App ChatGPT pour iOS', 'Web, iOS et Android'],
+        cells: ['Une page web ; demande un compte', 'Apps iPhone et Android et web ; compte requis', 'Compagnon iOS et Android, en bêta', 'iOS, Android et web ; sans compte', 'App iOS avec Pro', 'App mobile avec Pro', 'App iOS', 'App ChatGPT pour iOS', 'Web, iOS et Android'],
       },
       source: {
         criterion: 'Open source',
-        cells: ['Gratuit ; code fermé (EULA), AGPL-3.0 jusqu’à la 1.53.1','MIT', 'Apache 2.0', 'Code consultable, Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['Gratuit ; AGPL‑3.0 jusqu’à la 1.53.2 ; EULA et code fermé dès la première version qui demande de l’accepter', 'Code disponible, PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'Code consultable, Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: 'Agents qu’il peut lancer',
-        cells: ['Claude Code, Codex, OpenCode, Gemini CLI ; modèles locaux via Ollama', 'Tout agent CLI ; une trentaine listés', '7 intégrés, plus de 30 via ACP', '21 listés, plus tout agent CLI', 'Claude Code, Codex, Cursor, OpenCode', 'Claude Code, Codex ; OpenCode et Copilot en alpha', 'Codex uniquement', 'L’agent maison de Cursor'],
+        cells: ['Claude Code, Codex, OpenCode, Gemini CLI, Antigravity CLI et agents ACP ; modèles locaux via Ollama', 'Claude, Codex, Grok, OpenCode, Gemini, Cursor et d’autres, aussi via ACP ; Ollama, LM Studio', 'Tout agent CLI ; une trentaine listés', '7 intégrés, plus de 30 via ACP', '21 listés, plus tout agent CLI', 'Claude Code, Codex, Cursor, OpenCode', 'Claude Code, Codex ; OpenCode et Copilot en alpha', 'Codex uniquement', 'L’agent maison de Cursor'],
       },
       mix: {
         criterion: 'Des fournisseurs différents se passent le travail',
-        cells: ['Étapes de fournisseurs différents dans une exécution', 'Un prompt pour plusieurs agents ; par exécutant dans l’orchestration expérimentale', 'Des agents lancent des agents d’autres fournisseurs et leur écrivent', 'Côte à côte dans un espace', 'Plusieurs par espace, un par onglet de discussion', 'Sessions en parallèle, un agent chacune', '', ''],
+        cells: ['Étapes de fournisseurs différents dans une exécution', 'Des agents de fournisseurs différents s’écrivent et se délèguent du travail', 'Un prompt pour plusieurs agents ; par exécutant dans l’orchestration expérimentale', 'Des agents lancent des agents d’autres fournisseurs et leur écrivent', 'Côte à côte dans un espace', 'Plusieurs par espace, un par onglet de discussion', 'Sessions en parallèle, un agent chacune', '', ''],
       },
       graph: {
         criterion: 'Flux en plusieurs étapes enregistré et relançable',
-        cells: ['Graphe visuel avec boucles, conditions et reprises', 'Graphes de tâches dans l’orchestration CLI expérimentale', 'Un agent orchestre à partir d’un prompt ; rien n’est enregistré', 'Préréglages et scripts de préparation', 'Scripts de préparation, d’exécution et d’archivage', 'Commandes slash et compétences', 'Tâches planifiées et scripts de préparation', 'Une automatisation lance un agent'],
+        cells: ['Graphe visuel avec boucles, conditions et reprises', 'Flux visuels avec conditions, boucles et validations', 'Graphes de tâches dans l’orchestration CLI expérimentale', 'Un agent orchestre à partir d’un prompt ; rien n’est enregistré', 'Préréglages et scripts de préparation', 'Scripts de préparation, d’exécution et d’archivage', 'Commandes slash et compétences', 'Tâches planifiées et scripts de préparation', 'Une automatisation lance un agent'],
       },
       triggers: {
         criterion: 'Lancement planifié ou sur événement',
-        cells: ['Un ticket Linear ou une mention Discord ; pas de planning horaire', 'Plannings, avec une vérification avant chaque exécution', 'Plannings ; mentions GitHub, Slack et Discord en bêta', 'Automatisations avec Pro', '', '', 'Tâches planifiées ; Linear et Slack lancent des discussions cloud', 'Plannings et événements GitHub, Slack, Linear et autres'],
+        cells: ['Tickets Linear, toutes les 1 min à 5 h, Discord par plugin ; app ouverte seulement', 'Plannings, webhooks, GitHub, Slack, Discord, Telegram', 'Plannings, avec une vérification avant chaque exécution', 'Plannings ; mentions GitHub, Slack et Discord en bêta', 'Automatisations avec Pro', '', '', 'Tâches planifiées ; Linear et Slack lancent des discussions cloud', 'Plannings et événements GitHub, Slack, Linear et autres'],
       },
       concurrency: {
         criterion: 'Limite d’agents au travail en même temps',
-        cells: ['Fixée par exécution', '', '', '', '', '', '', 'Autant en parallèle que vous voulez'],
+        cells: ['Fixée par exécution', 'Limite de fils actifs en même temps', '', '', '', '', '', '', 'Autant en parallèle que vous voulez'],
       },
       spend: {
         criterion: 'Avertissement ou limite de dépense',
-        cells: ['Dépense par tâche et par élément de tableau, Analytics, un avertissement par exécution ; pas de limite', 'Alertes de limite d’usage, coût estimé', 'Quotas et soldes', '', '', '', 'Limites du forfait, crédits supplémentaires', 'Une limite de dépense'],
+        cells: ['Dépense par tâche et par élément de tableau, Analytics, un avertissement par exécution ; pas de limite par exécution', 'Coût estimé par modèle, agent et jour', 'Alertes de limite d’usage, coût estimé', 'Quotas et soldes', '', '', '', 'Limites du forfait, crédits supplémentaires', 'Une limite de dépense'],
       },
       checks: {
         criterion: 'Vérifications lancées par l’outil, distinctes de ce qu’affirme l’agent',
-        cells: ['« Rien n’a tourné » n’est jamais une réussite', 'Affiche l’état de la CI ; une vérification avant les exécutions planifiées', 'Lance des scripts nommés ; affiche les vérifications des pull requests', '', 'Affiche la CI et les vérifications des pull requests', '', '', 'L’agent teste son propre travail et envoie une vidéo'],
+        cells: ['« Rien n’a tourné » n’est jamais une réussite', 'Un script avant les routines planifiées ; validations dans les flux', 'Affiche l’état de la CI ; une vérification avant les exécutions planifiées', 'Lance des scripts nommés ; affiche les vérifications des pull requests', '', 'Affiche la CI et les vérifications des pull requests', '', '', 'L’agent teste son propre travail et envoie une vidéo'],
       },
       review: {
         criterion: 'Relecture ligne par ligne avec commentaires à l’agent',
-        cells: ['Les commentaires reviennent à l’agent qui a écrit la ligne', 'Les commentaires reviennent à l’agent', 'Relecture du diff ; commentaires de ligne non précisés', 'Commenter, modifier et committer', 'Visionneuse de diff', 'Diffs intégrés, relecture de pull requests', 'Commentaires de ligne, indexer et annuler', 'Relire la pull request'],
+        cells: ['Les commentaires reviennent à l’agent qui a écrit la ligne', 'Diffs dans le chat ; commentaires par ligne non précisés', 'Les commentaires reviennent à l’agent', 'Relecture du diff ; commentaires de ligne non précisés', 'Commenter, modifier et committer', 'Visionneuse de diff', 'Diffs intégrés, relecture de pull requests', 'Commentaires de ligne, indexer et annuler', 'Relire la pull request'],
       },
       preview: {
         criterion: 'Aperçu de l’app',
-        cells: ['Démarre votre app sur un port libre', 'Navigateur intégré avec un mode design', 'Navigateur intégré', 'Panneau navigateur', '', 'Panneau navigateur', 'Navigateur et contrôle de l’ordinateur', 'Captures, vidéo, bureau à distance'],
+        cells: ['Démarre votre app sur un port libre', 'Navigateur intégré piloté par les agents', 'Navigateur intégré avec un mode design', 'Navigateur intégré', 'Panneau navigateur', '', 'Panneau navigateur', 'Navigateur et contrôle de l’ordinateur', 'Captures, vidéo, bureau à distance'],
       },
       editor: {
         criterion: 'Éditeur de code intégré',
-        cells: ['Ouvre votre propre éditeur à la ligne', 'Éditeur façon VS Code', 'Modification de fichiers', 'Passe la main à votre IDE', '', 'Éditeurs de code et visuels', '', 'L’éditeur Cursor'],
+        cells: ['Ouvre votre propre éditeur à la ligne', 'Aperçu des fichiers en lecture seule', 'Éditeur façon VS Code', 'Modification de fichiers', 'Passe la main à votre IDE', '', 'Éditeurs de code et visuels', '', 'L’éditeur Cursor'],
       },
       terminal: {
         criterion: 'Terminal intégré',
-        cells: ['Sortie des agents sous forme de journal, sans shell', 'Terminaux accélérés par GPU', 'Terminaux en panneaux divisés', 'Onglets, divisions, sessions conservées', 'Un par espace', '', '', 'Bureau à distance de la VM'],
+        cells: ['Sortie des agents sous forme de journal, sans shell', 'Terminal dans un panneau latéral', 'Terminaux accélérés par GPU', 'Terminaux en panneaux divisés', 'Onglets, divisions, sessions conservées', 'Un par espace', '', '', 'Bureau à distance de la VM'],
       },
       prs: {
         criterion: 'Ouvrir et fusionner des pull requests',
-        cells: ['Seul Auto pousse et l’ouvre, si vous l’autorisez ; sinon une branche locale', 'Ouvrir, fusionner, fusion automatique', 'GitHub, GitLab, Gitea et d’autres', 'Les agents les ouvrent avec gh', 'Ouvrir, fusionner et archiver', 'Relecture de pull requests', 'Commit et push', 'Pull requests prêtes à fusionner'],
+        cells: ['Auto pousse sa branche et peut l’ouvrir ; sinon une branche locale', 'Les agents utilisent git et gh ; les flux les commentent et les relisent', 'Ouvrir, fusionner, fusion automatique', 'GitHub, GitLab, Gitea et d’autres', 'Les agents les ouvrent avec gh', 'Ouvrir, fusionner et archiver', 'Relecture de pull requests', 'Commit et push', 'Pull requests prêtes à fusionner'],
       },
       trackers: {
         criterion: 'Suivi des tickets et messagerie',
-        cells: ['Linear et Discord, comme déclencheurs', 'GitHub, GitLab, Linear, Jira', 'Tickets GitHub ; Slack et Discord via Hub', 'Linear et Slack avec Pro', 'Tickets Linear et GitHub', 'Via des serveurs MCP', 'Linear, Slack, GitHub', 'Linear, GitHub, Slack, Bitbucket'],
+        cells: ['Linear et Discord, comme déclencheurs', 'GitHub, Slack, Discord, Telegram, WhatsApp ; Linear et Jira en apps', 'GitHub, GitLab, Linear, Jira', 'Tickets GitHub ; Slack et Discord via Hub', 'Linear et Slack avec Pro', 'Tickets Linear et GitHub', 'Via des serveurs MCP', 'Linear, Slack, GitHub', 'Linear, GitHub, Slack, Bitbucket'],
       },
       boards: {
         criterion: 'Tableau de tâches partagé',
-        cells: ['Des epics aux bugs, sprints, coût par élément, tableaux d’organisation ; demande un compte', 'Tableaux Jira dans l’app', 'Via des plugins', '', 'Multijoueur avec Pro', 'Kanban des sessions, suivi des tâches, wiki d’équipe', '', ''],
+        cells: ['Des epics aux bugs, sprints, coût par élément, tableaux d’organisation ; demande un compte', 'Canaux partagés et liste des fils qui montre ce qui vous attend', 'Tableaux Jira dans l’app', 'Via des plugins', '', 'Multijoueur avec Pro', 'Kanban des sessions, suivi des tâches, wiki d’équipe', '', ''],
       },
       price: {
         criterion: 'Prix',
-        cells: ['Gratuit ; utilise vos propres forfaits d’agent', 'Gratuit ; Enterprise sur demande', 'Gratuit ; Hub Pro 15 $ par siège et par mois', 'Gratuit ; Pro 20 $, Team 60 $ par personne et par mois', 'Gratuit ; Pro 50 $ par mois, Teams 60 $ par personne', 'Gratuit ; wiki d’équipe 20 $ par personne, gratuit en bêta', 'Dans chaque forfait ChatGPT, Free compris', 'Un forfait Cursor ; usage aux tarifs des modèles'],
+        cells: ['Gratuit ; utilise vos propres forfaits d’agent', 'Gratuit à titre personnel ; en paiement mensuel, licence professionnelle dès 10 € par mois et serveur dès 30 €', 'Gratuit ; Enterprise sur demande', 'Gratuit ; Hub Pro 15 $ par siège et par mois', 'Gratuit ; Pro 20 $, Team 60 $ par personne et par mois', 'Gratuit ; Pro 50 $ par mois, Teams 60 $ par personne', 'Gratuit ; wiki d’équipe 20 $ par personne, gratuit en bêta', 'Dans chaque forfait ChatGPT, Free compris', 'Un forfait Cursor ; usage aux tarifs des modèles'],
       },
     },
     picks: {
@@ -773,6 +773,7 @@ export default {
       website: 'Site web',
     },
     products: {
+      openbot: { kind: 'App de bureau et serveur, code disponible', pick: 'Choisissez OpenBot pour des agents permanents sur macOS, Windows, Linux ou un serveur, avec des apps pour téléphone et des canaux comme Slack et WhatsApp. Un usage professionnel demande une licence payante.' },
       orca: { kind: 'App de bureau, MIT', pick: 'Choisissez Orca pour la plus large prise en charge d’agents, Windows et Linux, un éditeur et un terminal intégrés, et des pull requests fusionnées depuis l’app.' },
       paseo: { kind: 'Bureau, téléphone et web, Apache 2.0', pick: 'Choisissez Paseo pour piloter des agents depuis des apps natives pour téléphone ou depuis le web sans compte, les lancer sur n’importe quelle machine et rester entièrement open source.' },
       superset: { kind: 'App de bureau, code consultable', pick: 'Choisissez Superset pour lancer de nombreux agents en ligne de commande différents dans des worktrees, avec une CLI, un SDK et un serveur MCP autour.' },
@@ -781,7 +782,7 @@ export default {
       chatgpt: { kind: 'Codex dans l’app de bureau ChatGPT', pick: 'Choisissez l’app ChatGPT si vous utilisez déjà Codex : elle est incluse dans chaque forfait ChatGPT, avec le contrôle de l’ordinateur et le pilotage depuis votre téléphone.' },
       cursor: { kind: 'Agents cloud dans Cursor', pick: 'Choisissez Cursor Cloud Agents pour des agents dans des VM cloud qui démarrent sur des événements GitHub, Slack ou Linear et renvoient une vidéo de leur travail.' },
     },
-    footnoteHtml: 'D’après la documentation publique, le README et les tarifs de chaque produit, vérifiés en octobre 2026. Ces produits évoluent chaque semaine, certaines lignes vont donc vieillir. Une erreur ? <a href="{issues}">Dites-le-nous</a>.',
+    footnoteHtml: 'D’après la documentation publique, le README et les tarifs de chaque produit, vérifiés en octobre 2026 ; OpenBot (version 0.88.0, code compris) en décembre 2026. Ces produits évoluent chaque semaine, certaines lignes vont donc vieillir. Une erreur ? <a href="{issues}">Dites-le-nous</a>.',
   },
   faq: {
     title: 'Questions fréquentes',
@@ -789,15 +790,15 @@ export default {
     items: [
       {
         question: 'De quoi ai-je besoin pour utiliser RigOne ?',
-        answer: 'Un Mac avec Apple Silicon et macOS 13 ou plus récent, et au moins une app d’agent installée et connectée : Claude Code, Codex, OpenCode ou Gemini CLI.',
+        answer: 'Un Mac avec Apple Silicon et macOS 13 ou plus récent, et au moins une app d’agent installée et connectée : Claude Code, Codex, OpenCode, Gemini CLI ou Antigravity CLI.',
       },
       {
         question: 'RigOne envoie-t-il mon code quelque part ?',
-        answer: 'RigOne lui-même tourne sur votre Mac et travaille dans votre dossier. Les agents que vous lancez sont Claude Code, Codex, OpenCode ou Gemini CLI : le code qu’ils lisent part chez leurs fournisseurs exactement comme si vous les lanciez dans un terminal. Boards, les organisations et Remote access sont les seules parties qui demandent un compte ; les tâches et commentaires des tableaux sont gardés sur le serveur MonoOne, pour que toute personne ayant accès voie le même tableau.',
+        answer: 'RigOne lui-même tourne sur votre Mac et travaille dans votre dossier. Les agents que vous lancez, comme Claude Code, Codex, OpenCode, Gemini CLI ou Antigravity CLI, envoient le code qu’ils lisent à leurs fournisseurs exactement comme si vous les lanciez dans un terminal. Boards, les organisations et Remote access sont les seules parties qui demandent un compte ; les tâches et commentaires des tableaux sont gardés sur le serveur MonoOne, pour que toute personne ayant accès voie le même tableau.',
       },
       {
         question: 'Combien ça coûte ?',
-        answer: 'RigOne est gratuit à télécharger et à utiliser. Les exécutions utilisent votre propre forfait Claude Code, Codex, OpenCode ou Gemini CLI. RigOne affiche ce que chaque tâche a dépensé et peut vous prévenir quand une exécution atteint un montant choisi.',
+        answer: 'RigOne est gratuit à télécharger et à utiliser. Les exécutions utilisent votre propre forfait Claude Code, Codex, OpenCode, Gemini CLI ou Antigravity CLI. RigOne affiche ce que chaque tâche a dépensé et peut vous prévenir quand une exécution atteint un montant choisi.',
       },
       {
         question: 'RigOne est-il un IDE ?',
@@ -813,11 +814,11 @@ export default {
       },
       {
         question: 'Un agent va-t-il pousser vers mon dépôt ?',
-        answer: 'Pas de lui-même. Chaque étape travaille dans sa propre copie du code, et le résultat attend sur une branche de votre projet. Seul Auto peut pousser et ouvrir une pull request, et seulement si vous l’autorisez ; rien n’atteint votre branche avant que vous ne l’acceptiez.',
+        answer: 'Les résultats attendent sur une branche de votre projet et vous décidez quand les prendre. Auto peut aussi, sans redemander, pousser ce travail sur sa propre branche sur GitHub et ouvrir une pull request ; cette publication ne vise jamais votre branche par défaut. Les agents agissent avec vos droits et vos connexions : traitez-les comme une session de terminal.',
       },
       {
         question: 'Puis-je utiliser seulement Claude Code, ou seulement Codex ?',
-        answer: 'Oui. Une seule app d’agent installée et connectée suffit : Claude Code, Codex, OpenCode ou Gemini CLI. En mélanger plusieurs est utile quand un fournisseur écrit et qu’un autre donne un second avis.',
+        answer: 'Oui. Une seule app d’agent installée et connectée suffit : Claude Code, Codex, OpenCode, Gemini CLI ou Antigravity CLI. En mélanger plusieurs est utile quand un fournisseur écrit et qu’un autre donne un second avis.',
       },
       {
         question: 'L’app est-elle dans ma langue ?',

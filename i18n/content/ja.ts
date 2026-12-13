@@ -17,8 +17,8 @@ export default {
       breadcrumb: 'ドキュメント',
     },
     compare: {
-      title: 'RigOne と Orca、Paseo、Superset、Conductor などの比較',
-      description: 'Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT アプリ、Cursor Cloud Agents にはなく、RigOne にあるもの：保存したワークフロー、RigOne 自身が走らせるチェック、1 回の実行での複数の提供元。',
+      title: 'RigOne と OpenBot、Orca、Paseo、Superset などの比較',
+      description: 'RigOne を OpenBot、Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT アプリ、Cursor Cloud Agents と比較。できることと、ほかのツールが向いている場面。',
       breadcrumb: '比較',
     },
     plugins: {
@@ -619,17 +619,17 @@ export default {
     },
   },
   compare: {
-    title: '何度も実行し、確かめられるエージェントの仕事のために',
-    lead: 'Orca、Paseo、Superset などは、多くのエージェントを並べて動かすのが得意です。RigOne はその先のためにあります。提供元をまたいで作業を受け渡す保存済みのワークフローと、何かが完了とみなされる前に RigOne 自身が走らせるチェックです。',
+    title: 'RigOne と OpenBot の比較',
+    lead: 'OpenBot、Orca、Paseo などは、多くのエージェントを働かせ続けるのが得意です。RigOne はその先のためにあります。提供元をまたいで作業を受け渡す保存済みのワークフローと、何かが完了とみなされる前に RigOne 自身が走らせるチェックです。',
     actions: { table: '1 行ずつ比べる' },
     strengths: {
-      title: 'ほかの 7 製品にはないもの',
-      lead: 'このページのすべての製品の公開ドキュメントと照らし合わせて確認しました。',
+      title: 'RigOne ならではの点',
+      lead: '各製品の公開ドキュメントに記載された機能を比較しています。',
       items: [
         {
           title: '一度組めば何度でも実行できるワークフロー',
           body: 'キャンバスにステップを描きます：エージェント、チェック、あなたが判断するチェックポイント。ループ、条件、回数に上限のあるリトライもグラフの一部なので、次の実行も同じ道筋をたどります。',
-          others: 'ほかの製品：タスクごとに 1 つのエージェントと、その周りのスクリプト。Orca のタスクグラフは試験的なコマンドラインモードだけです。',
+          others: 'ほかの製品：OpenBot も条件、ループ、承認を持つビジュアルなワークフローを保存できますが、あなたのコマンドを実行するステップはありません。Orca のタスクグラフは試験的なコマンドラインモードだけです。',
         },
         {
           title: '完了とは、主張ではなく確認済みのこと',
@@ -639,7 +639,7 @@ export default {
         {
           title: '1 回の実行で複数の提供元を、決めたペースで',
           body: 'Claude Code が書き、Codex がレビューし、OpenCode がテストする。1 回の実行の中で、それぞれが次へ作業を渡します。同時に動くエージェントの数を選べ、実行が決めた金額に達すると警告を受け取れます。',
-          others: 'ほかの製品：ワークスペースごとに 1 つ、エージェントを並べるだけ。提供元をまたいで作業を渡せるのは Paseo だけで、同時に動くエージェント数の上限を記載している製品はほかにありません。',
+          others: 'ほかの製品：ワークスペースごとに 1 つ、エージェントを並べる形が多めです。Paseo と OpenBot も提供元をまたいで作業を渡せ、OpenBot は同時に動くスレッド数も制限できます。',
         },
       ],
     },
@@ -647,7 +647,7 @@ export default {
       title: 'ほかにも',
       items: [
         { title: '無料、署名・公証済み', body: '無料でダウンロードして使えます。Apple Developer ID で署名され、Apple の公証を受けています。実行にはあなた自身のエージェントのプランを使います。' },
-        { title: 'あなたなしでは何もプッシュされない', body: '各ステップはコードの専用コピーで作業します。結果は、あなたが取り込むまでブランチで待ちます。' },
+        { title: '結果はあなたを待つ', body: 'ステップはコードの専用コピーで作業し、結果はあなたが取り込むまでブランチで待ちます。Auto は自分のブランチをプッシュしてプルリクエストを開くこともできます。' },
         { title: 'IDE のようにステップをレビュー', body: '変更された行にコメントすると、そのコメントは書いたエージェントに戻ります。' },
         { title: '実行ごとに残る証拠', body: '各ステップが受け渡したもの、完全な回答、ログ、結果ファイルをまとめたフォルダ。' },
       ],
@@ -657,25 +657,25 @@ export default {
       title: 'ほかのツールのほうが合うかもしれないとき',
       lead: 'RigOne は、これらのツールの一部より守備範囲が狭いです。今できないことを挙げておくので、知ったうえで選んでください。',
       items: [
-        { title: 'Mac のみ、Apple Silicon のみ', body: 'Orca、Paseo、Nimbalyst、ChatGPT アプリは Windows と Linux でも動きます。Orca は Intel Mac にも対応しています。' },
-        { title: 'ソースコードはクローズド', body: 'RigOne は仕事での利用も含めて無料です。1.53.1 までの版（1.53.1 を含む）は AGPL-3.0 ですが、それより後の版は使用許諾契約（EULA）に基づくクローズドソースのため、コードを読んだりフォークしたりはできません。Orca と Nimbalyst は MIT、Paseo は Apache 2.0 です。' },
-        { title: 'エージェントアプリは 4 つ', body: 'Claude Code、Codex、OpenCode、Gemini CLI です。Orca、Paseo、Superset はどのコマンドラインエージェントでも動かせ、20〜30 以上を挙げています。' },
-        { title: 'エディタもターミナルも内蔵していない', body: 'RigOne はファイルをあなた自身のエディタで開きます。Orca、Paseo、Nimbalyst は両方を内蔵し、ほかの多くもターミナルを備えています。' },
-        { title: 'プルリクエストは Auto 経由のみ', body: '作業結果はローカルブランチで待ちます。許可した場合に限り、Auto だけがプッシュしてプルリクエストを開きます。Orca、Paseo、Superset、Conductor、Cursor はどのタスクからでもプルリクエストを開き、いくつかはマージもします。' },
-        { title: '連携が少なく、定期実行がない', body: '実行を開始できるのは、あなたに割り当てられた Linear の課題か、Discord のボットへのメンションだけです。ほかの製品は定期実行や、GitHub、Slack、Jira からの開始に対応しています。' },
-        { title: 'スマートフォンからは Web ページ経由', body: 'MonoOne アカウントが必要です。Paseo にはアカウント不要の iOS・Android アプリがあり、Nimbalyst、ChatGPT、Cursor にもアプリがあります。' },
+        { title: 'Mac のみ、Apple Silicon のみ', body: 'OpenBot、Orca、Paseo、Nimbalyst、ChatGPT アプリは Windows と Linux でも動きます。OpenBot と Orca は Intel Mac にも対応しています。' },
+        { title: 'ソースコードは公開していません', body: 'RigOne は仕事での利用も含めて無料です。1.53.2 までのバージョンは AGPL-3.0 です。使用許諾契約（EULA）への同意を求める最初のリリースからはその契約が適用され、ソースは非公開になるため、それらのリリースは読むこともフォークすることもできません。Orca と Nimbalyst は MIT、Paseo は Apache 2.0 で、OpenBot は非商用ライセンスでコードを公開しています。' },
+        { title: '使えるエージェントは少なめ', body: 'Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI と、ACP に対応するエージェントです。OpenBot、Orca、Paseo、Superset はずっと多くを動かせるか、挙げています。' },
+        { title: 'エディタもターミナルも内蔵していない', body: 'RigOne はファイルをあなた自身のエディタで開きます。Orca、Paseo、Nimbalyst は両方を内蔵し、OpenBot やほかの多くもターミナルを備えています。' },
+        { title: 'プルリクエストは主に Auto 経由', body: '作業結果はローカルブランチで待ちます。Auto は自分のブランチをプッシュしてプルリクエストを開けますが、通常の実行にはそのボタンがありません。Orca、Paseo、Superset、Conductor、Cursor はどのタスクからでもプルリクエストを開き、いくつかはマージもします。' },
+        { title: 'トリガーは少なく、アプリを開いている間だけ', body: 'Linear の課題、1 分から 5 時間の繰り返し間隔、またはプラグインを入れた Discord のメンションでワークフローを開始できます。いずれも RigOne を開いている間だけです。OpenBot、Paseo、Cursor は指定した時刻や GitHub、Slack からも開始でき、OpenBot はサーバー上でも実行できます。' },
+        { title: 'スマートフォンからは Web ページ経由', body: 'MonoOne アカウントが必要です。Paseo にはアカウント不要の iOS・Android アプリがあり、OpenBot、Nimbalyst、ChatGPT、Cursor にもアプリがあります。' },
         { title: '費用は警告のみで、上限はない', body: 'RigOne はタスクごとの費用を表示し、実行が一定の金額に達すると警告しますが、実行は止めません。Cursor は支出上限で止まります。' },
       ],
     },
     table: {
       title: '1 行ずつの比較',
       lead: '関心のない製品を隠したり、RigOne が勝っている行や負けている行だけを表示したりできます。',
-      caption: 'RigOne と Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT アプリ、Cursor Cloud Agents の比較',
+      caption: 'RigOne と OpenBot、Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT アプリ、Cursor Cloud Agents の比較',
       capability: '機能',
       products: '製品',
       rows: '行',
       all: 'すべて',
-      note: '各行で、RigOne をほかの 7 製品のうち最も強いものと比べています。ほかのどの製品も同じことを公開情報に記載していない場合にだけ、上として数えます。「記載なし」は「なし」として数えません。',
+      note: '各行で、RigOne をほかの 8 製品のうち最も強いものと比べています。ほかのどの製品も同じことを公開情報に記載していない場合にだけ、上として数えます。「記載なし」は「なし」として数えません。',
     },
     labels: { yes: 'あり', partial: '一部', no: 'なし', unknown: '記載なし' },
     notStated: '公開情報に記載なし',
@@ -691,79 +691,79 @@ export default {
     rows: {
       platforms: {
         criterion: 'プラットフォーム',
-        cells: ['macOS 13 以降、Apple Silicon のみ', 'macOS、Windows、Linux', 'macOS、Windows、Linux、Web', 'macOS。Linux は試験提供', 'macOS', 'macOS、Windows、Linux', 'macOS、Windows。Linux はプレビュー', 'クラウド。デスクトップ、Web、スマートフォン'],
+        cells: ['macOS 13 以降、Apple Silicon のみ', 'macOS、Windows、Linux。サーバーと Docker も', 'macOS、Windows、Linux', 'macOS、Windows、Linux、Web', 'macOS。Linux は試験提供', 'macOS', 'macOS、Windows、Linux', 'macOS、Windows。Linux はプレビュー', 'クラウド。デスクトップ、Web、スマートフォン'],
       },
       local: {
         criterion: '自分のマシンとフォルダで動く',
-        cells: ['', 'SSH 経由やクラウドの VM でも', 'または任意のマシン上のデーモン', 'Team でクラウドのワークスペース', 'Pro でクラウドのワークスペース', '', 'クラウドのチャットも', 'クラウドの VM、または自分のマシン'],
+        cells: ['', 'エージェントごとに専用フォルダがあります。ほかのフォルダの追加や、サーバーでの作業もできます', 'SSH 経由やクラウドの VM でも', 'または任意のマシン上のデーモン', 'Team でクラウドのワークスペース', 'Pro でクラウドのワークスペース', '', 'クラウドのチャットも', 'クラウドの VM、または自分のマシン'],
       },
       remote: {
         criterion: 'スマートフォンから追いかけて操作する',
-        cells: ['Web ページ。アカウントが必要', 'iOS・Android のコンパニオンアプリ、ベータ', 'iOS、Android、Web。アカウント不要', 'Pro で iOS アプリ', 'Pro でモバイルアプリ', 'iOS アプリ', 'ChatGPT の iOS アプリ', 'Web、iOS、Android'],
+        cells: ['Web ページ。アカウントが必要', 'iPhone・Android アプリと Web。アカウントが必要', 'iOS・Android のコンパニオンアプリ、ベータ', 'iOS、Android、Web。アカウント不要', 'Pro で iOS アプリ', 'Pro でモバイルアプリ', 'iOS アプリ', 'ChatGPT の iOS アプリ', 'Web、iOS、Android'],
       },
       source: {
         criterion: 'オープンソース',
-        cells: ['無料。クローズドソース（EULA）、1.53.1 までは AGPL-3.0','MIT', 'Apache 2.0', 'ソース公開、Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['無料。1.53.2 までは AGPL‑3.0。同意を求める最初のリリースから EULA とクローズドソース', 'ソース公開、PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'ソース公開、Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: '動かせるエージェント',
-        cells: ['Claude Code、Codex、OpenCode、Gemini CLI。Ollama 経由でローカルモデル', '任意の CLI エージェント。約 30 を記載', '内蔵 7、ACP 経由で 30 以上', '21 を記載、ほかに任意の CLI エージェント', 'Claude Code、Codex、Cursor、OpenCode', 'Claude Code、Codex。OpenCode と Copilot はアルファ版', 'Codex のみ', 'Cursor 独自のエージェント'],
+        cells: ['Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI、ACP エージェント。Ollama 経由でローカルモデル', 'Claude、Codex、Grok、OpenCode、Gemini、Cursor など。ACP にも対応。Ollama、LM Studio', '任意の CLI エージェント。約 30 を記載', '内蔵 7、ACP 経由で 30 以上', '21 を記載、ほかに任意の CLI エージェント', 'Claude Code、Codex、Cursor、OpenCode', 'Claude Code、Codex。OpenCode と Copilot はアルファ版', 'Codex のみ', 'Cursor 独自のエージェント'],
       },
       mix: {
         criterion: '提供元の異なるエージェント間で作業を受け渡す',
-        cells: ['1 回の実行で提供元の異なるステップ', '1 つのプロンプトを複数のエージェントへ。試験的なオーケストレーションではワーカーごと', 'エージェントがほかの提供元のエージェントを起動し、メッセージを送る', '1 つのワークスペースで並べて実行', 'ワークスペースごとに複数、チャットタブごとに 1 つ', '並列セッション、各 1 エージェント', '', ''],
+        cells: ['1 回の実行で提供元の異なるステップ', '提供元の違うエージェントが連絡し合い、作業を任せる', '1 つのプロンプトを複数のエージェントへ。試験的なオーケストレーションではワーカーごと', 'エージェントがほかの提供元のエージェントを起動し、メッセージを送る', '1 つのワークスペースで並べて実行', 'ワークスペースごとに複数、チャットタブごとに 1 つ', '並列セッション、各 1 エージェント', '', ''],
       },
       graph: {
         criterion: '保存して何度でも実行できる多段階のワークフロー',
-        cells: ['ループ、条件、リトライを備えたビジュアルなグラフ', '試験的な CLI オーケストレーションのタスクグラフ', 'エージェントがプロンプトから指揮。保存されない', 'プリセットとセットアップスクリプト', 'セットアップ、実行、アーカイブのスクリプト', 'スラッシュコマンドとスキル', '定期タスクとセットアップスクリプト', '1 つの自動化が 1 つのエージェントを動かす'],
+        cells: ['ループ、条件、リトライを備えたビジュアルなグラフ', '条件、ループ、承認ステップを持つビジュアルなワークフロー', '試験的な CLI オーケストレーションのタスクグラフ', 'エージェントがプロンプトから指揮。保存されない', 'プリセットとセットアップスクリプト', 'セットアップ、実行、アーカイブのスクリプト', 'スラッシュコマンドとスキル', '定期タスクとセットアップスクリプト', '1 つの自動化が 1 つのエージェントを動かす'],
       },
       triggers: {
         criterion: '定期実行やイベントでの実行',
-        cells: ['Linear の課題または Discord のメンション。時刻での定期実行はなし', '定期実行。毎回の実行前にチェック', '定期実行。GitHub、Slack、Discord でのメンションはベータ', 'Pro で自動化', '', '', '定期タスク。Linear と Slack からクラウドのチャットを開始', '定期実行と、GitHub、Slack、Linear などからのイベント'],
+        cells: ['Linear の課題、1 分〜5 時間ごと、Discord はプラグイン。アプリを開いている間だけ', '定期実行、Webhook、GitHub、Slack、Discord、Telegram', '定期実行。毎回の実行前にチェック', '定期実行。GitHub、Slack、Discord でのメンションはベータ', 'Pro で自動化', '', '', '定期タスク。Linear と Slack からクラウドのチャットを開始', '定期実行と、GitHub、Slack、Linear などからのイベント'],
       },
       concurrency: {
         criterion: '同時に動くエージェント数の上限',
-        cells: ['実行ごとに設定', '', '', '', '', '', '', '好きなだけ並列に'],
+        cells: ['実行ごとに設定', '同時に動くスレッド数の上限', '', '', '', '', '', '', '好きなだけ並列に'],
       },
       spend: {
         criterion: '費用の警告または上限',
-        cells: ['タスクとボード項目ごとの費用、Analytics、実行ごとの警告。上限なし', 'レート制限の警告、費用の見積もり', 'クォータと残高', '', '', '', 'プランの上限、追加クレジット', '支出上限'],
+        cells: ['タスクとボード項目ごとの費用、Analytics、実行ごとの警告。実行の上限なし', 'モデル、エージェント、日ごとの推定費用', 'レート制限の警告、費用の見積もり', 'クォータと残高', '', '', '', 'プランの上限、追加クレジット', '支出上限'],
       },
       checks: {
         criterion: 'エージェントの主張とは別に、ツールが走らせるチェック',
-        cells: ['「何も実行されなかった」は合格にならない', 'CI の状態を表示。定期実行の前にチェック', '指定したスクリプトを実行。プルリクエストのチェックを表示', '', 'CI とプルリクエストのチェックを表示', '', '', 'エージェントが自分の仕事をテストし、動画を送る'],
+        cells: ['「何も実行されなかった」は合格にならない', '定期ルーチン前のスクリプト。ワークフロー内の承認ステップ', 'CI の状態を表示。定期実行の前にチェック', '指定したスクリプトを実行。プルリクエストのチェックを表示', '', 'CI とプルリクエストのチェックを表示', '', '', 'エージェントが自分の仕事をテストし、動画を送る'],
       },
       review: {
         criterion: '1 行ずつのレビューと、エージェントへのコメント',
-        cells: ['コメントはその行を書いたエージェントに戻る', 'コメントはエージェントに戻る', '差分レビュー。行コメントは記載なし', 'コメント、編集、コミット', '差分ビューア', 'インラインの差分、プルリクエストのレビュー', '行コメント、ステージと取り消し', 'プルリクエストをレビュー'],
+        cells: ['コメントはその行を書いたエージェントに戻る', 'チャット内の差分。行コメントは記載なし', 'コメントはエージェントに戻る', '差分レビュー。行コメントは記載なし', 'コメント、編集、コミット', '差分ビューア', 'インラインの差分、プルリクエストのレビュー', '行コメント、ステージと取り消し', 'プルリクエストをレビュー'],
       },
       preview: {
         criterion: 'アプリのプレビュー',
-        cells: ['空いているポートでアプリを起動', 'デザインモード付きの内蔵ブラウザ', '内蔵ブラウザ', 'ブラウザペイン', '', 'ブラウザペイン', 'ブラウザとコンピュータ操作', 'スクリーンショット、動画、リモートデスクトップ'],
+        cells: ['空いているポートでアプリを起動', 'エージェントが操作する内蔵ブラウザ', 'デザインモード付きの内蔵ブラウザ', '内蔵ブラウザ', 'ブラウザペイン', '', 'ブラウザペイン', 'ブラウザとコンピュータ操作', 'スクリーンショット、動画、リモートデスクトップ'],
       },
       editor: {
         criterion: '内蔵のコードエディタ',
-        cells: ['自分のエディタをその行で開く', 'VS Code 風のエディタ', 'ファイル編集', '自分の IDE に引き渡す', '', 'コードエディタとビジュアルエディタ', '', 'Cursor エディタ'],
+        cells: ['自分のエディタをその行で開く', '読み取り専用のファイルプレビュー', 'VS Code 風のエディタ', 'ファイル編集', '自分の IDE に引き渡す', '', 'コードエディタとビジュアルエディタ', '', 'Cursor エディタ'],
       },
       terminal: {
         criterion: '内蔵のターミナル',
-        cells: ['エージェントの出力はログとして表示、シェルはなし', 'GPU アクセラレーションのターミナル', '分割ペインのターミナル', 'タブ、分割、セッションの保持', 'ワークスペースごとに 1 つ', '', '', 'VM のリモートデスクトップ'],
+        cells: ['エージェントの出力はログとして表示、シェルはなし', 'サイドパネルのターミナル', 'GPU アクセラレーションのターミナル', '分割ペインのターミナル', 'タブ、分割、セッションの保持', 'ワークスペースごとに 1 つ', '', '', 'VM のリモートデスクトップ'],
       },
       prs: {
         criterion: 'プルリクエストの作成とマージ',
-        cells: ['許可すれば Auto だけがプッシュして作成。それ以外はローカルブランチ', '作成、マージ、自動マージ', 'GitHub、GitLab、Gitea など', 'エージェントが gh で作成', '作成、マージ、アーカイブ', 'プルリクエストのレビュー', 'コミットとプッシュ', 'マージできる状態のプルリクエスト'],
+        cells: ['Auto が自分のブランチをプッシュして作成可能。それ以外はローカルブランチ', 'エージェントは git と gh を使用。ワークフローでコメントやレビュー', '作成、マージ、自動マージ', 'GitHub、GitLab、Gitea など', 'エージェントが gh で作成', '作成、マージ、アーカイブ', 'プルリクエストのレビュー', 'コミットとプッシュ', 'マージできる状態のプルリクエスト'],
       },
       trackers: {
         criterion: '課題管理とチャット',
-        cells: ['Linear と Discord、トリガーとして', 'GitHub、GitLab、Linear、Jira', 'GitHub の課題。Hub 経由で Slack と Discord', 'Pro で Linear と Slack', 'Linear と GitHub の課題', 'MCP サーバー経由', 'Linear、Slack、GitHub', 'Linear、GitHub、Slack、Bitbucket'],
+        cells: ['Linear と Discord、トリガーとして', 'GitHub、Slack、Discord、Telegram、WhatsApp。Linear と Jira はアプリで', 'GitHub、GitLab、Linear、Jira', 'GitHub の課題。Hub 経由で Slack と Discord', 'Pro で Linear と Slack', 'Linear と GitHub の課題', 'MCP サーバー経由', 'Linear、Slack、GitHub', 'Linear、GitHub、Slack、Bitbucket'],
       },
       boards: {
         criterion: '共有タスクボード',
-        cells: ['エピックからバグまで、スプリント、項目ごとの費用、組織のボード。アカウントが必要', 'アプリ内の Jira ボード', 'プラグイン経由', '', 'Pro でマルチプレイヤー', 'セッションのカンバン、タスクトラッカー、チーム wiki', '', ''],
+        cells: ['エピックからバグまで、スプリント、項目ごとの費用、組織のボード。アカウントが必要', '共有チャンネルと、対応待ちがわかるスレッド一覧', 'アプリ内の Jira ボード', 'プラグイン経由', '', 'Pro でマルチプレイヤー', 'セッションのカンバン、タスクトラッカー、チーム wiki', '', ''],
       },
       price: {
         criterion: '価格',
-        cells: ['無料。自分のエージェントのプランを使用', '無料。Enterprise は要問い合わせ', '無料。Hub Pro は 1 席あたり月 15 ドル', '無料。Pro は 1 人あたり月 20 ドル、Team は月 60 ドル', '無料。Pro は月 50 ドル、Teams は 1 人あたり 60 ドル', '無料。チーム wiki は 1 人あたり 20 ドル、ベータ期間中は無料', 'Free を含むすべての ChatGPT プランに含まれる', 'Cursor のプラン。利用分はモデルの料金'],
+        cells: ['無料。自分のエージェントのプランを使用', '個人利用は無料。月払いの場合、仕事用ライセンスは月 10 ユーロから、サーバーは月 30 ユーロから', '無料。Enterprise は要問い合わせ', '無料。Hub Pro は 1 席あたり月 15 ドル', '無料。Pro は 1 人あたり月 20 ドル、Team は月 60 ドル', '無料。Pro は月 50 ドル、Teams は 1 人あたり 60 ドル', '無料。チーム wiki は 1 人あたり 20 ドル、ベータ期間中は無料', 'Free を含むすべての ChatGPT プランに含まれる', 'Cursor のプラン。利用分はモデルの料金'],
       },
     },
     picks: {
@@ -773,6 +773,7 @@ export default {
       website: 'Web サイト',
     },
     products: {
+      openbot: { kind: 'デスクトップアプリとサーバー、ソース公開', pick: 'macOS、Windows、Linux やサーバーで常駐するエージェントを、スマートフォンアプリや Slack、WhatsApp などのチャットと併せて使いたいなら OpenBot。仕事で使うには有料ライセンスが必要です。' },
       orca: { kind: 'デスクトップアプリ、MIT', pick: '最も幅広いエージェント対応、Windows と Linux、内蔵のエディタとターミナル、アプリからのプルリクエストのマージが欲しいなら Orca。' },
       paseo: { kind: 'デスクトップ、スマートフォン、Web、Apache 2.0', pick: 'アカウントなしでネイティブのスマートフォンアプリや Web からエージェントを操作し、任意のマシンで動かし、すべてをオープンソースで保ちたいなら Paseo。' },
       superset: { kind: 'デスクトップアプリ、ソース公開', pick: 'さまざまなコマンドラインエージェントを worktree で動かし、その周りに CLI、SDK、MCP サーバーを置きたいなら Superset。' },
@@ -781,7 +782,7 @@ export default {
       chatgpt: { kind: 'ChatGPT デスクトップアプリの Codex', pick: 'すでに Codex を使っているなら ChatGPT アプリ。すべての ChatGPT プランに含まれ、コンピュータ操作とスマートフォンからの操作にも対応しています。' },
       cursor: { kind: 'Cursor のクラウドエージェント', pick: 'GitHub、Slack、Linear のイベントで起動し、作業の動画を送り返すクラウド VM 上のエージェントが欲しいなら Cursor Cloud Agents。' },
     },
-    footnoteHtml: '各製品の公開ドキュメント、README、価格をもとに、2026 年 10 月に確認しました。これらの製品は毎週更新されるため、古くなる行もあります。誤りを見つけたら<a href="{issues}">お知らせください</a>。',
+    footnoteHtml: '各製品の公開ドキュメント、README、価格をもとに、2026 年 10 月に確認しました。OpenBot（バージョン 0.88.0、ソースコードも）は 2026 年 12 月に確認しました。これらの製品は毎週更新されるため、古くなる行もあります。誤りを見つけたら<a href="{issues}">お知らせください</a>。',
   },
   faq: {
     title: 'よく聞かれること',
@@ -789,15 +790,15 @@ export default {
     items: [
       {
         question: 'RigOne を動かすには何が必要ですか？',
-        answer: 'Apple Silicon と macOS 13 以降を搭載した Mac と、インストールしてサインイン済みのエージェントアプリが少なくとも 1 つ（Claude Code、Codex、OpenCode または Gemini CLI）。',
+        answer: 'Apple Silicon と macOS 13 以降を搭載した Mac と、インストールしてサインイン済みのエージェントアプリが少なくとも 1 つ（Claude Code、Codex、OpenCode、Gemini CLI または Antigravity CLI）。',
       },
       {
         question: 'RigOne はコードをどこかに送りますか？',
-        answer: 'RigOne 自体はあなたの Mac で動き、あなたのフォルダで作業します。起動するエージェントは Claude Code、Codex、OpenCode または Gemini CLI なので、読んだコードはターミナルで実行したときと同じようにそれぞれの提供元に送られます。アカウントが必要なのは Boards、組織、Remote access だけです。ボードのタスクとコメントは MonoOne のサーバーに保存されるので、アクセスできる人は全員同じボードを見られます。',
+        answer: 'RigOne 自体はあなたの Mac で動き、あなたのフォルダで作業します。起動するエージェント（Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI など）は、ターミナルで実行したときと同じように、読んだコードをそれぞれの提供元に送ります。アカウントが必要なのは Boards、組織、Remote access だけです。ボードのタスクとコメントは MonoOne のサーバーに保存されるので、アクセスできる人は全員同じボードを見られます。',
       },
       {
         question: '費用はいくらですか？',
-        answer: 'RigOne は無料でダウンロードして使えます。実行にはご自身の Claude Code、Codex、OpenCode または Gemini CLI のプランを使います。RigOne は各タスクの費用を表示し、実行が設定した金額に達したときに警告することもできます。',
+        answer: 'RigOne は無料でダウンロードして使えます。実行にはご自身の Claude Code、Codex、OpenCode、Gemini CLI または Antigravity CLI のプランを使います。RigOne は各タスクの費用を表示し、実行が設定した金額に達したときに警告することもできます。',
       },
       {
         question: 'RigOne は IDE ですか？',
@@ -813,11 +814,11 @@ export default {
       },
       {
         question: 'エージェントがリポジトリにプッシュすることはありますか？',
-        answer: '勝手にはしません。各ステップは自分専用のコードのコピーで作業し、結果はプロジェクトのブランチで待ちます。プッシュとプルリクエストの作成ができるのは Auto だけで、それも許可した場合のみです。取り込むまで、あなたのブランチには何も入りません。',
+        answer: '結果はプロジェクトのブランチで待ち、いつ取り込むかはあなたが決めます。Auto は改めて確認せずに、その作業を GitHub 上の自分のブランチへプッシュし、プルリクエストを開くこともあります。この公開がデフォルトブランチを対象にすることはありません。エージェントはあなたの権限とサインインで動くため、ターミナルのセッションと同じように扱ってください。',
       },
       {
         question: 'Claude Code だけ、または Codex だけでも使えますか？',
-        answer: 'はい。インストールしてサインイン済みのエージェントアプリが 1 つあれば十分です（Claude Code、Codex、OpenCode または Gemini CLI）。一方に書かせ、もう一方にセカンドオピニオンを出させたいときは組み合わせると便利です。',
+        answer: 'はい。インストールしてサインイン済みのエージェントアプリが 1 つあれば十分です（Claude Code、Codex、OpenCode、Gemini CLI または Antigravity CLI）。一方に書かせ、もう一方にセカンドオピニオンを出させたいときは組み合わせると便利です。',
       },
       {
         question: 'アプリは自分の言語で使えますか？',

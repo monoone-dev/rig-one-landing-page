@@ -6,6 +6,8 @@ const c = useContent()
 const to = useLocalLink()
 const language = useLanguageMenu()
 const theme = useThemeMenu()
+const route = useRoute()
+const onHome = computed(() => route.path.replace(/\/$/, '') === String(to('/')).replace(/\/$/, ''))
 
 const links = computed(() => [
   { label: c.value.nav.features, to: to('/features') },
@@ -49,7 +51,7 @@ const mobileMenuItems = computed<DropdownMenuItem[][]>(() => [
           <UButton :to="site.links.repo" external target="_blank" color="neutral" variant="ghost" icon="i-simple-icons-github" :aria-label="c.nav.github" />
           <LanguageSelect />
           <ThemeMenu />
-          <UButton :to="site.links.download" external target="_blank" icon="i-lucide-arrow-down-to-line" :label="c.nav.download" />
+          <UButton :to="site.links.download" external target="_blank" icon="i-lucide-arrow-down-to-line" :label="c.nav.download" :color="onHome ? 'neutral' : 'primary'" :variant="onHome ? 'outline' : 'solid'" />
         </div>
       </div>
     </div>

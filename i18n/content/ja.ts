@@ -4,7 +4,7 @@ export default {
   meta: {
     home: {
       title: 'RigOne — Mac のコーディングエージェント用コントロールルーム',
-      description: 'Claude Code、Codex、OpenCode、Gemini CLI をチームとして動かす無料の Mac アプリ。目標を Auto に任せ、その計画と変更を 1 行ずつレビューし、タスクごとの費用を確認できます。',
+      description: '無料の Mac アプリ：Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI を 1 つのチームとして動かします。テストは RigOne が実行し、変更行はあなたがレビューします。',
     },
     features: {
       title: 'RigOne の機能：ワークフロー、Auto、レビュー、Score、費用',
@@ -61,138 +61,75 @@ export default {
     dark: 'ダーク',
     system: 'システム',
   },
-  hero: {
-    badgePlatform: 'macOS · Apple Silicon',
-    badgeAgents: 'Claude Code · Codex · OpenCode · Gemini CLI',
-    badgeRelease: '{version} を公開しました',
-    audience: 'Claude Code、Codex、OpenCode、Gemini CLI をすでに使っている開発者のために',
-    titleStrong: 'コーディングエージェントのための IDE。',
-    titleSoft: 'チームとして動かし、すべての行をレビュー。',
-    sub: 'RigOne は、Claude Code、Codex、OpenCode、Gemini CLI を何度でも実行できるチームに変える無料の Mac アプリです。ステップは並列に、それぞれコードの専用コピーで動きます。RigOne 自身がチェックを走らせ、何かがあなたのブランチに届く前に、変更されたすべての行をレビューできます。複数のプロジェクトをひとつのウィンドウで。',
-    problemsLabel: 'RigOne が解決すること',
-    problems: [
-      { problem: 'ターミナルの掛け持ち', answer: 'ひとつのウィンドウで、すべてのプロジェクトのすべてのエージェントを計画・実行・レビュー。' },
-      { problem: '同じチェックアウトに複数のエージェント', answer: '各ステップは専用のコピーで作業し、結果はブランチで待ちます。' },
-      { problem: '信用できない「完了」', answer: 'チェックを走らせるのはエージェントではなく RigOne。' },
-    ],
+  home: {
+    titleStrong: 'コーディングエージェントのチームに、タスクを渡す。',
+    titleSoft: 'テストは RigOne が実行。あなたは変更された行をすべて読む。',
+    sub: 'Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI のための無料の Mac アプリ。各ベンダーとのあなた自身のプランを使います。',
     download: 'macOS 版をダウンロード',
-    docsCta: 'ドキュメントを読む',
-    note: '無料 · macOS 13+ · 署名・公証済み',
-    chips: ['RigOne がチェック', 'タスクごとの費用', 'プッシュは一切なし'],
-  },
-  trust: {
-    aria: '安心できる点',
-    items: [
-      'あなたの Mac で、あなたのフォルダに対して動く',
-      'Claude Code、Codex、OpenCode、Gemini CLI を対等に',
-      'あなたが取り込むまで、ブランチには何も入らない',
-      'Apple Developer ID で署名済み',
-    ],
-  },
-  unique: {
-    eyebrow: 'RigOne を選ぶ理由',
-    title: '決めるのはエンジンではなくグラフ',
-    lead: '順序、並列の枝、リトライ、チェックポイントは、保存したワークフローから決まります。段階が決め打ちされることはなく、自分の仕事を自分で採点するエージェントもいません。',
-    items: {
-      ide: {
-        title: 'IDE のようにレビュー',
-        body: 'ステップが変更したすべてのファイル、ハンク、行。行にコメントすればエージェントが拾い上げます。保存したどのバージョンにも戻れます。',
-        link: 'ステップをレビュー',
-      },
-      projects: {
-        title: '複数のプロジェクトを同時に',
-        body: 'プロジェクトをタブで開き、最大 3 つを並べて表示。それぞれに専用の実行、タスク、質問があります。',
-        link: 'プロジェクトを並べて',
-      },
-      graph: {
-        title: '目に見えるワークフロー',
-        body: 'エージェントのステップ、チェック、チェックポイントをひとつのキャンバスに。矢印の意味は「この後に実行」だけです。',
-        link: '目に見えるワークフロー',
-      },
-      peers: {
-        title: '複数のベンダーを、ひとつの実行で',
-        body: '同じワークフローで Claude Code、Codex、OpenCode、Gemini CLI を組み合わせられます。ひとつが書き、別のひとつがセカンドオピニオンを出します。',
-        link: '使い回せるエージェント',
-      },
-      parallel: {
-        title: '本当に同時に',
-        body: '互いに依存しないステップは、設定した上限までまとめて始まります。',
-        link: '並列実行',
-      },
-      checks: {
-        title: '約束ではなくチェック',
-        body: 'エージェントは「完了」と言えます。テストが通ったと言えるのは、RigOne が走らせるチェックだけです。',
-        link: 'チェック',
-      },
-      branches: {
-        title: 'あなたのブランチはあなたのもの',
-        body: '各ステップはコードの専用コピーで作業します。変更はブランチに置かれ、あなたが取り込むまで待ちます。',
-        link: '変更の行き先',
-      },
-      evidence: {
-        title: '後から確かめられる証拠',
-        body: 'ターミナルの出力が消えた後も、記録、引き継ぎ、診断一式はディスクに残ります。',
-        link: '証拠',
+    version: 'バージョン {version}',
+    facts: '無料 · macOS 13 以降 · Apple Silicon · 署名・公証済み',
+    docs: 'ドキュメントを読む',
+    agentsLabel: 'RigOne が起動するエージェントアプリ',
+    steps: {
+      title: '1 つのタスクを、最初から最後まで',
+      lead: 'デモプロジェクト client-website では、同じメールアドレスで 2 回登録できてしまいます。アプリの実際の 5 画面でその修正を追います。画面を選ぶと実寸で開きます。',
+      label: '1 つのタスクのステップ',
+      items: {
+        goal: {
+          title: 'ワークフローでタスクを始める',
+          body: 'RigOne がタスクに合う保存済みワークフローを選びます。Run workflow を押す前に変更できます。',
+          where: 'Tasks · Run workflow',
+        },
+        workflow: {
+          title: 'すべてのステップをキャンバスで見る',
+          body: '矢印の意味は「後に実行」。Fix の後、テストと Codex によるセカンドオピニオンが同時に動きます。',
+          where: 'Workflows · Ship a feature',
+        },
+        run: {
+          title: 'テストは RigOne が実行し、あなたは答える',
+          body: 'npm test は RigOne 自身が実行し、質問はあなたを待ち、その回答に関係のない作業は進み続けます。',
+          where: 'Plan · Checks',
+        },
+        review: {
+          title: '変更された行をすべて読む',
+          body: '行にコメントして Send comments to the agent を押すと、エージェントは各ファイルと行を示す 1 通のメッセージを受け取ります。',
+          where: 'Fix · Changed lines',
+        },
+        result: {
+          title: '費用を確認し、結果を受け取る',
+          body: 'タスクはかかった費用を表示し、変更はあなたが受け取るまで専用のブランチで待ちます。',
+          where: 'Spent on this task',
+        },
       },
     },
-    seeAll: 'すべての機能を見る',
-  },
-  ide: {
-    eyebrow: 'エージェントの仕事のための IDE',
-    title: 'エージェントの変更を読み、直す点を伝える',
-    lead: 'ここではコードを書くのではなく、指示を出します。どのステップも、エディタでおなじみのレビューで終わり、プロジェクトはひとつのウィンドウに並びます。',
-    review: [
-      {
-        title: '変更された行とコメント',
-        body: 'ステップが変更したファイル、ハンク、行。行をクリックしてコメントを書き、Send comments to the agent を押します。完了したステップは専用のフォルダで作業を続けます。',
-      },
-      {
-        title: '戻れるバージョン',
-        body: 'RigOne はターンごとにステップのファイルのバージョンを残します。どれにでも戻れ、今の内容は新しいバージョンとして残ります。',
-      },
-      {
-        title: 'ステップからアプリをプレビュー',
-        body: 'ステップ専用のフォルダから空いているポートでアプリを起動し、プレビューウィンドウかブラウザで開きます。変更を取り込む前に確かめられます。',
-      },
-      {
-        title: 'エディタはワンクリック先',
-        body: '変更されたファイルをその行でエディタに開き、どの関数が変わってどこで使われているか、ステップにいくらかかったかを確認できます。',
-      },
-    ],
-    projects: {
-      title: 'ひとつのウィンドウに複数のプロジェクト',
-      body: 'プロジェクトをそれぞれタブで開き、最大 3 つを並べます。あるプロジェクトで実行が続く間に、別のプロジェクトでタスクを始められます。',
-      points: [
-        '各タブに、そのプロジェクトが作業中かあなたを待っているかが表示されます',
-        'ペインをクリックするとそこで作業できます。⌘⌥\\ で次のプロジェクトを隣に表示',
-        '再起動してもタブとペインが戻ります',
+    planned: {
+      label: '予定',
+      title: '予定 — バージョン {version} には未搭載',
+      lead: '現在開発中です。今日ダウンロードできるアプリには、どれも含まれていません。',
+      items: [
+        { title: 'コンピューター', body: 'タスクを組織内の別の Mac に送り、自分の Mac では作業を続けられます。モデルの費用はその Mac の所有者が支払います。' },
+        { title: 'チーム向けサーバー', body: 'ウィンドウなしの RigOne をサーバーで。自前のサーバーでも、MonoOne が運用するサーバーでも。' },
+        { title: 'チーム向け有料プラン', body: 'チームとサーバー向けのプラン。アプリ自体は、仕事での利用も含めて無料のままです。' },
       ],
     },
-  },
-  how: {
-    eyebrow: '使い方',
-    title: '三段階。お金がかかるのは三つ目だけです',
-    lead: '何を実行するか、同時にいくつ動かすか、いくらかかるかは、あなたが管理します — どのタスクにも費用が表示されます。',
-    steps: [
-      {
-        title: 'エージェントを書く',
-        body: 'ひとつの仕事に、ひとつの指示。Claude Code、Codex、OpenCode または Gemini CLI、モデル、思考の深さ、触れてよい範囲を選びます。',
-      },
-      {
-        title: 'エージェントを並べる',
-        body: 'その並びがワークフローです。互いに依存しない枝は同時に走ります。',
-      },
-      {
-        title: '実行して見守る',
-        body: 'この Mac のフォルダにグラフを向けます。エージェントが尋ねたら答え、ほかはそのまま進みます。',
-      },
-    ],
+    install: {
+      title: 'インストールして、ファイルを確認する',
+      lead: 'Apple Silicon 搭載で macOS 13 以降の Mac と、インストールしてサインイン済みのエージェントアプリが 1 つ以上必要です。',
+      steps: [
+        'DMG を開き、RigOne を「アプリケーション」にドラッグします。',
+        'ターミナルでファイルに shasum -a 256 を実行し、結果をこのページの SHA-256 と比べます。',
+        'RigOne を開きます。Settings → Health check で、準備のできたエージェントアプリがわかります。',
+      ],
+      file: 'ファイル',
+      checksum: 'SHA-256',
+      copy: 'チェックサムをコピー',
+      copied: 'コピーしました',
+      copyFailed: 'コピーできませんでした。チェックサムを選択して手動でコピーしてください。',
+      changelog: 'リリースノート',
+      features: 'すべての機能を見る',
+    },
   },
   screens: {
-    eyebrow: '画面',
-    title: 'ダウンロードの前に見てみる',
-    lead: 'いちばんよく使う 6 つの場所を、現在のアプリの姿のまま紹介します。どの画面もライトとダークに対応しています。',
-    label: 'アプリの画面',
     items: {
       run: {
         tab: 'Tasks',
@@ -289,6 +226,18 @@ export default {
         title: 'スマートフォンから Mac へ',
         body: 'コードでスマートフォンやタブレットをペアリングし、View and control か View only、アクセスできるプロジェクトを選びます。',
         alt: 'Settings → Remote access：Allow remote access がオンで接続済み、View and control と Revoke のあるペアリング済みの電話、Add a phone or tablet、リモートで使えるプロジェクト。',
+      },
+      'tutorial-ready': {
+        tab: '実行',
+        title: '実行準備ができたワークフロー',
+        body: 'RigOne がタスクに合う保存済みワークフローを選びます。プランには各ステップと、その前に終わるステップが表示されます。',
+        alt: 'client-website で実行準備ができた Ship a feature：RigOne がこのワークフローを選んだという表示、待機中の 4 つのステップとそれぞれが後に続くステップを示すプラン、Agents 3 付きの Run workflow。',
+      },
+      'task-spend': {
+        tab: '費用',
+        title: 'タスクにかかった費用',
+        body: 'Spent on this task は、タスクが起動したワークフローも含め、すべてのエージェントのターンを数えます。',
+        alt: '実行中の Ship a feature。ストリームの上に Spent on this task が開き、2 回のエージェントのターンで $0.6000、231k トークン、キャッシュから 82%、エージェント時間 4 分。',
       },
     },
   },

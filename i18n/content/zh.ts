@@ -4,7 +4,7 @@ export default {
   meta: {
     home: {
       title: 'RigOne — Mac 上的编程智能体控制中心',
-      description: '免费的 Mac 应用，让 Claude Code、Codex、OpenCode 和 Gemini CLI 组队运行。把目标交给 Auto，审查它的计划和每一行改动，并查看每个任务的花费。',
+      description: '免费的 Mac 应用：把 Claude Code、Codex、OpenCode、Gemini CLI 和 Antigravity CLI 组成一个团队。RigOne 运行测试，你审查每一行改动。',
     },
     features: {
       title: 'RigOne 功能：工作流、Auto、审查、Score 与花费',
@@ -61,138 +61,75 @@ export default {
     dark: '深色',
     system: '跟随系统',
   },
-  hero: {
-    badgePlatform: 'macOS · Apple Silicon',
-    badgeAgents: 'Claude Code · Codex · OpenCode · Gemini CLI',
-    badgeRelease: '{version} 已发布',
-    audience: '为已经在用 Claude Code、Codex、OpenCode 或 Gemini CLI 的开发者打造',
-    titleStrong: '面向编码智能体的 IDE。',
-    titleSoft: '让它们像团队一样协作，审查每一行。',
-    sub: 'RigOne 是一款免费的 Mac 应用，把 Claude Code、Codex、OpenCode 和 Gemini CLI 变成可以再次运行的团队：步骤并行，每一步都在你代码的独立副本中进行，由 RigOne 自己运行检查，并且在任何改动进入你的分支之前审查每一行改动——多个项目都在一个窗口里。',
-    problemsLabel: 'RigOne 解决的问题',
-    problems: [
-      { problem: '在多个终端间来回切换', answer: '一个窗口就能规划、运行并审查每个项目里的每个智能体。' },
-      { problem: '智能体挤在同一个检出里', answer: '每一步都在自己的副本中工作，结果留在一个分支上。' },
-      { problem: '无法相信的“完成”', answer: '检查由 RigOne 运行，而不是由智能体自己说了算。' },
-    ],
+  home: {
+    titleStrong: '把一个任务交给一组编程智能体。',
+    titleSoft: 'RigOne 运行测试，你阅读每一行改动。',
+    sub: '一款免费的 Mac 应用，支持 Claude Code、Codex、OpenCode、Gemini CLI 和 Antigravity CLI，使用你在各家服务商的订阅。',
     download: '下载 macOS 版',
-    docsCta: '阅读文档',
-    note: '免费 · macOS 13+ · 已签名并公证',
-    chips: ['由 RigOne 运行检查', '每个任务的花费', '不会推送任何内容'],
-  },
-  trust: {
-    aria: '你可以放心的几点',
-    items: [
-      '在你的 Mac 上、对着你的文件夹运行',
-      'Claude Code、Codex、OpenCode 和 Gemini CLI 平起平坐',
-      '在你接收之前，什么都不会进入你的分支',
-      '使用 Apple Developer ID 签名',
-    ],
-  },
-  unique: {
-    eyebrow: '为什么选 RigOne',
-    title: '由图决定，而不是由引擎决定',
-    lead: '顺序、并行分支、重试和检查点都来自你保存的工作流。没有写死的阶段，也没有智能体给自己的工作打分。',
-    items: {
-      ide: {
-        title: '像在 IDE 里一样审查',
-        body: '一个步骤改动的每个文件、每个代码块和每一行。在某一行写评论，智能体就会接着处理；也可以回到任何已保存的版本。',
-        link: '审查步骤',
-      },
-      projects: {
-        title: '同时打开多个项目',
-        body: '项目以标签页打开，最多三个并排显示，每个都有自己的运行、任务和问题。',
-        link: '项目并排',
-      },
-      graph: {
-        title: '看得见的工作流',
-        body: '智能体步骤、检查和检查点都在同一张画布上。箭头只表示“在之后运行”，别无他意。',
-        link: '可视化工作流',
-      },
-      peers: {
-        title: '多家供应商，一次运行',
-        body: '在同一个工作流里混用 Claude Code、Codex、OpenCode 和 Gemini CLI——一个负责写，另一个提供第二意见。',
-        link: '可复用的智能体',
-      },
-      parallel: {
-        title: '真正同时进行',
-        body: '彼此不依赖的步骤会一起开始，数量不超过你设定的上限。',
-        link: '并行运行',
-      },
-      checks: {
-        title: '靠检查，不靠承诺',
-        body: '智能体可以说“完成了”。只有 RigOne 运行的检查才能说测试通过了。',
-        link: '检查',
-      },
-      branches: {
-        title: '你的分支仍归你',
-        body: '每个步骤都在自己的一份代码副本里工作。它的改动留在一个分支上，等你来接收。',
-        link: '改动去哪里',
-      },
-      evidence: {
-        title: '事后可查的证据',
-        body: '终端输出消失后，回执、交接和诊断包仍留在磁盘上。',
-        link: '证据',
+    version: '版本 {version}',
+    facts: '免费 · macOS 13 或更高版本 · Apple Silicon · 已签名并经过公证',
+    docs: '阅读文档',
+    agentsLabel: 'RigOne 为你启动的智能体应用',
+    steps: {
+      title: '一个任务，从头到尾',
+      lead: '在演示项目 client-website 中，同一个邮箱可以注册两次。应用的五个真实界面展示了修复过程。选择一个界面即可以全尺寸打开。',
+      label: '一个任务的步骤',
+      items: {
+        goal: {
+          title: '用一个工作流开始任务',
+          body: 'RigOne 为任务挑选一个已保存的工作流，按下 Run workflow 之前你可以更换。',
+          where: 'Tasks · Run workflow',
+        },
+        workflow: {
+          title: '在画布上查看每个步骤',
+          body: '箭头表示“在之后运行”：Fix 之后，测试和来自 Codex 的第二意见同时运行。',
+          where: 'Workflows · Ship a feature',
+        },
+        run: {
+          title: 'RigOne 运行测试，你来回答',
+          body: 'RigOne 自己运行 npm test，问题会等你回答，不依赖答案的工作继续进行。',
+          where: 'Plan · Checks',
+        },
+        review: {
+          title: '阅读每一行改动',
+          body: '在某一行上评论并按 Send comments to the agent：智能体会收到一条列出每个文件和行号的消息。',
+          where: 'Fix · Changed lines',
+        },
+        result: {
+          title: '查看花费，然后取走结果',
+          body: '任务显示它花了多少，改动在自己的分支上等待，直到你取走它们。',
+          where: 'Spent on this task',
+        },
       },
     },
-    seeAll: '查看全部功能',
-  },
-  ide: {
-    eyebrow: '面向智能体工作的 IDE',
-    title: '读懂智能体改了什么，再告诉它要修什么',
-    lead: '在这里你不写代码，而是指挥它。每个步骤都以你在编辑器里熟悉的审查结束，你的项目在一个窗口里并排摆放。',
-    review: [
-      {
-        title: '改动的行，附带评论',
-        body: '步骤改动的文件、代码块和行。点一行，写下评论，然后 Send comments to the agent——已完成的步骤会在自己的文件夹里继续工作。',
-      },
-      {
-        title: '可以回退的版本',
-        body: 'RigOne 在每一轮之后保存一份步骤文件的版本。可以回到其中任何一个；当前的内容会另存为一个新版本。',
-      },
-      {
-        title: '从步骤中预览应用',
-        body: '在一个空闲端口上从步骤自己的文件夹启动应用，在预览窗口或浏览器中打开，然后再决定是否接收这项改动。',
-      },
-      {
-        title: '你的编辑器，一键即达',
-        body: '在编辑器中打开改动的文件并定位到那一行，查看哪些函数改了、在哪里被用到，以及这个步骤花了多少。',
-      },
-    ],
-    projects: {
-      title: '一个窗口，多个项目',
-      body: '每个项目以标签页打开，最多三个并排。一个项目里的运行继续进行时，你可以在另一个项目里开始任务。',
-      points: [
-        '每个标签页都会显示它的项目是在工作还是在等你',
-        '点一个窗格就在其中工作；⌘⌥\\ 会在旁边显示下一个项目',
-        '重启后你的标签页和窗格会回来',
+    planned: {
+      label: '计划中',
+      title: '计划中，{version} 版本尚未包含',
+      lead: '我们正在开发这些功能。你今天能下载的应用中还没有它们。',
+      items: [
+        { title: '电脑', body: '把任务发送到你组织中的另一台 Mac，你自己的 Mac 可以继续工作。模型费用由那台 Mac 的所有者支付。' },
+        { title: '为团队准备的服务器', body: '在服务器上无窗口运行 RigOne：可以是你自己的服务器，也可以由 MonoOne 为你运行。' },
+        { title: '面向团队的付费方案', body: '面向团队和服务器的方案。应用本身仍然免费，工作中使用也免费。' },
       ],
     },
-  },
-  how: {
-    eyebrow: '工作方式',
-    title: '三步，只有第三步才花钱',
-    lead: '运行什么、同时运行几个、花了多少，都由你掌握——每个任务都显示自己的花费。',
-    steps: [
-      {
-        title: '写一个智能体',
-        body: '一件事，一条指令。选好 Claude Code、Codex、OpenCode 或 Gemini CLI、模型、思考深度，以及它能碰什么。',
-      },
-      {
-        title: '把智能体排成一行',
-        body: '这一行就是工作流。彼此不依赖的分支会同时运行。',
-      },
-      {
-        title: '运行并观看',
-        body: '把图指向这台 Mac 上的一个文件夹。智能体提问时你来回答，其余照常推进。',
-      },
-    ],
+    install: {
+      title: '安装，然后校验文件',
+      lead: '你需要一台搭载 Apple Silicon、运行 macOS 13 或更高版本的 Mac，并至少安装并登录一个智能体应用。',
+      steps: [
+        '打开 DMG，把 RigOne 拖到“应用程序”。',
+        '在终端中对该文件运行 shasum -a 256，并把结果与本页的 SHA-256 校验和对比。',
+        '打开 RigOne。Settings → Health check 会显示哪些智能体应用已就绪。',
+      ],
+      file: '文件',
+      checksum: 'SHA-256',
+      copy: '复制校验和',
+      copied: '已复制',
+      copyFailed: '无法复制。请选中校验和并手动复制。',
+      changelog: '发布说明',
+      features: '查看全部功能',
+    },
   },
   screens: {
-    eyebrow: '界面',
-    title: '下载之前先看看',
-    lead: '你最常用的六个地方，呈现应用如今的样子。每个界面都支持浅色和深色。',
-    label: '应用界面',
     items: {
       run: {
         tab: 'Tasks',
@@ -289,6 +226,18 @@ export default {
         title: '用手机连接你的 Mac',
         body: '用代码配对手机或平板，选择 View and control 或 View only，并决定它能访问哪些项目。',
         alt: 'Settings → Remote access：Allow remote access 已开启并已连接，一部带 View and control 和 Revoke 的已配对手机，Add a phone or tablet，以及可远程访问的项目。',
+      },
+      'tutorial-ready': {
+        tab: '运行',
+        title: '准备运行的工作流',
+        body: 'RigOne 为任务挑选一个已保存的工作流；计划显示每个步骤以及它在哪个步骤之后运行。',
+        alt: 'client-website 中准备运行的 Ship a feature：RigOne 选择了此工作流的提示，包含四个等待中步骤的计划（每个步骤注明在哪一步之后运行），以及带 Agents 3 的 Run workflow。',
+      },
+      'task-spend': {
+        tab: '花费',
+        title: '一个任务花了多少',
+        body: 'Spent on this task 统计任务中每一轮智能体对话，包括它启动的工作流。',
+        alt: '运行中的 Ship a feature，消息流上方打开了 Spent on this task：两轮智能体对话花费 $0.6000，231k token，82% 来自缓存，智能体时间 4 分钟。',
       },
     },
   },

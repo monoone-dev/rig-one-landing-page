@@ -1,20 +1,7 @@
 // What does not get translated: ids, icons, link targets and the comparison's yes/no values.
-import type { ComparisonGroupId, ComparisonRowId, CompetitorId, DifferentiatorId, DpaSectionId, EulaSectionId, FeatureId, HonestId, LegalDocumentId, PluginId, PluginStatus, PrivacySectionId, ScreenId, TermsSectionId, Verdict } from '~~/i18n/content/types'
+import type { ComparisonGroupId, ComparisonRowId, CompetitorId, DpaSectionId, EulaSectionId, FeatureId, HomeStepId, HonestId, LegalDocumentId, PluginId, PluginStatus, PrivacySectionId, ScreenId, TermsSectionId, Verdict } from '~~/i18n/content/types'
 
 export type Support = 'yes' | 'partial' | 'no' | 'unknown' | 'info'
-
-export const trustIcons = ['i-lucide-laptop', 'i-lucide-git-compare-arrows', 'i-lucide-git-branch', 'i-lucide-badge-check'] as const
-
-export const differentiators: { id: DifferentiatorId, icon: string, to: string }[] = [
-  { id: 'ide', icon: 'i-lucide-file-diff', to: '/features#review' },
-  { id: 'projects', icon: 'i-lucide-columns-2', to: '/features#projects' },
-  { id: 'graph', icon: 'i-lucide-workflow', to: '/features#canvas' },
-  { id: 'peers', icon: 'i-lucide-users', to: '/features#agents' },
-  { id: 'parallel', icon: 'i-lucide-split', to: '/features#parallel' },
-  { id: 'checks', icon: 'i-lucide-list-checks', to: '/features#checks' },
-  { id: 'branches', icon: 'i-lucide-git-branch', to: '/features#branches' },
-  { id: 'evidence', icon: 'i-lucide-receipt-text', to: '/features#evidence' },
-]
 
 /** `shot` puts a screenshot beside the feature on the features page, as IndexOne does. */
 export const features: { id: FeatureId, icon: string, shot?: ScreenId }[] = [
@@ -62,21 +49,23 @@ export const screens: { id: ScreenId, icon: string, width: number, height: numbe
   { id: 'lab', icon: 'i-lucide-flask-conical', width: 1512, height: 950 },
   { id: 'settings-remote', icon: 'i-lucide-smartphone', width: 1512, height: 950 },
   { id: 'score', icon: 'i-lucide-gauge', width: 1512, height: 950 },
+  { id: 'tutorial-ready', icon: 'i-lucide-play', width: 1512, height: 950 },
+  { id: 'task-spend', icon: 'i-lucide-receipt-text', width: 1512, height: 950 },
 ]
 
-/**
- * The screens the home page offers as tabs: the main places of the app, one each. Review and
- * Projects are left out because the hero and the IDE section above already show them; the rest
- * appear beside their feature.
- */
-export const screenTabs: ScreenId[] = ['run', 'run-panel', 'canvas', 'score', 'boards', 'analytics']
+export const homeSteps: { id: HomeStepId, shot: ScreenId }[] = [
+  { id: 'goal', shot: 'tutorial-ready' },
+  { id: 'workflow', shot: 'canvas' },
+  { id: 'run', shot: 'run' },
+  { id: 'review', shot: 'review' },
+  { id: 'result', shot: 'task-spend' },
+]
 
-/** Icons of the four review cards in the IDE section, in the order of `ide.review`. */
-export const ideIcons = ['i-lucide-message-square-text', 'i-lucide-history', 'i-lucide-app-window', 'i-lucide-square-arrow-out-up-right'] as const
+export const screenTabs: ScreenId[] = homeSteps.map(step => step.shot)
+
+export const homeAgents = ['Claude Code', 'Codex', 'OpenCode', 'Gemini CLI', 'Antigravity CLI'] as const
 
 export const honest: HonestId[] = ['scopes', 'cancel', 'timeouts', 'secrets', 'env', 'unknown', 'green', 'files']
-
-export const howIcons = ['i-lucide-pen-line', 'i-lucide-workflow', 'i-lucide-play'] as const
 
 /**
  * The products RigOne is compared with, after RigOne itself. Facts come from each product's public

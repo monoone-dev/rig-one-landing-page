@@ -4,7 +4,7 @@ export default {
   meta: {
     home: {
       title: 'RigOne — Centro de control para agentes de código en Mac',
-      description: 'App gratuita para Mac para ejecutar Claude Code, Codex, OpenCode y Gemini CLI en equipo. Pasa un objetivo a Auto, revisa su plan y cada línea, y ve el coste por tarea.',
+      description: 'App gratuita para Mac: Claude Code, Codex, OpenCode, Gemini CLI y Antigravity CLI como un equipo. RigOne ejecuta las pruebas y tú revisas cada línea cambiada.',
     },
     features: {
       title: 'Funciones de RigOne: flujos, Auto, revisión, Score y costes',
@@ -61,138 +61,75 @@ export default {
     dark: 'Oscuro',
     system: 'Sistema',
   },
-  hero: {
-    badgePlatform: 'macOS · Apple Silicon',
-    badgeAgents: 'Claude Code · Codex · OpenCode · Gemini CLI',
-    badgeRelease: 'Versión {version} disponible',
-    audience: 'Para desarrolladores que ya usan Claude Code, Codex, OpenCode o Gemini CLI',
-    titleStrong: 'El IDE para agentes de código.',
-    titleSoft: 'Hazlos trabajar en equipo y revisa cada línea.',
-    sub: 'RigOne es una app gratuita para Mac que convierte Claude Code, Codex, OpenCode y Gemini CLI en un equipo que puedes volver a ejecutar: pasos en paralelo, cada uno en su propia copia de tu código, comprobaciones que RigOne ejecuta por sí mismo y una revisión de cada línea cambiada antes de que nada llegue a tu rama — para varios proyectos en una ventana.',
-    problemsLabel: 'Lo que RigOne resuelve',
-    problems: [
-      { problem: 'Malabares con terminales', answer: 'Una ventana planifica, ejecuta y revisa a cada agente, en cada proyecto.' },
-      { problem: 'Agentes en un mismo checkout', answer: 'Cada paso trabaja en su propia copia; el resultado espera en una rama.' },
-      { problem: 'Un «hecho» que no te crees', answer: 'Las comprobaciones las ejecuta RigOne, no el agente.' },
-    ],
+  home: {
+    titleStrong: 'Entrega una tarea a un equipo de agentes de código.',
+    titleSoft: 'RigOne ejecuta las pruebas. Tú lees cada línea cambiada.',
+    sub: 'Una app gratuita para Mac con Claude Code, Codex, OpenCode, Gemini CLI y Antigravity CLI que usa tu propio plan en cada proveedor.',
     download: 'Descargar para macOS',
-    docsCta: 'Leer la documentación',
-    note: 'Gratis · macOS 13+ · firmado y notarizado',
-    chips: ['Comprobaciones de RigOne', 'Gasto en cada tarea', 'Nada publicado'],
-  },
-  trust: {
-    aria: 'Con qué puedes contar',
-    items: [
-      'Se ejecuta en tu Mac, sobre tu carpeta',
-      'Claude Code, Codex, OpenCode y Gemini CLI como iguales',
-      'Nada llega a tu rama hasta que lo aceptas',
-      'Firmado con Apple Developer ID',
-    ],
-  },
-  unique: {
-    eyebrow: 'Por qué RigOne',
-    title: 'Decide el grafo, no el motor',
-    lead: 'El orden, las ramas en paralelo, los reintentos y los puntos de control salen del flujo que guardaste. Ninguna etapa está fijada en el código y ningún agente evalúa su propio trabajo.',
-    items: {
-      ide: {
-        title: 'Revisa como en un IDE',
-        body: 'Cada archivo, bloque y línea que cambió un paso. Comenta una línea y el agente la recoge; vuelve a cualquier versión guardada.',
-        link: 'Revisar un paso',
-      },
-      projects: {
-        title: 'Varios proyectos a la vez',
-        body: 'Abre los proyectos como pestañas y muestra hasta tres lado a lado, cada uno con sus ejecuciones, tareas y preguntas.',
-        link: 'Proyectos lado a lado',
-      },
-      graph: {
-        title: 'Flujos que se ven',
-        body: 'Pasos de agente, comprobaciones y puntos de control en un mismo lienzo. Una flecha significa “se ejecuta después” y nada más.',
-        link: 'Flujos visuales',
-      },
-      peers: {
-        title: 'Varios proveedores, una ejecución',
-        body: 'Combina Claude Code, Codex, OpenCode y Gemini CLI en el mismo flujo: uno escribe y otro da una segunda opinión.',
-        link: 'Agentes reutilizables',
-      },
-      parallel: {
-        title: 'De verdad a la vez',
-        body: 'Los pasos que no dependen entre sí arrancan juntos, hasta el límite que fijes.',
-        link: 'Ejecuciones en paralelo',
-      },
-      checks: {
-        title: 'Comprobaciones, no promesas',
-        body: 'Un agente puede decir “hecho”. Solo las comprobaciones que ejecuta RigOne pueden decir que las pruebas han pasado.',
-        link: 'Comprobaciones',
-      },
-      branches: {
-        title: 'Tu rama sigue siendo tuya',
-        body: 'Cada paso trabaja en su propia copia del código. Lo que cambió espera en una rama hasta que lo aceptes.',
-        link: 'Adónde van los cambios',
-      },
-      evidence: {
-        title: 'Pruebas a posteriori',
-        body: 'Los recibos, los traspasos y un paquete de diagnóstico siguen en disco cuando la salida del terminal ya no está.',
-        link: 'Pruebas',
+    version: 'Versión {version}',
+    facts: 'Gratis · macOS 13 o posterior · Apple Silicon · firmada y notarizada',
+    docs: 'Leer la documentación',
+    agentsLabel: 'Apps de agentes que RigOne inicia por ti',
+    steps: {
+      title: 'Una tarea, de principio a fin',
+      lead: 'En el proyecto de demostración client-website, el mismo correo puede registrarse dos veces. Cinco pantallas reales de la app siguen la corrección. Elige una pantalla para abrirla a tamaño completo.',
+      label: 'Los pasos de una tarea',
+      items: {
+        goal: {
+          title: 'Empieza la tarea con un workflow',
+          body: 'RigOne elige un workflow guardado para la tarea, y puedes cambiarlo antes de pulsar Run workflow.',
+          where: 'Tasks · Run workflow',
+        },
+        workflow: {
+          title: 'Mira cada paso en un lienzo',
+          body: 'Una flecha significa «se ejecuta después»: tras Fix, las pruebas y una segunda opinión de Codex se ejecutan a la vez.',
+          where: 'Workflows · Ship a feature',
+        },
+        run: {
+          title: 'RigOne ejecuta las pruebas, tú respondes',
+          body: 'RigOne ejecuta npm test por sí mismo, y una pregunta te espera mientras sigue el trabajo que no depende de la respuesta.',
+          where: 'Plan · Checks',
+        },
+        review: {
+          title: 'Lee cada línea cambiada',
+          body: 'Comenta una línea y pulsa Send comments to the agent: el agente recibe un mensaje que nombra cada archivo y línea.',
+          where: 'Fix · Changed lines',
+        },
+        result: {
+          title: 'Mira el coste y toma el resultado',
+          body: 'La tarea muestra lo que gastó, y los cambios esperan en su propia rama hasta que los tomes.',
+          where: 'Spent on this task',
+        },
       },
     },
-    seeAll: 'Ver todas las funciones',
-  },
-  ide: {
-    eyebrow: 'Un IDE para el trabajo de los agentes',
-    title: 'Lee lo que cambió un agente y dile qué arreglar',
-    lead: 'Aquí no escribes el código: lo diriges. Cada paso termina en una revisión como la de tu editor, y tus proyectos quedan lado a lado en una ventana.',
-    review: [
-      {
-        title: 'Líneas cambiadas, con comentarios',
-        body: 'Archivos, bloques y líneas que cambió el paso. Haz clic en una línea, escribe un comentario y pulsa Send comments to the agent — un paso terminado sigue en su propia carpeta.',
-      },
-      {
-        title: 'Versiones a las que puedes volver',
-        body: 'RigOne guarda una versión de los archivos del paso tras cada turno. Vuelve a cualquiera de ellas; lo que hay ahora se guarda como una versión nueva.',
-      },
-      {
-        title: 'Previsualiza la app desde el paso',
-        body: 'Arranca la app desde la carpeta del propio paso en un puerto libre y ábrela en una ventana de vista previa o en tu navegador, antes de aceptar el cambio.',
-      },
-      {
-        title: 'Tu editor, a un clic',
-        body: 'Abre un archivo cambiado en su línea en tu editor, ve qué funciones cambiaron y dónde se usan, y cuánto costó el paso.',
-      },
-    ],
-    projects: {
-      title: 'Varios proyectos en una ventana',
-      body: 'Abre cada proyecto como una pestaña y pon hasta tres lado a lado. Una ejecución sigue en uno mientras empiezas una tarea en otro.',
-      points: [
-        'Cada pestaña muestra si su proyecto está trabajando o te espera',
-        'Haz clic en un panel para trabajar en él; ⌘⌥\\ muestra el siguiente proyecto a su lado',
-        'Tus pestañas y paneles vuelven tras reiniciar',
+    planned: {
+      label: 'Planeado',
+      title: 'Planeado, no está en la versión {version}',
+      lead: 'Estamos trabajando en ello. Nada de esto está en la app que puedes descargar hoy.',
+      items: [
+        { title: 'Ordenadores', body: 'Envía una tarea a otro Mac de tu organización y sigue trabajando en el tuyo. Los modelos los paga el dueño de ese Mac.' },
+        { title: 'Un servidor para tu equipo', body: 'RigOne sin ventana en un servidor: el tuyo o uno que MonoOne gestiona por ti.' },
+        { title: 'Planes de pago para equipos', body: 'Planes para equipos y servidores. La app en sí sigue siendo gratuita, también para trabajar.' },
       ],
     },
-  },
-  how: {
-    eyebrow: 'Cómo funciona',
-    title: 'Tres pasos, y solo el tercero gasta dinero',
-    lead: 'Tú decides qué se ejecuta, cuántos a la vez y cuánto cuesta — cada tarea muestra su gasto.',
-    steps: [
-      {
-        title: 'Escribe un agente',
-        body: 'Un trabajo, una instrucción. Elige Claude Code, Codex, OpenCode o Gemini CLI, el modelo, el esfuerzo y lo que puede tocar.',
-      },
-      {
-        title: 'Pon los agentes en fila',
-        body: 'Esa fila es un flujo. Las ramas que no dependen entre sí se ejecutan a la vez.',
-      },
-      {
-        title: 'Ejecuta y observa',
-        body: 'Apunta el grafo a una carpeta de este Mac. Responde cuando un agente pregunte; lo demás sigue.',
-      },
-    ],
+    install: {
+      title: 'Instálala y comprueba el archivo',
+      lead: 'Necesitas un Mac con Apple Silicon y macOS 13 o posterior, y al menos una app de agente instalada y con sesión iniciada.',
+      steps: [
+        'Abre el DMG y arrastra RigOne a Aplicaciones.',
+        'En Terminal, ejecuta shasum -a 256 sobre el archivo y compara el resultado con la suma SHA-256 de esta página.',
+        'Abre RigOne. Settings → Health check muestra qué apps de agente están listas.',
+      ],
+      file: 'Archivo',
+      checksum: 'SHA-256',
+      copy: 'Copiar suma',
+      copied: 'Copiada',
+      copyFailed: 'No se pudo copiar. Selecciona la suma y cópiala a mano.',
+      changelog: 'Notas de la versión',
+      features: 'Ver todas las funciones',
+    },
   },
   screens: {
-    eyebrow: 'Pantallas',
-    title: 'Míralo antes de descargarlo',
-    lead: 'Los seis sitios que más usarás, tal como se ve la app hoy. Cada pantalla funciona en claro y en oscuro.',
-    label: 'Pantallas de la app',
     items: {
       run: {
         tab: 'Tasks',
@@ -289,6 +226,18 @@ export default {
         title: 'Tu Mac, desde el teléfono',
         body: 'Empareja un teléfono o tableta con un código, elige View and control o View only y qué proyectos puede ver.',
         alt: 'Settings → Remote access: Allow remote access activado y conectado, un teléfono emparejado con View and control y Revoke, Add a phone or tablet y los proyectos disponibles en remoto.',
+      },
+      'tutorial-ready': {
+        tab: 'Ejecutar',
+        title: 'Un workflow listo para ejecutar',
+        body: 'RigOne elige un workflow guardado para la tarea; el plan muestra cada paso y el paso tras el que se ejecuta.',
+        alt: 'Ship a feature listo para ejecutar en client-website: el aviso de que RigOne eligió este workflow, el plan con cuatro pasos en espera, cada uno con el paso tras el que se ejecuta, y Run workflow con Agents 3.',
+      },
+      'task-spend': {
+        tab: 'Gasto',
+        title: 'Lo que costó una tarea',
+        body: 'Spent on this task cuenta cada turno de agente de la tarea, incluidos los workflows que inició.',
+        alt: 'Ship a feature en marcha, con Spent on this task abierto sobre el flujo: 0,6000 $ de dos turnos de agente, 231k tokens, 82 % desde caché y 4 minutos de tiempo de agentes.',
       },
     },
   },

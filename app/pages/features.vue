@@ -8,6 +8,7 @@ const { absolute } = useSiteUrl()
 usePageSeo({
   path: '/features',
   meta: () => c.value.meta.features,
+  image: 'og/features.png',
   schema: () => [app({
     featureList: features.map(f => c.value.features.items[f.id].title),
     screenshot: features.flatMap(f => screens.filter(s => s.id === f.shot)).map(s => ({

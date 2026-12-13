@@ -19,11 +19,15 @@ const locales = [
 // Every "##" section of docs/user-guide.md is its own page under /docs/
 const docsPages = docsPageIds('docs/user-guide.md').map(id => `/docs/${id}/`)
 // /extension-privacy/ is the Chrome extension's privacy policy, linked from its Chrome Web Store listing
-const pages = ['/', '/features/', '/docs/', ...docsPages, '/compare/', '/plugins/', '/changelog/', '/extension-privacy/', '/eula/', '/terms/', '/privacy/', '/dpa/']
+const pages = ['/', '/download/', '/features/', '/docs/', ...docsPages, '/compare/', '/plugins/', '/changelog/', '/extension-privacy/', '/eula/', '/terms/', '/privacy/', '/dpa/']
 
 const localizedRoutes = locales.flatMap(({ code }) =>
   pages.map(page => (code === 'en' ? page : `/${code}${page}`)),
 )
+
+const siteBase = (process.env.NUXT_APP_BASE_URL || '/').replace(/\/?$/, '/')
+const localeTable = locales.map(({ code, language }) => [code, language])
+const rootLanguageRedirect = `(function(){var b=${JSON.stringify(siteBase)};if(location.pathname!==b)return;var t=${JSON.stringify(localeTable)};var has=function(x){return t.some(function(r){return r[0]===x})};var m=document.cookie.match(/(?:^|; )rig-one-locale=([^;]*)/);var c=m?decodeURIComponent(m[1]):'';if(!has(c)){c='';var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];var s=-1;for(var i=0;i<n.length;i++){var e=t.find(function(r){return r[1].toLowerCase()===String(n[i]).toLowerCase()});if(e){s=1-i/n.length;c=e[0];break}}for(var j=0;j<n.length;j++){var p=String(n[j]).split('-')[0].toLowerCase();var f=t.find(function(r){return r[1].split('-')[0].toLowerCase()===p});if(f){if(0.999-j/n.length>s)c=f[0];break}}}if(c&&c!=='en')location.replace(b+c+'/'+location.search+location.hash)})()`
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-01',
@@ -84,6 +88,7 @@ export default defineNuxtConfig({
         { name: 'color-scheme', content: 'light dark' },
         { name: 'format-detection', content: 'telephone=no' },
       ],
+      script: [{ innerHTML: rootLanguageRedirect, tagPosition: 'head' }],
     },
   },
 

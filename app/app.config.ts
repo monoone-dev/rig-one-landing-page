@@ -8,7 +8,7 @@ export default defineAppConfig({
       neutral: 'stone',
     },
     button: {
-      slots: { base: 'rounded-full font-mono font-normal tracking-tight' },
+      slots: { base: 'rounded-full font-mono font-normal tracking-tight max-w-full', label: 'whitespace-normal text-left [overflow-wrap:anywhere]' },
       compoundVariants: [
         { color: 'primary', variant: 'solid', class: 'hover:bg-(--accent-hover) active:bg-(--accent-hover)' },
         { color: 'neutral', variant: 'outline', class: 'bg-(--surface-raised) ring-(--border-strong) shadow-(--shadow-sm) hover:bg-(--surface-hover) active:bg-(--surface-hover)' },

@@ -32,3 +32,9 @@ usePageSeo({
     <HomeInstall />
   </main>
 </template>
+
+<style scoped>
+.home {
+  overflow-wrap: anywhere;
+}
+</style>

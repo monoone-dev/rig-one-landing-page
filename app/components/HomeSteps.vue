@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { homeSteps } from '~/data/shared'
+import { homeSteps, homeVideo } from '~/data/shared'
 
 const c = useContent()
 </script>
@@ -20,7 +20,8 @@ const c = useContent()
             <p class="step__body">{{ c.home.steps.items[step.id].body }}</p>
             <p class="step__where">{{ c.home.steps.items[step.id].where }}</p>
           </div>
-          <ScreenShot :id="step.shot" class="step__shot" />
+          <StepVideo v-if="step.id === homeVideo.step" class="step__shot" />
+          <ScreenShot v-else :id="step.shot" class="step__shot" />
         </li>
       </ol>
     </div>

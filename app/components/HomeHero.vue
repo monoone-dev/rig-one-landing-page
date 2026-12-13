@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import notes from '#release-notes'
-import { homeAgents } from '~/data/shared'
 import { site } from '~/data/site'
 
 const c = useContent()
@@ -40,15 +39,6 @@ const latest = notes[0]
         </NuxtLink>
         <span>{{ c.home.facts }}</span>
       </p>
-
-      <div class="hero__agents">
-        <span class="hero__agents-label">{{ c.home.agentsLabel }}</span>
-        <ul class="hero__agents-list">
-          <li v-for="name in homeAgents" :key="name">
-            {{ name }}
-          </li>
-        </ul>
-      </div>
     </div>
   </section>
 </template>
@@ -132,35 +122,6 @@ const latest = notes[0]
     &:hover {
       text-decoration: underline;
       text-underline-offset: 3px;
-    }
-  }
-
-  &__agents {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 10px 24px;
-    margin-top: 28px;
-  }
-
-  &__agents-label {
-    color: var(--text-muted);
-    font-size: 14px;
-  }
-
-  &__agents-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 24px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    li {
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 14px;
-      white-space: nowrap;
     }
   }
 }

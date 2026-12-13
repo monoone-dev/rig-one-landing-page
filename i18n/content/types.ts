@@ -26,11 +26,13 @@ export type HomeStepId = 'goal' | 'workflow' | 'run' | 'review' | 'result'
 export type FeatureId =
   | 'canvas' | 'parallel' | 'run' | 'review' | 'preview' | 'projects' | 'auto' | 'agents' | 'rig'
   | 'knowledge' | 'checks' | 'branches' | 'boards' | 'analytics' | 'remote' | 'triggers' | 'lab' | 'evidence'
-  | 'plans' | 'design'
+  | 'plans' | 'design' | 'organization' | 'chrome' | 'store'
+
+export type FeatureGroupId = 'auto' | 'workflows' | 'review' | 'project' | 'organization' | 'chrome' | 'channels' | 'plugins'
 
 /** The app screenshots in public/screenshots/<id>.webp, in the order of `screens` in app/data/shared.ts. */
 export type ScreenId = 'run' | 'run-panel' | 'review' | 'review-tools' | 'projects' | 'canvas' | 'project' | 'agent-detail' | 'knowledge' | 'settings'
-  | 'boards' | 'analytics' | 'trigger-form' | 'lab' | 'settings-remote' | 'score' | 'tutorial-ready' | 'task-spend'
+  | 'boards' | 'analytics' | 'trigger-form' | 'lab' | 'settings-remote' | 'score' | 'tutorial-ready' | 'task-spend' | 'github-panel'
 
 export type PluginId = 'lab' | 'discord'
 
@@ -92,6 +94,7 @@ export interface SiteContent {
     compare: SubPageMeta
     plugins: SubPageMeta
     changelog: SubPageMeta
+    download: SubPageMeta
     ogImageAlt: string
   }
   common: {
@@ -131,12 +134,12 @@ export interface SiteContent {
     version: string
     facts: string
     docs: string
-    agentsLabel: string
     steps: {
       title: string
       lead: string
       label: string
       items: Record<HomeStepId, Card & { where: string }>
+      video: { alt: string, play: string, caption: string }
     }
     planned: {
       label: string
@@ -162,19 +165,22 @@ export interface SiteContent {
     items: Record<ScreenId, Card & { tab: string, alt: string }>
   }
   honest: {
-    eyebrow: string
     title: string
     lead: string
     items: Record<HonestId, Card>
   }
   features: {
-    eyebrow: string
     title: string
     lead: string
-    items: Record<FeatureId, Card & { eyebrow: string, points: string[] }>
+    /** Label of the list of groups under the title. */
+    groupsLabel: string
+    /** `planned` lists what is not in the released app yet, shown apart from the features. */
+    groups: Record<FeatureGroupId, { title: string, lead: string, planned: Card[] }>
+    items: Record<FeatureId, Card & { points: string[] }>
+    chromePrivacy: string
+    storeLink: string
   }
   plugins: {
-    eyebrow: string
     title: string
     lead: string
     /** How a person turns a plugin on or off in the app. */
@@ -183,14 +189,12 @@ export interface SiteContent {
     items: Record<PluginId, Card & { points: string[] }>
   }
   compare: {
-    eyebrow: string
     title: string
     lead: string
     /** The two buttons under the page title: download, and a jump to the table. */
     actions: { table: string }
     /** What RigOne does that the others do not, each beside a screenshot. */
     strengths: {
-      eyebrow: string
       title: string
       lead: string
       /** `others` says what the other products offer instead. */
@@ -200,7 +204,7 @@ export interface SiteContent {
     extras: { title: string, items: [Card, Card, Card, Card] }
     verdicts: Record<Verdict, string>
     /** Where another product fits better: RigOne's gaps, then who should pick what. */
-    losses: { eyebrow: string, title: string, lead: string, items: Card[] }
+    losses: { title: string, lead: string, items: Card[] }
     table: {
       title: string
       lead: string
@@ -223,7 +227,6 @@ export interface SiteContent {
     footnoteHtml: string
   }
   faq: {
-    eyebrow: string
     title: string
     /** `{docs}` and `{issues}` are replaced with links. */
     leadHtml: string
@@ -238,7 +241,6 @@ export interface SiteContent {
     note: string
   }
   changelog: {
-    eyebrow: string
     title: string
     lead: string
     download: string
@@ -259,6 +261,18 @@ export interface SiteContent {
     package: string
     copyChecksum: string
     copied: string
+  }
+  download: {
+    title: string
+    lead: string
+    /** Under the button: the version and its date, `{version}` and `{date}`. */
+    released: string
+    requirements: { title: string, items: string[] }
+    verify: { title: string, lead: string, after: string }
+    updates: { title: string, body: string }
+    license: { body: string, link: string }
+    chrome: { title: string, body: string, privacy: string }
+    older: { title: string, body: string, changelog: string, github: string }
   }
   docs: {
     eyebrow: string

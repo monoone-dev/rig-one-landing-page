@@ -7,8 +7,8 @@ export default {
       description: 'Darmowa aplikacja na Maca: Claude Code, Codex, OpenCode, Gemini CLI i Antigravity CLI jako jeden zespół. RigOne uruchamia testy, a Ty przeglądasz każdą zmienioną linię.',
     },
     features: {
-      title: 'Możliwości RigOne: workflow, Auto, przegląd, Score i koszty',
-      description: 'Wizualne workflow, cele Auto z przeglądem planu i wyglądu, równoległe biegi, sprawdzenia uruchamiane przez RigOne, przegląd jak w IDE, Score projektu, koszty i tablice.',
+      title: 'Funkcje RigOne: Auto, workflowy, przegląd, organizacje i Chrome',
+      description: 'Cele Auto, które RigOne sam sprawdza, wizualne workflowy, przegląd zmian jak w IDE, organizacje ze wspólnymi tablicami, agenci w Twoich kartach Chrome, wyzwalacze z Lineara i Discorda oraz sklep z podpisanymi pluginami.',
       breadcrumb: 'Możliwości',
     },
     docs: {
@@ -30,6 +30,11 @@ export default {
       title: 'Lista zmian RigOne: informacje o wydaniach i sumy kontrolne',
       description: 'Każde wydanie RigOne: co się zmieniło, co zrobić przy aktualizacji i suma kontrolna podpisanej, notaryzowanej paczki.',
       breadcrumb: 'Lista zmian',
+    },
+    download: {
+      title: 'Pobierz RigOne na macOS: podpisana wersja i SHA-256',
+      description: 'Pobierz podpisaną i notaryzowaną aplikację RigOne na Maca z Apple Silicon, sprawdź jej SHA-256 i zainstaluj. Za darmo, także do pracy.',
+      breadcrumb: 'Pobierz',
     },
     ogImageAlt: 'RigOne — Centrum dowodzenia agentami kodującymi. Prowadź je jak zespół, przeglądaj każdą linię.',
   },
@@ -69,10 +74,9 @@ export default {
     version: 'Wersja {version}',
     facts: 'Za darmo · macOS 13 lub nowszy · Apple Silicon · podpisana i notaryzowana',
     docs: 'Przeczytaj dokumentację',
-    agentsLabel: 'Aplikacje agentów, które RigOne uruchamia za Ciebie',
     steps: {
       title: 'Jedno zadanie od początku do końca',
-      lead: 'W przykładowym projekcie client-website ten sam adres e-mail można zarejestrować dwa razy. Pięć prawdziwych ekranów aplikacji pokazuje poprawkę. Wybierz ekran, aby otworzyć go w pełnym rozmiarze.',
+      lead: 'W przykładowym projekcie client-website ten sam adres e-mail można zarejestrować dwa razy. Cztery prawdziwe ekrany i jedno nagranie aplikacji pokazują poprawkę. Wybierz ekran, aby otworzyć go w pełnym rozmiarze.',
       label: 'Kroki jednego zadania',
       items: {
         goal: {
@@ -82,7 +86,7 @@ export default {
         },
         workflow: {
           title: 'Zobacz każdy krok na kanwie',
-          body: 'Strzałka znaczy „uruchom po”: po Fix testy i druga opinia z Codex działają jednocześnie.',
+          body: 'Strzałka znaczy „uruchom po”: po Fix testy i druga opinia z Codex działają jednocześnie. Zaznacz krok, aby zmienić, co robi.',
           where: 'Workflows · Ship a feature',
         },
         run: {
@@ -92,14 +96,19 @@ export default {
         },
         review: {
           title: 'Przeczytaj każdą zmienioną linię',
-          body: 'Skomentuj linię i naciśnij Send comments to the agent: agent dostaje jedną wiadomość z nazwą każdego pliku i linii.',
-          where: 'Fix · Changed lines',
+          body: 'Krok pokazuje, ile kosztował. Skomentuj dowolną linię i wyślij komentarze agentowi.',
+          where: 'Fix · Changed lines · Cost',
         },
         result: {
-          title: 'Zobacz koszt i weź wynik',
-          body: 'Zadanie pokazuje, ile wydało, a zmiany czekają na własnej gałęzi, dopóki ich nie weźmiesz.',
-          where: 'Spent on this task',
+          title: 'Scal wynik, kiedy zechcesz',
+          body: 'Wszystko, co zmienili agenci, czeka na osobnej gałęzi. Nic nie trafia do main, dopóki jej nie scalisz.',
+          where: 'Project branches',
         },
+      },
+      video: {
+        alt: 'Nagranie: na kanwie Ship a feature zostaje zaznaczony krok Fix, do jego polecenia dochodzi „Add a test that fails before the fix.”, a karta na kanwie pokazuje nowe polecenie.',
+        play: 'Odtwórz nagranie',
+        caption: 'Nagranie z RigOne {version}, bez dźwięku',
       },
     },
     planned: {
@@ -239,10 +248,15 @@ export default {
         body: 'Spent on this task liczy każdą turę agenta w zadaniu, także w workflow, które uruchomiło.',
         alt: 'Ship a feature w trakcie, z otwartym Spent on this task nad strumieniem: 0,6000 $ z dwóch tur agentów, 231 tys. tokenów, 82% z pamięci podręcznej i 4 minuty pracy agentów.',
       },
+      'github-panel': {
+        tab: 'Gałęzie',
+        title: 'Gdzie czeka wynik',
+        body: 'Project branches pokazuje main i gałęzie, na których przebiegi zostawiły zmiany.',
+        alt: 'Okno client-website z otwartym Project branches na dole panelu bocznego: main oraz rig-one/ship-a-feature/fix, gałąź kroku Fix z Ship a feature, w kopii fix-4c1e.',
+      },
     },
   },
   honest: {
-    eyebrow: 'Zbudowane tak, żeby padać uczciwie',
     title: 'Awarie to awarie produktu, nie szum w terminalu',
     lead: 'Czego RigOne nie robi po cichu.',
     items: {
@@ -257,12 +271,63 @@ export default {
     },
   },
   features: {
-    eyebrow: 'Możliwości',
     title: 'IDE dla agentów kodujących, w jednym oknie',
     lead: 'RigOne buduje, uruchamia, przegląda i zapisuje pracę agentów kodujących. Oto, co dziś robi każda część.',
+    groupsLabel: 'Grupy funkcji',
+    groups: {
+      auto: {
+        title: 'Auto',
+        lead: 'Daj Leadowi cel w jednym zdaniu. O tym, czy praca jest sprawdzona, decyduje RigOne.',
+        planned: [],
+      },
+      workflows: {
+        title: 'Workflowy i przebiegi',
+        lead: 'Ułóż kroki raz, uruchamiaj je ponownie i czytaj każdy przebieg.',
+        planned: [],
+      },
+      review: {
+        title: 'Przegląd i wynik',
+        lead: 'Przeczytaj, co się zmieniło, zanim cokolwiek trafi do Twojej gałęzi.',
+        planned: [],
+      },
+      project: {
+        title: 'Twój projekt',
+        lead: 'Agenci, wiedza, testy na Twoim kodzie i koszt tego wszystkiego, trzymane razem z projektem.',
+        planned: [],
+      },
+      organization: {
+        title: 'Organizacja',
+        lead: 'Udostępnij projekt, jego tablice i konfigurację osobom, z którymi pracujesz.',
+        planned: [
+          { title: 'Komputery', body: 'Wyślij zadanie na innego Maca w swojej organizacji i pracuj dalej na swoim. Za modele płaci właściciel tamtego Maca.' },
+          { title: 'Serwer dla zespołu', body: 'RigOne bez okna na serwerze: Twoim własnym albo takim, który prowadzi dla Ciebie MonoOne.' },
+          { title: 'Płatne plany dla zespołów', body: 'Plany dla zespołów i serwerów. Sama aplikacja zostaje darmowa, także do pracy.' },
+        ],
+      },
+      chrome: {
+        title: 'Chrome',
+        lead: 'Pozwól agentom pracować w kartach przeglądarki, które wybierzesz.',
+        planned: [
+          { title: 'Czat w panelu Chrome', body: 'Rozmawiaj z agentami z panelu RigOne w Chrome, z otwartą kartą jako kontekstem.' },
+        ],
+      },
+      channels: {
+        title: 'Kanały i telefon',
+        lead: 'Uruchamiaj pracę z Lineara albo Discorda i śledź ją w telefonie.',
+        planned: [
+          { title: 'Więcej kanałów wiadomości', body: 'E-mail, Slack, Telegram i WhatsApp jako miejsca, w których praca się zaczyna i do których wracają odpowiedzi, tak jak dziś Discord.' },
+        ],
+      },
+      plugins: {
+        title: 'Pluginy',
+        lead: 'Instaluj tylko te części, których używasz.',
+        planned: [
+          { title: 'Pluginy innych wydawców', body: 'Pluginy od zweryfikowanych wydawców obok tych od MonoOne oraz szablony agentów, zespołów, umiejętności i workflowów.' },
+        ],
+      },
+    },
     items: {
       canvas: {
-        eyebrow: 'Workflow',
         title: 'Wizualne workflow',
         body: 'Zbuduj workflow na kanwie i zapisz go jako graf, który można uruchomić ponownie. Krok może być agentem, sprawdzeniem albo punktem kontrolnym, w którym decydujesz ty.',
         points: [
@@ -273,7 +338,6 @@ export default {
         ],
       },
       parallel: {
-        eyebrow: 'Wykonanie',
         title: 'Prawdziwie równoległe biegi',
         body: 'Niezależne gałęzie nakładają się w czasie, zamiast czekać w kolejce do jednego wykonawcy.',
         points: [
@@ -284,7 +348,6 @@ export default {
         ],
       },
       run: {
-        eyebrow: 'Ekran biegu',
         title: 'Bieg, który da się czytać',
         body: 'Wypowiedzi wszystkich agentów po kolei, z pytaniem, które zatrzymało bieg, przypiętym tam, gdzie na nie odpowiesz. Plan obok podaje, na który krok czeka każda karta.',
         points: [
@@ -301,7 +364,6 @@ export default {
         ],
       },
       review: {
-        eyebrow: 'Przegląd',
         title: 'Przegląd kroku jak w IDE',
         body: 'Otwórz krok i przeczytaj, co zmienił, jako pliki, fragmenty i linie. Komentarz do linii wraca do agenta, który ją napisał, a zakończony krok pracuje dalej we własnym folderze.',
         points: [
@@ -313,7 +375,6 @@ export default {
         ],
       },
       preview: {
-        eyebrow: 'Podgląd',
         title: 'Wypróbuj zmianę, zanim ją weźmiesz',
         body: 'Uruchom aplikację z własnego folderu kroku i obejrzyj ją, zobacz, które funkcje się zmieniły i gdzie są używane, i wróć do dowolnej wersji plików.',
         points: [
@@ -324,7 +385,6 @@ export default {
         ],
       },
       projects: {
-        eyebrow: 'Projekty',
         title: 'Kilka projektów naraz',
         body: 'Otwórz każdy projekt jako kartę i pokaż do trzech obok siebie, każdy z własnymi zadaniami, biegami i pytaniami. Praca trwa dalej w każdym z nich.',
         points: [
@@ -336,7 +396,6 @@ export default {
         ],
       },
       auto: {
-        eyebrow: 'Auto',
         title: 'Od jednego zdania do sprawdzonego wyniku',
         body: 'Daj Leadowi cel. Auto dobiera potrzebne role i umiejętności, buduje zwykłe workflow dla każdej części i działa, aż sprawdzenia i przeglądy potwierdzą pracę. O tym, czy cel jest sprawdzony, decyduje RigOne, nie Lead.',
         points: [
@@ -351,7 +410,6 @@ export default {
         ],
       },
       plans: {
-        eyebrow: 'Plany',
         title: 'Przejrzyj plan, zanim ruszy',
         body: 'Zanim Auto zacznie, agent może napisać plan jako interaktywną stronę obok rozmowy. Zaznacz tekst, skomentuj i odeślij uwagi, a potem zbuduj uzgodniony plan w Auto albo podziel go na zadania.',
         points: [
@@ -362,7 +420,6 @@ export default {
         ],
       },
       design: {
-        eyebrow: 'Design review',
         title: 'Przejrzyj ekran, gdy agent go zmienia',
         body: 'Gdy część zmienia interfejs, Needs you pokazuje Design review. Otwiera się na zrzutach ekranu agenta, zrobionych po zalogowaniu i z realistycznymi danymi. Przypnij komentarze, a ten sam agent je poprawi, gdy przegląd jest nadal otwarty.',
         points: [
@@ -373,7 +430,6 @@ export default {
         ],
       },
       agents: {
-        eyebrow: 'Agenci',
         title: 'Agenci do wielokrotnego użytku',
         body: 'Opisz rolę raz i używaj jej w każdym workflow. Cała rola — jej słowa, model i dostęp do plików — jest na ekranie, gdy ją otworzysz.',
         points: [
@@ -386,7 +442,6 @@ export default {
         ],
       },
       knowledge: {
-        eyebrow: 'Playbook',
         title: 'Wiedza przypisana do projektu',
         body: 'Notatki i umiejętności leżą na dysku razem z projektem. Notatka zaproponowana przez agenta czeka w Playbook i trafia do przyszłego promptu dopiero po zatwierdzeniu.',
         points: [
@@ -398,7 +453,6 @@ export default {
         ],
       },
       checks: {
-        eyebrow: 'Sprawdzenia',
         title: 'Sprawdzenia uruchamiane przez samo RigOne',
         body: 'Gdy krok się kończy, RigOne uruchamia sprawdzenia — nie pyta agenta, czy się udało. To, co powiedział agent, co wykazały sprawdzenia i co zostało zatwierdzone, nigdy się nie miesza.',
         points: [
@@ -411,7 +465,6 @@ export default {
         ],
       },
       branches: {
-        eyebrow: 'Przestrzenie robocze',
         title: 'Zmiany czekają na własnej gałęzi',
         body: 'Każdy krok pracuje na własnej kopii kodu, więc agenci nie wchodzą sobie w drogę. Gdy bieg się kończy, praca czeka na gałęzi w projekcie.',
         points: [
@@ -421,7 +474,6 @@ export default {
         ],
       },
       boards: {
-        eyebrow: 'Boards',
         title: 'Wspólne tablice dla ludzi i agentów',
         body: 'Planuj epiki, funkcje, historyjki użytkownika, zadania i błędy na tablicy Kanban albo ze sprintami. Uruchom element jako workflow albo cel Auto na tym Macu; jego postęp, odpowiedzi agentów i koszt widzi każdy.',
         points: [
@@ -435,7 +487,6 @@ export default {
         ],
       },
       analytics: {
-        eyebrow: 'Analytics',
         title: 'Wiesz, ile kosztowało każde zadanie',
         body: 'RigOne liczy wydatki agentów w trakcie pracy. Każde zadanie pokazuje swoje wydatki obok modelu, a Analytics sumuje je za wybrany okres.',
         points: [
@@ -447,7 +498,6 @@ export default {
         ],
       },
       triggers: {
-        eyebrow: 'Wyzwalacze',
         title: 'Wyzwalacze i odzyskiwanie',
         body: 'Uruchom workflow, gdy dostaniesz przypisane zgłoszenie w Linear, sprawdzane co 1, 5, 15 lub 60 minut, albo gdy ktoś wspomni twojego bota na kanale Discorda. Przerwana praca jest odzyskiwana tą samą ścieżką startu, nie drugim silnikiem.',
         points: [
@@ -458,7 +508,6 @@ export default {
         ],
       },
       lab: {
-        eyebrow: 'Laboratorium',
         title: 'Wypróbuj agenta na własnym kodzie',
         body: 'Wybierz agenta, workflow albo skill, a RigOne napisze przypadki testowe z twojego projektu, żeby było widać, czy zmiana poprawiła pracę.',
         points: [
@@ -469,7 +518,6 @@ export default {
         ],
       },
       rig: {
-        eyebrow: 'Overview',
         title: 'Jedna strona dla całego projektu',
         body: 'Kto pracuje w tym projekcie, jak, co wie i jak łatwo agenci się w nim odnajdują. Podsumowanie mówi, co wymaga twojej uwagi; zakładki mieszczą Score, Repository, Agents, Workflows, Playbook i Automation.',
         points: [
@@ -483,7 +531,6 @@ export default {
         ],
       },
       remote: {
-        eyebrow: 'Remote access',
         title: 'twoje biegi w telefonie',
         body: 'Sparuj telefon lub tablet kodem i śledź pracę z dowolnego miejsca. Każdy projekt otwiera się na rozmowie z Leadem: odpowiadaj na to, co Lead ci przekaże, uruchom cel Auto, napisz do Leada albo zatrzymaj pracę.',
         points: [
@@ -496,7 +543,6 @@ export default {
         ],
       },
       evidence: {
-        eyebrow: 'Ślad',
         title: 'Ślad, który przeżywa terminal',
         body: 'Każdy bieg zostawia folder, który można otworzyć: co przekazał każdy krok, pełne odpowiedzi, logi i plik z wynikami.',
         points: [
@@ -505,10 +551,47 @@ export default {
           'Paczka diagnostyczna do skopiowania jednym kliknięciem',
         ],
       },
+      organization: {
+        title: 'Organizacje i projekty zespołu',
+        body: 'Utwórz organizację, zaproś osoby e-mailem i podłącz folder do jednego z jej projektów. Tablice, projekty i udostępnione elementy biblioteki są wtedy takie same dla wszystkich w organizacji.',
+        points: [
+          'Role to Owner, Admin i Member; zaproszona osoba dołącza jako Member',
+          'Folder zostaje prywatny, dopóki go nie podłączysz, a jego położenie na Twoim Macu nigdy nie jest udostępniane',
+          'Udostępniaj umiejętności, role agentów, materiały, workflowy i definicje połączeń projektowi, organizacji albo wybranym osobom',
+          'Review files pokazuje dokładnie, co opuszcza Twojego Maca: katalog domowy staje się ~, a tekst wyglądający na sekret jest usuwany',
+          'Udostępnione elementy mają wersje: zmiana czeka na zatwierdzenie, zanim zostanie opublikowana',
+          'Wymaga konta MonoOne; prywatny folder działa bez niego',
+        ],
+      },
+      chrome: {
+        title: 'Agenci w Twoim Chrome',
+        body: 'Podłącz Chrome w Settings → Chrome, a potem udostępnij jedną kartę, grupę kart albo wszystkie karty profilu Chrome, którego używasz do pracy. Agenci działają w udostępnionych kartach, z Twoimi zalogowaniami.',
+        points: [
+          'Wybierz, który zespół albo która praca może korzystać z udostępnionej karty',
+          'Karty otwarte później nie są udostępniane',
+          'Panel RigOne w Chrome pokazuje połączenie, prośby, udostępnione karty i to, co robią agenci',
+          'W każdej chwili zakończ udostępnianie w Chrome albo odbierz kartę w RigOne',
+          'Gdy wynik akcji jest niepewny, RigOne oddaje Ci kartę i nie powtarza akcji',
+          'Jedna karta nie wymaga dostępu do wszystkich witryn; grupa kart albo cały profil go wymaga',
+          'Rozszerzenie RigOne dla Chrome instaluje się osobno; z samodzielnym Gemini CLI nie zostało jeszcze sprawdzone',
+        ],
+      },
+      store: {
+        title: 'Sklep z podpisanymi pluginami',
+        body: 'Settings → Plugins działa jak sklep, z kartami Installed i Store oraz wyszukiwaniem. Lab jest zainstalowany od początku, Discord jest w sklepie.',
+        points: [
+          'Każdy plugin ma własną stronę: autora, wymagania, zrzuty ekranu oraz Install albo Uninstall',
+          'Pakiety są podpisane, a RigOne odrzuca wszystko inne',
+          'Plugin może mieć własne ustawienia, dawać agentom narzędzia i zasilać wyzwalacze; jego klucze zostają w jego własnym procesie',
+          'Wyłączenie pluginu nigdy nie kasuje jego plików',
+          'Zmiana działa po ponownym uruchomieniu RigOne',
+        ],
+      },
     },
+    chromePrivacy: 'Polityka prywatności RigOne dla Chrome',
+    storeLink: 'Zobacz wszystkie pluginy',
   },
   plugins: {
-    eyebrow: 'Pluginy',
     title: 'Zainstaluj tylko to, czego używasz',
     lead: 'RigOne domyślnie robi jedną rzecz: układasz graf agentów i go uruchamiasz. Wszystko inne to plugin, który możesz wyłączyć, a wyłączenie nigdy nie kasuje jego plików.',
     howTo: 'Plugin instalujesz ze sklepu w Ustawienia, Pluginy. Pakiety są podpisane, a RigOne odrzuca wszystko inne. Zmiana działa po ponownym uruchomieniu RigOne.',
@@ -536,12 +619,10 @@ export default {
     },
   },
   compare: {
-    eyebrow: 'Porównanie',
     title: 'Zbudowane do pracy agentów, którą uruchamiasz ponownie i możesz sprawdzić',
     lead: 'Orca, Paseo, Superset i pozostałe dobrze uruchamiają wielu agentów obok siebie. RigOne jest zbudowane do tego, co dalej: zapisanego workflow, który przekazuje pracę między dostawcami, i sprawdzeń, które RigOne uruchamia samo, zanim cokolwiek uzna się za gotowe.',
     actions: { table: 'Porównaj wiersz po wierszu' },
     strengths: {
-      eyebrow: 'Tylko w RigOne',
       title: 'Czego nie znajdziesz w pozostałych siedmiu',
       lead: 'Sprawdzone w publicznej dokumentacji każdego produktu na tej stronie.',
       items: [
@@ -573,7 +654,6 @@ export default {
     },
     verdicts: { ahead: 'RigOne lepiej', level: 'Mniej więcej równo', behind: 'RigOne gorzej' },
     losses: {
-      eyebrow: 'Kompromisy',
       title: 'Kiedy inne narzędzie może pasować lepiej',
       lead: 'RigOne ma węższy zakres niż niektóre z tych narzędzi. Oto, czego dziś nie robi, więc możesz wybrać, wiedząc o tym.',
       items: [
@@ -704,7 +784,6 @@ export default {
     footnoteHtml: 'Na podstawie publicznej dokumentacji, README i cenników każdego produktu, sprawdzone w październiku 2026. Te produkty zmieniają się co tydzień, więc część wierszy się zestarzeje. Widzisz błąd? <a href="{issues}">Daj nam znać</a>.',
   },
   faq: {
-    eyebrow: 'FAQ',
     title: 'Częste pytania',
     leadHtml: 'Więcej w <a href="{docs}">dokumentacji</a>. Czegoś brakuje? <a href="{issues}">Zgłoś problem</a>.',
     items: [
@@ -763,7 +842,6 @@ export default {
     note: 'Wymaga zainstalowanego i zalogowanego Claude Code, Codex, OpenCode lub Gemini CLI.',
   },
   changelog: {
-    eyebrow: 'Lista zmian',
     title: 'Co się zmieniło, wydanie po wydaniu',
     lead: 'Każde wydanie mówi, co się zmieniło, co zrobić przy aktualizacji, i podaje sumę kontrolną podpisanej paczki.',
     download: 'Pobierz najnowszą wersję',
@@ -781,6 +859,43 @@ export default {
     package: 'Paczka',
     copyChecksum: 'Kopiuj SHA-256',
     copied: 'Skopiowano',
+  },
+  download: {
+    title: 'Pobierz RigOne',
+    lead: 'Jedna podpisana i notaryzowana aplikacja na Maca z Apple Silicon. Jest darmowa, także do pracy, i uruchamia Twoje aplikacje agentów na Twoim własnym planie u każdego dostawcy.',
+    released: 'Wersja {version} · wydana {date}',
+    requirements: {
+      title: 'Czego potrzebujesz',
+      items: [
+        'Maca z Apple Silicon (M1 lub nowszym) i macOS 13 lub nowszym. Tryb głosowy wymaga macOS 26 lub nowszego.',
+        'Co najmniej jednej aplikacji agenta, zainstalowanej i zalogowanej: Claude Code, Codex, OpenCode, Gemini CLI albo Antigravity CLI.',
+        'Folderu projektu na Macu, zwykle repozytorium Git.',
+      ],
+    },
+    verify: {
+      title: 'Sprawdź plik w Terminalu',
+      lead: 'Uruchom obie komendy w folderze, w którym jest plik DMG:',
+      after: 'Pierwsza linia musi zgadzać się z SHA-256 powyżej. Druga musi zawierać accepted i source=Notarized Developer ID.',
+    },
+    updates: {
+      title: 'Aktualizacje',
+      body: 'Po pierwszej instalacji RigOne aktualizuje się sam. Settings → About sprawdza, czy jest nowa wersja, a każda aktualizacja jest weryfikowana kluczem podpisu RigOne, zanim się zainstaluje.',
+    },
+    license: {
+      body: 'Wersje wydane po 1.53.1 przy pierwszym otwarciu proszą o akceptację umowy licencyjnej.',
+      link: 'Przeczytaj umowę licencyjną',
+    },
+    chrome: {
+      title: 'RigOne dla Chrome',
+      body: 'Opcjonalne rozszerzenie, dzięki któremu agenci pracują w udostępnionych kartach. Instaluje się je osobno i podłącza w Settings → Chrome.',
+      privacy: 'Polityka prywatności',
+    },
+    older: {
+      title: 'Wcześniejsze wersje',
+      body: 'Każde wydanie z opisem zmian i SHA-256 pliku DMG.',
+      changelog: 'Lista zmian',
+      github: 'Wszystkie wydania na GitHubie',
+    },
   },
   docs: {
     eyebrow: 'Dokumentacja',

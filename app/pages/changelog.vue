@@ -17,6 +17,7 @@ const { locale } = useI18n()
 usePageSeo({
   path: '/changelog',
   meta: () => c.value.meta.changelog,
+  image: 'og/changelog.png',
 })
 
 const latest = notes[0]
@@ -127,7 +128,6 @@ async function copy(tag: string, sha256: string) {
 
       <div class="changelog__main">
         <header class="head">
-          <span class="eyebrow eyebrow--accent">{{ c.changelog.eyebrow }}</span>
           <h1>{{ c.changelog.title }}</h1>
           <p class="head__lead">
             {{ c.changelog.lead }}
@@ -309,10 +309,12 @@ async function copy(tag: string, sha256: string) {
   padding-left: calc(var(--rail) + var(--gutter));
 
   h1 {
-    margin: 4px 0 0;
-    font-size: clamp(32px, 4.5vw, 48px);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
+    margin: 0 0 6px;
+    font-family: var(--font-mono);
+    font-size: clamp(30px, 3.9vw, 48px);
+    font-weight: 450;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
   }
 
   &__lead {
@@ -367,7 +369,7 @@ async function copy(tag: string, sha256: string) {
   &__option {
     padding: 5px 14px;
     border-radius: var(--round-pill);
-    color: var(--text-muted);
+    color: var(--text-secondary);
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -461,6 +463,9 @@ async function copy(tag: string, sha256: string) {
   &__title {
     margin: 0;
     scroll-margin-top: 96px;
+    font-family: var(--font-mono);
+    font-weight: 450;
+    letter-spacing: -0.02em;
     font-size: clamp(20px, 2.4vw, 24px);
     line-height: 1.25;
     letter-spacing: -0.015em;
@@ -479,10 +484,10 @@ async function copy(tag: string, sha256: string) {
 .package {
   display: grid;
   gap: 10px;
-  padding: 18px 20px;
-  border-radius: var(--round-xl);
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--round-md);
   background: var(--surface-raised);
-  box-shadow: var(--shadow-card);
   font-size: 14px;
 
   &__head {
@@ -494,7 +499,8 @@ async function copy(tag: string, sha256: string) {
   }
 
   &__label {
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-weight: 450;
   }
 
   &__file {

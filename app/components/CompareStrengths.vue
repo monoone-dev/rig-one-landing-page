@@ -1,36 +1,34 @@
 <script setup lang="ts">
-import { extraIcons, strengthShots } from '~/data/shared'
+import { strengthShots } from '~/data/shared'
 import { site } from '~/data/site'
 
 const c = useContent()
 </script>
 
 <template>
-  <section id="strengths" class="section" aria-labelledby="strengths-title">
+  <div class="strengths">
     <div class="wrap">
-      <SectionHead id="strengths-title" :level="1" :eyebrow="c.compare.eyebrow" :title="c.compare.title">
-        {{ c.compare.lead }}
-      </SectionHead>
-      <div v-reveal class="intro">
-        <div class="intro__actions">
-          <UButton :to="site.links.download" external target="_blank" size="xl" icon="i-lucide-arrow-down-to-line" :label="c.cta.download" />
-          <UButton to="#compare" size="xl" color="neutral" variant="outline" icon="i-lucide-table-2" :label="c.compare.actions.table" />
+      <PageHead id="strengths-title" :title="c.compare.title" :lead="c.compare.lead">
+        <div class="strengths__actions">
+          <UButton :to="site.links.download" external target="_blank" size="xl" icon="i-simple-icons-apple" :label="c.cta.download" />
+          <a href="#compare" class="strengths__table">
+            {{ c.compare.actions.table }}
+            <UIcon name="i-lucide-arrow-down" class="size-4" />
+          </a>
         </div>
-        <p class="intro__note">
-          <UIcon name="i-lucide-check" class="intro__note-icon" /> {{ c.cta.lead }}
-        </p>
-      </div>
+        <p class="strengths__note">{{ c.cta.lead }}</p>
+      </PageHead>
+    </div>
 
-      <div class="only">
-        <header v-reveal class="only__head">
-          <span class="eyebrow eyebrow--accent">{{ c.compare.strengths.eyebrow }}</span>
-          <h2>{{ c.compare.strengths.title }}</h2>
+    <section class="only" aria-labelledby="only-title">
+      <div class="wrap">
+        <header class="only__head">
+          <h2 id="only-title">{{ c.compare.strengths.title }}</h2>
           <p>{{ c.compare.strengths.lead }}</p>
         </header>
 
-        <article v-for="(item, i) in c.compare.strengths.items" :key="item.title" v-reveal class="strength" :class="{ 'strength--flip': i % 2 === 1 }">
+        <article v-for="(item, i) in c.compare.strengths.items" :key="item.title" class="strength">
           <div class="strength__text">
-            <span class="strength__num">0{{ i + 1 }}</span>
             <h3>{{ item.title }}</h3>
             <p>{{ item.body }}</p>
             <p class="strength__others">
@@ -40,136 +38,126 @@ const c = useContent()
           </div>
           <ScreenShot :id="strengthShots[i]!" class="strength__shot" />
         </article>
-      </div>
 
-      <div v-reveal class="extras">
-        <h2 class="extras__title">{{ c.compare.extras.title }}</h2>
-        <ul>
-          <li v-for="(item, i) in c.compare.extras.items" :key="item.title">
-            <span class="icon-tile"><UIcon :name="extraIcons[i]!" /></span>
-            <b>{{ item.title }}</b>
-            <span>{{ item.body }}</span>
-          </li>
-        </ul>
+        <div class="extras">
+          <h2 class="extras__title">{{ c.compare.extras.title }}</h2>
+          <ul>
+            <li v-for="item in c.compare.extras.items" :key="item.title">
+              <b>{{ item.title }}</b>
+              <span>{{ item.body }}</span>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </template>
 
 <style lang="scss" scoped>
 @use '~/assets/scss/mixins' as *;
 
-.intro {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  margin: -24px 0 96px;
-
-  @include below(sm) {
-    margin-bottom: 64px;
-  }
+.strengths {
+  overflow-wrap: anywhere;
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
+    align-items: center;
+    gap: 12px 28px;
+  }
+
+  &__table {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 2px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 5px;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
   }
 
   &__note {
-    display: flex;
-    gap: 8px;
-    align-items: flex-start;
-    max-width: 560px;
-    margin: 0;
+    margin-top: 16px;
     color: var(--text-muted);
-    font-size: 14px;
-    text-align: left;
-  }
-
-  &__note-icon {
-    flex: none;
-    width: 16px;
-    height: 16px;
-    margin-top: 3px;
-    color: var(--safe-text);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
   }
 }
 
 .only {
-  display: grid;
-  gap: 72px;
-
-  @include below(md) {
-    gap: 48px;
-  }
+  padding: 56px 0 72px;
+  border-top: 1px solid var(--border);
 
   &__head {
-    max-width: 640px;
-    margin: 0 auto;
-    text-align: center;
+    max-width: 44em;
+    margin-bottom: 8px;
 
     h2 {
-      margin: 14px 0 12px;
-      font-size: clamp(26px, 3.4vw, 38px);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 450;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
     }
 
     p {
-      margin: 0;
       color: var(--text-secondary);
+      font-size: 16px;
     }
   }
 }
 
 .strength {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 24px 56px;
+  padding: 32px 0 40px;
+
+  & + & {
+    border-top: 1px solid var(--border-subtle);
+  }
 
   @include below(lg) {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
   }
 
-  &--flip &__text {
-    order: 2;
+  &__text {
+    align-self: start;
+    position: sticky;
+    top: 96px;
 
     @include below(lg) {
-      order: 0;
+      position: static;
     }
   }
 
-  &__num {
-    color: var(--accent-text);
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.1em;
-  }
-
   h3 {
-    margin: 8px 0 12px;
-    font-size: clamp(22px, 2.6vw, 28px);
-    line-height: 1.18;
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 450;
+    line-height: 1.3;
     letter-spacing: -0.02em;
   }
 
   p {
-    margin: 0;
     color: var(--text-secondary);
-    font-size: 16px;
+    font-size: 15px;
+    line-height: 1.65;
   }
 
-  // After `p` above, and as specific, so it wins
   p#{&}__others {
     display: flex;
     gap: 10px;
-    margin-top: 18px;
-    padding: 12px 14px;
-    border-radius: var(--round-md);
-    background: var(--surface-sunken);
+    margin-top: 16px;
     color: var(--text-muted);
     font-size: 14px;
   }
@@ -180,26 +168,34 @@ const c = useContent()
     height: 16px;
     margin-top: 3px;
   }
+
+  &__shot {
+    align-self: start;
+
+    &:has(:focus-visible) {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+  }
 }
 
 .extras {
-  margin-top: 96px;
-
-  @include below(sm) {
-    margin-top: 64px;
-  }
+  margin-top: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
 
   &__title {
-    margin: 0 0 24px;
-    font-size: 22px;
+    margin: 0 0 20px;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 450;
     letter-spacing: -0.01em;
-    text-align: center;
   }
 
   ul {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    gap: 20px 32px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -214,25 +210,18 @@ const c = useContent()
   }
 
   li {
-    @include card;
-
     display: grid;
     align-content: start;
-    gap: 8px;
-    padding: 22px;
-    font-size: 15px;
+    gap: 6px;
+    font-size: 14.5px;
+    line-height: 1.55;
 
     b {
-      margin-top: 6px;
-      color: var(--text-primary);
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-weight: 450;
     }
 
-    .icon-tile {
-      margin-bottom: 4px;
-    }
-
-    span:last-child {
+    span {
       color: var(--text-secondary);
     }
   }

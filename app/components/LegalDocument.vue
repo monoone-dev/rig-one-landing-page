@@ -48,6 +48,7 @@ const html = (text: string) => fill(text, values.value)
 
 const toc = computed(() => props.sections.map((s, i) => ({ id: s.id, no: i + 1, title: s.title })))
 const outlineOpen = ref(false)
+const docsOpen = ref(false)
 const active = ref('')
 let jumping = false
 
@@ -142,7 +143,17 @@ onBeforeUnmount(() => observer?.disconnect())
         <p class="docs-list__label">
           {{ c.legal.documentsLabel }}
         </p>
-        <ul>
+        <button
+          type="button"
+          class="docs-list__toggle"
+          aria-controls="legal-documents-list"
+          :aria-expanded="docsOpen"
+          @click="docsOpen = !docsOpen"
+        >
+          {{ c.legal.documentsLabel }}
+          <UIcon name="i-lucide-chevron-right" class="docs-list__caret size-4" />
+        </button>
+        <ul id="legal-documents-list" :data-open="docsOpen ? '' : undefined">
           <li v-for="item in nav" :key="item.key">
             <NuxtLink class="docs-list__link" :to="item.to" :lang="item.lang" :aria-current="item.current ? 'page' : undefined">
               <UIcon :name="item.key === 'extension-privacy' ? 'i-lucide-puzzle' : 'i-lucide-file-text'" class="size-4 shrink-0" />
@@ -350,6 +361,36 @@ h1 {
     list-style: none;
   }
 
+  &__toggle {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 14px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-ring);
+      outline-offset: -2px;
+      border-radius: var(--round-md);
+    }
+  }
+
+  &__caret {
+    transition: transform 0.15s;
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  &__toggle[aria-expanded='true'] &__caret {
+    transform: rotate(90deg);
+  }
+
   &__link {
     display: flex;
     align-items: center;
@@ -534,24 +575,30 @@ h1 {
 
   .docs-list {
     position: static;
-    gap: 6px;
-
-    ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    gap: 0;
+    border-radius: var(--round-lg);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-card);
 
     &__label {
-      padding-inline: 0;
+      display: none;
+    }
+
+    &__toggle {
+      display: flex;
+    }
+
+    ul {
+      margin: 0 8px 10px;
+
+      &:not([data-open]) {
+        display: none;
+      }
     }
 
     &__link {
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: var(--round-pill);
-      background: var(--surface-raised);
-      box-shadow: var(--shadow-sm);
+      min-height: 40px;
+      padding: 8px 10px;
     }
   }
 }

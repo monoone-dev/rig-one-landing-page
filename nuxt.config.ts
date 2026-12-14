@@ -19,7 +19,7 @@ const locales = [
 // Every "##" section of docs/user-guide.md is its own page under /docs/
 const docsPages = docsPageIds('docs/user-guide.md').map(id => `/docs/${id}/`)
 // /extension-privacy/ is the Chrome extension's privacy policy, linked from its Chrome Web Store listing
-const pages = ['/', '/download/', '/features/', '/docs/', ...docsPages, '/compare/', '/plugins/', '/changelog/', '/extension-privacy/', '/eula/', '/terms/', '/privacy/', '/dpa/']
+const pages = ['/', '/download/', '/features/', '/docs/', ...docsPages, '/compare/', '/pricing/', '/plugins/', '/changelog/', '/extension-privacy/', '/eula/', '/terms/', '/privacy/', '/dpa/']
 
 const localizedRoutes = locales.flatMap(({ code }) =>
   pages.map(page => (code === 'en' ? page : `/${code}${page}`)),

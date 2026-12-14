@@ -2,6 +2,7 @@
 import notes from '#release-notes'
 import { site } from '~/data/site'
 import heroScreen from '~~/public/screenshots/run-panel.webp?inline'
+import heroLight from '~~/public/screenshots/run-panel-light.webp?inline'
 import logo from '~~/public/rig/rig.svg?inline'
 import { board, boardData } from '~/rig/board.js'
 import { city } from '~/rig/city.js'
@@ -19,7 +20,11 @@ const c = useContent()
 const { asset } = useSiteUrl()
 const avatar = (name: string) => asset('rig/' + name.toLowerCase() + '.webp')
 const { taskNames, owners, lanes, initial } = boardData(t)
-const screen = (name: string) => (name === 'run-panel' ? heroScreen : asset('screenshots/' + name + '.webp'))
+function screen(name: string) {
+  if (name === 'run-panel') return heroScreen
+  if (name === 'run-panel-light') return heroLight
+  return asset('screenshots/' + name + '.webp')
+}
 const to = useLocalLink()
 const preview = useImagePreview()
 const download = ref(site.links.download as string)
@@ -68,7 +73,7 @@ function play() {
 function show(image: string, alt: string) {
   preview.open({
     dark: screen(image),
-    light: screen(image === 'run-panel' ? image : image + '-light'),
+    light: screen(image + '-light'),
     width: 3024,
     height: 1900,
     alt,
@@ -146,6 +151,7 @@ onBeforeUnmount(() => {
         <nav id="nav" :class="{ open: menu }" :aria-label="c.common.primaryNav">
           <a v-for="(label, i) in nav" :key="label" :href="'#' + ids[i]" @click="menu = false">{{ label }}</a>
         </nav>
+        <RigLamp />
         <div class="locale"><LanguageSelect /></div>
         <a class="download" :href="download">{{ t.download }} <span>↓</span></a>
         <button
@@ -217,7 +223,7 @@ onBeforeUnmount(() => {
               </g>
             </svg>
             <button class="window" :aria-label="c.common.enlarge" @click="show('run-panel', 'RigOne Auto')">
-              <img :src="screen('run-panel')" alt="RigOne Auto" fetchpriority="high" />
+              <ThemeImage :dark="heroScreen" :light="heroLight" :width="3024" :height="1900" alt="RigOne Auto" eager />
             </button>
             <img
               v-for="name in ['Mika', 'Iris', 'Orion']"
@@ -422,7 +428,11 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <button class="shot" :aria-label="c.common.enlarge" @click="show(profile.image, profile.name)">
-            <img :src="screen(profile.image + '-light')" :alt="profile.name" loading="lazy" />
+            <ThemeImage
+              :key="profile.image"
+              :dark="screen(profile.image)" :light="screen(profile.image + '-light')"
+              :width="3024" :height="1900" :alt="profile.name"
+            />
           </button>
         </div>
         <div class="compat">

@@ -4,6 +4,8 @@ export function city(rootEl, signal) {
   const observe = lifetime(signal)
   const one = (s) => rootEl.querySelector(s),
     root = one('.opening')
+  const isNight = () => document.documentElement.classList.contains('dark')
+  let night = isNight()
   let w,
     h,
     s,
@@ -151,7 +153,7 @@ export function city(rootEl, signal) {
           [x + a, y - H],
           [x, y + b - H],
         ],
-        '#fff9',
+        night ? '#bcb8ed50' : '#fff9',
         1,
         top,
       )
@@ -162,13 +164,19 @@ export function city(rootEl, signal) {
               [x + 6, y - H + b + j * 9],
               [x + 26, y - H + b - 10 + j * 9],
             ],
-            '#352e6855',
+            night ? (j === 2 ? '#ffce80' : '#171626') : '#352e6855',
             2,
           )
         for (let j = 0; j < 3; j++) dot(x - 7 - j * 6, y - H + b + 6 - j * 3, 1.75, '#fff9bd')
       }
     }
-    const shades = [
+    const shades = night ? [
+      ['#59587d', '#393754', '#282538'],
+      ['#434363', '#2f304a', '#1d1e34'],
+      ['#7465ac', '#51477d', '#332d50'],
+      ['#ffce87', '#ab674d', '#633b3b'],
+      ['#8ad6bc', '#34736d', '#234449'],
+    ] : [
       ['#f7f5ff', '#bfb7ea', '#9891ce'],
       ['#eae6ff', '#aba1e3', '#7872b3'],
       ['#c4b8ff', '#8d7be0', '#5b509a'],
@@ -183,7 +191,7 @@ export function city(rootEl, signal) {
               [0, i * 32],
               [840, 420 * d + i * 32],
             ],
-            '#625e9d26',
+            night ? '#a4a0ed32' : '#625e9d26',
             0.8,
           )
       for (let j = -11; j < Math.ceil((h - origin) / s / 16) + 8; j++)
@@ -205,12 +213,12 @@ export function city(rootEl, signal) {
             [x + 46 + j * 10, y + 122],
             [x + 46 + j * 10, y + 182],
           ],
-          '#7267bb',
+          night ? '#aea5f9' : '#7267bb',
           1.8,
           right,
         )
       tile(x, y + 24, 4, shades[right ? 3 : 2])
-      tag(x - 11, y - 36, right ? 'fn' : 'AI', '#302958', right, 16)
+      tag(x - 11, y - 36, right ? 'fn' : 'AI', night ? '#fff1cb' : '#302958', right, 16)
     })
   }
   function protect() {
@@ -262,7 +270,7 @@ export function city(rootEl, signal) {
     blocks()
     protect()
     const edge = one('.close')
-    if (!edge.style.backgroundImage || edge.dataset.width != w) {
+    if (!edge.style.backgroundImage || edge.dataset.width != w || edge.dataset.night !== String(night)) {
       const piece = document.createElement('canvas'),
         height = Math.round(Math.min(w * 0.32, 400))
       piece.width = base.canvas.width
@@ -279,6 +287,7 @@ export function city(rootEl, signal) {
       ctx.fillRect(0, 0, piece.width, piece.height)
       edge.style.backgroundImage = 'url(' + piece.toDataURL('image/webp', 0.94) + ')'
       edge.dataset.width = w
+      edge.dataset.night = String(night)
     }
   }
   function pulse(t) {
@@ -337,6 +346,12 @@ export function city(rootEl, signal) {
     }),
     root,
   )
+  observe(new MutationObserver(() => {
+    if (night === isNight()) return
+    night = isNight()
+    fixed()
+    pulse(clock)
+  }), document.documentElement, { attributes: true, attributeFilter: ['class'] })
   observe(new ResizeObserver(size), root)
   document.fonts.ready.then(() => {
     if (!signal.aborted) size()

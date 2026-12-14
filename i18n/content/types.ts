@@ -87,6 +87,7 @@ export type LegalPage<Id extends string> = SubPageMeta & {
 }
 
 export interface SiteContent {
+  pricing: PricingContent
   meta: {
     home: PageMeta
     features: SubPageMeta
@@ -320,4 +321,42 @@ export interface SiteContent {
     /** `{year}`, `{org}` and `{license}` are replaced. */
     legalHtml: string
   }
+}
+
+export type PricingPlanId = 'free' | 'team' | 'server_start' | 'server_business' | 'server_pro'
+
+export interface PricingContent {
+  title: string
+  metaTitle: string
+  lead: string
+  period: string
+  month: string
+  year: string
+  net: string
+  teamTitle: string
+  teamBody: string
+  serverTitle: string
+  serverBody: string
+  plans: Record<PricingPlanId, string>
+  freeLimit: string
+  teamLimit: string
+  specs: string
+  perSeatMonth: string
+  perServerMonth: string
+  annualSeat: string
+  annualServer: string
+  openApp: string
+  download: string
+  handoff: string
+  compare: string
+  plan: string
+  members: string
+  machine: string
+  separatePlan: string
+  upTo: string
+  ownMachine: string
+  costsTitle: string
+  costs: [Card, Card]
+  faqTitle: string
+  faq: { question: string, answer: string }[]
 }

@@ -1,0 +1,233 @@
+{
+  "catalogVersion": "2026-12-14.v1",
+  "product": "rig-one",
+  "effectiveFrom": "2026-12-14T00:00:00Z",
+  "payerKind": "organization",
+  "currency": "EUR",
+  "taxBehavior": "exclusive",
+  "annualDiscountPercent": 20,
+  "freeOrganizationMembers": 5,
+  "maxTeamSeats": 1000,
+  "pastDueGraceDays": 14,
+  "billingDeletesContent": false,
+  "tax": {
+    "provider": "stripe_tax",
+    "viesValidation": true,
+    "sellerCountry": "PL",
+    "sellerVatActive": true,
+    "polandB2cVatPercent": 23,
+    "euB2bReverseCharge": true,
+    "euB2cOssThresholdEur": 10000,
+    "vatEuRegistrationAssumed": false,
+    "ossRegistrationAssumed": false
+  },
+  "legal": {
+    "termsVersion": "2026-12-12",
+    "dpaVersion": "2026-12-12",
+    "urls": {
+      "terms": "https://rig-one.io/terms",
+      "privacy": "https://rig-one.io/privacy",
+      "dpa": "https://rig-one.io/dpa",
+      "eula": "https://rig-one.io/eula"
+    }
+  },
+  "plans": [
+    {
+      "id": "free",
+      "family": "team",
+      "billingModel": "flat",
+      "minSeats": 1,
+      "maxSeats": 5,
+      "requiresDpa": false,
+      "prices": [
+        {
+          "priceKey": "rig-free-eur-month-v1",
+          "interval": "month",
+          "currency": "EUR",
+          "amountMinor": 0,
+          "monthlyEquivalentMinor": 0,
+          "taxBehavior": "exclusive",
+          "annualDiscountPercent": 0
+        },
+        {
+          "priceKey": "rig-free-eur-year-v1",
+          "interval": "year",
+          "currency": "EUR",
+          "amountMinor": 0,
+          "monthlyEquivalentMinor": 0,
+          "taxBehavior": "exclusive",
+          "annualDiscountPercent": 0
+        }
+      ],
+      "entitlements": {
+        "memberLimit": 5,
+        "perSeatMemberLimit": false,
+        "minMemberLimit": 5,
+        "managedServer": false
+      }
+    },
+    {
+      "id": "team",
+      "family": "team",
+      "billingModel": "per_seat",
+      "minSeats": 1,
+      "maxSeats": 1000,
+      "requiresDpa": false,
+      "prices": [
+        {
+          "priceKey": "rig-team-eur-month-v1",
+          "interval": "month",
+          "currency": "EUR",
+          "amountMinor": 900,
+          "monthlyEquivalentMinor": 900,
+          "taxBehavior": "exclusive",
+          "annualDiscountPercent": 0
+        },
+        {
+          "priceKey": "rig-team-eur-year-v1",
+          "interval": "year",
+          "currency": "EUR",
+          "amountMinor": 8640,
+          "monthlyEquivalentMinor": 720,
+          "taxBehavior": "exclusive",
+          "annualDiscountPercent": 20
+        }
+      ],
+      "entitlements": {
+        "memberLimit": null,
+        "perSeatMemberLimit": true,
+        "minMemberLimit": 5,
+        "managedServer": false
+      }
+    },
+    {
+      "id": "server_start",
+      "family": "managed_server",
+      "billingModel": "flat",
+      "minSeats": 1,
+      "maxSeats": 1,
+      "requiresDpa": true,
+      "prices": [
+        {
+          "priceKey": "rig-server-start-eur-month-v1",
+          "interval": "month",
+          "currency": "EUR",
+          "amountMinor": 2800,
+          "monthlyEquivalentMinor": 2800,
+          "taxBehavior": "exclusive",
+          "annualDiscountPercent": 0
+        },
+        {
+          "priceKey": "rig-server-start-eur-year-v1",
+          "interval": "year",
+          "currency": "EUR",
+          "amountMinor": 26880,
+          "monthlyEquivalentMinor": 2240,
+          "taxBehavior": "exclusive",
+          "annualDiscountPercent": 20
+        }
+      ],
+      "entitlements": {
+        "memberLimit": null,
+        "perSeatMemberLimit": false,
+        "minMemberLimit": null,
+        "managedServer": true,
+        "managedServerSpecs": {
+          "tier": "start",
+          "region": "eu-north-1",
+          "idleSleepMinutes": 5,
+          "architecture": "arm64",
+          "vcpu": 2,
+          "ramGib": 4,
+          "diskGib": 40
+        }
+      }
+    },
+    {
+      "id": "server_business",
+      "family": "managed_server",
+      "billingModel": "flat",
+      "minSeats": 1,
+      "maxSeats": 1,
+      "requiresDpa": true,
+      "prices": [
+        {
+          "priceKey": "rig-server-business-eur-month-v1",
+          "interval": "month",
+          "currency": "EUR",
+          "amountMinor": 6900,
+          "monthlyEquivalentMinor": 6900,
+          "taxBehavior": "exclusive",
+          "annualDiscountPercent": 0
+        },
+        {
+          "priceKey": "rig-server-business-eur-year-v1",
+          "interval": "year",
+          "currency": "EUR",
+          "amountMinor": 66240,
+          "monthlyEquivalentMinor": 5520,
+          "taxBehavior": "exclusive",
+          "annualDiscountPercent": 20
+        }
+      ],
+      "entitlements": {
+        "memberLimit": null,
+        "perSeatMemberLimit": false,
+        "minMemberLimit": null,
+        "managedServer": true,
+        "managedServerSpecs": {
+          "tier": "business",
+          "region": "eu-north-1",
+          "idleSleepMinutes": 5,
+          "architecture": "arm64",
+          "vcpu": 4,
+          "ramGib": 8,
+          "diskGib": 80
+        }
+      }
+    },
+    {
+      "id": "server_pro",
+      "family": "managed_server",
+      "billingModel": "flat",
+      "minSeats": 1,
+      "maxSeats": 1,
+      "requiresDpa": true,
+      "prices": [
+        {
+          "priceKey": "rig-server-pro-eur-month-v1",
+          "interval": "month",
+          "currency": "EUR",
+          "amountMinor": 14900,
+          "monthlyEquivalentMinor": 14900,
+          "taxBehavior": "exclusive",
+          "annualDiscountPercent": 0
+        },
+        {
+          "priceKey": "rig-server-pro-eur-year-v1",
+          "interval": "year",
+          "currency": "EUR",
+          "amountMinor": 143040,
+          "monthlyEquivalentMinor": 11920,
+          "taxBehavior": "exclusive",
+          "annualDiscountPercent": 20
+        }
+      ],
+      "entitlements": {
+        "memberLimit": null,
+        "perSeatMemberLimit": false,
+        "minMemberLimit": null,
+        "managedServer": true,
+        "managedServerSpecs": {
+          "tier": "pro",
+          "region": "eu-north-1",
+          "idleSleepMinutes": 5,
+          "architecture": "arm64",
+          "vcpu": 8,
+          "ramGib": 16,
+          "diskGib": 160
+        }
+      }
+    }
+  ]
+}

@@ -183,17 +183,23 @@ export function city(rootEl, signal) {
       ['#ffdfae', '#f5a569', '#ce7354'],
       ['#c2ffdf', '#83d4b8', '#4d9d97'],
     ]
-    sides((right) => {
-      for (let i = -22; i < 22; i++)
-        for (let d of [-1, 1])
+    // One lattice across both wings. Mirroring the grid duplicates lines at the centre.
+    wing(false, () => {
+      const span = w / s
+      const first = Math.floor((-origin / s - span / 2) / 32)
+      const last = Math.ceil(((h - origin) / s + span / 2) / 32)
+      for (let i = first; i <= last; i++)
+        for (const d of [-1, 1])
           line(
             [
               [0, i * 32],
-              [840, 420 * d + i * 32],
+              [span, i * 32 + d * span / 2],
             ],
             night ? '#a4a0ed32' : '#625e9d26',
             0.8,
           )
+    })
+    sides((right) => {
       for (let j = -11; j < Math.ceil((h - origin) / s / 16) + 8; j++)
         for (let i = -1; i <= 16; i++) {
           if ((i + j) % 2 !== 0) continue
@@ -261,6 +267,8 @@ export function city(rootEl, signal) {
     end()
   }
 
+  const edge = one('.close')
+  let nearFooter = false
   function fixed() {
     signals = []
     seed = 9898
@@ -269,7 +277,9 @@ export function city(rootEl, signal) {
     pen.lineJoin = pen.lineCap = 'round'
     blocks()
     protect()
-    const edge = one('.close')
+    if (nearFooter) paintFooter()
+  }
+  function paintFooter() {
     if (!edge.style.backgroundImage || edge.dataset.width != w || edge.dataset.night !== String(night)) {
       const piece = document.createElement('canvas'),
         height = Math.round(Math.min(w * 0.32, 400))
@@ -352,6 +362,14 @@ export function city(rootEl, signal) {
     fixed()
     pulse(clock)
   }), document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  // Encoding the footer as WebP is synchronous. Keep it off the initial render path.
+  observe(
+    new IntersectionObserver(([entry]) => {
+      nearFooter = entry.isIntersecting
+      if (nearFooter) paintFooter()
+    }, { rootMargin: '800px' }),
+    edge,
+  )
   observe(new ResizeObserver(size), root)
   document.fonts.ready.then(() => {
     if (!signal.aborted) size()

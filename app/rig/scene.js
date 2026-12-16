@@ -182,12 +182,12 @@ export function scene(rootEl, signal) {
   }
   let renderer
   const still = matchMedia('(prefers-reduced-motion: reduce)')
+  const duration = 0.9
   let quiet = still.matches,
     elapsed = 0,
     from = 1,
     to = 1,
-    start = 0,
-    duration = 0.85,
+    start = -duration,
     inView = true,
     last = 0,
     raf = 0
@@ -273,8 +273,7 @@ export function scene(rootEl, signal) {
   }
 
   let preview = null,
-    blinkTimer,
-    intro = true
+    blinkTimer
   const blinkDistance = (n) => ((elapsed + [1.1, 3.8, 0.2][n]) % [5.6, 4.35, 6.17][n]) - 3.2
   const pointer = { x: 245, y: 171, inside: false }
   const attention = [0, 1, 2].map(() => ({ dx: 0, dy: 0, hover: 0 }))
@@ -329,12 +328,9 @@ export function scene(rootEl, signal) {
     cast.forEach((a) => (a.body.visible = false))
     if (!renderer) all('.flatRig').forEach((el) => (el.style.display = 'none'))
     mask.visible = false
-    const entry = intro
     const settle = Math.sin(Math.PI * ease(t, 0.79, 1))
     if (v === 1) {
-      const pull = entry
-        ? 0
-        : 3 * Math.sin(Math.PI * ease(t, 0.1, 0.76)) - settle
+      const pull = 3 * Math.sin(Math.PI * ease(t, 0.1, 0.76)) - settle
       move('#rail', 0, pull)
       $('.window').style.transform = 'translateY(' + (pull / H) * box.clientHeight + 'px)'
 
@@ -342,7 +338,6 @@ export function scene(rootEl, signal) {
       for (const [j, i] of [2, 0, 1].entries()) {
         const x = anchors[j],
           hand = 159 + pull
-        const pop = entry ? ease(t, [0.09, 0.01, 0.23][j], [0.52, 0.59, 0.78][j]) : 1
         const { dx, dy, hover } = response(j, x, t)
         const beat = (a, b) => Math.sin(Math.PI * ease(t, a, b))
         const send = from !== to && j === from ? beat(0.01, 0.53) : 0
@@ -354,7 +349,7 @@ export function scene(rootEl, signal) {
         const shift = [dx * 0.21, 14 * weight, -9 * weight][j] + sign * send * 10
         const lift = [8 * hover + 19 * receive, 17 * hover + 31 * receive, 6 * hover + 14 * receive][j]
         const nod = j === 2 && to === 2 ? beat(0.72, 0.99) : 0
-        const y = hand + 120 - 148 * pop - lift + nod * 12 + send * 5
+        const y = hand - 28 - lift + nod * 12 + send * 5
         const aim = [x + shift + dx + sign * send * 44 - 47 * glance, y + dy - receive * 40 + nod * 30]
         const tilt = [-0.075 + dx * 0.0016, -0.13 * weight, 0.09 + 0.07 * glance - 0.08 * hover][j]
         const grips = [
@@ -364,7 +359,7 @@ export function scene(rootEl, signal) {
         ][j]
         const left = [x - grips[0] + (j === 1 ? weight * 17 : 0) - catchSignal * 38, hand - catchSignal * 31]
         const right = [x + grips[1] + (j === 0 ? send * 30 : 0), hand - (j === 0 ? send * 14 : 0)]
-        if (!entry && from !== to && (j === from || j === to)) {
+        if (from !== to && (j === from || j === to)) {
           const direction = j === from ? sign : -sign
           const reach = j === from ? send : beat(0.44, 0.94)
           const grip = direction > 0 ? right : left
@@ -414,13 +409,11 @@ export function scene(rootEl, signal) {
     }
   }
   function run(i) {
-    intro = false
     if (box.dataset.phase === 'moving' && to !== i) sceneAt(1)
     if (!quiet) last = performance.now()
     from = to
     to = i
     start = elapsed
-    duration = 0.9
     if (quiet) sceneAt(1)
     wake()
   }
@@ -447,7 +440,6 @@ export function scene(rootEl, signal) {
     quiet = value
     rootEl.classList.toggle('still', value)
     if (quiet) {
-      intro = false
       releasePointer()
       ride.animate(performance.now(), true, !!renderer)
       sceneAt(1)

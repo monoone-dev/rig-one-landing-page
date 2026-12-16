@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import orion from '~~/public/rig/orion.webp?inline'
+const { asset } = useSiteUrl()
+const orion = asset('rig/orion.webp')
 
 const c = useContent()
 const mode = useColorMode()

@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import notes from '#release-notes'
 import { site } from '~/data/site'
-import heroScreen from '~~/public/screenshots/run-panel.webp?inline'
-import heroLight from '~~/public/screenshots/run-panel-light.webp?inline'
 import logo from '~~/public/rig/rig.svg?inline'
 import { board, boardData } from '~/rig/board.js'
 import { city } from '~/rig/city.js'
@@ -20,11 +18,9 @@ const c = useContent()
 const { asset } = useSiteUrl()
 const avatar = (name: string) => asset('rig/' + name.toLowerCase() + '.webp')
 const { taskNames, owners, lanes, initial } = boardData(t)
-function screen(name: string) {
-  if (name === 'run-panel') return heroScreen
-  if (name === 'run-panel-light') return heroLight
-  return asset('screenshots/' + name + '.webp')
-}
+const screen = (name: string) => asset('screenshots/' + name + '.webp')
+const poster = asset('rig/agents-rest.webp')
+useHead({ link: [{ rel: 'preload', as: 'image', href: poster, fetchpriority: 'high' }] })
 const to = useLocalLink()
 const preview = useImagePreview()
 const download = ref(site.links.download as string)
@@ -223,12 +219,21 @@ onBeforeUnmount(() => {
               </g>
             </svg>
             <button class="window" :aria-label="c.common.enlarge" @click="show('run-panel', 'RigOne Auto')">
-              <ThemeImage :dark="heroScreen" :light="heroLight" :width="3024" :height="1900" alt="RigOne Auto" eager />
+              <ThemeImage
+                :dark="screen('run-panel')"
+                :light="screen('run-panel-light')"
+                :width="3024"
+                :height="1900"
+                alt="RigOne Auto"
+                priority
+              />
             </button>
+            <img class="agentPoster" :src="poster" fetchpriority="high" alt="" />
             <img
               v-for="name in ['Mika', 'Iris', 'Orion']"
               :key="name"
               class="flatRig"
+              loading="lazy"
               alt=""
               :src="avatar(name)"
             />

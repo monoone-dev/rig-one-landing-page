@@ -900,6 +900,16 @@ export default {
     copyChecksum: 'Copia SHA-256',
     copied: 'Copiato',
   },
+  billingReturn: {
+    title: 'Pagamento · RigOne',
+    description: 'Torna a RigOne dopo aver pagato un piano.',
+    paid: { title: 'Pagamento ricevuto', lead: 'Torna a RigOne. Il piano si attiva tra un momento.' },
+    cancelled: { title: 'Pagamento annullato', lead: 'Non è stato addebitato nulla. Torna a RigOne per scegliere di nuovo un piano.' },
+    portal: { title: 'Dati di fatturazione salvati', lead: 'Torna a RigOne.' },
+    unknown: { title: 'Torna a RigOne', lead: 'Puoi chiudere questa pagina e tornare all’app.' },
+    where: 'RigOne controlla il pagamento quando torni all’app. Se il piano non è ancora cambiato, fai clic su Verifica il pagamento.',
+    help: 'Piani e pagamenti',
+  },
   docs: {
     eyebrow: 'Documentazione',
     title: 'Usare RigOne',

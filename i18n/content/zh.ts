@@ -900,6 +900,16 @@ export default {
     copyChecksum: '复制 SHA-256',
     copied: '已复制',
   },
+  billingReturn: {
+    title: '付款 · RigOne',
+    description: '为方案付款后返回 RigOne。',
+    paid: { title: '已收到付款', lead: '请返回 RigOne。方案稍后即会生效。' },
+    cancelled: { title: '付款已取消', lead: '未扣任何费用。返回 RigOne 可重新选择方案。' },
+    portal: { title: '账单信息已保存', lead: '请返回 RigOne。' },
+    unknown: { title: '返回 RigOne', lead: '你可以关闭此页面并返回应用。' },
+    where: '切回 RigOne 时它会检查付款。如果套餐还没有变化，请点击“检查付款”。',
+    help: '方案和付款',
+  },
   docs: {
     eyebrow: '文档',
     title: '使用 RigOne',

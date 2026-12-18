@@ -900,6 +900,16 @@ export default {
     copyChecksum: 'SHA-256 をコピー',
     copied: 'コピーしました',
   },
+  billingReturn: {
+    title: 'お支払い · RigOne',
+    description: 'プランのお支払い後に RigOne に戻ります。',
+    paid: { title: 'お支払いを受け付けました', lead: 'RigOne に戻ってください。まもなくプランが有効になります。' },
+    cancelled: { title: 'お支払いはキャンセルされました', lead: '請求は発生していません。RigOne に戻ってもう一度プランを選べます。' },
+    portal: { title: '請求情報を保存しました', lead: 'RigOne に戻ってください。' },
+    unknown: { title: 'RigOne に戻る', lead: 'このページを閉じてアプリに戻れます。' },
+    where: 'RigOne に戻ると支払いが確認されます。プランがまだ変わっていない場合は「支払いを確認」をクリックしてください。',
+    help: 'プランとお支払い',
+  },
   docs: {
     eyebrow: 'ドキュメント',
     title: 'RigOne の使い方',

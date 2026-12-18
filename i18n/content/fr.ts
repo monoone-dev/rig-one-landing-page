@@ -900,6 +900,16 @@ export default {
     copyChecksum: 'Copier le SHA-256',
     copied: 'Copié',
   },
+  billingReturn: {
+    title: 'Paiement · RigOne',
+    description: 'Revenez à RigOne après avoir payé un forfait.',
+    paid: { title: 'Paiement reçu', lead: 'Revenez à RigOne. Le forfait s’active dans un instant.' },
+    cancelled: { title: 'Paiement annulé', lead: 'Rien n’a été débité. Revenez à RigOne pour choisir à nouveau un forfait.' },
+    portal: { title: 'Informations de facturation enregistrées', lead: 'Revenez à RigOne.' },
+    unknown: { title: 'Retour à RigOne', lead: 'Vous pouvez fermer cette page et revenir à l’application.' },
+    where: 'RigOne vérifie le paiement quand vous revenez dans l’app. Si le forfait n’a pas encore changé, cliquez sur Vérifier le paiement.',
+    help: 'Forfaits et paiements',
+  },
   docs: {
     eyebrow: 'Documentation',
     title: 'Utiliser RigOne',

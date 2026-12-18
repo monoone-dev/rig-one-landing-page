@@ -900,6 +900,16 @@ export default {
     copyChecksum: 'Copy SHA-256',
     copied: 'Copied',
   },
+  billingReturn: {
+    title: 'Payment · RigOne',
+    description: 'Go back to RigOne after paying for a plan.',
+    paid: { title: 'Payment received', lead: 'Go back to RigOne. The plan turns on in a moment.' },
+    cancelled: { title: 'Payment cancelled', lead: 'Nothing was charged. Go back to RigOne to choose a plan again.' },
+    portal: { title: 'Billing details saved', lead: 'Go back to RigOne.' },
+    unknown: { title: 'Back to RigOne', lead: 'You can close this page and go back to the app.' },
+    where: 'RigOne checks the payment when you switch back to it. If the plan has not changed yet, click Check the payment.',
+    help: 'Plans and payments',
+  },
   docs: {
     eyebrow: 'Documentation',
     title: 'Using RigOne',

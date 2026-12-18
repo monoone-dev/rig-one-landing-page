@@ -774,7 +774,7 @@ export default {
       lead: 'RigOne fa meno cose di alcuni di questi strumenti. Ecco che cosa oggi non fa, così puoi scegliere sapendolo.',
       items: [
         { title: 'Solo Mac, solo Apple Silicon', body: 'OpenBot, Orca, Paseo, Nimbalyst e l’app ChatGPT girano anche su Windows e Linux. OpenBot e Orca supportano anche i Mac Intel.' },
-        { title: 'Quando il codice sorgente diventa chiuso', body: 'RigOne è gratuito, anche al lavoro. Le versioni fino alla 1.53.2 compresa restano soggette alla licenza AGPL-3.0. Dalla prima versione che richiede di accettare il contratto di licenza (EULA) tramite una schermata, si applica quel contratto e il codice è chiuso. Orca e Nimbalyst sono MIT, Paseo è Apache 2.0 e OpenBot pubblica il codice con una licenza non commerciale.' },
+        { title: 'Quando il codice sorgente diventa chiuso', body: 'RigOne è gratuito, anche al lavoro. Tutte le versioni precedenti alla prima che richiede di accettare il contratto di licenza (EULA) tramite una schermata restano soggette alla licenza AGPL-3.0. Da quella versione si applica quel contratto e il codice è chiuso. Orca e Nimbalyst sono MIT, Paseo è Apache 2.0 e OpenBot pubblica il codice con una licenza non commerciale.' },
         { title: 'Meno agenti', body: 'Claude Code, Codex, OpenCode, Gemini CLI, Antigravity CLI e agenti che parlano ACP. OpenBot, Orca, Paseo e Superset ne eseguono o elencano molti di più.' },
         { title: 'Nessun editor o terminale integrato', body: 'RigOne apre il file nel tuo editor. Orca, Paseo e Nimbalyst li hanno entrambi integrati; OpenBot e quasi tutti gli altri hanno un terminale.' },
         { title: 'Pull request soprattutto tramite Auto', body: 'Il lavoro aspetta su un branch locale; Auto può fare push del proprio branch e aprire una pull request. Un’esecuzione normale non ha un pulsante per farlo. Orca, Paseo, Superset, Conductor e Cursor aprono pull request da qualsiasi attività, e diversi le uniscono.' },
@@ -819,7 +819,7 @@ export default {
       },
       source: {
         criterion: 'Open source',
-        cells: ['Gratuito. AGPL-3.0 fino alla 1.53.2 compresa. EULA e codice chiuso dalla prima versione con schermata di accettazione', 'Codice disponibile, PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'Codice consultabile, Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['Gratuito. AGPL-3.0 per tutte le versioni precedenti alla prima con schermata di accettazione. EULA e codice chiuso da quella versione', 'Codice disponibile, PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'Codice consultabile, Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: 'Agenti che può eseguire',
@@ -914,7 +914,7 @@ export default {
       },
       {
         question: 'Quanto costa RigOne e quale licenza si applica?',
-        answer: 'RigOne è gratuito da scaricare e usare. Le esecuzioni usano il tuo piano di Claude Code, Codex, OpenCode, Gemini CLI o Antigravity CLI. RigOne mostra quanto ha speso ogni attività e può avvisarti quando un’esecuzione raggiunge un importo che scegli. Le versioni fino alla 1.53.2 compresa restano soggette alla licenza AGPL-3.0. Il contratto di licenza (EULA) si applica dalla prima versione che, al primo avvio, richiede di accettarlo tramite una schermata.',
+        answer: 'RigOne è gratuito da scaricare e usare. Le esecuzioni usano il tuo piano di Claude Code, Codex, OpenCode, Gemini CLI o Antigravity CLI. RigOne mostra quanto ha speso ogni attività e può avvisarti quando un’esecuzione raggiunge un importo che scegli. Tutte le versioni precedenti alla prima che, al primo avvio, richiede di accettare il contratto di licenza (EULA) tramite una schermata restano soggette alla licenza AGPL-3.0. L’EULA si applica da quella versione.',
       },
       {
         question: 'RigOne è un IDE?',
@@ -999,7 +999,7 @@ export default {
       body: 'Dopo la prima installazione RigOne si aggiorna da solo. Settings → About cerca una nuova versione, e ogni aggiornamento viene verificato con la chiave di firma di RigOne prima di installarsi.',
     },
     license: {
-      body: 'Le versioni fino alla 1.53.2 compresa restano soggette alla licenza AGPL-3.0. Il contratto di licenza (EULA) si applica dalla prima versione che, al primo avvio, richiede di accettarlo tramite una schermata.',
+      body: 'Tutte le versioni precedenti alla prima che, al primo avvio, richiede di accettare il contratto di licenza (EULA) tramite una schermata restano soggette alla licenza AGPL-3.0. L’EULA si applica da quella versione.',
       link: 'Leggi il contratto di licenza',
     },
     chrome: {
@@ -1075,7 +1075,7 @@ export default {
         versions: {
           title: 'Versioni con licenza AGPL e versioni con questo contratto',
           blocks: [
-            'Le versioni di RigOne fino alla 1.53.2 compresa sono state pubblicate con la licenza GNU Affero General Public License versione 3 (AGPL-3.0). Queste versioni restano soggette ad AGPL-3.0, anche dopo la pubblicazione di versioni più recenti, insieme ai diritti che quella licenza dà a chi le riceve, compreso il diritto al codice sorgente di queste versioni.',
+            'Tutte le versioni di RigOne precedenti alla prima che, al primo avvio, richiede di accettare questo contratto tramite una schermata sono state pubblicate con la licenza GNU Affero General Public License versione 3 (AGPL-3.0). Queste versioni restano soggette ad AGPL-3.0, anche dopo la pubblicazione di versioni più recenti, insieme ai diritti che quella licenza dà a chi le riceve, compreso il diritto al codice sorgente di queste versioni.',
             'Questo contratto si applica dalla prima versione che, al primo avvio, richiede di accettarlo tramite una schermata. Accettandolo, usi una tale versione alle condizioni di questo contratto. Ciò non modifica i tuoi diritti sulle copie delle versioni pubblicate con AGPL-3.0.',
             'Gli strumenti per gli autori di plugin (SDK) e i plugin di esempio sono messi a disposizione con la licenza MIT, il cui testo li accompagna. Questo contratto non li riguarda.',
           ],

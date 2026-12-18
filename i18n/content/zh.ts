@@ -774,7 +774,7 @@ export default {
       lead: 'RigOne 的范围比其中一些工具窄。下面是它目前做不到的事，让你知情后再选择。',
       items: [
         { title: '只支持 Mac，且只支持 Apple Silicon', body: 'OpenBot、Orca、Paseo、Nimbalyst 和 ChatGPT 应用也能在 Windows 和 Linux 上运行。OpenBot 和 Orca 还支持 Intel Mac。' },
-        { title: '源代码从哪个版本起不再公开', body: 'RigOne 可免费使用，包括用于工作。1.53.2 及更早的版本继续采用 AGPL-3.0 许可。从首个要求在确认界面接受许可协议（EULA）的版本起，适用该协议且源代码不再公开。Orca 和 Nimbalyst 采用 MIT，Paseo 采用 Apache 2.0，OpenBot 以非商业许可证公开代码。' },
+        { title: '源代码从哪个版本起不再公开', body: 'RigOne 可免费使用，包括用于工作。在首个要求在确认界面接受许可协议（EULA）的版本之前发布的所有版本继续采用 AGPL-3.0 许可。从该版本起，适用该协议且源代码不再公开。Orca 和 Nimbalyst 采用 MIT，Paseo 采用 Apache 2.0，OpenBot 以非商业许可证公开代码。' },
         { title: '智能体较少', body: 'Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI，以及支持 ACP 的智能体。OpenBot、Orca、Paseo 和 Superset 能运行或列出的要多得多。' },
         { title: '没有内置编辑器或终端', body: 'RigOne 在你自己的编辑器里打开文件。Orca、Paseo 和 Nimbalyst 两者都内置；OpenBot 和其他大多数有终端。' },
         { title: '拉取请求主要靠 Auto', body: '工作结果留在本地分支上；Auto 可以推送它自己的分支并创建拉取请求。普通运行没有这个按钮。Orca、Paseo、Superset、Conductor 和 Cursor 可以从任何任务创建拉取请求，其中几款还能合并。' },
@@ -819,7 +819,7 @@ export default {
       },
       source: {
         criterion: '开源',
-        cells: ['免费。1.53.2 及更早的版本采用 AGPL-3.0。自首个带有许可确认界面的版本起适用 EULA，源代码不再公开', '源码可见，PolyForm Noncommercial', 'MIT', 'Apache 2.0', '源码可见，Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['免费。首个带有许可确认界面的版本之前的所有版本采用 AGPL-3.0。自该版本起适用 EULA，源代码不再公开', '源码可见，PolyForm Noncommercial', 'MIT', 'Apache 2.0', '源码可见，Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: '可运行的智能体',
@@ -914,7 +914,7 @@ export default {
       },
       {
         question: 'RigOne 收费吗？适用哪种许可？',
-        answer: 'RigOne 可免费下载和使用。运行使用你自己的 Claude Code、Codex、OpenCode、Gemini CLI 或 Antigravity CLI 套餐。RigOne 会显示每个任务的花费，并可在运行花费达到你设定的金额时提醒你。1.53.2 及更早的版本继续采用 AGPL-3.0 许可。从首个在首次启动时要求在确认界面接受许可协议（EULA）的版本起，适用该协议。',
+        answer: 'RigOne 可免费下载和使用。运行使用你自己的 Claude Code、Codex、OpenCode、Gemini CLI 或 Antigravity CLI 套餐。RigOne 会显示每个任务的花费，并可在运行花费达到你设定的金额时提醒你。在首个于首次启动时要求在确认界面接受许可协议（EULA）的版本之前发布的所有版本继续采用 AGPL-3.0 许可。从该版本起适用 EULA。',
       },
       {
         question: 'RigOne 是 IDE 吗？',
@@ -999,7 +999,7 @@ export default {
       body: '首次安装后，RigOne 会自动更新。Settings → About 会检查新版本，每次更新在安装前都会用 RigOne 的签名密钥验证。',
     },
     license: {
-      body: '1.53.2 及更早的版本继续采用 AGPL-3.0 许可。从首个在首次启动时要求在确认界面接受许可协议（EULA）的版本起，适用该协议。',
+      body: '在首个于首次启动时要求在确认界面接受许可协议（EULA）的版本之前发布的所有版本继续采用 AGPL-3.0 许可。从该版本起适用 EULA。',
       link: '阅读许可协议',
     },
     chrome: {
@@ -1075,7 +1075,7 @@ export default {
         versions: {
           title: 'AGPL 许可下的版本和本协议下的版本',
           blocks: [
-            'RigOne 1.53.2 及之前的版本按照 GNU Affero General Public License 第 3 版（AGPL-3.0）发布。即使发布了更新的版本，这些版本仍受 AGPL-3.0 约束，其接收者仍享有该许可赋予的权利，包括获取这些版本源代码的权利。',
+            '在首个于首次启动时要求在确认界面接受本协议的版本之前，RigOne 的所有版本均按照 GNU Affero General Public License 第 3 版（AGPL-3.0）发布。即使发布了更新的版本，这些版本仍受 AGPL-3.0 约束，其接收者仍享有该许可赋予的权利，包括获取这些版本源代码的权利。',
             '本协议从首个在首次启动时要求在确认界面接受本协议的版本起适用。接受本协议后，你按照本协议的条款使用此类版本。这不会改变你对按 AGPL-3.0 发布的版本副本所享有的权利。',
             '面向插件作者的工具包（SDK）和示例插件按照 MIT License 提供，其许可文本随附于它们。本协议不涵盖它们。',
           ],

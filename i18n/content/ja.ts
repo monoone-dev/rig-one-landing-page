@@ -774,7 +774,7 @@ export default {
       lead: 'RigOne は、これらのツールの一部より守備範囲が狭いです。今できないことを挙げておくので、知ったうえで選んでください。',
       items: [
         { title: 'Mac のみ、Apple Silicon のみ', body: 'OpenBot、Orca、Paseo、Nimbalyst、ChatGPT アプリは Windows と Linux でも動きます。OpenBot と Orca は Intel Mac にも対応しています。' },
-        { title: 'ソースコードが非公開になる時期', body: 'RigOne は仕事での利用も含めて無料です。1.53.2 以前のバージョンには引き続き AGPL-3.0 が適用されます。画面で使用許諾契約（EULA）への同意を求める最初のリリースから、その契約が適用され、ソースコードは非公開になります。Orca と Nimbalyst は MIT、Paseo は Apache 2.0 で、OpenBot は非商用ライセンスでコードを公開しています。' },
+        { title: 'ソースコードが非公開になる時期', body: 'RigOne は仕事での利用も含めて無料です。画面で使用許諾契約（EULA）への同意を求める最初のリリースより前のバージョンには、すべて引き続き AGPL-3.0 が適用されます。そのリリースから、その契約が適用され、ソースコードは非公開になります。Orca と Nimbalyst は MIT、Paseo は Apache 2.0 で、OpenBot は非商用ライセンスでコードを公開しています。' },
         { title: '使えるエージェントは少なめ', body: 'Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI と、ACP に対応するエージェントです。OpenBot、Orca、Paseo、Superset はずっと多くを動かせるか、挙げています。' },
         { title: 'エディタもターミナルも内蔵していない', body: 'RigOne はファイルをあなた自身のエディタで開きます。Orca、Paseo、Nimbalyst は両方を内蔵し、OpenBot やほかの多くもターミナルを備えています。' },
         { title: 'プルリクエストは主に Auto 経由', body: '作業結果はローカルブランチで待ちます。Auto は自分のブランチをプッシュしてプルリクエストを開けますが、通常の実行にはそのボタンがありません。Orca、Paseo、Superset、Conductor、Cursor はどのタスクからでもプルリクエストを開き、いくつかはマージもします。' },
@@ -819,7 +819,7 @@ export default {
       },
       source: {
         criterion: 'オープンソース',
-        cells: ['無料。1.53.2 以前は AGPL-3.0。同意画面が表示される最初のリリースから EULA が適用され、ソースコードは非公開', 'ソース公開、PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'ソース公開、Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['無料。同意画面が表示される最初のリリースより前はすべて AGPL-3.0。そのリリースから EULA が適用され、ソースコードは非公開', 'ソース公開、PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'ソース公開、Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: '動かせるエージェント',
@@ -914,7 +914,7 @@ export default {
       },
       {
         question: 'RigOne の費用と適用されるライセンスは？',
-        answer: 'RigOne は無料でダウンロードして使えます。実行にはご自身の Claude Code、Codex、OpenCode、Gemini CLI または Antigravity CLI のプランを使います。RigOne は各タスクの費用を表示し、実行が設定した金額に達したときに警告することもできます。1.53.2 以前のバージョンには引き続き AGPL-3.0 が適用されます。初回起動時に画面で使用許諾契約（EULA）への同意を求める最初のリリースから、その契約が適用されます。',
+        answer: 'RigOne は無料でダウンロードして使えます。実行にはご自身の Claude Code、Codex、OpenCode、Gemini CLI または Antigravity CLI のプランを使います。RigOne は各タスクの費用を表示し、実行が設定した金額に達したときに警告することもできます。初回起動時に画面で使用許諾契約（EULA）への同意を求める最初のリリースより前のバージョンには、すべて引き続き AGPL-3.0 が適用されます。そのリリースから EULA が適用されます。',
       },
       {
         question: 'RigOne は IDE ですか？',
@@ -999,7 +999,7 @@ export default {
       body: '最初のインストール後、RigOne は自動でアップデートされます。Settings → About で新しいバージョンを確認でき、すべてのアップデートはインストール前に RigOne の署名鍵で検証されます。',
     },
     license: {
-      body: '1.53.2 以前のバージョンには引き続き AGPL-3.0 が適用されます。初回起動時に画面で使用許諾契約（EULA）への同意を求める最初のリリースから、その契約が適用されます。',
+      body: '初回起動時に画面で使用許諾契約（EULA）への同意を求める最初のリリースより前のバージョンには、すべて引き続き AGPL-3.0 が適用されます。そのリリースから EULA が適用されます。',
       link: 'ライセンス契約を読む',
     },
     chrome: {
@@ -1075,7 +1075,7 @@ export default {
         versions: {
           title: 'AGPL でリリースされた版とこの契約に基づく版',
           blocks: [
-            '1.53.2 までの RigOne の各版（1.53.2 を含む）は、GNU Affero General Public License バージョン 3（AGPL-3.0）でリリースされました。これらの版は、新しい版がリリースされた後も、AGPL-3.0 がその受領者に与える権利（これらの版のソースコードに対する権利を含む）とともに、引き続き AGPL-3.0 の下にあります。',
+            '初回起動時に同意画面でこの契約への同意を求める最初のリリースより前の RigOne の各版は、すべて GNU Affero General Public License バージョン 3（AGPL-3.0）でリリースされました。これらの版は、新しい版がリリースされた後も、AGPL-3.0 がその受領者に与える権利（これらの版のソースコードに対する権利を含む）とともに、引き続き AGPL-3.0 の下にあります。',
             'この契約は、初回起動時に同意画面でこの契約への同意を求める最初のリリースから適用されます。この契約に同意すると、あなたはそのような版をこの契約の条件で使用することになります。これによって、AGPL-3.0 でリリースされた版の複製に対するあなたの権利が変わることはありません。',
             'プラグイン作成者向けのツールキット（SDK）とサンプルプラグインは MIT License で提供され、その条文が添付されています。この契約はこれらには適用されません。',
           ],

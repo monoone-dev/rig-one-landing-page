@@ -774,7 +774,7 @@ export default {
       lead: 'RigOne fait moins de choses que certains de ces outils. Voici ce qu’il ne fait pas aujourd’hui, pour que vous choisissiez en connaissance de cause.',
       items: [
         { title: 'Mac uniquement, Apple Silicon uniquement', body: 'OpenBot, Orca, Paseo, Nimbalyst et l’app ChatGPT tournent aussi sous Windows et Linux. OpenBot et Orca prennent aussi en charge les Mac Intel.' },
-        { title: 'Quand le code source devient fermé', body: 'RigOne est gratuit, y compris en entreprise. Les versions jusqu’à la 1.53.2 incluse restent sous licence AGPL-3.0. Dès la première version qui exige d’accepter le contrat de licence (EULA) à l’écran, ce contrat s’applique et le code source est fermé. Orca et Nimbalyst sont sous licence MIT, Paseo sous Apache 2.0, et OpenBot publie son code sous une licence non commerciale.' },
+        { title: 'Quand le code source devient fermé', body: 'RigOne est gratuit, y compris en entreprise. Toutes les versions antérieures à la première qui exige d’accepter le contrat de licence (EULA) à l’écran restent sous licence AGPL-3.0. Dès cette version, ce contrat s’applique et le code source est fermé. Orca et Nimbalyst sont sous licence MIT, Paseo sous Apache 2.0, et OpenBot publie son code sous une licence non commerciale.' },
         { title: 'Moins d’agents', body: 'Claude Code, Codex, OpenCode, Gemini CLI, Antigravity CLI et les agents compatibles ACP. OpenBot, Orca, Paseo et Superset en lancent ou en listent bien davantage.' },
         { title: 'Ni éditeur ni terminal intégrés', body: 'RigOne ouvre le fichier dans votre propre éditeur. Orca, Paseo et Nimbalyst intègrent les deux ; OpenBot et la plupart des autres ont un terminal.' },
         { title: 'Des pull requests surtout via Auto', body: 'Le travail attend sur une branche locale ; Auto peut pousser sa propre branche et ouvrir une pull request. Une exécution ordinaire n’a pas de bouton pour cela. Orca, Paseo, Superset, Conductor et Cursor ouvrent des pull requests depuis n’importe quelle tâche, et plusieurs les fusionnent.' },
@@ -819,7 +819,7 @@ export default {
       },
       source: {
         criterion: 'Open source',
-        cells: ['Gratuit. AGPL-3.0 jusqu’à la 1.53.2 incluse. EULA et code source fermé dès la première version avec un écran d’acceptation', 'Code disponible, PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'Code consultable, Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['Gratuit. AGPL-3.0 pour toutes les versions antérieures à la première avec un écran d’acceptation. EULA et code source fermé dès cette version', 'Code disponible, PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'Code consultable, Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: 'Agents qu’il peut lancer',
@@ -914,7 +914,7 @@ export default {
       },
       {
         question: 'Combien coûte RigOne et quelle licence s’applique ?',
-        answer: 'RigOne est gratuit à télécharger et à utiliser. Les exécutions utilisent votre propre forfait Claude Code, Codex, OpenCode, Gemini CLI ou Antigravity CLI. RigOne affiche ce que chaque tâche a dépensé et peut vous prévenir quand une exécution atteint un montant choisi. Les versions jusqu’à la 1.53.2 incluse restent sous licence AGPL-3.0. Le contrat de licence (EULA) s’applique dès la première version qui exige de l’accepter à l’écran au premier lancement.',
+        answer: 'RigOne est gratuit à télécharger et à utiliser. Les exécutions utilisent votre propre forfait Claude Code, Codex, OpenCode, Gemini CLI ou Antigravity CLI. RigOne affiche ce que chaque tâche a dépensé et peut vous prévenir quand une exécution atteint un montant choisi. Toutes les versions antérieures à la première qui exige d’accepter le contrat de licence (EULA) à l’écran au premier lancement restent sous licence AGPL-3.0. L’EULA s’applique dès cette version.',
       },
       {
         question: 'RigOne est-il un IDE ?',
@@ -999,7 +999,7 @@ export default {
       body: 'Après la première installation, RigOne se met à jour tout seul. Settings → About cherche une nouvelle version, et chaque mise à jour est vérifiée avec la clé de signature de RigOne avant de s’installer.',
     },
     license: {
-      body: 'Les versions jusqu’à la 1.53.2 incluse restent sous licence AGPL-3.0. Le contrat de licence (EULA) s’applique dès la première version qui exige de l’accepter à l’écran au premier lancement.',
+      body: 'Toutes les versions antérieures à la première qui exige d’accepter le contrat de licence (EULA) à l’écran au premier lancement restent sous licence AGPL-3.0. L’EULA s’applique dès cette version.',
       link: 'Lire le contrat de licence',
     },
     chrome: {
@@ -1075,7 +1075,7 @@ export default {
         versions: {
           title: 'Versions sous AGPL et versions sous ce contrat',
           blocks: [
-            'Les versions de RigOne jusqu’à la 1.53.2 incluse ont été publiées sous la GNU Affero General Public License version 3 (AGPL-3.0). Ces versions restent sous AGPL-3.0, y compris après la publication de versions plus récentes, avec les droits que cette licence donne à leurs destinataires, dont le droit au code source de ces versions.',
+            'Toutes les versions de RigOne antérieures à la première qui exige d’accepter ce contrat à l’écran au premier lancement ont été publiées sous la GNU Affero General Public License version 3 (AGPL-3.0). Ces versions restent sous AGPL-3.0, y compris après la publication de versions plus récentes, avec les droits que cette licence donne à leurs destinataires, dont le droit au code source de ces versions.',
             'Ce contrat s’applique dès la première version qui exige de l’accepter à l’écran au premier lancement. En l’acceptant, vous utilisez une telle version aux conditions de ce contrat. Cela ne modifie pas vos droits sur les copies des versions publiées sous AGPL-3.0.',
             'La boîte à outils pour les auteurs de plugins (SDK) et les plugins d’exemple sont mis à disposition sous la licence MIT, dont le texte les accompagne. Ce contrat ne les couvre pas.',
           ],

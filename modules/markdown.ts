@@ -18,7 +18,7 @@ export interface ReleaseNote {
   title: string
   html: string
   /** From the note's "## The package" section, shown apart from the notes. */
-  package?: { file: string, sha256: string, noteHtml: string }
+  package?: { file: string, sha256: string, windowsFile?: string, noteHtml: string }
 }
 
 export interface DocsPage {
@@ -146,7 +146,9 @@ function readNotes(dir: string): ReleaseNote[] {
         const sha256 = section.match(/\b[0-9a-f]{64}\b/)?.[0]
         if (file && sha256) {
           const remarks = section.replace(/^[\s\S]*?```[^\n]*\n[\s\S]*?```\s*/, '')
-          pkg = { file, sha256, noteHtml: remarks.trim() ? marked.parse(remarks) as string : '' }
+          const installer = remarks.match(/^`(RigOne_[\d.]+_x64-setup\.exe)` .*?`[0-9a-f]{64}`/m)?.[1]
+          const windowsFile = installer === `RigOne_${version}_x64-setup.exe` ? installer : undefined
+          pkg = { file, sha256, windowsFile, noteHtml: remarks.trim() ? marked.parse(remarks) as string : '' }
           source = source.slice(0, at)
         }
       }
@@ -263,7 +265,7 @@ export default defineNuxtModule({
     date: string
     title: string
     html: string
-    package?: { file: string, sha256: string, noteHtml: string }
+    package?: { file: string, sha256: string, windowsFile?: string, noteHtml: string }
   }[]
   export default notes
 }

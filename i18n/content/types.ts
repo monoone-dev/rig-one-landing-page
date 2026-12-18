@@ -88,6 +88,73 @@ export type LegalPage<Id extends string> = SubPageMeta & {
 
 export interface SiteContent {
   pricing: PricingContent
+  tour: {
+    title: string
+    sub: string
+    product: string
+    teams: string
+    price: string
+    download: string
+    how: string
+    example: string
+    autoTitle: string
+    autoBody: string
+    tryBoard: string
+    request: string
+    plan: string
+    build: string
+    check: string
+    done: string
+    running: string
+    wait: string
+    teamTitle: string
+    teamBody: string
+    meet: string
+    flowTitle: string
+    flowBody: string
+    replay: string
+    bug: string
+    fix: string
+    tests: string
+    review: string
+    limits: string
+    limitTitle: string
+    limitBody: string
+    switchModel: string
+    reset: string
+    ready: string
+    active: string
+    out: string
+    primary: string
+    backup: string
+    boardTitle: string
+    list: string
+    board: string
+    todo: string
+    search: string
+    mobile: string
+    login: string
+    theme: string
+    menu: string
+    move: string
+    role1: string
+    role2: string
+    role3: string
+    step1: string
+    step2: string
+    step3: string
+    works: string
+    free: string
+    q1: string
+    a1: string
+    q2: string
+    a2: string
+    q3: string
+    a3: string
+    cta: string
+    back: string
+    next: string
+  }
   meta: {
     home: PageMeta
     features: SubPageMeta

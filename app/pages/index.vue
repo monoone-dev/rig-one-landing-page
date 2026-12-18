@@ -25,16 +25,5 @@ usePageSeo({
 </script>
 
 <template>
-  <main id="main" class="home">
-    <HomeHero />
-    <HomeSteps />
-    <HomePlanned />
-    <HomeInstall />
-  </main>
+  <RigHome :key="$i18n.locale" />
 </template>
-
-<style scoped>
-.home {
-  overflow-wrap: anywhere;
-}
-</style>

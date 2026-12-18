@@ -3,7 +3,7 @@ type Mode = 'light' | 'dark'
 
 // From IndexOne: both images are in the markup, CSS shows the one for the colour mode before
 // hydration, and a later mode change cross-fades once the new image has decoded.
-const props = defineProps<{ dark: string, light: string, width: number, height: number, alt: string, eager?: boolean }>()
+const props = defineProps<{ dark: string, light: string, width: number, height: number, alt: string, eager?: boolean, priority?: boolean }>()
 const colorMode = useColorMode()
 const root = useTemplateRef('root')
 const active = ref<Mode>()
@@ -52,6 +52,7 @@ onBeforeUnmount(() => { revision++ })
       :alt="alt"
       :aria-hidden="previous === mode ? true : undefined"
       :loading="eager ? 'eager' : 'lazy'"
+      :fetchpriority="priority ? 'high' : undefined"
       decoding="async"
       @animationend="previous = undefined"
     >

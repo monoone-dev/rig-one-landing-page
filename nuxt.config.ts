@@ -1,3 +1,4 @@
+import { guidePaths } from './app/data/guides'
 import { docsPageIds } from './modules/markdown'
 
 // Copy lives in i18n/content/<code>.ts (loaded by app/plugins/content.ts), so vue-i18n gets one
@@ -18,8 +19,11 @@ const locales = [
 
 // Every "##" section of docs/user-guide.md is its own page under /docs/
 const docsPages = docsPageIds('docs/user-guide.md').map(id => `/docs/${id}/`)
+// The translated docs pages (app/data/guides.ts) share /docs/ with it, so no slug may be used twice
+const takenTwice = guidePaths.filter(path => docsPages.includes(path))
+if (takenTwice.length) throw new Error(`app/data/guides.ts: ${takenTwice.join(', ')} is already a page of docs/user-guide.md`)
 // /extension-privacy/ is the Chrome extension's privacy policy, linked from its Chrome Web Store listing
-const pages = ['/', '/download/', '/features/', '/docs/', ...docsPages, '/compare/', '/pricing/', '/plugins/', '/changelog/', '/extension-privacy/', '/eula/', '/terms/', '/privacy/', '/dpa/']
+const pages = ['/', '/download/', '/features/', '/docs/', ...guidePaths, ...docsPages, '/compare/', '/pricing/', '/plugins/', '/changelog/', '/extension-privacy/', '/eula/', '/terms/', '/privacy/', '/dpa/']
 
 const localizedRoutes = locales.flatMap(({ code }) =>
   pages.map(page => (code === 'en' ? page : `/${code}${page}`)),

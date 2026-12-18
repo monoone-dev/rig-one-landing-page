@@ -1028,8 +1028,379 @@ export default {
     previous: '前へ',
     next: '次へ',
     pager: '前のページと次のページ',
-    englishNote: 'ドキュメントは英語で書かれています。',
+    englishNote: '以下のページは英語で書かれています。',
     helpHtml: 'わかりにくい点や誤りがあれば<a href="{issues}">課題を作成</a>してください。',
+    guidesGroup: '基本',
+    metaTitle: '{title} — RigOne ドキュメント',
+  },
+  guides: {
+    start: {
+      title: 'はじめに',
+      summary: 'Mac に RigOne をインストールし、必要ならアカウントを作成して、最初のタスクを始めます。',
+      sections: {
+        install: {
+          title: 'インストール',
+          blocks: [
+            'RigOne は、Apple Silicon 搭載で macOS {minMacOS} 以降の Mac で動きます。仕事での利用も含めて無料です。',
+            [
+              '<a href="{download}">ダウンロードページ</a>から DMG をダウンロードします。',
+              'DMG を開き、<strong>RigOne</strong> を <strong>Applications</strong> にドラッグします。',
+              'Applications から RigOne を開きます。',
+            ],
+            'RigOne 自体はモデルを持っていません。Claude Code や Codex など、あなたがインストールしたコーディングエージェントを起動し、エージェントは各プロバイダーとのあなた自身のプランを使います。少なくとも 1 つをインストールし、ターミナルでサインインしてください。詳しくは<a href="{engines}">エンジンとローカルモデル</a>をご覧ください。',
+          ],
+        },
+        account: {
+          title: 'アカウント',
+          blocks: [
+            'RigOne はアカウントがなくても Mac で動きます。組織、ほかのコンピューター、共有、リモートアクセスには RigOne アカウントが必要です。',
+            '<strong>Settings → Account</strong> を開き、<strong>Create an account</strong> または <strong>Sign in</strong> を選びます。メールアドレスを確認するため、RigOne がそのアドレスにコードを送ります。',
+            'アカウントは <code>api.rig-one.io</code> の RigOne サーバーが管理します。ほかの MonoOne アプリのアカウントとは別のものです。以前 MonoOne アカウントで RigOne にサインインしていた場合は、新しい RigOne アカウントを作成してください。',
+          ],
+        },
+        task: {
+          title: '最初のタスク',
+          blocks: [
+            'プロジェクトフォルダを開き、<strong>+</strong> または <strong>⌘N</strong> を押します。Auto がオンの状態で新しいタスクが開きます。',
+            'やりたいことを普段の言葉で書いて送信します。作業中は各ステップが表示され、判断が必要なときは RigOne があなたに尋ねます。Git を使うプロジェクトでは、コードのタスクごとに新しいブランチ上の専用コピーが作られるので、結果を取り込むまであなたのブランチはそのままです。',
+            '<a href="{tutorial}">ステップごとのチュートリアル</a>（英語）では、1 回の実行を最初から最後までたどります。',
+          ],
+        },
+        modes: {
+          title: 'One agent、Plan first、Auto',
+          blocks: [
+            'メッセージ欄の上で、タスクの進め方を選びます：',
+            [
+              '<strong>Auto</strong>：RigOne がゴールを計画し、エージェントを選び、その作業を調整します。',
+              '<strong>Plan first</strong>：エージェントがタスクを提案し、あなたがそれを確認します。あなたが実行するまで何も始まりません。',
+              '<strong>One agent</strong>：メッセージは選んだエージェントアプリに直接届きます。エージェントはプロジェクトのコンテキスト、スキル、接続を使って作業します。',
+            ],
+            '<code>/run</code>、<code>/ask</code>、<code>/tasks</code> などのコマンドを使うと、手動で操作できます。',
+          ],
+        },
+      },
+    },
+    organizations: {
+      title: '組織',
+      summary: '組織を使うと、複数の人が共有プロジェクトで作業できます。組織に参加しても、フォルダを組織につなぐまでは何も共有されません。',
+      sections: {
+        label: {
+          title: 'フォルダに付けるラベル',
+          blocks: [
+            '組織は、フォルダに付けるラベルです。フォルダは 1 つの組織に属するか、<strong>Private</strong> のままです。',
+            '組織に参加しても、あなたのフォルダやこの Mac は共有されません。フォルダを共有するには、プロジェクトメニューを開いて <strong>Connect to organization</strong> を選びます。',
+            '組織に送られるのは、つないだフォルダでの新しい会話だけです。それ以前の会話は Mac に残ります。',
+            '組織を作るには、<strong>Settings → Organizations</strong> を開き、<strong>Create organization</strong> を選びます。',
+          ],
+        },
+        private: {
+          title: '非公開タスク',
+          blocks: [
+            'つないだフォルダで新しいタスクを作ると、<strong>Private task</strong> スイッチがあります。オンにすると、タスクはこの Mac にとどまり、組織からは見えません。',
+            '非公開タスクは常にこの Mac で実行されます。',
+          ],
+        },
+        roles: {
+          title: 'ロールとアクセス権',
+          blocks: [
+            '組織の各メンバーは <strong>Owner</strong>、<strong>Admin</strong>、<strong>Member</strong> のいずれかです。Owner と Admin は人を招待し、各プロジェクトにどのチームがアクセスできるかを選びます。',
+            'チームへのアクセス権には 4 つのレベルがあります：',
+            [
+              '<strong>None</strong>：その人にはチームが表示されません。',
+              '<strong>View</strong>：会話と結果を読めますが、書き込みはできません。',
+              '<strong>Chat</strong>：チームのチャンネルで読み書きできます。',
+              '<strong>Manage</strong>：さらに、チームそのものと、アクセスできる人も変更できます。',
+            ],
+            'Owner と Admin は、ロールによってアクセス権を得ます。組織には少なくとも 1 人の Owner が必要なので、最後の Owner は組織を離れる前に所有権を引き継ぎます。',
+          ],
+        },
+        invite: {
+          title: '人を招待する',
+          blocks: [
+            'メールで招待するか、招待コードを渡します。コードは 8 文字で、リンクと QR コードとしても提供されます。有効期間は 7 日間です。',
+            '招待された人は、<strong>Settings → Organizations</strong> でコードまたはリンクを入力します。参加には RigOne アカウントが必要で、その人がサインインするまで招待は待機します。',
+            '使用済み、取り消し済み、または期限切れのコードは使えません。Admin に新しいコードを依頼してください。',
+          ],
+        },
+        domains: {
+          title: 'メールドメインで参加する',
+          blocks: [
+            '組織は <strong>Email domains</strong> で example.com などのドメインを追加できます。RigOne が TXT レコードを提示するので、ドメインを管理している場所に追加すると、RigOne がそれを確認します。',
+            'そのドメインの確認済みアドレスを持つ人には、参加の案内が表示されます。参加しても、その人のフォルダや Mac が共有されることはありません。',
+            '1 つのドメインを確認できるのは 1 つの組織だけです。',
+          ],
+        },
+      },
+    },
+    computers: {
+      title: 'コンピューターとステーション',
+      summary: 'タスクは、組織の別のコンピューターに送らない限り、この Mac で実行されます。開始前に、実行場所と支払い元が表示されます。',
+      sections: {
+        where: {
+          title: 'タスクの実行場所',
+          blocks: [
+            '新しいタスクは <strong>This Mac</strong> で実行されます。組織につないだフォルダでは、組織がコンピューターを選ぶ <strong>Automatic</strong> や、名前で指定した 1 台のコンピューターも選べます。',
+            'タスクを別のコンピューターに送るには、<strong>One agent</strong> を選びます。',
+            'macOS、Linux、Windows のいずれかのシステムを必須にすることもできます。',
+          ],
+        },
+        paid: {
+          title: '支払い元',
+          blocks: [
+            'タスクの開始前に、<strong>Runs on</strong> と <strong>Paid by</strong> が表示されます。タスクを実行するのは作業するコンピューターのエージェントアプリなので、<strong>Paid by</strong> には誰のアカウントが支払うか、つまり個人か組織のキーかが表示されます。',
+          ],
+        },
+        stations: {
+          title: 'ステーション',
+          blocks: [
+            'ステーションは、組織からタスクを受け取るコンピューターです。共有の Mac か、<code>rig-server</code> を実行する画面のないマシンです。',
+            'ステーションはプッシュ済みのブランチで作業し、リポジトリをクローンまたはプルします。プッシュしていない変更がステーションに送られることはありません。RigOne は、ブランチをプッシュするか、タスクをこの Mac に残すかを求めます。',
+            'ステーションでは、RigOne、GitHub、エージェントアプリに、個人のアカウントではなく組織の作業用のアカウントでサインインしてください。',
+            'Mac を共有するには、<strong>Computers</strong> を開き、<strong>Share this Mac</strong> でレベルを選びます：<strong>Don’t share this Mac</strong>、<strong>Only my teams</strong>、<strong>My teams in this organization</strong>、<strong>Organization work</strong>。稼働時間、費用の上限、誰のプランで支払うか、電源に接続しているときだけ作業を受けるかどうかも設定します。',
+            'RigOne 専用の macOS ユーザーを別に作ると、あなたのファイル、パスワード、サインイン情報をチームのステップから切り離せます。これは推奨であり、必須ではありません。',
+          ],
+        },
+        logs: {
+          title: '組織から見えるもの',
+          blocks: [
+            'ステップのログは、作業したコンピューターに残ります。組織から見えるのは、メッセージ、質問、進捗、結果です。',
+          ],
+        },
+        add: {
+          title: 'コンピューターを追加する',
+          blocks: [
+            '<strong>Settings → Organizations</strong> で組織を開き、<strong>Computers → Add a computer</strong> を選びます。選択肢は <strong>On this computer</strong>、<strong>On another computer (command)</strong>、<strong>Server from MonoOne</strong> の 3 つです。',
+            '<strong>On another computer (command)</strong> は、Ubuntu または Docker 上で動くウィンドウのない RigOne、<code>rig-server</code> 用のコマンドを用意します。コマンドを作成するのは Owner または Admin です。コマンドは 1 回だけ使え、すぐに期限が切れます。期限が切れたら、新しく作成してください。',
+            'そのコンピューターで、組織に参加させる別のアカウントで <code>rig-server</code> にサインインします。ほかの人と共有していない Bash ターミナルで履歴をオフにしてコマンドを貼り付け、<code>rig-server</code> を起動します。するとコンピューターが一覧に表示されます。',
+          ],
+        },
+        offline: {
+          title: 'コンピューターが使えなくなったとき',
+          blocks: [
+            'タスクを実行中のコンピューターがスリープしたり、応答しなくなったり、そのコンピューターの RigOne が終了またはアップデートしたりすると、RigOne は作業を組織の別のコンピューターに移せます。その場合、タスクには作業がどのコンピューターから移ってきたかと、その理由が表示されます。',
+            '<strong>Computers</strong> には、各コンピューターが <strong>Working</strong>、<strong>Idle</strong>、<strong>Leaving</strong>、<strong>Asleep</strong>、<strong>Offline</strong> のいずれかで表示されます。バッテリー駆動中に蓋を閉じると、Mac はオフラインになります。',
+          ],
+        },
+      },
+    },
+    servers: {
+      title: 'MonoOne が提供するサーバー',
+      summary: 'MonoOne が提供するサーバーは、1 つの組織専用の独立したマシンです。組織のほかのコンピューターと同じように動きます。',
+      sections: {
+        machine: {
+          title: 'マシン',
+          blocks: [
+            '各組織には、Amazon Web Services のストックホルムリージョン（eu-north-1）に専用の仮想マシンが用意されます。準備ができると <strong>Computers</strong> に表示されます。',
+            'プランによってマシンとディスクのサイズが異なります：',
+            [
+              '<strong>{planStart}</strong>：{specsStart}、月額 {priceStart}。',
+              '<strong>{planBusiness}</strong>：{specsBusiness}、月額 {priceBusiness}。',
+              '<strong>{planPro}</strong>：{specsPro}、月額 {pricePro}。',
+            ],
+            '価格は VAT 別です。年払いにすると {discount} 安くなります。',
+          ],
+        },
+        sleep: {
+          title: 'スリープと復帰',
+          blocks: [
+            'サーバーは作業のない状態が {idle} 分続くとスリープし、組織からタスクが送られると復帰します。',
+          ],
+        },
+        ai: {
+          title: '費用の負担',
+          blocks: [
+            'マシンの費用は MonoOne が負担します。サーバー上のエージェントが使う AI モデルの利用料は、あなたが自分のアカウントで各プロバイダーに直接支払います。',
+            'サーバーでは、プロバイダーのサブスクリプションでサインインするか、API キーを使えます。あなたがいなくても動く作業には、プロバイダーが API キーを提供している場合、API キーを推奨します。',
+          ],
+        },
+        buy: {
+          title: 'サーバーを購入する',
+          blocks: [
+            'サーバーは組織のオーナーが RigOne で購入します。<strong>Add a computer → Server from MonoOne</strong> から、または<a href="{pricing}">料金ページ</a>の <strong>{openApp}</strong> から購入できます。支払いは Stripe で行います。',
+            'サーバーは Free と Team のどちらでも使えます。サーバーは別契約です。',
+            '購入時に、<a href="{terms}">有料サービス利用規約</a>と<a href="{dpa}">データ処理契約</a>に同意します。MonoOne は、サーバー上の組織のデータをあなたに代わって処理します。',
+          ],
+        },
+        end: {
+          title: 'プランが終了したら',
+          blocks: [
+            'サービスの終了前に、サーバーからデータをダウンロードできます。終了時に MonoOne はサーバーをディスクごと削除し、バックアップはその保存期間が満了したときに削除します。依頼すると、MonoOne が削除を確認します。',
+          ],
+        },
+      },
+    },
+    engines: {
+      title: 'エンジンとローカルモデル',
+      summary: 'RigOne は、あなたが自分でインストールしてサインインしたコーディングエージェントを起動します：Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI、ACP エージェント。',
+      sections: {
+        apps: {
+          title: 'エージェントアプリ',
+          blocks: [
+            'RigOne は Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI で動きます。使いたいものをインストールし、それぞれターミナルでサインインしてください。各実行は、そのプロバイダーとのあなた自身のプランまたはキーを使います。',
+            'それぞれ <strong>Settings → Agent apps</strong> でオン・オフを切り替えます。RigOne が見つけられない場合は、インストールしてから、サイドバーの <strong>Retry</strong> を押します。',
+          ],
+        },
+        acp: {
+          title: 'ACP エージェント',
+          blocks: [
+            'Agent Client Protocol (ACP) に対応したほかのコーディングエージェントも使えます。<strong>Settings → ACP agents</strong> でオンにします。RigOne はこの Mac にインストールされているものを探します。<strong>Custom ACP agent</strong> では独自のエージェントを追加できます。',
+            'ACP エージェントには RigOne のコマンドチェックがありません。代わりに、エージェントの作業用コピーと、あなたに表示される承認カードがファイルを守ります。',
+          ],
+        },
+        local: {
+          title: 'ローカルモデル',
+          blocks: [
+            'Ollama と LM Studio は、それ自体はエンジンではありません。Mac 上でモデルを提供し、エンジンがそれを使います。',
+            'エージェントのモデル一覧で、この Mac のモデルを選びます。Claude Code はこの Mac のモデルを実行できないので、その場合は Codex を使ってください。',
+            'この Mac のモデルには、localhost、127.0.0.1、[::1] のいずれかとポート番号でアクセスします。Ollama は通常 <code>http://127.0.0.1:11434</code>、LM Studio は <code>http://127.0.0.1:1234</code> で待ち受けます。',
+          ],
+        },
+        missing: {
+          title: 'ほかのコンピューターにないエンジン',
+          blocks: [
+            'エージェントアプリはコンピューターごとに別々です。エージェントが必要とするアプリがないコンピューターでは、そのエージェントは <strong>not on this computer</strong> と表示されます。そのコンピューターでアプリをインストールするかサインインするか、ほかのアプリを選んでください。',
+          ],
+        },
+      },
+    },
+    routines: {
+      title: 'ルーティンと Webhook',
+      summary: 'チームのルーティンは、選んだタイミングでメッセージを送るか、タスクを作ります。公開アドレスがあれば、インターネット上のサービスからも開始できます。',
+      sections: {
+        routine: {
+          title: 'ルーティン',
+          blocks: [
+            'ルーティンはチームに属し、選んだタイミングでメッセージを送るか、タスクを作ります。タイミングは数分ごと、1 時間ごと、毎日、平日、毎週、または cron の行で指定します。',
+            'チームのルーティンを開き、<strong>Add routine</strong> を選びます。',
+          ],
+        },
+        address: {
+          title: '公開アドレス',
+          blocks: [
+            '組織のチームのルーティンには、公開アドレスを付けられます。<strong>Turn on public address</strong> を選ぶと、インターネット上のサービスが署名付きの POST リクエストでルーティンを開始できるようになります。',
+            '<strong>Turn off</strong> で公開アドレスは終了し、サービスはインターネットからルーティンを開始できなくなります。',
+          ],
+        },
+        signature: {
+          title: '署名付きリクエスト',
+          blocks: [
+            '送信するサービスに、アドレスと署名用のシークレットを渡します。シークレットはルーティンごとに異なります。サービスは Standard Webhooks の方式でリクエストに署名し、RigOne は署名が正しくないリクエストを拒否します。',
+            '<strong>Make new secret</strong> でシークレットを置き換えます。現在のシークレットはすぐに使えなくなります。',
+          ],
+        },
+        waiting: {
+          title: 'コンピューターがスリープしているとき',
+          blocks: [
+            'ルーティンは組織のコンピューターで実行されます。そのコンピューターがスリープしている間、リクエストは待機します。',
+          ],
+        },
+        requests: {
+          title: '最近のリクエスト',
+          blocks: [
+            '<strong>Recent requests</strong> には、届いたリクエストとその結果が表示されます：<strong>Waits for this computer</strong>、<strong>Started the routine</strong>、<strong>Refused</strong>、<strong>Did not work</strong>。',
+            '<strong>Send again</strong> でリクエストをもう一度届けます。',
+          ],
+        },
+      },
+    },
+    chrome: {
+      title: 'Chrome パネルとプラグイン',
+      summary: 'RigOne 拡張機能を使うと、あなたが共有した Chrome のタブでエージェントが作業でき、サイドパネルからエージェントとチャットできます。プラグインでは、必要な部分だけを追加できます。',
+      sections: {
+        panel: {
+          title: 'Chrome 拡張機能',
+          blocks: [
+            '仕事で使う Chrome プロフィールに RigOne 拡張機能を追加し、<strong>Settings → Chrome</strong> でつなぎます。',
+            'エージェントは、あなたが共有したタブか、開くのを許可したタブでだけ、あなたのサインイン状態のまま作業します。新しいサイトで作業する前には RigOne があなたに確認し、タブはいつでも取り戻せます。RigOne はパスワード、コード、カード番号を入力しません。',
+            '拡張機能がデータをどう扱うかは、<a href="{chromePrivacy}">プライバシーポリシー</a>（英語）をご覧ください。',
+          ],
+        },
+        chat: {
+          title: 'サイドパネルでチャットする',
+          blocks: [
+            'Chrome のツールバーから RigOne パネルを開きます。<strong>Chat</strong> でフォルダとエージェントを選び、メッセージを書きます。<strong>Attach current tab</strong> を使うと、表示中のページをエージェントに渡せます。',
+            'チャットは <strong>Private chat</strong> か <strong>Organization task</strong> のどちらかです。エージェントがカードを開いたら、次のメッセージを送る前に回答してください。',
+          ],
+        },
+        plugins: {
+          title: 'プラグイン',
+          blocks: [
+            'プラグインは <strong>Settings → Plugins</strong> にあり、<strong>Installed</strong> と <strong>Store</strong> のタブがあります。ストアのパッケージは署名済みで、変更は RigOne の再起動後に有効になります。',
+            'どんなプラグインがあるかは、<a href="{plugins}">プラグインページ</a>をご覧ください。プラグイン作成者向けのツールキットは MIT License で提供されています。詳しくは<a href="{license}">ライセンス</a>をご覧ください。',
+          ],
+        },
+      },
+    },
+    billing: {
+      title: 'プランと請求',
+      summary: 'RigOne は無料です。組織が支払うのは、参加する人数を増やす場合と、MonoOne が提供するサーバーを使う場合だけです。',
+      sections: {
+        free: {
+          title: 'Free',
+          blocks: [
+            'アプリは仕事での利用も含めて無料です。Free の組織には最大 {freeSeats} 人が参加できます。',
+          ],
+        },
+        team: {
+          title: 'Team',
+          blocks: [
+            'Team は 1 人あたり月額 {priceTeam} です。有料のメンバー枠の数を選べます。',
+            '年払いにすると、すべての有料プランが {discount} 安くなり、Team は 1 人あたり月額 {priceTeamYear} になります。',
+          ],
+        },
+        servers: {
+          title: 'サーバー',
+          blocks: [
+            '月額料金は、{planStart} が {priceStart}、{planBusiness} が {priceBusiness}、{planPro} が {pricePro} です。各プランの内容は<a href="{servers}">MonoOne が提供するサーバー</a>をご覧ください。',
+          ],
+        },
+        tax: {
+          title: '価格と VAT',
+          blocks: [
+            '価格はユーロ建てで、VAT 別です。Stripe Tax が請求先情報をもとに税額を計算し、EU の VAT 番号を VIES で確認します。支払い前に合計額を確認できます。',
+            '組織のオーナーは RigOne から Stripe で支払い、請求書は Stripe の請求ポータルで確認できます。',
+          ],
+        },
+        cancel: {
+          title: '解約',
+          blocks: [
+            '更新前に RigOne で解約してください。支払い済みの期間が終わるまで利用できます。Team とサーバーは別々に解約します。',
+            'すべてのプランの比較は<a href="{pricing}">料金</a>をご覧ください。',
+          ],
+        },
+      },
+    },
+    license: {
+      title: 'ライセンス',
+      summary: 'RigOne は仕事での利用も含めて無料です。AGPL-3.0 で公開されたリリースは引き続き AGPL-3.0 の下にあり、同意画面のある最初のリリースから EULA が適用されます。',
+      sections: {
+        free: {
+          title: '仕事での利用も無料',
+          blocks: [
+            'RigOne は、個人でも、会社でも、クライアントのための仕事でも、無料で使えます。支払うのは AI プロバイダーへの利用料と、Team またはサーバーを選んだ場合の MonoOne への料金だけです。',
+          ],
+        },
+        agpl: {
+          title: 'AGPL-3.0 で公開されたリリース',
+          blocks: [
+            '初回起動時に画面でライセンスへの同意を求める最初のリリースより前のリリースは、すべて GNU AGPL-3.0 で公開されました。これらのリリースは、AGPL-3.0 が与える権利（ソースコードに対する権利を含む）とともに、引き続き AGPL-3.0 の下にあります。',
+          ],
+        },
+        eula: {
+          title: '使用許諾契約（EULA）',
+          blocks: [
+            '同意画面のある最初のリリースから、<a href="{eula}">使用許諾契約（EULA）</a>が適用され、ソースコードは非公開になります。そのリリースを初めて開くときに、この契約に同意します。',
+            '有料サービスには<a href="{terms}">有料サービス利用規約</a>が適用されます。',
+          ],
+        },
+        mit: {
+          title: 'プラグインのツールキット',
+          blocks: [
+            'プラグイン作成者向けのツールキット（SDK）とサンプルプラグインは MIT License で提供されます。EULA はこれらには適用されません。',
+          ],
+        },
+      },
+    },
   },
   legal: {
     eyebrow: '法的文書',

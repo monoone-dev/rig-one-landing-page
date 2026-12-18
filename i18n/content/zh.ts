@@ -1028,8 +1028,379 @@ export default {
     previous: '上一页',
     next: '下一页',
     pager: '上一页和下一页',
-    englishNote: '文档为英文。',
+    englishNote: '以下页面为英文。',
     helpHtml: '这里有不清楚或不对的地方？<a href="{issues}">提交一个问题</a>。',
+    guidesGroup: '基础',
+    metaTitle: '{title} — RigOne 文档',
+  },
+  guides: {
+    start: {
+      title: '入门',
+      summary: '在 Mac 上安装 RigOne，按需创建账户，然后开始第一个任务。',
+      sections: {
+        install: {
+          title: '安装',
+          blocks: [
+            'RigOne 运行在搭载 Apple Silicon、macOS {minMacOS} 或更高版本的 Mac 上。它免费，工作中使用也免费。',
+            [
+              '从<a href="{download}">下载页面</a>下载 DMG。',
+              '打开它，把 <strong>RigOne</strong> 拖到 <strong>Applications</strong>。',
+              '从 Applications 打开 RigOne。',
+            ],
+            'RigOne 自己没有模型。它启动你安装的编码智能体，例如 Claude Code 或 Codex，这些智能体使用你在各家供应商的自有套餐。至少安装一个，并在终端中登录。参见<a href="{engines}">引擎和本地模型</a>。',
+          ],
+        },
+        account: {
+          title: '账户',
+          blocks: [
+            'RigOne 在你的 Mac 上无需账户即可使用。组织、其他电脑、共享和远程访问需要 RigOne 账户。',
+            '打开 <strong>Settings → Account</strong>，选择 <strong>Create an account</strong> 或 <strong>Sign in</strong>。RigOne 会向你的电子邮件地址发送一个验证码，以确认该地址。',
+            '账户保存在 <code>api.rig-one.io</code> 上的 RigOne 服务器中。它不是其他 MonoOne 应用的账户。如果你之前用 MonoOne 账户登录过 RigOne，请创建一个新的 RigOne 账户。',
+          ],
+        },
+        task: {
+          title: '你的第一个任务',
+          blocks: [
+            '打开一个项目文件夹，然后按 <strong>+</strong> 或 <strong>⌘N</strong>。新任务打开时 Auto 已开启。',
+            '用平常的话描述你想要什么，然后发送。工作过程中你能看到每一步，需要做决定时 RigOne 会询问你。在使用 Git 的项目中，每个代码任务都会在新分支上获得自己的副本，因此在你采用结果之前，你自己的分支保持不变。',
+            '<a href="{tutorial}">分步教程</a>（英文）完整演示了一次运行。',
+          ],
+        },
+        modes: {
+          title: 'One agent、Plan first 和 Auto',
+          blocks: [
+            '在消息输入框上方，你可以选择任务的工作方式：',
+            [
+              '<strong>Auto</strong>：RigOne 为目标制订计划，选择智能体并协调它们的工作。',
+              '<strong>Plan first</strong>：智能体提出任务供你审查。在你运行这些任务之前，什么都不会开始。',
+              '<strong>One agent</strong>：你的消息直接发给你选择的智能体应用。它会使用你的项目上下文、技能和连接来工作。',
+            ],
+            '<code>/run</code>、<code>/ask</code> 和 <code>/tasks</code> 等命令让你手动控制。',
+          ],
+        },
+      },
+    },
+    organizations: {
+      title: '组织',
+      summary: '组织让多人在共享项目上一起工作。加入组织后，在你把文件夹连接到组织之前，不会共享任何内容。',
+      sections: {
+        label: {
+          title: '文件夹上的标签',
+          blocks: [
+            '组织是你给文件夹加上的标签。一个文件夹属于一个组织，或保持 <strong>Private</strong>。',
+            '加入组织不会共享你的文件夹或这台 Mac。要共享文件夹，请打开项目菜单并选择 <strong>Connect to organization</strong>。',
+            '只有已连接文件夹中的新对话会进入组织。之前的对话留在你的 Mac 上。',
+            '要创建组织，请打开 <strong>Settings → Organizations</strong> 并选择 <strong>Create organization</strong>。',
+          ],
+        },
+        private: {
+          title: '私有任务',
+          blocks: [
+            '在已连接的文件夹中新建任务时，有一个 <strong>Private task</strong> 开关。打开它，任务就留在这台 Mac 上，组织看不到它。',
+            '私有任务始终在这台 Mac 上运行。',
+          ],
+        },
+        roles: {
+          title: '角色和访问权限',
+          blocks: [
+            '组织中的每个人都是 <strong>Owner</strong>、<strong>Admin</strong> 或 <strong>Member</strong>。所有者和管理员邀请成员，并选择哪些团队可以访问每个项目。',
+            '团队的访问权限分为四个级别：',
+            [
+              '<strong>None</strong>：他们看不到该团队。',
+              '<strong>View</strong>：他们可以阅读对话和结果，但不能写消息。',
+              '<strong>Chat</strong>：他们可以在团队频道中阅读和写消息。',
+              '<strong>Manage</strong>：他们还可以更改团队设置以及谁有访问权限。',
+            ],
+            '所有者和管理员的访问权限随角色而来。组织至少需要一名所有者，因此最后一名所有者在离开前要移交所有权。',
+          ],
+        },
+        invite: {
+          title: '邀请成员',
+          blocks: [
+            '通过电子邮件邀请某人，或给对方一个邀请码。邀请码有 8 个字符，也以链接和二维码的形式提供，有效期为 7 天。',
+            '对方在 <strong>Settings → Organizations</strong> 中输入邀请码或链接。加入需要 RigOne 账户，对方登录期间邀请会一直保留。',
+            '已使用、已撤销或已过期的邀请码不再有效。请向管理员索取新的邀请码。',
+          ],
+        },
+        domains: {
+          title: '按电子邮件域名加入',
+          blocks: [
+            '在 <strong>Email domains</strong> 下，组织可以添加 example.com 这样的域名。RigOne 会给你一条 TXT 记录，你把它添加到管理该域名的地方，然后 RigOne 会进行检查。',
+            '拥有该域名下已验证地址的人会看到加入组织的提示。加入绝不会共享他们的文件夹或 Mac。',
+            '一个域名只能由一个组织验证。',
+          ],
+        },
+      },
+    },
+    computers: {
+      title: '电脑和工作站',
+      summary: '任务在这台 Mac 上运行，除非你把它发送到组织中的另一台电脑。任务开始前会显示它在哪里运行以及由谁付费。',
+      sections: {
+        where: {
+          title: '任务在哪里运行',
+          blocks: [
+            '新任务在 <strong>This Mac</strong> 上运行。在连接到组织的文件夹中，你还可以选择 <strong>Automatic</strong>，让组织挑选一台电脑，也可以按名称选择某一台电脑。',
+            '要把任务发送到另一台电脑，请选择 <strong>One agent</strong>。',
+            '你也可以指定所需的系统：macOS、Linux 或 Windows。',
+          ],
+        },
+        paid: {
+          title: '由谁付费',
+          blocks: [
+            '任务开始前会显示 <strong>Runs on</strong> 和 <strong>Paid by</strong>。任务由执行工作的那台电脑上的智能体应用运行，因此 <strong>Paid by</strong> 写明由谁的账户付费：某个人，或组织的密钥。',
+          ],
+        },
+        stations: {
+          title: '工作站',
+          blocks: [
+            '工作站是从组织接收任务的电脑：一台共享的 Mac，或一台运行 <code>rig-server</code> 的无屏幕机器。',
+            '工作站基于已推送的分支工作：它会克隆或拉取仓库。你没有推送的更改永远不会到达工作站。RigOne 会请你推送分支，或把任务留在这台 Mac 上。',
+            '在工作站上，请用专门用于组织工作的账户登录 RigOne、GitHub 和智能体应用，而不是用你的个人账户。',
+            '要共享一台 Mac，请打开 <strong>Computers</strong>，在 <strong>Share this Mac</strong> 下选择一个级别：<strong>Don’t share this Mac</strong>、<strong>Only my teams</strong>、<strong>My teams in this organization</strong> 或 <strong>Organization work</strong>。你还可以设置时间段、费用上限、由谁的套餐付费，以及是否只在接通电源时接受工作。',
+            '为 RigOne 单独创建一个 macOS 用户，可以让你自己的文件、密码和登录状态远离团队步骤。这是建议，不是要求。',
+          ],
+        },
+        logs: {
+          title: '组织能看到什么',
+          blocks: [
+            '步骤日志保留在执行工作的电脑上。组织能看到消息、问题、进度和结果。',
+          ],
+        },
+        add: {
+          title: '添加电脑',
+          blocks: [
+            '在 <strong>Settings → Organizations</strong> 中打开组织，然后打开 <strong>Computers → Add a computer</strong>。有三个选项：<strong>On this computer</strong>、<strong>On another computer (command)</strong> 和 <strong>Server from MonoOne</strong>。',
+            '<strong>On another computer (command)</strong> 会为 <code>rig-server</code> 准备一条命令。<code>rig-server</code> 是没有窗口的 RigOne，运行在 Ubuntu 上或 Docker 中。命令由所有者或管理员创建。它只能使用一次，而且很快过期；过期后请创建新的命令。',
+            '在那台电脑上，用一个将加入组织的单独账户登录 <code>rig-server</code>。把命令粘贴到一个关闭了历史记录的私有 Bash 终端中，然后启动 <code>rig-server</code>。这台电脑随后会出现在列表中。',
+          ],
+        },
+        offline: {
+          title: '电脑离开时',
+          blocks: [
+            '如果运行任务的电脑进入睡眠、停止响应，或者其上的 RigOne 关闭或更新，RigOne 可以把工作移到组织中的另一台电脑。任务随后会说明工作来自哪台电脑，以及原因。',
+            '<strong>Computers</strong> 会把每台电脑显示为 <strong>Working</strong>、<strong>Idle</strong>、<strong>Leaving</strong>、<strong>Asleep</strong> 或 <strong>Offline</strong>。使用电池供电时合上盖子，Mac 就会离线。',
+          ],
+        },
+      },
+    },
+    servers: {
+      title: 'MonoOne 提供的服务器',
+      summary: 'MonoOne 提供的服务器是供一个组织使用的独立机器。它的工作方式与组织中的其他电脑一样。',
+      sections: {
+        machine: {
+          title: '机器',
+          blocks: [
+            '每个组织都会在 Amazon Web Services 斯德哥尔摩区域（eu-north-1）获得自己的虚拟机。准备就绪后，它会出现在 <strong>Computers</strong> 中。',
+            '各方案的区别在于机器和磁盘的大小：',
+            [
+              '<strong>{planStart}</strong>：{specsStart}，每月 {priceStart}。',
+              '<strong>{planBusiness}</strong>：{specsBusiness}，每月 {priceBusiness}。',
+              '<strong>{planPro}</strong>：{specsPro}，每月 {pricePro}。',
+            ],
+            '价格不含增值税。按年计费便宜 {discount}。',
+          ],
+        },
+        sleep: {
+          title: '休眠和唤醒',
+          blocks: [
+            '服务器在 {idle} 分钟没有工作后进入休眠，组织向它发送任务时唤醒。',
+          ],
+        },
+        ai: {
+          title: '各项费用由谁支付',
+          blocks: [
+            '机器费用由 MonoOne 支付。服务器上的智能体所使用的 AI 模型，由你用自己的账户直接向其供应商付费。',
+            '在服务器上，你可以登录供应商的订阅，也可以使用 API 密钥。如果供应商提供 API 密钥，我们建议在无人值守的工作中使用它。',
+          ],
+        },
+        buy: {
+          title: '购买服务器',
+          blocks: [
+            '组织所有者在 RigOne 中购买服务器：在 <strong>Add a computer → Server from MonoOne</strong> 下，或者在<a href="{pricing}">价格页面</a>上使用 <strong>{openApp}</strong>。付款通过 Stripe 进行。',
+            '服务器可以与 Free 或 Team 一起使用。它是单独的订阅。',
+            '购买即表示你接受<a href="{terms}">付费服务条款</a>和<a href="{dpa}">数据处理协议</a>。MonoOne 代表你处理服务器上的组织数据。',
+          ],
+        },
+        end: {
+          title: '方案结束时',
+          blocks: [
+            '服务结束前，你可以从服务器下载数据。服务结束时，MonoOne 会删除服务器及其磁盘，并在备份的保留期届满时删除备份。你提出要求后，MonoOne 会确认已删除。',
+          ],
+        },
+      },
+    },
+    engines: {
+      title: '引擎和本地模型',
+      summary: 'RigOne 启动你自己安装并登录的编码智能体：Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI 和 ACP 智能体。',
+      sections: {
+        apps: {
+          title: '智能体应用',
+          blocks: [
+            'RigOne 支持 Claude Code、Codex、OpenCode、Gemini CLI 和 Antigravity CLI。安装你想用的应用，并在终端中逐一登录。每次运行都使用你在该供应商的自有套餐或密钥。',
+            '在 <strong>Settings → Agent apps</strong> 中逐一开启或关闭它们。如果 RigOne 找不到某个应用，请先安装它，然后在侧边栏中按 <strong>Retry</strong>。',
+          ],
+        },
+        acp: {
+          title: 'ACP 智能体',
+          blocks: [
+            '其他支持 Agent Client Protocol (ACP) 的编码智能体也可以使用。在 <strong>Settings → ACP agents</strong> 中开启它们。RigOne 会查找这台 Mac 上已安装的 ACP 智能体，<strong>Custom ACP agent</strong> 可以添加你自己的智能体。',
+            'ACP 智能体没有 RigOne 的命令检查。保护你文件的是它们的工作副本和你看到的审批卡片。',
+          ],
+        },
+        local: {
+          title: '本地模型',
+          blocks: [
+            'Ollama 和 LM Studio 本身不是引擎。它们在你的 Mac 上提供模型，由引擎来使用。',
+            '在智能体的模型列表中选择这台 Mac 上的模型。Claude Code 无法运行这台 Mac 上的模型；请改用 Codex。',
+            '这台 Mac 上的模型通过 localhost、127.0.0.1 或 [::1] 加端口号访问。Ollama 通常监听 <code>http://127.0.0.1:11434</code>，LM Studio 监听 <code>http://127.0.0.1:1234</code>。',
+          ],
+        },
+        missing: {
+          title: '另一台电脑缺少的引擎',
+          blocks: [
+            '每台电脑都有自己的智能体应用。在缺少智能体所需应用的电脑上，该智能体会显示为 <strong>not on this computer</strong>。请在那台电脑上安装或登录该应用，或者选择另一个应用。',
+          ],
+        },
+      },
+    },
+    routines: {
+      title: '例行任务和 Webhook',
+      summary: '团队例行任务会在你选择的时间发送消息或创建任务。有了公开地址，互联网上的服务也可以启动它。',
+      sections: {
+        routine: {
+          title: '例行任务',
+          blocks: [
+            '例行任务属于某个团队。它在你选择的时间发送消息或创建任务：每隔几分钟、每小时、每天、每个工作日、每周，或者按一行 cron 表达式。',
+            '打开团队的例行任务，选择 <strong>Add routine</strong>。',
+          ],
+        },
+        address: {
+          title: '公开地址',
+          blocks: [
+            '组织中团队的例行任务可以有一个公开地址。选择 <strong>Turn on public address</strong>。之后，互联网上的服务可以用签名的 POST 请求启动该例行任务。',
+            '<strong>Turn off</strong> 会关闭公开地址：服务不能再从互联网启动该例行任务。',
+          ],
+        },
+        signature: {
+          title: '签名请求',
+          blocks: [
+            '把地址和签名密钥交给发送请求的服务。每个例行任务都有自己的密钥。该服务按 Standard Webhooks 的方式为请求签名，RigOne 会拒绝签名错误的请求。',
+            '<strong>Make new secret</strong> 会替换密钥。当前密钥立即失效。',
+          ],
+        },
+        waiting: {
+          title: '电脑睡眠时',
+          blocks: [
+            '例行任务在组织中的一台电脑上运行。那台电脑睡眠时，请求会等待它。',
+          ],
+        },
+        requests: {
+          title: '最近的请求',
+          blocks: [
+            '<strong>Recent requests</strong> 列出收到了哪些请求以及结果如何：<strong>Waits for this computer</strong>、<strong>Started the routine</strong>、<strong>Refused</strong> 或 <strong>Did not work</strong>。',
+            '<strong>Send again</strong> 会再次投递一个请求。',
+          ],
+        },
+      },
+    },
+    chrome: {
+      title: 'Chrome 面板和插件',
+      summary: 'RigOne 扩展让智能体在你分享的 Chrome 标签页中工作，也让你在侧边面板中与它们聊天。插件只添加你想要的部分。',
+      sections: {
+        panel: {
+          title: 'Chrome 扩展',
+          blocks: [
+            '把 RigOne 扩展添加到你工作用的 Chrome 个人资料，然后在 <strong>Settings → Chrome</strong> 中连接它。',
+            '智能体只在你分享或允许它们打开的标签页中工作，并使用你的登录状态。RigOne 在一个新网站上工作之前会先询问你，你也可以随时收回标签页。它不会输入密码、验证码或卡号。',
+            '扩展如何处理数据：见它的<a href="{chromePrivacy}">隐私政策</a>（英文）。',
+          ],
+        },
+        chat: {
+          title: '在侧边面板中聊天',
+          blocks: [
+            '从 Chrome 工具栏打开 RigOne 面板。在 <strong>Chat</strong> 中选择文件夹和智能体，然后写下你的消息。<strong>Attach current tab</strong> 会把你当前所在的页面交给智能体。',
+            '聊天可以是 <strong>Private chat</strong> 或 <strong>Organization task</strong>。当智能体打开一张卡片时，先回答它，再发送下一条消息。',
+          ],
+        },
+        plugins: {
+          title: '插件',
+          blocks: [
+            '插件位于 <strong>Settings → Plugins</strong>，有 <strong>Installed</strong> 和 <strong>Store</strong> 两个标签页。商店中的插件包都经过签名，更改在 RigOne 重启后生效。',
+            '有哪些插件：见<a href="{plugins}">插件页面</a>。面向插件作者的工具包按照 MIT License 提供，见<a href="{license}">许可</a>。',
+          ],
+        },
+      },
+    },
+    billing: {
+      title: '方案和计费',
+      summary: 'RigOne 免费。组织只需为更多成员或 MonoOne 提供的服务器付费。',
+      sections: {
+        free: {
+          title: 'Free',
+          blocks: [
+            '应用免费，工作中使用也免费。使用 Free 方案的组织最多可有 {freeSeats} 名成员。',
+          ],
+        },
+        team: {
+          title: 'Team',
+          blocks: [
+            'Team 每人每月 {priceTeam}。你可以选择付费名额的数量。',
+            '按年计费时，每个付费方案都便宜 {discount}：Team 为每人每月 {priceTeamYear}。',
+          ],
+        },
+        servers: {
+          title: '服务器',
+          blocks: [
+            '{planStart}每月 {priceStart}，{planBusiness}每月 {priceBusiness}，{planPro}每月 {pricePro}。各自包含的内容见<a href="{servers}">MonoOne 提供的服务器</a>。',
+          ],
+        },
+        tax: {
+          title: '价格和增值税',
+          blocks: [
+            '价格以欧元计，不含增值税。Stripe Tax 根据你的账单信息计算税额，并通过 VIES 验证欧盟增值税号码。付款前你会看到总额。',
+            '组织所有者在 RigOne 中通过 Stripe 付款，并在 Stripe 账单门户中查看发票。',
+          ],
+        },
+        cancel: {
+          title: '取消',
+          blocks: [
+            '请在续订前在 RigOne 中取消。你可以使用到已付费周期结束。Team 和服务器需要分别取消。',
+            '所有方案的对比：<a href="{pricing}">价格</a>。',
+          ],
+        },
+      },
+    },
+    license: {
+      title: '许可',
+      summary: 'RigOne 免费，工作中使用也免费。以 AGPL-3.0 发布的版本继续采用该许可；从首个带有确认界面的版本起适用 EULA。',
+      sections: {
+        free: {
+          title: '免费，工作中使用也免费',
+          blocks: [
+            '你可以免费使用 RigOne：个人使用、在公司使用，以及在为客户做的工作中使用。你向 AI 供应商付费；只有选择 Team 或服务器时，才向 MonoOne 付费。',
+          ],
+        },
+        agpl: {
+          title: '以 AGPL-3.0 发布的版本',
+          blocks: [
+            '在首个于首次启动时要求你在界面上接受许可的版本之前，所有版本都以 GNU AGPL-3.0 发布。这些版本继续采用 AGPL-3.0，并享有它所赋予的权利，包括获取其源代码的权利。',
+          ],
+        },
+        eula: {
+          title: 'EULA',
+          blocks: [
+            '从首个带有确认界面的版本起，适用<a href="{eula}">许可协议（EULA）</a>，源代码不再公开。你在首次打开该版本时接受它。',
+            '付费服务遵循<a href="{terms}">付费服务条款</a>。',
+          ],
+        },
+        mit: {
+          title: '插件工具包',
+          blocks: [
+            '面向插件作者的工具包（SDK）和示例插件按照 MIT License 提供。EULA 不涵盖它们。',
+          ],
+        },
+      },
+    },
   },
   legal: {
     eyebrow: '法律文件',

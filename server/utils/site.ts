@@ -1,4 +1,5 @@
 import docs from '#docs'
+import { guidePaths } from '../../app/data/guides'
 import type { H3Event } from 'h3'
 
 // Keep in step with `i18n.locales` and the prerendered pages in nuxt.config.ts.
@@ -14,7 +15,7 @@ export const sitemapLocales = [
   { code: 'ja', language: 'ja-JP' },
 ]
 
-export const sitemapPages = ['/', '/download/', '/features/', '/docs/', ...docs.pages.map(p => `/docs/${p.id}/`), '/compare/', '/pricing/', '/plugins/', '/changelog/', '/eula/', '/terms/', '/privacy/', '/dpa/']
+export const sitemapPages = ['/', '/download/', '/features/', '/docs/', ...guidePaths, ...docs.pages.map(p => `/docs/${p.id}/`), '/compare/', '/pricing/', '/plugins/', '/changelog/', '/eula/', '/terms/', '/privacy/', '/dpa/']
 
 /** Origin + base path, e.g. https://rig-one.io */
 export function siteRoot(event: H3Event) {

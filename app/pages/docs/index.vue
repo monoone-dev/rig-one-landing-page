@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import docs from '#docs'
 import notes from '#release-notes'
+import { guideOrder, guides } from '~/data/guides'
 
 const c = useContent()
-const { locale } = useI18n()
+const { locale, localeProperties } = useI18n()
 const { absolute } = useSiteUrl()
 const localePath = useLocalePath()
 const router = useRouter()
@@ -11,6 +12,8 @@ const router = useRouter()
 const byId = new Map(docs.pages.map(p => [p.id, p]))
 const tutorial = docs.pages.find(p => p.title.startsWith('Tutorial'))
 const groups = docs.groups.map(g => ({ title: g.title, pages: g.pages.map(id => byId.get(id)!) }))
+// The translated pages, in the reader's language, before the English guide
+const translated = computed(() => guideOrder.map(id => ({ id: guides[id].slug, title: c.value.guides[id].title, summary: c.value.guides[id].summary })))
 
 // The guide used to be one page: an old link such as /docs/#safety-model opens its page now.
 // A full load, so the browser itself jumps to a heading further down that page.
@@ -26,13 +29,13 @@ usePageSeo({
   image: 'og/docs.png',
   schema: () => [{
     '@type': 'TechArticle',
-    'headline': 'Using RigOne',
+    'headline': c.value.docs.title,
     'description': c.value.meta.docs.description,
-    'inLanguage': 'en',
+    'inLanguage': localeProperties.value.language,
     'url': absolute(localePath('/docs')),
     'about': { '@id': absolute('#app') },
     'publisher': { '@id': absolute('#organization') },
-    'articleSection': docs.pages.map(p => p.title),
+    'articleSection': [...translated.value.map(p => p.title), ...docs.pages.map(p => p.title)],
     'image': absolute('og/docs.png'),
     ...(notes[0] ? { dateModified: notes[0].date } : {}),
   }],
@@ -54,11 +57,26 @@ usePageSeo({
         size="lg"
         class="intro__start"
       />
-      <p v-if="locale !== 'en'" class="intro__note">
-        <UIcon name="i-lucide-languages" class="size-4 shrink-0" />
-        {{ c.docs.englishNote }}
-      </p>
     </header>
+
+    <section class="group" :aria-label="c.docs.guidesGroup">
+      <h2 class="group__title">
+        {{ c.docs.guidesGroup }}
+      </h2>
+      <ul class="group__pages">
+        <li v-for="p in translated" :key="p.id">
+          <NuxtLink class="entry" :to="localePath(`/docs/${p.id}`)">
+            <span class="entry__title">{{ p.title }}</span>
+            <span class="entry__summary">{{ p.summary }}</span>
+          </NuxtLink>
+        </li>
+      </ul>
+    </section>
+
+    <p v-if="locale !== 'en'" class="intro__note english">
+      <UIcon name="i-lucide-languages" class="size-4 shrink-0" />
+      {{ c.docs.englishNote }}
+    </p>
 
     <section v-for="g in groups" :key="g.title" class="group" lang="en" :aria-label="g.title">
       <h2 class="group__title">
@@ -117,6 +135,10 @@ usePageSeo({
     color: var(--text-muted);
     font-size: 14px;
   }
+}
+
+.english {
+  margin: 32px 0 12px;
 }
 
 .group {

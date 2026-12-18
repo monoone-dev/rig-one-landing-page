@@ -1028,8 +1028,379 @@ export default {
     previous: 'Precedente',
     next: 'Successiva',
     pager: 'Pagina precedente e successiva',
-    englishNote: 'La documentazione è scritta in inglese.',
+    englishNote: 'Le pagine qui sotto sono scritte in inglese.',
     helpHtml: 'Qualcosa qui non è chiaro o è sbagliato? <a href="{issues}">Apri una issue</a>.',
+    guidesGroup: 'Le basi',
+    metaTitle: '{title} — Documentazione RigOne',
+  },
+  guides: {
+    start: {
+      title: 'Primi passi',
+      summary: 'Installa RigOne sul tuo Mac, crea un account se ti serve e avvia la tua prima attività.',
+      sections: {
+        install: {
+          title: 'Installazione',
+          blocks: [
+            'RigOne funziona su un Mac con Apple Silicon e macOS {minMacOS} o successivo. È gratuito, anche per lavoro.',
+            [
+              'Scarica il DMG dalla <a href="{download}">pagina di download</a>.',
+              'Aprilo e trascina <strong>RigOne</strong> in <strong>Applications</strong>.',
+              'Apri RigOne dalla cartella Applications.',
+            ],
+            'RigOne non ha modelli propri. Avvia gli agenti di programmazione che installi, come Claude Code o Codex, e questi usano il tuo piano presso ciascun fornitore. Installane almeno uno ed esegui l’accesso in un terminale. Vedi <a href="{engines}">Motori e modelli locali</a>.',
+          ],
+        },
+        account: {
+          title: 'Account',
+          blocks: [
+            'RigOne funziona sul tuo Mac senza account. Organizzazioni, altri computer, condivisione e accesso remoto richiedono un account RigOne.',
+            'Apri <strong>Settings → Account</strong> e scegli <strong>Create an account</strong> o <strong>Sign in</strong>. RigOne invia un codice al tuo indirizzo email per confermarlo.',
+            'L’account è gestito dal server di RigOne su <code>api.rig-one.io</code>. Non è l’account delle altre app di MonoOne. Se in passato hai eseguito l’accesso a RigOne con un account MonoOne, crea un nuovo account RigOne.',
+          ],
+        },
+        task: {
+          title: 'La tua prima attività',
+          blocks: [
+            'Apri la cartella di un progetto, poi premi <strong>+</strong> o <strong>⌘N</strong>. Si apre una nuova attività con Auto attivo.',
+            'Descrivi ciò che vuoi con parole semplici e invialo. Vedi ogni passo mentre lavora, e RigOne ti chiede quando serve una decisione. In un progetto con Git, ogni attività sul codice ha una propria copia su un nuovo branch, così il tuo branch resta com’era finché non prendi il risultato.',
+            'Il <a href="{tutorial}">tutorial passo passo</a> (in inglese) mostra un’esecuzione completa.',
+          ],
+        },
+        modes: {
+          title: 'One agent, Plan first e Auto',
+          blocks: [
+            'Sopra il campo del messaggio scegli come lavora un’attività:',
+            [
+              '<strong>Auto</strong>: RigOne pianifica l’obiettivo, sceglie gli agenti e coordina il loro lavoro.',
+              '<strong>Plan first</strong>: l’agente propone attività da rivedere. Non parte nulla finché non le esegui.',
+              '<strong>One agent</strong>: il tuo messaggio va direttamente all’app di agente che hai scelto. Lavora con il contesto del progetto, le skill e le connessioni.',
+            ],
+            'Comandi come <code>/run</code>, <code>/ask</code> e <code>/tasks</code> ti danno il controllo manuale.',
+          ],
+        },
+      },
+    },
+    organizations: {
+      title: 'Organizzazioni',
+      summary: 'Un’organizzazione permette alle persone di lavorare su progetti condivisi. Entrarci non condivide nulla finché non le colleghi una cartella.',
+      sections: {
+        label: {
+          title: 'Un’etichetta su una cartella',
+          blocks: [
+            'Un’organizzazione è un’etichetta che metti su una cartella. Una cartella appartiene a una sola organizzazione oppure resta <strong>Private</strong>.',
+            'Entrare in un’organizzazione non condivide le tue cartelle né questo Mac. Per condividere una cartella, apri il menu del progetto e scegli <strong>Connect to organization</strong>.',
+            'All’organizzazione vanno solo le nuove conversazioni di una cartella collegata. Le conversazioni precedenti restano sul tuo Mac.',
+            'Per crearne una, apri <strong>Settings → Organizations</strong> e scegli <strong>Create organization</strong>.',
+          ],
+        },
+        private: {
+          title: 'Attività private',
+          blocks: [
+            'Una nuova attività in una cartella collegata ha l’interruttore <strong>Private task</strong>. Se lo attivi, l’attività resta su questo Mac. L’organizzazione non la vede.',
+            'Un’attività privata gira sempre su questo Mac.',
+          ],
+        },
+        roles: {
+          title: 'Ruoli e accessi',
+          blocks: [
+            'Ogni persona in un’organizzazione è <strong>Owner</strong>, <strong>Admin</strong> o <strong>Member</strong>. I titolari e gli amministratori invitano le persone e scelgono quali team arrivano a ciascun progetto.',
+            'L’accesso a un team ha quattro livelli:',
+            [
+              '<strong>None</strong>: il team per loro è nascosto.',
+              '<strong>View</strong>: leggono la conversazione e i risultati, ma non possono scrivere.',
+              '<strong>Chat</strong>: leggono e scrivono nel canale del team.',
+              '<strong>Manage</strong>: possono anche modificare il team e decidere chi vi ha accesso.',
+            ],
+            'I titolari e gli amministratori ricevono l’accesso con il loro ruolo. Un’organizzazione deve avere almeno un titolare, quindi l’ultimo titolare cede la proprietà prima di uscire.',
+          ],
+        },
+        invite: {
+          title: 'Invitare persone',
+          blocks: [
+            'Invita una persona via email oppure dalle un codice di invito. Il codice ha 8 caratteri ed è disponibile anche come link e come codice QR. Vale 7 giorni.',
+            'La persona inserisce il codice o il link in <strong>Settings → Organizations</strong>. Per entrare serve un account RigOne, e l’invito resta in attesa mentre la persona esegue l’accesso.',
+            'Un codice già usato, revocato o scaduto non funziona più. Chiedine uno nuovo a un amministratore.',
+          ],
+        },
+        domains: {
+          title: 'Entrare tramite il dominio email',
+          blocks: [
+            'In <strong>Email domains</strong> un’organizzazione può aggiungere un dominio come example.com. RigOne ti dà un record TXT da aggiungere dove gestisci il dominio, poi lo verifica.',
+            'Chi ha un indirizzo verificato su quel dominio vede una proposta per entrare. Entrare non condivide mai le sue cartelle né il suo Mac.',
+            'Un dominio può essere verificato da una sola organizzazione.',
+          ],
+        },
+      },
+    },
+    computers: {
+      title: 'Computer e stazioni',
+      summary: 'Un’attività gira su questo Mac, a meno che tu non la invii a un altro computer della tua organizzazione. Prima di partire mostra dove gira e chi paga.',
+      sections: {
+        where: {
+          title: 'Dove gira un’attività',
+          blocks: [
+            'Una nuova attività gira su <strong>This Mac</strong>. In una cartella collegata a un’organizzazione puoi anche scegliere <strong>Automatic</strong>, così il computer lo sceglie l’organizzazione, oppure un computer per nome.',
+            'Per inviare un’attività a un altro computer, scegli <strong>One agent</strong>.',
+            'Puoi anche richiedere un sistema: macOS, Linux o Windows.',
+          ],
+        },
+        paid: {
+          title: 'Chi paga',
+          blocks: [
+            'Prima che un’attività parta, mostra <strong>Runs on</strong> e <strong>Paid by</strong>. L’attività la eseguono le app di agenti del computer che fa il lavoro, quindi <strong>Paid by</strong> indica di chi sono gli account che pagano: di una persona o di una chiave dell’organizzazione.',
+          ],
+        },
+        stations: {
+          title: 'Stazioni',
+          blocks: [
+            'Una stazione è un computer che prende attività dall’organizzazione: un Mac condiviso, o una macchina senza schermo che esegue <code>rig-server</code>.',
+            'Una stazione lavora sul branch di cui è stato fatto push: clona il repository o ne scarica le modifiche. Le modifiche di cui non hai fatto push non arrivano mai a una stazione. RigOne ti chiede di fare push del branch o di tenere l’attività su questo Mac.',
+            'Su una stazione, accedi a RigOne, GitHub e alle app di agenti con account destinati al lavoro dell’organizzazione, non con i tuoi account personali.',
+            'Per condividere un Mac, apri <strong>Computers</strong> e scegli un livello in <strong>Share this Mac</strong>: <strong>Don’t share this Mac</strong>, <strong>Only my teams</strong>, <strong>My teams in this organization</strong> o <strong>Organization work</strong>. Imposti anche gli orari, il limite di spesa, di chi è il piano che paga e se il Mac accetta lavoro solo quando è collegato alla corrente.',
+            'Un utente macOS separato, solo per RigOne, tiene i tuoi file, le password e gli accessi lontani dai passi del team. È un consiglio, non un requisito.',
+          ],
+        },
+        logs: {
+          title: 'Che cosa vede l’organizzazione',
+          blocks: [
+            'Il log dei passi resta sul computer che ha fatto il lavoro. L’organizzazione vede i messaggi, le domande, l’avanzamento e il risultato.',
+          ],
+        },
+        add: {
+          title: 'Aggiungere un computer',
+          blocks: [
+            'In <strong>Settings → Organizations</strong> apri l’organizzazione, poi <strong>Computers → Add a computer</strong>. Ci sono tre scelte: <strong>On this computer</strong>, <strong>On another computer (command)</strong> e <strong>Server from MonoOne</strong>.',
+            '<strong>On another computer (command)</strong> prepara un comando per <code>rig-server</code>, cioè RigOne senza finestra, su Ubuntu o in Docker. Lo crea un titolare o un amministratore. Il comando funziona una sola volta e scade presto; se scade, creane uno nuovo.',
+            'Su quel computer, accedi a <code>rig-server</code> con un account separato che entrerà nell’organizzazione. Incolla il comando in un terminale Bash privato con la cronologia disattivata, poi avvia <code>rig-server</code>. Il computer compare quindi nell’elenco.',
+          ],
+        },
+        offline: {
+          title: 'Quando un computer non è più disponibile',
+          blocks: [
+            'Se un computer che esegue un’attività va in stop, smette di rispondere, oppure RigOne su quel computer si chiude o si aggiorna, RigOne può spostare il lavoro su un altro computer dell’organizzazione. L’attività indica allora da quale computer arriva il lavoro e perché.',
+            '<strong>Computers</strong> mostra ogni computer come <strong>Working</strong>, <strong>Idle</strong>, <strong>Leaving</strong>, <strong>Asleep</strong> o <strong>Offline</strong>. Se chiudi il coperchio di un Mac alimentato a batteria, il Mac va offline.',
+          ],
+        },
+      },
+    },
+    servers: {
+      title: 'Server di MonoOne',
+      summary: 'Un server di MonoOne è una macchina separata per una sola organizzazione. Funziona come qualsiasi altro computer dell’organizzazione.',
+      sections: {
+        machine: {
+          title: 'La macchina',
+          blocks: [
+            'Ogni organizzazione riceve una propria macchina virtuale su Amazon Web Services, nella regione di Stoccolma (eu-north-1). Compare in <strong>Computers</strong> quando è pronta.',
+            'I piani si distinguono per le dimensioni della macchina e del disco:',
+            [
+              '<strong>{planStart}</strong>: {specsStart}, {priceStart} al mese.',
+              '<strong>{planBusiness}</strong>: {specsBusiness}, {priceBusiness} al mese.',
+              '<strong>{planPro}</strong>: {specsPro}, {pricePro} al mese.',
+            ],
+            'I prezzi sono IVA esclusa. Con la fatturazione annuale si paga {discount} in meno.',
+          ],
+        },
+        sleep: {
+          title: 'Stop e riattivazione',
+          blocks: [
+            'Il server va in stop dopo {idle} minuti senza lavoro e si riattiva quando l’organizzazione gli invia un’attività.',
+          ],
+        },
+        ai: {
+          title: 'Chi paga che cosa',
+          blocks: [
+            'MonoOne paga la macchina. Tu paghi i modelli di IA che usano gli agenti sul server, direttamente ai loro fornitori, con i tuoi account.',
+            'Sul server puoi accedere con un abbonamento del fornitore o usare una chiave API. Per il lavoro che si svolge senza di te consigliamo una chiave API, se il fornitore la offre.',
+          ],
+        },
+        buy: {
+          title: 'Acquistare un server',
+          blocks: [
+            'Il titolare dell’organizzazione acquista un server in RigOne, in <strong>Add a computer → Server from MonoOne</strong> o con <strong>{openApp}</strong> nella <a href="{pricing}">pagina dei prezzi</a>. Il pagamento avviene tramite Stripe.',
+            'Un server funziona con Free o Team. È un abbonamento separato.',
+            'Con l’acquisto accetti le <a href="{terms}">condizioni dei servizi a pagamento</a> e l’<a href="{dpa}">accordo sul trattamento dei dati</a>. MonoOne tratta i dati dell’organizzazione sul server per tuo conto.',
+          ],
+        },
+        end: {
+          title: 'Quando il piano termina',
+          blocks: [
+            'Prima che il servizio termini, puoi scaricare i dati dal server. Al termine, MonoOne elimina il server insieme al suo disco ed elimina i backup alla scadenza del loro periodo di conservazione. Se lo chiedi, MonoOne conferma l’eliminazione.',
+          ],
+        },
+      },
+    },
+    engines: {
+      title: 'Motori e modelli locali',
+      summary: 'RigOne avvia gli agenti di programmazione che installi e a cui accedi personalmente: Claude Code, Codex, OpenCode, Gemini CLI, Antigravity CLI e agenti ACP.',
+      sections: {
+        apps: {
+          title: 'App di agenti',
+          blocks: [
+            'RigOne funziona con Claude Code, Codex, OpenCode, Gemini CLI e Antigravity CLI. Installa quelli che vuoi ed esegui l’accesso a ciascuno in un terminale. Ogni esecuzione usa il tuo piano o la tua chiave presso quel fornitore.',
+            'Attiva o disattiva ciascuno in <strong>Settings → Agent apps</strong>. Se RigOne non ne trova uno, installalo, poi premi <strong>Retry</strong> nella barra laterale.',
+          ],
+        },
+        acp: {
+          title: 'Agenti ACP',
+          blocks: [
+            'Funzionano anche altri agenti di programmazione che usano l’Agent Client Protocol (ACP). Attivali in <strong>Settings → ACP agents</strong>. RigOne cerca quelli installati su questo Mac, e <strong>Custom ACP agent</strong> aggiunge i tuoi.',
+            'Gli agenti ACP non hanno i controlli dei comandi di RigOne. A proteggere i tuoi file sono invece le loro copie di lavoro e le richieste di approvazione che vedi.',
+          ],
+        },
+        local: {
+          title: 'Modelli locali',
+          blocks: [
+            'Ollama e LM Studio non sono motori a sé. Mettono a disposizione modelli sul tuo Mac, e un motore li usa.',
+            'Scegli un modello di questo Mac nell’elenco dei modelli di un agente. Claude Code non può eseguire un modello di questo Mac; per farlo usa Codex.',
+            'Un modello su questo Mac si raggiunge su localhost, 127.0.0.1 o [::1] con un numero di porta. Di solito Ollama è in ascolto su <code>http://127.0.0.1:11434</code>, LM Studio su <code>http://127.0.0.1:1234</code>.',
+          ],
+        },
+        missing: {
+          title: 'Un motore che manca su un altro computer',
+          blocks: [
+            'Ogni computer ha le proprie app di agenti. Su un computer che non ha quella di cui un agente ha bisogno, l’agente compare come <strong>not on this computer</strong>. Installa l’app su quel computer o esegui l’accesso, oppure scegline un’altra.',
+          ],
+        },
+      },
+    },
+    routines: {
+      title: 'Routine e webhook',
+      summary: 'Una routine di team invia un messaggio o crea un’attività nel momento che scegli. Con un indirizzo pubblico, anche i servizi su internet possono avviarla.',
+      sections: {
+        routine: {
+          title: 'Routine',
+          blocks: [
+            'Una routine appartiene a un team. Invia un messaggio o crea un’attività nel momento che scegli: ogni qualche minuto, ogni ora, ogni giorno, nei giorni feriali, ogni settimana o con una riga cron.',
+            'Apri le routine del team e scegli <strong>Add routine</strong>.',
+          ],
+        },
+        address: {
+          title: 'Un indirizzo pubblico',
+          blocks: [
+            'La routine di un team in un’organizzazione può avere un indirizzo pubblico. Scegli <strong>Turn on public address</strong>. I servizi su internet possono quindi avviare la routine con una richiesta POST firmata.',
+            '<strong>Turn off</strong> lo disattiva: i servizi non possono più avviare la routine da internet.',
+          ],
+        },
+        signature: {
+          title: 'Richieste firmate',
+          blocks: [
+            'Dai l’indirizzo e il segreto di firma al servizio che invia le richieste. Ogni routine ha il proprio segreto. Il servizio firma le richieste secondo Standard Webhooks, e RigOne rifiuta una richiesta con una firma sbagliata.',
+            '<strong>Make new secret</strong> sostituisce il segreto. Quello attuale smette subito di funzionare.',
+          ],
+        },
+        waiting: {
+          title: 'Quando il computer è in stop',
+          blocks: [
+            'La routine gira su un computer dell’organizzazione. Quando quel computer è in stop, la richiesta lo aspetta.',
+          ],
+        },
+        requests: {
+          title: 'Richieste recenti',
+          blocks: [
+            '<strong>Recent requests</strong> elenca che cosa è arrivato e com’è andata: <strong>Waits for this computer</strong>, <strong>Started the routine</strong>, <strong>Refused</strong> o <strong>Did not work</strong>.',
+            '<strong>Send again</strong> consegna di nuovo una richiesta.',
+          ],
+        },
+      },
+    },
+    chrome: {
+      title: 'Pannello di Chrome e plugin',
+      summary: 'L’estensione RigOne permette agli agenti di lavorare nelle schede di Chrome che condividi e a te di chattare con loro dal pannello laterale. I plugin aggiungono solo le parti che vuoi.',
+      sections: {
+        panel: {
+          title: 'L’estensione per Chrome',
+          blocks: [
+            'Aggiungi l’estensione RigOne al profilo di Chrome che usi per lavoro, poi collegala in <strong>Settings → Chrome</strong>.',
+            'Gli agenti lavorano solo nelle schede che condividi o che lasci aprire a loro, con i tuoi accessi. RigOne ti chiede conferma prima di lavorare su un nuovo sito, e puoi riprenderti una scheda in qualsiasi momento. Non digita password, codici o numeri di carta.',
+            'Che cosa fa l’estensione con i dati: la sua <a href="{chromePrivacy}">informativa sulla privacy</a> (in inglese).',
+          ],
+        },
+        chat: {
+          title: 'Chat nel pannello laterale',
+          blocks: [
+            'Apri il pannello di RigOne dalla barra degli strumenti di Chrome. In <strong>Chat</strong> scegli una cartella e un agente, poi scrivi il tuo messaggio. <strong>Attach current tab</strong> dà all’agente la pagina in cui ti trovi.',
+            'Una chat è una <strong>Private chat</strong> o una <strong>Organization task</strong>. Quando l’agente mostra una richiesta, rispondi prima di inviare il messaggio successivo.',
+          ],
+        },
+        plugins: {
+          title: 'Plugin',
+          blocks: [
+            'I plugin si trovano in <strong>Settings → Plugins</strong>, con le schede <strong>Installed</strong> e <strong>Store</strong>. I pacchetti dello store sono firmati, e la modifica ha effetto dopo il riavvio di RigOne.',
+            'Quali plugin esistono: la <a href="{plugins}">pagina dei plugin</a>. Il toolkit per chi scrive plugin è distribuito con licenza MIT, vedi <a href="{license}">Licenza</a>.',
+          ],
+        },
+      },
+    },
+    billing: {
+      title: 'Piani e fatturazione',
+      summary: 'RigOne è gratuito. Un’organizzazione paga solo per avere più persone o per un server di MonoOne.',
+      sections: {
+        free: {
+          title: 'Free',
+          blocks: [
+            'L’app è gratuita, anche per lavoro. Un’organizzazione con il piano Free può avere fino a {freeSeats} persone.',
+          ],
+        },
+        team: {
+          title: 'Team',
+          blocks: [
+            'Team costa {priceTeam} per persona al mese. Scegli tu il numero di posti a pagamento.',
+            'Con la fatturazione annuale, ogni piano a pagamento costa {discount} in meno: Team costa allora {priceTeamYear} per persona al mese.',
+          ],
+        },
+        servers: {
+          title: 'Server',
+          blocks: [
+            '{planStart} costa {priceStart}, {planBusiness} {priceBusiness} e {planPro} {pricePro} al mese. Che cosa include ciascuno: <a href="{servers}">Server di MonoOne</a>.',
+          ],
+        },
+        tax: {
+          title: 'Prezzi e IVA',
+          blocks: [
+            'I prezzi sono in euro, IVA esclusa. Stripe Tax calcola l’imposta in base ai tuoi dati di fatturazione e verifica le partite IVA dell’UE tramite VIES. Vedi il totale prima di pagare.',
+            'Il titolare dell’organizzazione paga con Stripe in RigOne e trova le fatture nel portale di fatturazione Stripe.',
+          ],
+        },
+        cancel: {
+          title: 'Annullare l’abbonamento',
+          blocks: [
+            'Annulla in RigOne prima del rinnovo. Mantieni l’accesso fino alla fine del periodo pagato. Team e un server si annullano separatamente.',
+            'Tutti i piani a confronto: <a href="{pricing}">Prezzi</a>.',
+          ],
+        },
+      },
+    },
+    license: {
+      title: 'Licenza',
+      summary: 'RigOne è gratuito, anche per lavoro. Le versioni pubblicate con licenza AGPL-3.0 restano soggette a quella licenza; l’EULA si applica dalla prima versione con una schermata di accettazione.',
+      sections: {
+        free: {
+          title: 'Gratuito, anche per lavoro',
+          blocks: [
+            'Puoi usare RigOne senza pagare, privatamente, in un’azienda e nel lavoro per i clienti. Paghi i tuoi fornitori di IA, e MonoOne solo se scegli Team o un server.',
+          ],
+        },
+        agpl: {
+          title: 'Versioni con licenza AGPL-3.0',
+          blocks: [
+            'Ogni versione precedente alla prima che, al primo avvio, ti chiede di accettare la licenza in una schermata è stata pubblicata con licenza GNU AGPL-3.0. Quelle versioni restano soggette alla AGPL-3.0, con i diritti che concede, compreso il diritto al loro codice sorgente.',
+          ],
+        },
+        eula: {
+          title: 'L’EULA',
+          blocks: [
+            'Dalla prima versione con una schermata di accettazione si applica il <a href="{eula}">contratto di licenza (EULA)</a> e il codice sorgente è chiuso. Lo accetti quando apri quella versione per la prima volta.',
+            'I servizi a pagamento sono regolati dalle <a href="{terms}">condizioni dei servizi a pagamento</a>.',
+          ],
+        },
+        mit: {
+          title: 'Toolkit per i plugin',
+          blocks: [
+            'Il toolkit per chi scrive plugin (SDK) e i plugin di esempio sono distribuiti con licenza MIT. L’EULA non li copre.',
+          ],
+        },
+      },
+    },
   },
   legal: {
     eyebrow: 'Note legali',

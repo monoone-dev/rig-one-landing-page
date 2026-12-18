@@ -42,7 +42,7 @@ RigOne's public home. The app's source code is not public and is not here.
 | --- | --- |
 | [Releases](https://github.com/monoone-dev/rig-one-landing-page/releases) | The signed, notarized DMG of every release, with its notes and `SHA256SUMS.txt` |
 | [`release-notes/`](release-notes/) | The same release notes, as Markdown — the website's changelog is built from them |
-| [`docs/user-guide.md`](docs/user-guide.md) | The documentation — the website's docs pages are built from it, one per `##` section |
+| [`docs/user-guide.md`](docs/user-guide.md) | The English guide — the website's docs pages are built from it, one per `##` section; the translated docs pages (first steps, organizations, computers, servers, engines, webhooks, Chrome and plugins, billing, license) are in `guides` of `i18n/content/` |
 | [`public/screenshots/`](public/screenshots/) | Screens of the shipped app, shown on the website and below |
 | [`app/`](app/), [`i18n/`](i18n/), [`modules/`](modules/), [`public/`](public/), [`server/`](server/) | The website — Nuxt, statically generated |
 | [Issues](https://github.com/monoone-dev/rig-one-landing-page/issues) | Bug reports, ideas and questions |

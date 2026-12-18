@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import docs from '#docs'
+import { guideOrder, guides } from '~/data/guides'
 
 // The layout of SurfaceOne's documentation template: the pages in groups on the left, filtered
 // by a search field; the article in the middle; "On this page" on the right, following the
@@ -9,6 +10,8 @@ const props = defineProps<{
   /** The page being read; none on the overview. */
   current?: string
   toc?: { id: string, title: string }[]
+  /** The language of the outline, when it is not the reader's (the English guide). */
+  tocLang?: string
 }>()
 
 const c = useContent()
@@ -23,16 +26,29 @@ const byId = new Map(docs.pages.map(p => [p.id, p]))
 
 /** The navigation filtered by the search field, on titles and headings; empty groups drop out. */
 const groups = computed(() => {
-  const q = query.value.trim().toLowerCase()
-  return docs.groups
-    .map(g => ({
-      id: `docs-group-${g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-      title: g.title,
-      pages: g.pages.map(id => byId.get(id)!).filter(p => !q
-        || p.title.toLowerCase().includes(q)
-        || p.toc.some(h => h.title.toLowerCase().includes(q))),
-    }))
-    .filter(g => g.pages.length > 0)
+  const q = query.value.trim().toLocaleLowerCase()
+  const matches = (title: string, headings: string[]) => !q
+    || title.toLocaleLowerCase().includes(q)
+    || headings.some(h => h.toLocaleLowerCase().includes(q))
+  // The translated pages first, in the reader's language
+  const translated = {
+    id: 'docs-group-guides',
+    title: c.value.docs.guidesGroup,
+    lang: undefined as string | undefined,
+    pages: guideOrder
+      .map((id) => {
+        const page = c.value.guides[id]
+        return { id: guides[id].slug, title: page.title, headings: Object.values(page.sections).map(s => s.title) }
+      })
+      .filter(p => matches(p.title, p.headings)),
+  }
+  const english = docs.groups.map(g => ({
+    id: `docs-group-${g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    title: g.title,
+    lang: 'en' as string | undefined,
+    pages: g.pages.map(id => byId.get(id)!).filter(p => matches(p.title, p.toc.map(h => h.title))),
+  }))
+  return [translated, ...english].filter(g => g.pages.length > 0)
 })
 
 watch(() => route.path, () => {
@@ -113,7 +129,7 @@ onBeforeUnmount(() => observer?.disconnect())
             <UIcon name="i-lucide-book-open" class="size-4 shrink-0" />
             {{ c.docs.overview }}
           </NuxtLink>
-          <div v-for="g in groups" :key="g.id" class="nav__group" lang="en">
+          <div v-for="g in groups" :key="g.id" class="nav__group" :lang="g.lang">
             <p :id="g.id" class="nav__label">
               {{ g.title }}
             </p>
@@ -149,7 +165,7 @@ onBeforeUnmount(() => observer?.disconnect())
           {{ c.docs.onThisPage }}
           <UIcon name="i-lucide-chevron-right" class="toc__caret size-4" />
         </button>
-        <ol id="docs-outline-list" class="toc__list" lang="en" :data-open="outlineOpen ? '' : undefined">
+        <ol id="docs-outline-list" class="toc__list" :lang="tocLang" :data-open="outlineOpen ? '' : undefined">
           <li v-for="h in toc" :key="h.id">
             <a
               class="toc__link"

@@ -86,6 +86,35 @@ export type LegalPage<Id extends string> = SubPageMeta & {
   sections: Record<Id, LegalSection>
 }
 
+/** The translated docs pages, in the order of `guides` in app/data/guides.ts. */
+export type GuideId = 'start' | 'organizations' | 'computers' | 'servers' | 'engines' | 'routines' | 'chrome' | 'billing' | 'license'
+
+/** The sections of each translated docs page; each one is an "On this page" entry. */
+export interface GuideSectionIds {
+  start: 'install' | 'account' | 'task' | 'modes'
+  organizations: 'label' | 'private' | 'roles' | 'invite' | 'domains'
+  computers: 'where' | 'paid' | 'stations' | 'logs' | 'add' | 'offline'
+  servers: 'machine' | 'sleep' | 'ai' | 'buy' | 'end'
+  engines: 'apps' | 'acp' | 'local' | 'missing'
+  routines: 'routine' | 'address' | 'signature' | 'waiting' | 'requests'
+  chrome: 'panel' | 'chat' | 'plugins'
+  billing: 'free' | 'team' | 'servers' | 'tax' | 'cancel'
+  license: 'free' | 'agpl' | 'eula' | 'mit'
+}
+
+/**
+ * One translated docs page. Blocks may hold <strong>, <code> and links; `{…}` placeholders are
+ * filled with links and prices (see GuideValues in app/data/guides.ts).
+ */
+export interface GuidePage<Id extends string> {
+  title: string
+  /** One or two sentences: under the title, on the overview and as the meta description. */
+  summary: string
+  sections: Record<Id, LegalSection>
+}
+
+export type Guides = { [K in GuideId]: GuidePage<GuideSectionIds[K]> }
+
 export interface SiteContent {
   pricing: PricingContent
   tour: {
@@ -362,10 +391,17 @@ export interface SiteContent {
     next: string
     /** Label of the previous / next links under a page. */
     pager: string
+    /** Above the English pages of the guide, on the overview, in every other language. */
     englishNote: string
     /** `{issues}` is replaced with the issue tracker URL. */
     helpHtml: string
+    /** Title of the group of translated pages, first in the navigation and on the overview. */
+    guidesGroup: string
+    /** The `<title>` of a translated page; `{title}` is the page's title. */
+    metaTitle: string
   }
+  /** The translated docs pages, /docs/<slug>/ (slugs in app/data/guides.ts). */
+  guides: Guides
   legal: {
     eyebrow: string
     documentsLabel: string

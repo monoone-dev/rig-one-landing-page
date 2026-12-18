@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import docs from '#docs'
 import notes from '#release-notes'
+import { guideOrder, guides } from '~/data/guides'
 
 const c = useContent()
-const { locale } = useI18n()
+const { locale, localeProperties } = useI18n()
 const { absolute } = useSiteUrl()
 const localePath = useLocalePath()
 const router = useRouter()
@@ -11,6 +12,8 @@ const router = useRouter()
 const byId = new Map(docs.pages.map(p => [p.id, p]))
 const tutorial = docs.pages.find(p => p.title.startsWith('Tutorial'))
 const groups = docs.groups.map(g => ({ title: g.title, pages: g.pages.map(id => byId.get(id)!) }))
+// The translated pages, in the reader's language, before the English guide
+const translated = computed(() => guideOrder.map(id => ({ id: guides[id].slug, title: c.value.guides[id].title, summary: c.value.guides[id].summary })))
 
 // The guide used to be one page: an old link such as /docs/#safety-model opens its page now.
 // A full load, so the browser itself jumps to a heading further down that page.
@@ -23,16 +26,17 @@ onMounted(() => {
 usePageSeo({
   path: '/docs',
   meta: () => c.value.meta.docs,
+  image: 'og/docs.png',
   schema: () => [{
     '@type': 'TechArticle',
-    'headline': 'Using RigOne',
+    'headline': c.value.docs.title,
     'description': c.value.meta.docs.description,
-    'inLanguage': 'en',
+    'inLanguage': localeProperties.value.language,
     'url': absolute(localePath('/docs')),
     'about': { '@id': absolute('#app') },
     'publisher': { '@id': absolute('#organization') },
-    'articleSection': docs.pages.map(p => p.title),
-    'image': absolute('og-image.png'),
+    'articleSection': [...translated.value.map(p => p.title), ...docs.pages.map(p => p.title)],
+    'image': absolute('og/docs.png'),
     ...(notes[0] ? { dateModified: notes[0].date } : {}),
   }],
 })
@@ -41,7 +45,6 @@ usePageSeo({
 <template>
   <DocsLayout>
     <header class="intro">
-      <span class="eyebrow eyebrow--accent">{{ c.docs.eyebrow }}</span>
       <h1>{{ c.docs.title }}</h1>
       <p class="intro__lead">
         {{ c.docs.lead }}
@@ -54,11 +57,26 @@ usePageSeo({
         size="lg"
         class="intro__start"
       />
-      <p v-if="locale !== 'en'" class="intro__note">
-        <UIcon name="i-lucide-languages" class="size-4 shrink-0" />
-        {{ c.docs.englishNote }}
-      </p>
     </header>
+
+    <section class="group" :aria-label="c.docs.guidesGroup">
+      <h2 class="group__title">
+        {{ c.docs.guidesGroup }}
+      </h2>
+      <ul class="group__pages">
+        <li v-for="p in translated" :key="p.id">
+          <NuxtLink class="entry" :to="localePath(`/docs/${p.id}`)">
+            <span class="entry__title">{{ p.title }}</span>
+            <span class="entry__summary">{{ p.summary }}</span>
+          </NuxtLink>
+        </li>
+      </ul>
+    </section>
+
+    <p v-if="locale !== 'en'" class="intro__note english">
+      <UIcon name="i-lucide-languages" class="size-4 shrink-0" />
+      {{ c.docs.englishNote }}
+    </p>
 
     <section v-for="g in groups" :key="g.title" class="group" lang="en" :aria-label="g.title">
       <h2 class="group__title">
@@ -66,12 +84,9 @@ usePageSeo({
       </h2>
       <ul class="group__pages">
         <li v-for="p in g.pages" :key="p.id">
-          <NuxtLink class="card" :to="localePath(`/docs/${p.id}`)">
-            <span class="card__title">
-              {{ p.title }}
-              <UIcon name="i-lucide-arrow-right" class="card__arrow size-4 shrink-0" />
-            </span>
-            <span class="card__summary">{{ p.summary }}</span>
+          <NuxtLink class="entry" :to="localePath(`/docs/${p.id}`)">
+            <span class="entry__title">{{ p.title }}</span>
+            <span class="entry__summary">{{ p.summary }}</span>
           </NuxtLink>
         </li>
       </ul>
@@ -83,16 +98,19 @@ usePageSeo({
 @use '~/assets/scss/mixins' as *;
 
 .intro {
+  overflow-wrap: anywhere;
   display: grid;
   justify-items: start;
   gap: 12px;
   margin-bottom: 40px;
 
   h1 {
-    margin: 2px 0 0;
-    font-size: clamp(32px, 4.5vw, 46px);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(30px, 3.9vw, 46px);
+    font-weight: 450;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
   }
 
   &__lead {
@@ -102,7 +120,12 @@ usePageSeo({
   }
 
   &__start {
+    max-width: 100%;
     margin-top: 10px;
+
+    :deep(.truncate) {
+      white-space: normal;
+    }
   }
 
   &__note {
@@ -114,81 +137,67 @@ usePageSeo({
   }
 }
 
+.english {
+  margin: 32px 0 12px;
+}
+
 .group {
-  margin-top: 32px;
+  overflow-wrap: anywhere;
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 8px 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+
+  @include below(md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   &__title {
-    margin: 0 0 12px;
-    color: var(--text-muted);
+    margin: 0;
+    color: var(--text-primary);
     font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 450;
+    letter-spacing: 0;
+    line-height: 1.5;
   }
 
   &__pages {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 4px 28px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 }
 
-.card {
+.entry {
   display: grid;
-  align-content: start;
-  gap: 6px;
-  height: 100%;
-  padding: 20px 22px;
-  border-radius: var(--round-xl);
-  background: var(--surface-raised);
-  box-shadow: var(--shadow-card);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: 2px;
+  padding: 8px 0 10px;
   text-decoration: none;
-  transition: box-shadow 0.15s, transform 0.15s;
-
-  &:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-1px);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--accent-ring);
-    outline-offset: 2px;
-  }
 
   &__title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
     color: var(--text-primary);
     font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s;
   }
 
-  &__arrow {
-    color: var(--text-muted);
-    transition: transform 0.15s, color 0.15s;
-  }
-
-  &:hover &__arrow {
-    color: var(--accent-text);
-    transform: translateX(2px);
+  &:hover &__title {
+    text-decoration-color: currentColor;
   }
 
   &__summary {
     color: var(--text-secondary);
     font-size: 14px;
     line-height: 1.5;
-  }
-
-  @include reduced-motion {
-    &,
-    &__arrow {
-      transition: none;
-    }
   }
 }
 </style>

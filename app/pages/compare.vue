@@ -4,6 +4,7 @@ const c = useContent()
 usePageSeo({
   path: '/compare',
   meta: () => c.value.meta.compare,
+  image: 'og/compare.png',
   schema: () => [{
     '@type': 'FAQPage',
     'mainEntity': c.value.faq.items.map(f => ({
@@ -21,6 +22,5 @@ usePageSeo({
     <CompetitionSection />
     <ComparePicks />
     <FaqSection />
-    <CtaSection />
   </main>
 </template>

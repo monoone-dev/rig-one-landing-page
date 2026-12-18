@@ -1,20 +1,7 @@
 // What does not get translated: ids, icons, link targets and the comparison's yes/no values.
-import type { ComparisonGroupId, ComparisonRowId, CompetitorId, DifferentiatorId, FeatureId, HonestId, PluginId, PluginStatus, ScreenId, Verdict } from '~~/i18n/content/types'
+import type { ComparisonGroupId, ComparisonRowId, CompetitorId, DpaSectionId, EulaSectionId, FeatureGroupId, FeatureId, HomeStepId, HonestId, LegalDocumentId, PluginId, PluginStatus, PrivacySectionId, ScreenId, TermsSectionId, Verdict } from '~~/i18n/content/types'
 
 export type Support = 'yes' | 'partial' | 'no' | 'unknown' | 'info'
-
-export const trustIcons = ['i-lucide-laptop', 'i-lucide-git-compare-arrows', 'i-lucide-git-branch', 'i-lucide-badge-check'] as const
-
-export const differentiators: { id: DifferentiatorId, icon: string, to: string }[] = [
-  { id: 'ide', icon: 'i-lucide-file-diff', to: '/features#review' },
-  { id: 'projects', icon: 'i-lucide-columns-2', to: '/features#projects' },
-  { id: 'graph', icon: 'i-lucide-workflow', to: '/features#canvas' },
-  { id: 'peers', icon: 'i-lucide-users', to: '/features#agents' },
-  { id: 'parallel', icon: 'i-lucide-split', to: '/features#parallel' },
-  { id: 'checks', icon: 'i-lucide-list-checks', to: '/features#checks' },
-  { id: 'branches', icon: 'i-lucide-git-branch', to: '/features#branches' },
-  { id: 'evidence', icon: 'i-lucide-receipt-text', to: '/features#evidence' },
-]
 
 /** `shot` puts a screenshot beside the feature on the features page, as IndexOne does. */
 export const features: { id: FeatureId, icon: string, shot?: ScreenId }[] = [
@@ -38,6 +25,20 @@ export const features: { id: FeatureId, icon: string, shot?: ScreenId }[] = [
   { id: 'triggers', icon: 'i-lucide-alarm-clock', shot: 'trigger-form' },
   { id: 'lab', icon: 'i-lucide-flask-conical', shot: 'lab' },
   { id: 'evidence', icon: 'i-lucide-receipt-text' },
+  { id: 'organization', icon: 'i-lucide-building-2' },
+  { id: 'chrome', icon: 'i-simple-icons-googlechrome' },
+  { id: 'store', icon: 'i-lucide-package' },
+]
+
+export const featureGroups: { id: FeatureGroupId, features: FeatureId[] }[] = [
+  { id: 'auto', features: ['auto', 'plans', 'design', 'checks'] },
+  { id: 'workflows', features: ['canvas', 'run', 'parallel', 'projects'] },
+  { id: 'review', features: ['review', 'preview', 'branches', 'evidence'] },
+  { id: 'project', features: ['rig', 'agents', 'knowledge', 'lab', 'analytics'] },
+  { id: 'organization', features: ['organization', 'boards'] },
+  { id: 'chrome', features: ['chrome'] },
+  { id: 'channels', features: ['triggers', 'remote'] },
+  { id: 'plugins', features: ['store'] },
 ]
 
 /**
@@ -62,21 +63,24 @@ export const screens: { id: ScreenId, icon: string, width: number, height: numbe
   { id: 'lab', icon: 'i-lucide-flask-conical', width: 1512, height: 950 },
   { id: 'settings-remote', icon: 'i-lucide-smartphone', width: 1512, height: 950 },
   { id: 'score', icon: 'i-lucide-gauge', width: 1512, height: 950 },
+  { id: 'tutorial-ready', icon: 'i-lucide-play', width: 1512, height: 950 },
+  { id: 'task-spend', icon: 'i-lucide-receipt-text', width: 1512, height: 950 },
+  { id: 'github-panel', icon: 'i-lucide-git-branch', width: 1512, height: 950 },
 ]
 
-/**
- * The screens the home page offers as tabs: the main places of the app, one each. Review and
- * Projects are left out because the hero and the IDE section above already show them; the rest
- * appear beside their feature.
- */
-export const screenTabs: ScreenId[] = ['run', 'run-panel', 'canvas', 'score', 'boards', 'analytics']
+export const homeSteps: { id: HomeStepId, shot: ScreenId }[] = [
+  { id: 'goal', shot: 'tutorial-ready' },
+  { id: 'workflow', shot: 'canvas' },
+  { id: 'run', shot: 'run' },
+  { id: 'review', shot: 'review' },
+  { id: 'result', shot: 'github-panel' },
+]
 
-/** Icons of the four review cards in the IDE section, in the order of `ide.review`. */
-export const ideIcons = ['i-lucide-message-square-text', 'i-lucide-history', 'i-lucide-app-window', 'i-lucide-square-arrow-out-up-right'] as const
+export const screenTabs: ScreenId[] = homeSteps.map(step => step.shot)
+
+export const homeVideo: { step: HomeStepId, file: string, version: string, width: number, height: number } = { step: 'workflow', file: 'canvas-edit', version: '1.53.1', width: 1512, height: 950 }
 
 export const honest: HonestId[] = ['scopes', 'cancel', 'timeouts', 'secrets', 'env', 'unknown', 'green', 'files']
-
-export const howIcons = ['i-lucide-pen-line', 'i-lucide-workflow', 'i-lucide-play'] as const
 
 /**
  * The products RigOne is compared with, after RigOne itself. Facts come from each product's public
@@ -85,6 +89,7 @@ export const howIcons = ['i-lucide-pen-line', 'i-lucide-workflow', 'i-lucide-pla
  * Crystal (replaced by Nimbalyst). The Codex app is now Codex inside the ChatGPT desktop app.
  */
 export const competitors: { id: CompetitorId, name: string, url: string }[] = [
+  { id: 'openbot', name: 'OpenBot', url: 'https://openbot.run' },
   { id: 'orca', name: 'Orca', url: 'https://onorca.dev' },
   { id: 'paseo', name: 'Paseo', url: 'https://paseo.sh' },
   { id: 'superset', name: 'Superset', url: 'https://superset.sh' },
@@ -99,10 +104,8 @@ export const comparisonCheckedOn = '2026-10'
 /** Screens beside RigOne's three strengths on the compare page, in the order of `compare.strengths.items`. */
 export const strengthShots: ScreenId[] = ['canvas', 'run', 'agent-detail']
 
-/** Icons of the four smaller reasons on the compare page, in the order of `compare.extras.items`. */
-export const extraIcons = ['i-lucide-badge-check', 'i-lucide-git-branch', 'i-lucide-message-square-text', 'i-lucide-receipt-text'] as const
 
-type Values = [Support, Support, Support, Support, Support, Support, Support, Support]
+type Values = [Support, Support, Support, Support, Support, Support, Support, Support, Support]
 
 /**
  * Column order: RigOne, then `competitors`. `verdict` judges RigOne against the strongest of the
@@ -112,55 +115,55 @@ export const comparison: { group: ComparisonGroupId, rows: { id: ComparisonRowId
   {
     group: 'where',
     rows: [
-      { id: 'platforms', verdict: 'behind', values: ['partial', 'yes', 'yes', 'partial', 'partial', 'yes', 'yes', 'yes'] },
-      { id: 'local', verdict: 'level', values: ['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'partial'] },
-      { id: 'remote', verdict: 'behind', values: ['partial', 'partial', 'yes', 'partial', 'partial', 'yes', 'yes', 'yes'] },
-      { id: 'source', verdict: 'behind', values: ['no', 'yes', 'yes', 'partial', 'no', 'yes', 'no', 'no'] },
+      { id: 'platforms', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'partial', 'partial', 'yes', 'yes', 'yes'] },
+      { id: 'local', verdict: 'level', values: ['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'partial'] },
+      { id: 'remote', verdict: 'behind', values: ['partial', 'yes', 'partial', 'yes', 'partial', 'partial', 'yes', 'yes', 'yes'] },
+      { id: 'source', verdict: 'behind', values: ['no', 'partial', 'yes', 'yes', 'partial', 'no', 'yes', 'no', 'no'] },
     ],
   },
   {
     group: 'agents',
     rows: [
-      { id: 'agents', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'partial', 'partial', 'no', 'no'] },
-      { id: 'mix', verdict: 'level', values: ['yes', 'partial', 'yes', 'partial', 'partial', 'partial', 'no', 'no'] },
+      { id: 'agents', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'yes', 'partial', 'partial', 'no', 'no'] },
+      { id: 'mix', verdict: 'level', values: ['yes', 'yes', 'partial', 'yes', 'partial', 'partial', 'partial', 'no', 'no'] },
     ],
   },
   {
     group: 'workflows',
     rows: [
-      { id: 'graph', verdict: 'ahead', values: ['yes', 'partial', 'partial', 'no', 'no', 'no', 'no', 'no'] },
-      { id: 'triggers', verdict: 'behind', values: ['partial', 'yes', 'yes', 'partial', 'unknown', 'unknown', 'yes', 'yes'] },
-      { id: 'concurrency', verdict: 'ahead', values: ['yes', 'unknown', 'unknown', 'unknown', 'unknown', 'unknown', 'unknown', 'no'] },
-      { id: 'spend', verdict: 'behind', values: ['partial', 'partial', 'partial', 'unknown', 'unknown', 'unknown', 'partial', 'yes'] },
+      { id: 'graph', verdict: 'level', values: ['yes', 'yes', 'partial', 'partial', 'no', 'no', 'no', 'no', 'no'] },
+      { id: 'triggers', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'partial', 'unknown', 'unknown', 'yes', 'yes'] },
+      { id: 'concurrency', verdict: 'level', values: ['yes', 'yes', 'unknown', 'unknown', 'unknown', 'unknown', 'unknown', 'unknown', 'no'] },
+      { id: 'spend', verdict: 'behind', values: ['partial', 'partial', 'partial', 'partial', 'unknown', 'unknown', 'unknown', 'partial', 'yes'] },
     ],
   },
   {
     group: 'verify',
     rows: [
-      { id: 'checks', verdict: 'ahead', values: ['yes', 'partial', 'partial', 'unknown', 'partial', 'unknown', 'unknown', 'partial'] },
+      { id: 'checks', verdict: 'ahead', values: ['yes', 'partial', 'partial', 'partial', 'unknown', 'partial', 'unknown', 'unknown', 'partial'] },
     ],
   },
   {
     group: 'review',
     rows: [
-      { id: 'review', verdict: 'level', values: ['yes', 'yes', 'partial', 'yes', 'partial', 'partial', 'yes', 'partial'] },
-      { id: 'preview', verdict: 'level', values: ['yes', 'yes', 'yes', 'yes', 'unknown', 'yes', 'yes', 'yes'] },
-      { id: 'editor', verdict: 'behind', values: ['no', 'yes', 'yes', 'no', 'unknown', 'yes', 'unknown', 'yes'] },
-      { id: 'terminal', verdict: 'behind', values: ['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'partial'] },
-      { id: 'prs', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'yes', 'partial', 'partial', 'yes'] },
+      { id: 'review', verdict: 'level', values: ['yes', 'partial', 'yes', 'partial', 'yes', 'partial', 'partial', 'yes', 'partial'] },
+      { id: 'preview', verdict: 'level', values: ['yes', 'yes', 'yes', 'yes', 'yes', 'unknown', 'yes', 'yes', 'yes'] },
+      { id: 'editor', verdict: 'behind', values: ['no', 'no', 'yes', 'yes', 'no', 'unknown', 'yes', 'unknown', 'yes'] },
+      { id: 'terminal', verdict: 'behind', values: ['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'partial'] },
+      { id: 'prs', verdict: 'behind', values: ['partial', 'partial', 'yes', 'yes', 'yes', 'yes', 'partial', 'partial', 'yes'] },
     ],
   },
   {
     group: 'team',
     rows: [
-      { id: 'trackers', verdict: 'behind', values: ['partial', 'yes', 'partial', 'partial', 'yes', 'partial', 'yes', 'yes'] },
-      { id: 'boards', verdict: 'level', values: ['yes', 'partial', 'partial', 'unknown', 'partial', 'yes', 'no', 'unknown'] },
+      { id: 'trackers', verdict: 'behind', values: ['partial', 'yes', 'yes', 'partial', 'partial', 'yes', 'partial', 'yes', 'yes'] },
+      { id: 'boards', verdict: 'level', values: ['yes', 'partial', 'partial', 'partial', 'unknown', 'partial', 'yes', 'no', 'unknown'] },
     ],
   },
   {
     group: 'cost',
     rows: [
-      { id: 'price', verdict: 'level', values: ['info', 'info', 'info', 'info', 'info', 'info', 'info', 'info'] },
+      { id: 'price', verdict: 'level', values: ['info', 'info', 'info', 'info', 'info', 'info', 'info', 'info', 'info'] },
     ],
   },
 ]
@@ -169,7 +172,35 @@ export const comparison: { group: ComparisonGroupId, rows: { id: ComparisonRowId
  * Parts of RigOne a person can turn on or off in Settings, Plugins: `included` comes installed,
  * `store` is a signed package installed from the store, `soon` is not in a released build yet.
  */
-export const plugins: { id: PluginId, icon: string, status: PluginStatus }[] = [
-  { id: 'lab', icon: 'i-lucide-flask-conical', status: 'included' },
+export const plugins: { id: PluginId, icon: string, status: PluginStatus, shot?: ScreenId }[] = [
+  { id: 'lab', icon: 'i-lucide-flask-conical', status: 'included', shot: 'lab' },
   { id: 'discord', icon: 'i-simple-icons-discord', status: 'store' },
+]
+
+/** The legal documents, in the order of the footer and the document list. Polish is binding. */
+export const legalDocuments: { id: LegalDocumentId, path: string, version: string, updated: string }[] = [
+  { id: 'eula', path: '/eula', version: '1.0', updated: '2026-12-12' },
+  { id: 'terms', path: '/terms', version: '1.0', updated: '2026-12-12' },
+  { id: 'privacy', path: '/privacy', version: '1.0', updated: '2026-12-12' },
+  { id: 'dpa', path: '/dpa', version: '1.0', updated: '2026-12-12' },
+]
+
+export const eulaSections: EulaSectionId[] = [
+  'scope', 'versions', 'license', 'limits', 'components', 'services', 'content', 'telemetry',
+  'updates', 'warranty', 'liability', 'term', 'changes', 'law', 'contact',
+]
+
+export const termsSections: TermsSectionId[] = [
+  'scope', 'definitions', 'plans', 'requirements', 'order', 'payment', 'renewal', 'cancel',
+  'refunds', 'withdrawal', 'conformity', 'complaints', 'changes', 'use', 'amendments', 'disputes',
+]
+
+export const privacySections: PrivacySectionId[] = [
+  'scope', 'website', 'app', 'providers', 'account', 'updates', 'telemetry', 'bases',
+  'recipients', 'retention', 'rights', 'decisions', 'paid', 'changes', 'contact',
+]
+
+export const dpaSections: DpaSectionId[] = [
+  'conclusion', 'subject', 'duration', 'data', 'instructions', 'confidentiality', 'security',
+  'subprocessors', 'transfers', 'assistance', 'breaches', 'audit', 'end', 'final',
 ]

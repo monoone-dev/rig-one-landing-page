@@ -11,6 +11,7 @@ const links = computed(() => [
   { label: c.value.nav.features, to: to('/features') },
   { label: c.value.nav.docs, to: to('/docs') },
   { label: c.value.nav.compare, to: to('/compare') },
+  { label: c.value.pricing.title, to: to('/pricing') },
   { label: c.value.nav.plugins, to: to('/plugins') },
   { label: c.value.nav.changelog, to: to('/changelog') },
 ])
@@ -25,7 +26,7 @@ const mobileMenuItems = computed<DropdownMenuItem[][]>(() => [
     { label: c.value.common.language, icon: language.icon.value, children: language.items.value },
     { label: c.value.theme.label, icon: theme.icon.value, children: theme.items.value },
   ],
-  [{ label: c.value.nav.download, icon: 'i-lucide-arrow-down-to-line', to: site.links.download, external: true }],
+  [{ label: c.value.nav.download, icon: 'i-lucide-arrow-down-to-line', to: to('/download') }],
 ])
 </script>
 
@@ -49,7 +50,7 @@ const mobileMenuItems = computed<DropdownMenuItem[][]>(() => [
           <UButton :to="site.links.repo" external target="_blank" color="neutral" variant="ghost" icon="i-simple-icons-github" :aria-label="c.nav.github" />
           <LanguageSelect />
           <ThemeMenu />
-          <UButton :to="site.links.download" external target="_blank" icon="i-lucide-arrow-down-to-line" :label="c.nav.download" />
+          <UButton :to="to('/download')" icon="i-lucide-arrow-down-to-line" :label="c.nav.download" color="neutral" variant="outline" />
         </div>
       </div>
     </div>
@@ -91,7 +92,7 @@ const mobileMenuItems = computed<DropdownMenuItem[][]>(() => [
     min-width: 0;
     margin-left: 20px;
 
-    @media (max-width: 1023px) {
+    @media (max-width: 1151px) {
       display: none;
     }
   }
@@ -124,7 +125,7 @@ const mobileMenuItems = computed<DropdownMenuItem[][]>(() => [
   }
 
   &__menu {
-    @media (min-width: 1024px) {
+    @media (min-width: 1152px) {
       display: none;
     }
 

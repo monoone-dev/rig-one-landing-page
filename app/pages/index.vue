@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { differentiators, screens } from '~/data/shared'
+import { homeSteps, screens } from '~/data/shared'
 
 const c = useContent()
 const app = useSoftwareApplicationSchema()
@@ -11,8 +11,8 @@ usePageSeo({
   schema: () => [
     app({
       description: c.value.meta.home.description,
-      featureList: differentiators.map(d => c.value.unique.items[d.id].title),
-      screenshot: screens.map(s => ({
+      featureList: homeSteps.map(step => c.value.home.steps.items[step.id].title),
+      screenshot: homeSteps.map(step => screens.find(s => s.id === step.shot)!).map(s => ({
         '@type': 'ImageObject',
         'url': absolute(`screenshots/${s.id}.webp`),
         'width': s.width,

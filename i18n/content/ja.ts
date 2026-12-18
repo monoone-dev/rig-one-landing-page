@@ -74,8 +74,8 @@ export default {
       description: "Autoモードでは、RigOneが各ステップに合うエージェントとモデルを選びます。 複数のエージェントで分担",
     },
     features: {
-      title: 'RigOne の機能：ワークフロー、Auto、レビュー、Score、費用',
-      description: '目に見えるワークフロー、計画レビューとデザインレビュー付きの Auto の目標、並列実行、RigOne 自身が走らせるチェック、IDE のようなレビュー、プロジェクトの Score、費用分析、チームのボード。',
+      title: 'RigOne の機能：Auto、ワークフロー、レビュー、組織、Chrome',
+      description: 'RigOne 自身が検証する Auto のゴール、ビジュアルなワークフロー、IDE のようなレビュー、ボードを共有できる組織、Chrome のタブで動くエージェント、Linear と Discord のトリガー、署名付きプラグインのストア。',
       breadcrumb: '機能',
     },
     docs: {
@@ -84,8 +84,8 @@ export default {
       breadcrumb: 'ドキュメント',
     },
     compare: {
-      title: 'RigOne と Orca、Paseo、Superset、Conductor などの比較',
-      description: 'Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT アプリ、Cursor Cloud Agents にはなく、RigOne にあるもの：保存したワークフロー、RigOne 自身が走らせるチェック、1 回の実行での複数の提供元。',
+      title: 'RigOne と OpenBot、Orca、Paseo、Superset などの比較',
+      description: 'RigOne を OpenBot、Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT アプリ、Cursor Cloud Agents と比較。できることと、ほかのツールが向いている場面。',
       breadcrumb: '比較',
     },
     plugins: {
@@ -97,6 +97,11 @@ export default {
       title: 'RigOne 変更履歴：リリースノートとチェックサム',
       description: 'RigOne の全リリース：何が変わったか、アップデート時にすること、署名・公証済みビルドのチェックサム。',
       breadcrumb: '変更履歴',
+    },
+    download: {
+      title: 'macOS 版 RigOne をダウンロード：署名済みビルドと SHA-256',
+      description: 'Apple Silicon の Mac 向けに署名・公証された RigOne アプリをダウンロードし、SHA-256 を確認してインストールします。仕事での利用も無料です。',
+      breadcrumb: 'ダウンロード',
     },
     ogImageAlt: 'RigOne — コーディングエージェントのためのコントロールルーム。チームとして動かし、すべての行をレビュー。',
   },
@@ -122,144 +127,134 @@ export default {
     issues: '問題を報告',
     download: 'ダウンロード',
   },
+  pricing: {
+    title: '料金',
+    metaTitle: 'RigOne のチームプランとマネージドサーバーの料金',
+    lead: 'Mac で無料で始められます。組織のメンバー枠を追加したり、MonoOne が運用する専用サーバーを別途選んだりできます。',
+    period: '請求期間',
+    month: '月払い',
+    year: '年払い',
+    net: '価格はユーロ建て（VAT 別）です。',
+    teamTitle: '組織向けプラン',
+    teamBody: '組織に参加できる人数を選べます。',
+    serverTitle: 'マネージドサーバー',
+    serverBody: '組織専用のマシンです。料金は Team と別に請求されます。',
+    freeLimit: '組織に最大 {seats} 人まで参加できます。',
+    teamLimit: '有料のメンバー枠は最大 {seats} 人分まで選べます。',
+    specs: '{cpu} vCPU、メモリ {ram} GiB、ディスク {disk} GiB',
+    perSeatMonth: '1 人あたり / 月',
+    perServerMonth: '1 台あたり / 月',
+    annualSeat: '1 人あたり年額 {total}（年払い）',
+    annualServer: '1 台あたり年額 {total}（年払い）',
+    openApp: 'RigOne で開く',
+    download: 'RigOne をダウンロード',
+    handoff: '組織のオーナーは RigOne で購入の可否と請求総額を確認し、Stripe で支払います。Mac アプリが必要な場合はこちら。',
+    compare: 'プランを比較',
+    plan: 'プラン',
+    members: 'メンバー数',
+    machine: 'エージェントの実行先',
+    separatePlan: '組織プランに準拠',
+    upTo: '最大 {seats} 人',
+    ownMachine: '自分のコンピューター',
+    costsTitle: '料金に含まれるもの',
+    plans: {
+      free: 'Free',
+      team: 'Team',
+      server_start: 'サーバー Start',
+      server_business: 'サーバー Business',
+      server_pro: 'サーバー Pro',
+    },
+    costs: [
+      { title: 'AI モデルの利用料はお客様負担', body: 'Claude Code、Codex、Gemini、Antigravity、OpenCode、ACP 対応エンジンを利用できます。プロバイダーに応じてサブスクリプションまたは API キーを接続します。Ollama や LM Studio のローカルモデルは互換性のあるエンジンで使えます。AI の利用料が発生する場合は、プロバイダーからお客様のアカウントに請求されます。' },
+      { title: 'マシンの運用費は MonoOne が負担', body: 'サーバー料金には専用マシンの費用が含まれます。インフラ費用は MonoOne が負担します。無人で実行するタスクには、対応プロバイダーの API キーを推奨します。' },
+    ],
+    faqTitle: 'よくある質問',
+    faq: [
+      { question: 'サーバーを利用するには Team が必要ですか？', answer: 'Free と Team のどちらでもサーバーを選べます。Team はメンバー枠を追加するプランで、サーバーは別契約です。' },
+      { question: 'VAT はどのように計算されますか？', answer: '表示価格に VAT は含まれません。Stripe が請求先情報をもとに税額を計算し、EU の VAT 番号を VIES で確認します。支払い前に合計額を確認できます。' },
+      { question: '請求書はどこで確認できますか？', answer: '組織のオーナーは、RigOne から Stripe の請求ポータルを開き、請求書の閲覧や PDF のダウンロードができます。' },
+      { question: '解約するにはどうすればよいですか？', answer: '更新前に RigOne で解約してください。支払い済みの期間が終わるまで利用できます。Team とサーバーは個別に解約できます。' },
+    ],
+  },
   theme: {
     label: 'テーマ',
     light: 'ライト',
     dark: 'ダーク',
     system: 'システム',
   },
-  hero: {
-    badgePlatform: 'macOS · Apple Silicon',
-    badgeAgents: 'Claude Code · Codex · OpenCode · Gemini CLI',
-    badgeRelease: '{version} を公開しました',
-    audience: 'Claude Code、Codex、OpenCode、Gemini CLI をすでに使っている開発者のために',
-    titleStrong: 'コーディングエージェントのための IDE。',
-    titleSoft: 'チームとして動かし、すべての行をレビュー。',
-    sub: 'RigOne は、Claude Code、Codex、OpenCode、Gemini CLI を何度でも実行できるチームに変える無料の Mac アプリです。ステップは並列に、それぞれコードの専用コピーで動きます。RigOne 自身がチェックを走らせ、何かがあなたのブランチに届く前に、変更されたすべての行をレビューできます。複数のプロジェクトをひとつのウィンドウで。',
-    problemsLabel: 'RigOne が解決すること',
-    problems: [
-      { problem: 'ターミナルの掛け持ち', answer: 'ひとつのウィンドウで、すべてのプロジェクトのすべてのエージェントを計画・実行・レビュー。' },
-      { problem: '同じチェックアウトに複数のエージェント', answer: '各ステップは専用のコピーで作業し、結果はブランチで待ちます。' },
-      { problem: '信用できない「完了」', answer: 'チェックを走らせるのはエージェントではなく RigOne。' },
-    ],
+  home: {
+    titleStrong: 'コーディングエージェントのチームに、タスクを渡す。',
+    titleSoft: 'テストは RigOne が実行。あなたは変更された行をすべて読む。',
+    sub: 'Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI のための無料の Mac アプリ。各ベンダーとのあなた自身のプランを使います。',
     download: 'macOS 版をダウンロード',
-    docsCta: 'ドキュメントを読む',
-    note: '無料 · macOS 13+ · 署名・公証済み',
-    chips: ['RigOne がチェック', 'タスクごとの費用', 'プッシュは一切なし'],
-  },
-  trust: {
-    aria: '安心できる点',
-    items: [
-      'あなたの Mac で、あなたのフォルダに対して動く',
-      'Claude Code、Codex、OpenCode、Gemini CLI を対等に',
-      'あなたが取り込むまで、ブランチには何も入らない',
-      'Apple Developer ID で署名済み',
-    ],
-  },
-  unique: {
-    eyebrow: 'RigOne を選ぶ理由',
-    title: '決めるのはエンジンではなくグラフ',
-    lead: '順序、並列の枝、リトライ、チェックポイントは、保存したワークフローから決まります。段階が決め打ちされることはなく、自分の仕事を自分で採点するエージェントもいません。',
-    items: {
-      ide: {
-        title: 'IDE のようにレビュー',
-        body: 'ステップが変更したすべてのファイル、ハンク、行。行にコメントすればエージェントが拾い上げます。保存したどのバージョンにも戻れます。',
-        link: 'ステップをレビュー',
+    version: 'バージョン {version}',
+    facts: '無料 · macOS 13 以降 · Apple Silicon · 署名・公証済み',
+    docs: 'ドキュメントを読む',
+    steps: {
+      title: '1 つのタスクを、最初から最後まで',
+      lead: 'デモプロジェクト client-website では、同じメールアドレスで 2 回登録できてしまいます。アプリの実際の 4 画面と 1 本の録画でその修正を追います。画面を選ぶと実寸で開きます。',
+      label: '1 つのタスクのステップ',
+      items: {
+        goal: {
+          title: 'ワークフローでタスクを始める',
+          body: 'RigOne がタスクに合う保存済みワークフローを選びます。Run workflow を押す前に変更できます。',
+          where: 'Tasks · Run workflow',
+        },
+        workflow: {
+          title: 'すべてのステップをキャンバスで見る',
+          body: '矢印の意味は「後に実行」。Fix の後、テストと Codex によるセカンドオピニオンが同時に動きます。ステップを選ぶと、その内容を変更できます。',
+          where: 'Workflows · Ship a feature',
+        },
+        run: {
+          title: 'テストは RigOne が実行し、あなたは答える',
+          body: 'npm test は RigOne 自身が実行し、質問はあなたを待ち、その回答に関係のない作業は進み続けます。',
+          where: 'Plan · Checks',
+        },
+        review: {
+          title: '変更された行をすべて読む',
+          body: 'ステップにはかかった費用が表示されます。どの行にもコメントでき、そのコメントをエージェントに送れます。',
+          where: 'Fix · Changed lines · Cost',
+        },
+        result: {
+          title: '準備ができたら結果をマージする',
+          body: 'エージェントの変更はすべて専用のブランチで待ちます。マージするまで main には何も入りません。',
+          where: 'Project branches',
+        },
       },
-      projects: {
-        title: '複数のプロジェクトを同時に',
-        body: 'プロジェクトをタブで開き、最大 3 つを並べて表示。それぞれに専用の実行、タスク、質問があります。',
-        link: 'プロジェクトを並べて',
-      },
-      graph: {
-        title: '目に見えるワークフロー',
-        body: 'エージェントのステップ、チェック、チェックポイントをひとつのキャンバスに。矢印の意味は「この後に実行」だけです。',
-        link: '目に見えるワークフロー',
-      },
-      peers: {
-        title: '複数のベンダーを、ひとつの実行で',
-        body: '同じワークフローで Claude Code、Codex、OpenCode、Gemini CLI を組み合わせられます。ひとつが書き、別のひとつがセカンドオピニオンを出します。',
-        link: '使い回せるエージェント',
-      },
-      parallel: {
-        title: '本当に同時に',
-        body: '互いに依存しないステップは、設定した上限までまとめて始まります。',
-        link: '並列実行',
-      },
-      checks: {
-        title: '約束ではなくチェック',
-        body: 'エージェントは「完了」と言えます。テストが通ったと言えるのは、RigOne が走らせるチェックだけです。',
-        link: 'チェック',
-      },
-      branches: {
-        title: 'あなたのブランチはあなたのもの',
-        body: '各ステップはコードの専用コピーで作業します。変更はブランチに置かれ、あなたが取り込むまで待ちます。',
-        link: '変更の行き先',
-      },
-      evidence: {
-        title: '後から確かめられる証拠',
-        body: 'ターミナルの出力が消えた後も、記録、引き継ぎ、診断一式はディスクに残ります。',
-        link: '証拠',
+      video: {
+        alt: '録画：Ship a feature のキャンバスで Fix ステップを選び、指示に「Add a test that fails before the fix.」を追加すると、キャンバス上のカードに新しい指示が表示されます。',
+        play: '録画を再生',
+        caption: 'RigOne {version} の録画（音声なし）',
       },
     },
-    seeAll: 'すべての機能を見る',
-  },
-  ide: {
-    eyebrow: 'エージェントの仕事のための IDE',
-    title: 'エージェントの変更を読み、直す点を伝える',
-    lead: 'ここではコードを書くのではなく、指示を出します。どのステップも、エディタでおなじみのレビューで終わり、プロジェクトはひとつのウィンドウに並びます。',
-    review: [
-      {
-        title: '変更された行とコメント',
-        body: 'ステップが変更したファイル、ハンク、行。行をクリックしてコメントを書き、Send comments to the agent を押します。完了したステップは専用のフォルダで作業を続けます。',
-      },
-      {
-        title: '戻れるバージョン',
-        body: 'RigOne はターンごとにステップのファイルのバージョンを残します。どれにでも戻れ、今の内容は新しいバージョンとして残ります。',
-      },
-      {
-        title: 'ステップからアプリをプレビュー',
-        body: 'ステップ専用のフォルダから空いているポートでアプリを起動し、プレビューウィンドウかブラウザで開きます。変更を取り込む前に確かめられます。',
-      },
-      {
-        title: 'エディタはワンクリック先',
-        body: '変更されたファイルをその行でエディタに開き、どの関数が変わってどこで使われているか、ステップにいくらかかったかを確認できます。',
-      },
-    ],
-    projects: {
-      title: 'ひとつのウィンドウに複数のプロジェクト',
-      body: 'プロジェクトをそれぞれタブで開き、最大 3 つを並べます。あるプロジェクトで実行が続く間に、別のプロジェクトでタスクを始められます。',
-      points: [
-        '各タブに、そのプロジェクトが作業中かあなたを待っているかが表示されます',
-        'ペインをクリックするとそこで作業できます。⌘⌥\\ で次のプロジェクトを隣に表示',
-        '再起動してもタブとペインが戻ります',
+    planned: {
+      label: '予定',
+      title: '予定 — バージョン {version} には未搭載',
+      lead: '現在開発中です。今日ダウンロードできるアプリには、どれも含まれていません。',
+      items: [
+        { title: 'コンピューター', body: 'タスクを組織内の別の Mac に送り、自分の Mac では作業を続けられます。モデルの費用はその Mac の所有者が支払います。' },
+        { title: 'チーム向けサーバー', body: 'ウィンドウなしの RigOne をサーバーで。自前のサーバーでも、MonoOne が運用するサーバーでも。' },
+        { title: 'チーム向け有料プラン', body: 'チームとサーバー向けのプラン。アプリ自体は、仕事での利用も含めて無料のままです。' },
       ],
     },
-  },
-  how: {
-    eyebrow: '使い方',
-    title: '三段階。お金がかかるのは三つ目だけです',
-    lead: '何を実行するか、同時にいくつ動かすか、いくらかかるかは、あなたが管理します — どのタスクにも費用が表示されます。',
-    steps: [
-      {
-        title: 'エージェントを書く',
-        body: 'ひとつの仕事に、ひとつの指示。Claude Code、Codex、OpenCode または Gemini CLI、モデル、思考の深さ、触れてよい範囲を選びます。',
-      },
-      {
-        title: 'エージェントを並べる',
-        body: 'その並びがワークフローです。互いに依存しない枝は同時に走ります。',
-      },
-      {
-        title: '実行して見守る',
-        body: 'この Mac のフォルダにグラフを向けます。エージェントが尋ねたら答え、ほかはそのまま進みます。',
-      },
-    ],
+    install: {
+      title: 'インストールして、ファイルを確認する',
+      lead: 'Apple Silicon 搭載で macOS 13 以降の Mac と、インストールしてサインイン済みのエージェントアプリが 1 つ以上必要です。',
+      steps: [
+        'DMG を開き、RigOne を「アプリケーション」にドラッグします。',
+        'ターミナルでファイルに shasum -a 256 を実行し、結果をこのページの SHA-256 と比べます。',
+        'RigOne を開きます。Settings → Health check で、準備のできたエージェントアプリがわかります。',
+      ],
+      file: 'ファイル',
+      checksum: 'SHA-256',
+      copy: 'チェックサムをコピー',
+      copied: 'コピーしました',
+      copyFailed: 'コピーできませんでした。チェックサムを選択して手動でコピーしてください。',
+      changelog: 'リリースノート',
+      features: 'すべての機能を見る',
+    },
   },
   screens: {
-    eyebrow: '画面',
-    title: 'ダウンロードの前に見てみる',
-    lead: 'いちばんよく使う 6 つの場所を、現在のアプリの姿のまま紹介します。どの画面もライトとダークに対応しています。',
-    label: 'アプリの画面',
     items: {
       run: {
         tab: 'Tasks',
@@ -357,10 +352,27 @@ export default {
         body: 'コードでスマートフォンやタブレットをペアリングし、View and control か View only、アクセスできるプロジェクトを選びます。',
         alt: 'Settings → Remote access：Allow remote access がオンで接続済み、View and control と Revoke のあるペアリング済みの電話、Add a phone or tablet、リモートで使えるプロジェクト。',
       },
+      'tutorial-ready': {
+        tab: '実行',
+        title: '実行準備ができたワークフロー',
+        body: 'RigOne がタスクに合う保存済みワークフローを選びます。プランには各ステップと、その前に終わるステップが表示されます。',
+        alt: 'client-website で実行準備ができた Ship a feature：RigOne がこのワークフローを選んだという表示、待機中の 4 つのステップとそれぞれが後に続くステップを示すプラン、Agents 3 付きの Run workflow。',
+      },
+      'task-spend': {
+        tab: '費用',
+        title: 'タスクにかかった費用',
+        body: 'Spent on this task は、タスクが起動したワークフローも含め、すべてのエージェントのターンを数えます。',
+        alt: '実行中の Ship a feature。ストリームの上に Spent on this task が開き、2 回のエージェントのターンで $0.6000、231k トークン、キャッシュから 82%、エージェント時間 4 分。',
+      },
+      'github-panel': {
+        tab: 'ブランチ',
+        title: '結果が待つ場所',
+        body: 'Project branches には main と、実行が変更を残したブランチが表示されます。',
+        alt: 'client-website のウィンドウ。サイドパネル下部で Project branches が開き、main と、Ship a feature の Fix ステップのブランチ rig-one/ship-a-feature/fix（コピー fix-4c1e）が並ぶ。',
+      },
     },
   },
   honest: {
-    eyebrow: '正直に失敗するための設計',
     title: '失敗はターミナルの雑音ではなく、製品の失敗として扱う',
     lead: 'RigOne が黙ってはやらないこと。',
     items: {
@@ -375,12 +387,63 @@ export default {
     },
   },
   features: {
-    eyebrow: '機能',
     title: 'コーディングエージェントの IDE を、ひとつのウィンドウに',
     lead: 'RigOne はコーディングエージェントの仕事を組み、実行し、レビューし、記録します。各部分がいま何をするのかを紹介します。',
+    groupsLabel: '機能のグループ',
+    groups: {
+      auto: {
+        title: 'Auto',
+        lead: 'Lead にゴールを一文で伝えます。作業が検証済みかどうかは RigOne が判断します。',
+        planned: [],
+      },
+      workflows: {
+        title: 'ワークフローと実行',
+        lead: '手順を一度組めば何度でも実行でき、どの実行も読み返せます。',
+        planned: [],
+      },
+      review: {
+        title: 'レビューと結果',
+        lead: 'ブランチに何かが入る前に、変わった内容を読めます。',
+        planned: [],
+      },
+      project: {
+        title: 'プロジェクト',
+        lead: 'エージェント、ナレッジ、自分のコードでのテスト、そしてかかった費用を、プロジェクトと一緒に保管します。',
+        planned: [],
+      },
+      organization: {
+        title: '組織',
+        lead: 'プロジェクトとそのボード、設定を一緒に働く人と共有します。',
+        planned: [
+          { title: 'コンピューター', body: 'タスクを組織内の別の Mac に送り、自分の Mac では作業を続けられます。モデルの費用はその Mac の所有者が支払います。' },
+          { title: 'チーム向けサーバー', body: 'ウィンドウなしの RigOne をサーバーで。自前のサーバーでも、MonoOne が運用するサーバーでも。' },
+          { title: 'チーム向け有料プラン', body: 'チームとサーバー向けのプラン。アプリ自体は、仕事での利用も含めて無料のままです。' },
+        ],
+      },
+      chrome: {
+        title: 'Chrome',
+        lead: '選んだブラウザのタブでエージェントに作業させます。',
+        planned: [
+          { title: 'Chrome パネルでのチャット', body: 'Chrome の RigOne パネルから、開いているタブを文脈にしてエージェントと話せます。' },
+        ],
+      },
+      channels: {
+        title: 'チャンネルとスマートフォン',
+        lead: 'Linear や Discord から作業を始め、スマートフォンで進み具合を追えます。',
+        planned: [
+          { title: 'メッセージチャンネルの追加', body: 'メール、Slack、Telegram、WhatsApp から作業を始め、そこに返事が戻るようにします。いまの Discord と同じ形です。' },
+        ],
+      },
+      plugins: {
+        title: 'プラグイン',
+        lead: '使う部分だけをインストールします。',
+        planned: [
+          { title: '他の発行者のプラグイン', body: 'MonoOne のものに加えて、確認済みの発行者のプラグインと、エージェント、チーム、スキル、ワークフローのテンプレート。' },
+        ],
+      },
+    },
     items: {
       canvas: {
-        eyebrow: 'ワークフロー',
         title: '目に見えるワークフロー',
         body: 'キャンバスでワークフローを組み、何度でも実行できるグラフとして保存します。ステップにはエージェント、チェック、あなたが判断するチェックポイントを置けます。',
         points: [
@@ -391,7 +454,6 @@ export default {
         ],
       },
       parallel: {
-        eyebrow: '実行',
         title: '本物の並列実行',
         body: '依存しない枝は、ひとりの実行者の後ろで順番待ちをせず、時間の上で重なって進みます。',
         points: [
@@ -402,7 +464,6 @@ export default {
         ],
       },
       run: {
-        eyebrow: '実行画面',
         title: '読める実行',
         body: '各エージェントの発言を順番に、実行を止めた質問は答える場所に固定して表示します。横の計画には、各カードが待っているステップが示されます。',
         points: [
@@ -419,7 +480,6 @@ export default {
         ],
       },
       review: {
-        eyebrow: 'レビュー',
         title: 'IDE のようにステップをレビュー',
         body: 'ステップを開き、変更をファイル、ハンク、行として読みます。行へのコメントはそれを書いたエージェントに戻り、完了したステップは専用のフォルダで作業を続けます。',
         points: [
@@ -431,7 +491,6 @@ export default {
         ],
       },
       preview: {
-        eyebrow: 'プレビュー',
         title: '取り込む前に変更を試す',
         body: 'ステップ専用のフォルダからアプリを起動して確かめ、どの関数が変わってどこで使われているかを見て、ファイルのどのバージョンにも戻れます。',
         points: [
@@ -442,7 +501,6 @@ export default {
         ],
       },
       projects: {
-        eyebrow: 'プロジェクト',
         title: '複数のプロジェクトを同時に',
         body: 'プロジェクトをそれぞれタブで開き、最大 3 つを並べて表示。それぞれに専用のタスク、実行、質問があり、どのプロジェクトでも作業は続きます。',
         points: [
@@ -454,7 +512,6 @@ export default {
         ],
       },
       auto: {
-        eyebrow: 'Auto',
         title: 'ひと言から、検証済みの結果まで',
         body: 'Lead にゴールを伝えます。Auto は必要な役割とスキルを選び、各部分のために普通のワークフローを組み、チェックとレビューが成果を証明するまで続けます。ゴールが検証済みかどうかを決めるのは Lead ではなく RigOne です。',
         points: [
@@ -469,7 +526,6 @@ export default {
         ],
       },
       plans: {
-        eyebrow: '計画',
         title: '実行の前に計画をレビュー',
         body: 'Auto が始まる前に、エージェントは計画を会話の横のインタラクティブなページとして書けます。テキストを選んでコメントし、メモを送り返したら、合意した計画を Auto で組むか、タスクに分けます。',
         points: [
@@ -480,7 +536,6 @@ export default {
         ],
       },
       design: {
-        eyebrow: 'Design review',
         title: 'エージェントが変えている画面をレビュー',
         body: '部分がインターフェースを変えると、Needs you に Design review が表示されます。開くとエージェントのスクリーンショットがあり、サインインした状態で現実に近いデータを使って撮られています。コメントをピン留めすると、レビューを開いたまま同じエージェントが直します。',
         points: [
@@ -491,7 +546,6 @@ export default {
         ],
       },
       agents: {
-        eyebrow: 'エージェント',
         title: '使い回せるエージェント',
         body: '役割は一度定義すれば、どのワークフローでも再利用できます。開くと、その役割のすべて（指示、モデル、ファイル権限）が画面に表示されます。',
         points: [
@@ -504,7 +558,6 @@ export default {
         ],
       },
       knowledge: {
-        eyebrow: 'Playbook',
         title: 'プロジェクトに属する知識',
         body: 'メモとスキルはプロジェクトと一緒にディスクに置かれます。エージェントが提案したメモは Playbook で待ち、あなたが承認して初めて以後のプロンプトに入ります。',
         points: [
@@ -516,7 +569,6 @@ export default {
         ],
       },
       checks: {
-        eyebrow: 'チェック',
         title: 'RigOne 自身が走らせるチェック',
         body: 'ステップが終わると、RigOne はうまくいったかをエージェントに尋ねるのではなく、チェックを走らせます。エージェントの発言、チェックの結果、あなたの承認が混ざることはありません。',
         points: [
@@ -529,7 +581,6 @@ export default {
         ],
       },
       branches: {
-        eyebrow: 'ワークスペース',
         title: '変更は専用のブランチで待つ',
         body: '各ステップはコードの専用コピーで作業するので、エージェント同士がぶつかりません。実行が終わると、成果はプロジェクト内のブランチで待っています。',
         points: [
@@ -539,7 +590,6 @@ export default {
         ],
       },
       boards: {
-        eyebrow: 'Boards',
         title: '人とエージェントのための共有ボード',
         body: 'Kanban またはスプリントのボードで、エピック、機能、ユーザーストーリー、タスク、バグを計画します。この Mac で項目をワークフローか Auto のゴールとして開始すると、進み具合、エージェントの返信、費用がメンバー全員に表示されます。',
         points: [
@@ -553,7 +603,6 @@ export default {
         ],
       },
       analytics: {
-        eyebrow: 'Analytics',
         title: 'タスクごとの費用がわかる',
         body: 'RigOne はエージェントが作業する間の費用を数えます。各タスクはモデルの横に費用を表示し、Analytics は選んだ期間で合計します。',
         points: [
@@ -565,7 +614,6 @@ export default {
         ],
       },
       triggers: {
-        eyebrow: 'トリガー',
         title: 'トリガーと復旧',
         body: 'Linear の課題があなたに割り当てられたらワークフローを開始します。確認は 1、5、15、60 分ごとから選べます。Discord のチャンネルでボットがメンションされたときにも開始できます。中断した作業は、別のエンジンではなく同じ開始経路で復旧します。',
         points: [
@@ -576,7 +624,6 @@ export default {
         ],
       },
       lab: {
-        eyebrow: 'ラボ',
         title: '自分のコードでエージェントを試す',
         body: 'エージェント、ワークフロー、スキルのいずれかを選ぶと、RigOne がプロジェクトからテストケースを起こし、変更で仕事が良くなったかを確かめられます。',
         points: [
@@ -587,7 +634,6 @@ export default {
         ],
       },
       rig: {
-        eyebrow: 'Overview',
         title: 'プロジェクト全体を 1 ページで',
         body: 'このプロジェクトで誰がどう働き、何を知っていて、エージェントがどれだけ迷わず動けるか。概要は対応が必要な項目を示し、タブには Score、Repository、Agents、Workflows、Playbook、Automation があります。',
         points: [
@@ -601,7 +647,6 @@ export default {
         ],
       },
       remote: {
-        eyebrow: 'Remote access',
         title: '実行をスマートフォンから',
         body: 'スマートフォンやタブレットをコードでペアリングし、どこからでも作業を追えます。各プロジェクトは Lead との会話で開きます。Lead から回ってきたことに答え、Auto のゴールを始め、Lead にメッセージを送り、作業を止められます。',
         points: [
@@ -614,7 +659,6 @@ export default {
         ],
       },
       evidence: {
-        eyebrow: '証拠',
         title: 'ターミナルより長く残る証拠',
         body: 'どの実行も、開いて確かめられるフォルダを残します。各ステップが引き継いだもの、回答の全文、ログ、結果ファイルです。',
         points: [
@@ -623,10 +667,47 @@ export default {
           'ワンクリックでコピーできる診断一式',
         ],
       },
+      organization: {
+        title: '組織とチームのプロジェクト',
+        body: '組織を作り、メールで人を招待し、フォルダを組織のプロジェクトにつなぎます。すると、そのボード、プロジェクト、共有したライブラリ項目が全員に同じように見えます。',
+        points: [
+          'ロールは Owner、Admin、Member。招待された人は Member として参加します',
+          'フォルダはつなぐまで非公開のままで、Mac 上の場所は共有されません',
+          'スキル、エージェントの役割、マテリアル、ワークフロー、接続の定義を、プロジェクト、組織、または選んだ人と共有できます',
+          'Review files で Mac から出ていくものを正確に確認できます。ホームフォルダは ~ に置き換わり、秘密情報に見えるテキストは取り除かれます',
+          '共有項目にはバージョンがあり、変更は承認されてから公開されます',
+          'MonoOne アカウントが必要です。非公開のフォルダはアカウントなしで使えます',
+        ],
+      },
+      chrome: {
+        title: 'Chrome で動くエージェント',
+        body: 'Settings → Chrome で Chrome をつなぎ、1 つのタブ、タブグループ、または仕事用の Chrome プロフィールのすべてのタブを共有します。エージェントは共有されたタブで、あなたのログイン状態のまま操作します。',
+        points: [
+          '共有したタブを使えるチームや作業を選べます',
+          'あとで開いたタブは共有されません',
+          'Chrome の RigOne パネルに、接続状態、リクエスト、共有中のタブ、エージェントの動きが表示されます',
+          'いつでも Chrome で共有を止めたり、RigOne でタブを取り戻したりできます',
+          '操作の結果が不確かなときは、RigOne がタブをあなたに戻し、操作を繰り返しません',
+          'タブ 1 つならすべてのサイトへのアクセスは不要です。タブグループやプロフィール全体では必要です',
+          'Chrome 用の RigOne 拡張機能は別途インストールします。単体の Gemini CLI との組み合わせはまだ検証されていません',
+        ],
+      },
+      store: {
+        title: '署名付きプラグインのストア',
+        body: 'Settings → Plugins はストアのように動き、Installed と Store のタブと検索があります。Lab は最初から入っていて、Discord はストアにあります。',
+        points: [
+          'プラグインごとに専用ページがあり、作者、必要なもの、スクリーンショット、Install または Uninstall が並びます',
+          'パッケージは署名済みで、それ以外は RigOne が受け付けません',
+          'プラグインは独自の設定を持ち、エージェントにツールを渡し、トリガーを供給できます。キーはプラグイン自身のプロセスにとどまります',
+          'プラグインをオフにしてもファイルは削除されません',
+          '変更は RigOne の再起動後に有効になります',
+        ],
+      },
     },
+    chromePrivacy: 'RigOne for Chrome のプライバシーポリシー',
+    storeLink: 'すべてのプラグインを見る',
   },
   plugins: {
-    eyebrow: 'プラグイン',
     title: '使うものだけをインストール',
     lead: 'RigOne の基本はひとつ。エージェントのグラフを組んで実行することです。それ以外はすべてオフにできるプラグインで、オフにしてもファイルが消えることはありません。',
     howTo: '設定 › プラグイン のストアからプラグインをインストールします。パッケージは署名済みで、それ以外は RigOne が受け付けません。変更は RigOne の再起動後に有効になります。',
@@ -654,19 +735,17 @@ export default {
     },
   },
   compare: {
-    eyebrow: '比較',
-    title: '何度も実行し、確かめられるエージェントの仕事のために',
-    lead: 'Orca、Paseo、Superset などは、多くのエージェントを並べて動かすのが得意です。RigOne はその先のためにあります。提供元をまたいで作業を受け渡す保存済みのワークフローと、何かが完了とみなされる前に RigOne 自身が走らせるチェックです。',
+    title: 'RigOne と OpenBot の比較',
+    lead: 'OpenBot、Orca、Paseo などは、多くのエージェントを働かせ続けるのが得意です。RigOne はその先のためにあります。提供元をまたいで作業を受け渡す保存済みのワークフローと、何かが完了とみなされる前に RigOne 自身が走らせるチェックです。',
     actions: { table: '1 行ずつ比べる' },
     strengths: {
-      eyebrow: 'RigOne だけ',
-      title: 'ほかの 7 製品にはないもの',
-      lead: 'このページのすべての製品の公開ドキュメントと照らし合わせて確認しました。',
+      title: 'RigOne ならではの点',
+      lead: '各製品の公開ドキュメントに記載された機能を比較しています。',
       items: [
         {
           title: '一度組めば何度でも実行できるワークフロー',
           body: 'キャンバスにステップを描きます：エージェント、チェック、あなたが判断するチェックポイント。ループ、条件、回数に上限のあるリトライもグラフの一部なので、次の実行も同じ道筋をたどります。',
-          others: 'ほかの製品：タスクごとに 1 つのエージェントと、その周りのスクリプト。Orca のタスクグラフは試験的なコマンドラインモードだけです。',
+          others: 'ほかの製品：OpenBot も条件、ループ、承認を持つビジュアルなワークフローを保存できますが、あなたのコマンドを実行するステップはありません。Orca のタスクグラフは試験的なコマンドラインモードだけです。',
         },
         {
           title: '完了とは、主張ではなく確認済みのこと',
@@ -676,7 +755,7 @@ export default {
         {
           title: '1 回の実行で複数の提供元を、決めたペースで',
           body: 'Claude Code が書き、Codex がレビューし、OpenCode がテストする。1 回の実行の中で、それぞれが次へ作業を渡します。同時に動くエージェントの数を選べ、実行が決めた金額に達すると警告を受け取れます。',
-          others: 'ほかの製品：ワークスペースごとに 1 つ、エージェントを並べるだけ。提供元をまたいで作業を渡せるのは Paseo だけで、同時に動くエージェント数の上限を記載している製品はほかにありません。',
+          others: 'ほかの製品：ワークスペースごとに 1 つ、エージェントを並べる形が多めです。Paseo と OpenBot も提供元をまたいで作業を渡せ、OpenBot は同時に動くスレッド数も制限できます。',
         },
       ],
     },
@@ -684,36 +763,35 @@ export default {
       title: 'ほかにも',
       items: [
         { title: '無料、署名・公証済み', body: '無料でダウンロードして使えます。Apple Developer ID で署名され、Apple の公証を受けています。実行にはあなた自身のエージェントのプランを使います。' },
-        { title: 'あなたなしでは何もプッシュされない', body: '各ステップはコードの専用コピーで作業します。結果は、あなたが取り込むまでブランチで待ちます。' },
+        { title: '結果はあなたを待つ', body: 'ステップはコードの専用コピーで作業し、結果はあなたが取り込むまでブランチで待ちます。Auto は自分のブランチをプッシュしてプルリクエストを開くこともできます。' },
         { title: 'IDE のようにステップをレビュー', body: '変更された行にコメントすると、そのコメントは書いたエージェントに戻ります。' },
         { title: '実行ごとに残る証拠', body: '各ステップが受け渡したもの、完全な回答、ログ、結果ファイルをまとめたフォルダ。' },
       ],
     },
     verdicts: { ahead: 'RigOne が上', level: 'ほぼ互角', behind: 'RigOne が下' },
     losses: {
-      eyebrow: 'トレードオフ',
       title: 'ほかのツールのほうが合うかもしれないとき',
       lead: 'RigOne は、これらのツールの一部より守備範囲が狭いです。今できないことを挙げておくので、知ったうえで選んでください。',
       items: [
-        { title: 'Mac のみ、Apple Silicon のみ', body: 'Orca、Paseo、Nimbalyst、ChatGPT アプリは Windows と Linux でも動きます。Orca は Intel Mac にも対応しています。' },
-        { title: 'ソースコードは非公開', body: 'RigOne は無料で使えますが、コードを読んだりフォークしたりはできません。Orca と Nimbalyst は MIT、Paseo は Apache 2.0 です。' },
-        { title: 'エージェントアプリは 4 つ', body: 'Claude Code、Codex、OpenCode、Gemini CLI です。Orca、Paseo、Superset はどのコマンドラインエージェントでも動かせ、20〜30 以上を挙げています。' },
-        { title: 'エディタもターミナルも内蔵していない', body: 'RigOne はファイルをあなた自身のエディタで開きます。Orca、Paseo、Nimbalyst は両方を内蔵し、ほかの多くもターミナルを備えています。' },
-        { title: 'プルリクエストは Auto 経由のみ', body: '作業結果はローカルブランチで待ちます。許可した場合に限り、Auto だけがプッシュしてプルリクエストを開きます。Orca、Paseo、Superset、Conductor、Cursor はどのタスクからでもプルリクエストを開き、いくつかはマージもします。' },
-        { title: '連携が少なく、定期実行がない', body: '実行を開始できるのは、あなたに割り当てられた Linear の課題か、Discord のボットへのメンションだけです。ほかの製品は定期実行や、GitHub、Slack、Jira からの開始に対応しています。' },
-        { title: 'スマートフォンからは Web ページ経由', body: 'MonoOne アカウントが必要です。Paseo にはアカウント不要の iOS・Android アプリがあり、Nimbalyst、ChatGPT、Cursor にもアプリがあります。' },
+        { title: 'Mac のみ、Apple Silicon のみ', body: 'OpenBot、Orca、Paseo、Nimbalyst、ChatGPT アプリは Windows と Linux でも動きます。OpenBot と Orca は Intel Mac にも対応しています。' },
+        { title: 'ソースコードが非公開になる時期', body: 'RigOne は仕事での利用も含めて無料です。画面で使用許諾契約（EULA）への同意を求める最初のリリースより前のバージョンには、すべて引き続き AGPL-3.0 が適用されます。そのリリースから、その契約が適用され、ソースコードは非公開になります。Orca と Nimbalyst は MIT、Paseo は Apache 2.0 で、OpenBot は非商用ライセンスでコードを公開しています。' },
+        { title: '使えるエージェントは少なめ', body: 'Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI と、ACP に対応するエージェントです。OpenBot、Orca、Paseo、Superset はずっと多くを動かせるか、挙げています。' },
+        { title: 'エディタもターミナルも内蔵していない', body: 'RigOne はファイルをあなた自身のエディタで開きます。Orca、Paseo、Nimbalyst は両方を内蔵し、OpenBot やほかの多くもターミナルを備えています。' },
+        { title: 'プルリクエストは主に Auto 経由', body: '作業結果はローカルブランチで待ちます。Auto は自分のブランチをプッシュしてプルリクエストを開けますが、通常の実行にはそのボタンがありません。Orca、Paseo、Superset、Conductor、Cursor はどのタスクからでもプルリクエストを開き、いくつかはマージもします。' },
+        { title: 'トリガーは少なく、アプリを開いている間だけ', body: 'Linear の課題、1 分から 5 時間の繰り返し間隔、またはプラグインを入れた Discord のメンションでワークフローを開始できます。いずれも RigOne を開いている間だけです。OpenBot、Paseo、Cursor は指定した時刻や GitHub、Slack からも開始でき、OpenBot はサーバー上でも実行できます。' },
+        { title: 'スマートフォンからは Web ページ経由', body: 'MonoOne アカウントが必要です。Paseo にはアカウント不要の iOS・Android アプリがあり、OpenBot、Nimbalyst、ChatGPT、Cursor にもアプリがあります。' },
         { title: '費用は警告のみで、上限はない', body: 'RigOne はタスクごとの費用を表示し、実行が一定の金額に達すると警告しますが、実行は止めません。Cursor は支出上限で止まります。' },
       ],
     },
     table: {
       title: '1 行ずつの比較',
       lead: '関心のない製品を隠したり、RigOne が勝っている行や負けている行だけを表示したりできます。',
-      caption: 'RigOne と Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT アプリ、Cursor Cloud Agents の比較',
+      caption: 'RigOne と OpenBot、Orca、Paseo、Superset、Conductor、Nimbalyst、ChatGPT アプリ、Cursor Cloud Agents の比較',
       capability: '機能',
       products: '製品',
       rows: '行',
       all: 'すべて',
-      note: '各行で、RigOne をほかの 7 製品のうち最も強いものと比べています。ほかのどの製品も同じことを公開情報に記載していない場合にだけ、上として数えます。「記載なし」は「なし」として数えません。',
+      note: '各行で、RigOne をほかの 8 製品のうち最も強いものと比べています。ほかのどの製品も同じことを公開情報に記載していない場合にだけ、上として数えます。「記載なし」は「なし」として数えません。',
     },
     labels: { yes: 'あり', partial: '一部', no: 'なし', unknown: '記載なし' },
     notStated: '公開情報に記載なし',
@@ -729,79 +807,79 @@ export default {
     rows: {
       platforms: {
         criterion: 'プラットフォーム',
-        cells: ['macOS 13 以降、Apple Silicon のみ', 'macOS、Windows、Linux', 'macOS、Windows、Linux、Web', 'macOS。Linux は試験提供', 'macOS', 'macOS、Windows、Linux', 'macOS、Windows。Linux はプレビュー', 'クラウド。デスクトップ、Web、スマートフォン'],
+        cells: ['macOS 13 以降、Apple Silicon のみ', 'macOS、Windows、Linux。サーバーと Docker も', 'macOS、Windows、Linux', 'macOS、Windows、Linux、Web', 'macOS。Linux は試験提供', 'macOS', 'macOS、Windows、Linux', 'macOS、Windows。Linux はプレビュー', 'クラウド。デスクトップ、Web、スマートフォン'],
       },
       local: {
         criterion: '自分のマシンとフォルダで動く',
-        cells: ['', 'SSH 経由やクラウドの VM でも', 'または任意のマシン上のデーモン', 'Team でクラウドのワークスペース', 'Pro でクラウドのワークスペース', '', 'クラウドのチャットも', 'クラウドの VM、または自分のマシン'],
+        cells: ['', 'エージェントごとに専用フォルダがあります。ほかのフォルダの追加や、サーバーでの作業もできます', 'SSH 経由やクラウドの VM でも', 'または任意のマシン上のデーモン', 'Team でクラウドのワークスペース', 'Pro でクラウドのワークスペース', '', 'クラウドのチャットも', 'クラウドの VM、または自分のマシン'],
       },
       remote: {
         criterion: 'スマートフォンから追いかけて操作する',
-        cells: ['Web ページ。アカウントが必要', 'iOS・Android のコンパニオンアプリ、ベータ', 'iOS、Android、Web。アカウント不要', 'Pro で iOS アプリ', 'Pro でモバイルアプリ', 'iOS アプリ', 'ChatGPT の iOS アプリ', 'Web、iOS、Android'],
+        cells: ['Web ページ。アカウントが必要', 'iPhone・Android アプリと Web。アカウントが必要', 'iOS・Android のコンパニオンアプリ、ベータ', 'iOS、Android、Web。アカウント不要', 'Pro で iOS アプリ', 'Pro でモバイルアプリ', 'iOS アプリ', 'ChatGPT の iOS アプリ', 'Web、iOS、Android'],
       },
       source: {
         criterion: 'オープンソース',
-        cells: ['無料で使えるが、ソースは非公開', 'MIT', 'Apache 2.0', 'ソース公開、Elastic License 2.0', '', 'MIT', '', ''],
+        cells: ['無料。同意画面が表示される最初のリリースより前はすべて AGPL-3.0。そのリリースから EULA が適用され、ソースコードは非公開', 'ソース公開、PolyForm Noncommercial', 'MIT', 'Apache 2.0', 'ソース公開、Elastic License 2.0', '', 'MIT', '', ''],
       },
       agents: {
         criterion: '動かせるエージェント',
-        cells: ['Claude Code、Codex、OpenCode、Gemini CLI。Ollama 経由でローカルモデル', '任意の CLI エージェント。約 30 を記載', '内蔵 7、ACP 経由で 30 以上', '21 を記載、ほかに任意の CLI エージェント', 'Claude Code、Codex、Cursor、OpenCode', 'Claude Code、Codex。OpenCode と Copilot はアルファ版', 'Codex のみ', 'Cursor 独自のエージェント'],
+        cells: ['Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI、ACP エージェント。Ollama 経由でローカルモデル', 'Claude、Codex、Grok、OpenCode、Gemini、Cursor など。ACP にも対応。Ollama、LM Studio', '任意の CLI エージェント。約 30 を記載', '内蔵 7、ACP 経由で 30 以上', '21 を記載、ほかに任意の CLI エージェント', 'Claude Code、Codex、Cursor、OpenCode', 'Claude Code、Codex。OpenCode と Copilot はアルファ版', 'Codex のみ', 'Cursor 独自のエージェント'],
       },
       mix: {
         criterion: '提供元の異なるエージェント間で作業を受け渡す',
-        cells: ['1 回の実行で提供元の異なるステップ', '1 つのプロンプトを複数のエージェントへ。試験的なオーケストレーションではワーカーごと', 'エージェントがほかの提供元のエージェントを起動し、メッセージを送る', '1 つのワークスペースで並べて実行', 'ワークスペースごとに複数、チャットタブごとに 1 つ', '並列セッション、各 1 エージェント', '', ''],
+        cells: ['1 回の実行で提供元の異なるステップ', '提供元の違うエージェントが連絡し合い、作業を任せる', '1 つのプロンプトを複数のエージェントへ。試験的なオーケストレーションではワーカーごと', 'エージェントがほかの提供元のエージェントを起動し、メッセージを送る', '1 つのワークスペースで並べて実行', 'ワークスペースごとに複数、チャットタブごとに 1 つ', '並列セッション、各 1 エージェント', '', ''],
       },
       graph: {
         criterion: '保存して何度でも実行できる多段階のワークフロー',
-        cells: ['ループ、条件、リトライを備えたビジュアルなグラフ', '試験的な CLI オーケストレーションのタスクグラフ', 'エージェントがプロンプトから指揮。保存されない', 'プリセットとセットアップスクリプト', 'セットアップ、実行、アーカイブのスクリプト', 'スラッシュコマンドとスキル', '定期タスクとセットアップスクリプト', '1 つの自動化が 1 つのエージェントを動かす'],
+        cells: ['ループ、条件、リトライを備えたビジュアルなグラフ', '条件、ループ、承認ステップを持つビジュアルなワークフロー', '試験的な CLI オーケストレーションのタスクグラフ', 'エージェントがプロンプトから指揮。保存されない', 'プリセットとセットアップスクリプト', 'セットアップ、実行、アーカイブのスクリプト', 'スラッシュコマンドとスキル', '定期タスクとセットアップスクリプト', '1 つの自動化が 1 つのエージェントを動かす'],
       },
       triggers: {
         criterion: '定期実行やイベントでの実行',
-        cells: ['Linear の課題または Discord のメンション。時刻での定期実行はなし', '定期実行。毎回の実行前にチェック', '定期実行。GitHub、Slack、Discord でのメンションはベータ', 'Pro で自動化', '', '', '定期タスク。Linear と Slack からクラウドのチャットを開始', '定期実行と、GitHub、Slack、Linear などからのイベント'],
+        cells: ['Linear の課題、1 分〜5 時間ごと、Discord はプラグイン。アプリを開いている間だけ', '定期実行、Webhook、GitHub、Slack、Discord、Telegram', '定期実行。毎回の実行前にチェック', '定期実行。GitHub、Slack、Discord でのメンションはベータ', 'Pro で自動化', '', '', '定期タスク。Linear と Slack からクラウドのチャットを開始', '定期実行と、GitHub、Slack、Linear などからのイベント'],
       },
       concurrency: {
         criterion: '同時に動くエージェント数の上限',
-        cells: ['実行ごとに設定', '', '', '', '', '', '', '好きなだけ並列に'],
+        cells: ['実行ごとに設定', '同時に動くスレッド数の上限', '', '', '', '', '', '', '好きなだけ並列に'],
       },
       spend: {
         criterion: '費用の警告または上限',
-        cells: ['タスクとボード項目ごとの費用、Analytics、実行ごとの警告。上限なし', 'レート制限の警告、費用の見積もり', 'クォータと残高', '', '', '', 'プランの上限、追加クレジット', '支出上限'],
+        cells: ['タスクとボード項目ごとの費用、Analytics、実行ごとの警告。実行の上限なし', 'モデル、エージェント、日ごとの推定費用', 'レート制限の警告、費用の見積もり', 'クォータと残高', '', '', '', 'プランの上限、追加クレジット', '支出上限'],
       },
       checks: {
         criterion: 'エージェントの主張とは別に、ツールが走らせるチェック',
-        cells: ['「何も実行されなかった」は合格にならない', 'CI の状態を表示。定期実行の前にチェック', '指定したスクリプトを実行。プルリクエストのチェックを表示', '', 'CI とプルリクエストのチェックを表示', '', '', 'エージェントが自分の仕事をテストし、動画を送る'],
+        cells: ['「何も実行されなかった」は合格にならない', '定期ルーチン前のスクリプト。ワークフロー内の承認ステップ', 'CI の状態を表示。定期実行の前にチェック', '指定したスクリプトを実行。プルリクエストのチェックを表示', '', 'CI とプルリクエストのチェックを表示', '', '', 'エージェントが自分の仕事をテストし、動画を送る'],
       },
       review: {
         criterion: '1 行ずつのレビューと、エージェントへのコメント',
-        cells: ['コメントはその行を書いたエージェントに戻る', 'コメントはエージェントに戻る', '差分レビュー。行コメントは記載なし', 'コメント、編集、コミット', '差分ビューア', 'インラインの差分、プルリクエストのレビュー', '行コメント、ステージと取り消し', 'プルリクエストをレビュー'],
+        cells: ['コメントはその行を書いたエージェントに戻る', 'チャット内の差分。行コメントは記載なし', 'コメントはエージェントに戻る', '差分レビュー。行コメントは記載なし', 'コメント、編集、コミット', '差分ビューア', 'インラインの差分、プルリクエストのレビュー', '行コメント、ステージと取り消し', 'プルリクエストをレビュー'],
       },
       preview: {
         criterion: 'アプリのプレビュー',
-        cells: ['空いているポートでアプリを起動', 'デザインモード付きの内蔵ブラウザ', '内蔵ブラウザ', 'ブラウザペイン', '', 'ブラウザペイン', 'ブラウザとコンピュータ操作', 'スクリーンショット、動画、リモートデスクトップ'],
+        cells: ['空いているポートでアプリを起動', 'エージェントが操作する内蔵ブラウザ', 'デザインモード付きの内蔵ブラウザ', '内蔵ブラウザ', 'ブラウザペイン', '', 'ブラウザペイン', 'ブラウザとコンピュータ操作', 'スクリーンショット、動画、リモートデスクトップ'],
       },
       editor: {
         criterion: '内蔵のコードエディタ',
-        cells: ['自分のエディタをその行で開く', 'VS Code 風のエディタ', 'ファイル編集', '自分の IDE に引き渡す', '', 'コードエディタとビジュアルエディタ', '', 'Cursor エディタ'],
+        cells: ['自分のエディタをその行で開く', '読み取り専用のファイルプレビュー', 'VS Code 風のエディタ', 'ファイル編集', '自分の IDE に引き渡す', '', 'コードエディタとビジュアルエディタ', '', 'Cursor エディタ'],
       },
       terminal: {
         criterion: '内蔵のターミナル',
-        cells: ['エージェントの出力はログとして表示、シェルはなし', 'GPU アクセラレーションのターミナル', '分割ペインのターミナル', 'タブ、分割、セッションの保持', 'ワークスペースごとに 1 つ', '', '', 'VM のリモートデスクトップ'],
+        cells: ['エージェントの出力はログとして表示、シェルはなし', 'サイドパネルのターミナル', 'GPU アクセラレーションのターミナル', '分割ペインのターミナル', 'タブ、分割、セッションの保持', 'ワークスペースごとに 1 つ', '', '', 'VM のリモートデスクトップ'],
       },
       prs: {
         criterion: 'プルリクエストの作成とマージ',
-        cells: ['許可すれば Auto だけがプッシュして作成。それ以外はローカルブランチ', '作成、マージ、自動マージ', 'GitHub、GitLab、Gitea など', 'エージェントが gh で作成', '作成、マージ、アーカイブ', 'プルリクエストのレビュー', 'コミットとプッシュ', 'マージできる状態のプルリクエスト'],
+        cells: ['Auto が自分のブランチをプッシュして作成可能。それ以外はローカルブランチ', 'エージェントは git と gh を使用。ワークフローでコメントやレビュー', '作成、マージ、自動マージ', 'GitHub、GitLab、Gitea など', 'エージェントが gh で作成', '作成、マージ、アーカイブ', 'プルリクエストのレビュー', 'コミットとプッシュ', 'マージできる状態のプルリクエスト'],
       },
       trackers: {
         criterion: '課題管理とチャット',
-        cells: ['Linear と Discord、トリガーとして', 'GitHub、GitLab、Linear、Jira', 'GitHub の課題。Hub 経由で Slack と Discord', 'Pro で Linear と Slack', 'Linear と GitHub の課題', 'MCP サーバー経由', 'Linear、Slack、GitHub', 'Linear、GitHub、Slack、Bitbucket'],
+        cells: ['Linear と Discord、トリガーとして', 'GitHub、Slack、Discord、Telegram、WhatsApp。Linear と Jira はアプリで', 'GitHub、GitLab、Linear、Jira', 'GitHub の課題。Hub 経由で Slack と Discord', 'Pro で Linear と Slack', 'Linear と GitHub の課題', 'MCP サーバー経由', 'Linear、Slack、GitHub', 'Linear、GitHub、Slack、Bitbucket'],
       },
       boards: {
         criterion: '共有タスクボード',
-        cells: ['エピックからバグまで、スプリント、項目ごとの費用、組織のボード。アカウントが必要', 'アプリ内の Jira ボード', 'プラグイン経由', '', 'Pro でマルチプレイヤー', 'セッションのカンバン、タスクトラッカー、チーム wiki', '', ''],
+        cells: ['エピックからバグまで、スプリント、項目ごとの費用、組織のボード。アカウントが必要', '共有チャンネルと、対応待ちがわかるスレッド一覧', 'アプリ内の Jira ボード', 'プラグイン経由', '', 'Pro でマルチプレイヤー', 'セッションのカンバン、タスクトラッカー、チーム wiki', '', ''],
       },
       price: {
         criterion: '価格',
-        cells: ['無料。自分のエージェントのプランを使用', '無料。Enterprise は要問い合わせ', '無料。Hub Pro は 1 席あたり月 15 ドル', '無料。Pro は 1 人あたり月 20 ドル、Team は月 60 ドル', '無料。Pro は月 50 ドル、Teams は 1 人あたり 60 ドル', '無料。チーム wiki は 1 人あたり 20 ドル、ベータ期間中は無料', 'Free を含むすべての ChatGPT プランに含まれる', 'Cursor のプラン。利用分はモデルの料金'],
+        cells: ['無料。自分のエージェントのプランを使用', '個人利用は無料。月払いの場合、仕事用ライセンスは月 10 ユーロから、サーバーは月 30 ユーロから', '無料。Enterprise は要問い合わせ', '無料。Hub Pro は 1 席あたり月 15 ドル', '無料。Pro は 1 人あたり月 20 ドル、Team は月 60 ドル', '無料。Pro は月 50 ドル、Teams は 1 人あたり 60 ドル', '無料。チーム wiki は 1 人あたり 20 ドル、ベータ期間中は無料', 'Free を含むすべての ChatGPT プランに含まれる', 'Cursor のプラン。利用分はモデルの料金'],
       },
     },
     picks: {
@@ -811,6 +889,7 @@ export default {
       website: 'Web サイト',
     },
     products: {
+      openbot: { kind: 'デスクトップアプリとサーバー、ソース公開', pick: 'macOS、Windows、Linux やサーバーで常駐するエージェントを、スマートフォンアプリや Slack、WhatsApp などのチャットと併せて使いたいなら OpenBot。仕事で使うには有料ライセンスが必要です。' },
       orca: { kind: 'デスクトップアプリ、MIT', pick: '最も幅広いエージェント対応、Windows と Linux、内蔵のエディタとターミナル、アプリからのプルリクエストのマージが欲しいなら Orca。' },
       paseo: { kind: 'デスクトップ、スマートフォン、Web、Apache 2.0', pick: 'アカウントなしでネイティブのスマートフォンアプリや Web からエージェントを操作し、任意のマシンで動かし、すべてをオープンソースで保ちたいなら Paseo。' },
       superset: { kind: 'デスクトップアプリ、ソース公開', pick: 'さまざまなコマンドラインエージェントを worktree で動かし、その周りに CLI、SDK、MCP サーバーを置きたいなら Superset。' },
@@ -819,24 +898,23 @@ export default {
       chatgpt: { kind: 'ChatGPT デスクトップアプリの Codex', pick: 'すでに Codex を使っているなら ChatGPT アプリ。すべての ChatGPT プランに含まれ、コンピュータ操作とスマートフォンからの操作にも対応しています。' },
       cursor: { kind: 'Cursor のクラウドエージェント', pick: 'GitHub、Slack、Linear のイベントで起動し、作業の動画を送り返すクラウド VM 上のエージェントが欲しいなら Cursor Cloud Agents。' },
     },
-    footnoteHtml: '各製品の公開ドキュメント、README、価格をもとに、2026 年 10 月に確認しました。これらの製品は毎週更新されるため、古くなる行もあります。誤りを見つけたら<a href="{issues}">お知らせください</a>。',
+    footnoteHtml: '各製品の公開ドキュメント、README、価格をもとに、2026 年 10 月に確認しました。OpenBot（バージョン 0.88.0、ソースコードも）は 2026 年 12 月に確認しました。これらの製品は毎週更新されるため、古くなる行もあります。誤りを見つけたら<a href="{issues}">お知らせください</a>。',
   },
   faq: {
-    eyebrow: 'よくある質問',
     title: 'よく聞かれること',
     leadHtml: '詳しくは<a href="{docs}">ドキュメント</a>へ。載っていないことは<a href="{issues}">課題を作成</a>してください。',
     items: [
       {
         question: 'RigOne を動かすには何が必要ですか？',
-        answer: 'Apple Silicon と macOS 13 以降を搭載した Mac と、インストールしてサインイン済みのエージェントアプリが少なくとも 1 つ（Claude Code、Codex、OpenCode または Gemini CLI）。',
+        answer: 'Apple Silicon と macOS 13 以降を搭載した Mac と、インストールしてサインイン済みのエージェントアプリが少なくとも 1 つ（Claude Code、Codex、OpenCode、Gemini CLI または Antigravity CLI）。',
       },
       {
         question: 'RigOne はコードをどこかに送りますか？',
-        answer: 'RigOne 自体はあなたの Mac で動き、あなたのフォルダで作業します。起動するエージェントは Claude Code、Codex、OpenCode または Gemini CLI なので、読んだコードはターミナルで実行したときと同じようにそれぞれの提供元に送られます。アカウントが必要なのは Boards、組織、Remote access だけです。ボードのタスクとコメントは MonoOne のサーバーに保存されるので、アクセスできる人は全員同じボードを見られます。',
+        answer: 'RigOne 自体はあなたの Mac で動き、あなたのフォルダで作業します。起動するエージェント（Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI など）は、ターミナルで実行したときと同じように、読んだコードをそれぞれの提供元に送ります。アカウントが必要なのは Boards、組織、Remote access だけです。ボードのタスクとコメントは MonoOne のサーバーに保存されるので、アクセスできる人は全員同じボードを見られます。',
       },
       {
-        question: '費用はいくらですか？',
-        answer: 'RigOne は無料でダウンロードして使えます。実行にはご自身の Claude Code、Codex、OpenCode または Gemini CLI のプランを使います。RigOne は各タスクの費用を表示し、実行が設定した金額に達したときに警告することもできます。',
+        question: 'RigOne の費用と適用されるライセンスは？',
+        answer: 'RigOne は無料でダウンロードして使えます。実行にはご自身の Claude Code、Codex、OpenCode、Gemini CLI または Antigravity CLI のプランを使います。RigOne は各タスクの費用を表示し、実行が設定した金額に達したときに警告することもできます。初回起動時に画面で使用許諾契約（EULA）への同意を求める最初のリリースより前のバージョンには、すべて引き続き AGPL-3.0 が適用されます。そのリリースから EULA が適用されます。',
       },
       {
         question: 'RigOne は IDE ですか？',
@@ -852,11 +930,11 @@ export default {
       },
       {
         question: 'エージェントがリポジトリにプッシュすることはありますか？',
-        answer: '勝手にはしません。各ステップは自分専用のコードのコピーで作業し、結果はプロジェクトのブランチで待ちます。プッシュとプルリクエストの作成ができるのは Auto だけで、それも許可した場合のみです。取り込むまで、あなたのブランチには何も入りません。',
+        answer: '結果はプロジェクトのブランチで待ち、いつ取り込むかはあなたが決めます。Auto は改めて確認せずに、その作業を GitHub 上の自分のブランチへプッシュし、プルリクエストを開くこともあります。この公開がデフォルトブランチを対象にすることはありません。エージェントはあなたの権限とサインインで動くため、ターミナルのセッションと同じように扱ってください。',
       },
       {
         question: 'Claude Code だけ、または Codex だけでも使えますか？',
-        answer: 'はい。インストールしてサインイン済みのエージェントアプリが 1 つあれば十分です（Claude Code、Codex、OpenCode または Gemini CLI）。一方に書かせ、もう一方にセカンドオピニオンを出させたいときは組み合わせると便利です。',
+        answer: 'はい。インストールしてサインイン済みのエージェントアプリが 1 つあれば十分です（Claude Code、Codex、OpenCode、Gemini CLI または Antigravity CLI）。一方に書かせ、もう一方にセカンドオピニオンを出させたいときは組み合わせると便利です。',
       },
       {
         question: 'アプリは自分の言語で使えますか？',
@@ -881,7 +959,6 @@ export default {
     note: 'Claude Code、Codex、OpenCode または Gemini CLI のインストールとサインインが必要です。',
   },
   changelog: {
-    eyebrow: '変更履歴',
     title: 'リリースごとの変更点',
     lead: '各リリースには、何が変わったか、アップデート時にすること、署名済みビルドのチェックサムが書かれています。',
     download: '最新版をダウンロード',
@@ -900,6 +977,53 @@ export default {
     copyChecksum: 'SHA-256 をコピー',
     copied: 'コピーしました',
   },
+  billingReturn: {
+    title: 'お支払い · RigOne',
+    description: 'プランのお支払い後に RigOne に戻ります。',
+    paid: { title: 'お支払いを受け付けました', lead: 'RigOne に戻ってください。まもなくプランが有効になります。' },
+    cancelled: { title: 'お支払いはキャンセルされました', lead: '請求は発生していません。RigOne に戻ってもう一度プランを選べます。' },
+    portal: { title: '請求情報を保存しました', lead: 'RigOne に戻ってください。' },
+    unknown: { title: 'RigOne に戻る', lead: 'このページを閉じてアプリに戻れます。' },
+    where: 'RigOne で 設定 → 組織 → プランと支払い を開きます。プランがまだ変わっていない場合は 更新 をクリックしてください。',
+    help: 'プランとお支払い',
+  },
+  download: {
+    title: 'RigOne をダウンロード',
+    lead: 'Apple Silicon の Mac 向けに署名・公証された 1 つのアプリです。仕事での利用も無料で、各ベンダーとのあなた自身のプランでエージェントアプリを動かします。',
+    released: 'バージョン {version} · {date} 公開',
+    requirements: {
+      title: '必要なもの',
+      items: [
+        'Apple Silicon（M1 以降）の Mac と macOS 13 以降。音声モードには macOS 26 以降が必要です。',
+        'インストールしてログイン済みのエージェントアプリを 1 つ以上：Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI のいずれか。',
+        'Mac 上のプロジェクトフォルダ。通常は Git リポジトリです。',
+      ],
+    },
+    verify: {
+      title: 'ターミナルでファイルを確認',
+      lead: 'DMG があるフォルダで、次の 2 つのコマンドを実行します。',
+      after: '1 行目は上の SHA-256 と一致する必要があります。2 行目には accepted と source=Notarized Developer ID が表示される必要があります。',
+    },
+    updates: {
+      title: 'アップデート',
+      body: '最初のインストール後、RigOne は自動でアップデートされます。Settings → About で新しいバージョンを確認でき、すべてのアップデートはインストール前に RigOne の署名鍵で検証されます。',
+    },
+    license: {
+      body: '初回起動時に画面で使用許諾契約（EULA）への同意を求める最初のリリースより前のバージョンには、すべて引き続き AGPL-3.0 が適用されます。そのリリースから EULA が適用されます。',
+      link: 'ライセンス契約を読む',
+    },
+    chrome: {
+      title: 'RigOne for Chrome',
+      body: '共有したタブでエージェントが作業できるようにする任意の拡張機能です。別途インストールし、Settings → Chrome でつなぎます。',
+      privacy: 'プライバシーポリシー',
+    },
+    older: {
+      title: '以前のバージョン',
+      body: 'すべてのリリースを、リリースノートと DMG の SHA-256 とともに掲載しています。',
+      changelog: '更新履歴',
+      github: 'GitHub のすべてのリリース',
+    },
+  },
   docs: {
     eyebrow: 'ドキュメント',
     title: 'RigOne の使い方',
@@ -914,8 +1038,1042 @@ export default {
     previous: '前へ',
     next: '次へ',
     pager: '前のページと次のページ',
-    englishNote: 'ドキュメントは英語で書かれています。',
+    englishNote: '以下のページは英語で書かれています。',
     helpHtml: 'わかりにくい点や誤りがあれば<a href="{issues}">課題を作成</a>してください。',
+    guidesGroup: '基本',
+    metaTitle: '{title} — RigOne ドキュメント',
+  },
+  guides: {
+    start: {
+      title: 'はじめに',
+      summary: 'Mac に RigOne をインストールし、必要ならアカウントを作成して、最初のタスクを始めます。',
+      sections: {
+        install: {
+          title: 'インストール',
+          blocks: [
+            'RigOne は、Apple Silicon 搭載で macOS {minMacOS} 以降の Mac で動きます。仕事での利用も含めて無料です。',
+            [
+              '<a href="{download}">ダウンロードページ</a>から DMG をダウンロードします。',
+              'DMG を開き、<strong>RigOne</strong> を <strong>Applications</strong> にドラッグします。',
+              'Applications から RigOne を開きます。',
+            ],
+            'RigOne 自体はモデルを持っていません。Claude Code や Codex など、あなたがインストールしたコーディングエージェントを起動し、エージェントは各プロバイダーとのあなた自身のプランを使います。少なくとも 1 つをインストールし、ターミナルでサインインしてください。詳しくは<a href="{engines}">エンジンとローカルモデル</a>をご覧ください。',
+          ],
+        },
+        account: {
+          title: 'アカウント',
+          blocks: [
+            'RigOne はアカウントがなくても Mac で動きます。組織、ほかのコンピューター、共有、リモートアクセスには RigOne アカウントが必要です。',
+            '<strong>Settings → Account</strong> を開き、<strong>Create an account</strong> または <strong>Sign in</strong> を選びます。メールアドレスを確認するため、RigOne がそのアドレスにコードを送ります。',
+            'アカウントは <code>api.rig-one.io</code> の RigOne サーバーが管理します。ほかの MonoOne アプリのアカウントとは別のものです。以前 MonoOne アカウントで RigOne にサインインしていた場合は、新しい RigOne アカウントを作成してください。',
+          ],
+        },
+        task: {
+          title: '最初のタスク',
+          blocks: [
+            'プロジェクトフォルダを開き、<strong>+</strong> または <strong>⌘N</strong> を押します。Auto がオンの状態で新しいタスクが開きます。',
+            'やりたいことを普段の言葉で書いて送信します。作業中は各ステップが表示され、判断が必要なときは RigOne があなたに尋ねます。Git を使うプロジェクトでは、コードのタスクごとに新しいブランチ上の専用コピーが作られるので、結果を取り込むまであなたのブランチはそのままです。',
+            '<a href="{tutorial}">ステップごとのチュートリアル</a>（英語）では、1 回の実行を最初から最後までたどります。',
+          ],
+        },
+        modes: {
+          title: 'One agent、Plan first、Auto',
+          blocks: [
+            'メッセージ欄の上で、タスクの進め方を選びます：',
+            [
+              '<strong>Auto</strong>：RigOne がゴールを計画し、エージェントを選び、その作業を調整します。',
+              '<strong>Plan first</strong>：エージェントがタスクを提案し、あなたがそれを確認します。あなたが実行するまで何も始まりません。',
+              '<strong>One agent</strong>：メッセージは選んだエージェントアプリに直接届きます。エージェントはプロジェクトのコンテキスト、スキル、接続を使って作業します。',
+            ],
+            '<code>/run</code>、<code>/ask</code>、<code>/tasks</code> などのコマンドを使うと、手動で操作できます。',
+          ],
+        },
+      },
+    },
+    organizations: {
+      title: '組織',
+      summary: '組織を使うと、複数の人が共有プロジェクトで作業できます。組織に参加しても、フォルダを組織につなぐまでは何も共有されません。',
+      sections: {
+        label: {
+          title: 'フォルダに付けるラベル',
+          blocks: [
+            '組織は、フォルダに付けるラベルです。フォルダは 1 つの組織に属するか、<strong>Private</strong> のままです。',
+            '組織に参加しても、あなたのフォルダやこの Mac は共有されません。フォルダを共有するには、プロジェクトメニューを開いて <strong>Connect to organization</strong> を選びます。',
+            '組織に送られるのは、つないだフォルダでの新しい会話だけです。それ以前の会話は Mac に残ります。',
+            '組織を作るには、<strong>Settings → Organizations</strong> を開き、<strong>Create organization</strong> を選びます。',
+          ],
+        },
+        private: {
+          title: '非公開タスク',
+          blocks: [
+            'つないだフォルダで新しいタスクを作ると、<strong>Private task</strong> スイッチがあります。オンにすると、タスクはこの Mac にとどまり、組織からは見えません。',
+            '非公開タスクは常にこの Mac で実行されます。',
+          ],
+        },
+        roles: {
+          title: 'ロールとアクセス権',
+          blocks: [
+            '組織の各メンバーは <strong>Owner</strong>、<strong>Admin</strong>、<strong>Member</strong> のいずれかです。Owner と Admin は人を招待し、各プロジェクトにどのチームがアクセスできるかを選びます。',
+            'チームへのアクセス権には 4 つのレベルがあります：',
+            [
+              '<strong>None</strong>：その人にはチームが表示されません。',
+              '<strong>View</strong>：会話と結果を読めますが、書き込みはできません。',
+              '<strong>Chat</strong>：チームのチャンネルで読み書きできます。',
+              '<strong>Manage</strong>：さらに、チームそのものと、アクセスできる人も変更できます。',
+            ],
+            'Owner と Admin は、ロールによってアクセス権を得ます。組織には少なくとも 1 人の Owner が必要なので、最後の Owner は組織を離れる前に所有権を引き継ぎます。',
+          ],
+        },
+        invite: {
+          title: '人を招待する',
+          blocks: [
+            'メールで招待するか、招待コードを渡します。コードは 8 文字で、リンクと QR コードとしても提供されます。有効期間は 7 日間です。',
+            '招待された人は、<strong>Settings → Organizations</strong> でコードまたはリンクを入力します。参加には RigOne アカウントが必要で、その人がサインインするまで招待は待機します。',
+            '使用済み、取り消し済み、または期限切れのコードは使えません。Admin に新しいコードを依頼してください。',
+          ],
+        },
+        domains: {
+          title: 'メールドメインで参加する',
+          blocks: [
+            '組織は <strong>Email domains</strong> で example.com などのドメインを追加できます。RigOne が TXT レコードを提示するので、ドメインを管理している場所に追加すると、RigOne がそれを確認します。',
+            'そのドメインの確認済みアドレスを持つ人には、参加の案内が表示されます。参加しても、その人のフォルダや Mac が共有されることはありません。',
+            '1 つのドメインを確認できるのは 1 つの組織だけです。',
+          ],
+        },
+      },
+    },
+    computers: {
+      title: 'コンピューターとステーション',
+      summary: 'タスクは、組織の別のコンピューターに送らない限り、この Mac で実行されます。開始前に、実行場所と支払い元が表示されます。',
+      sections: {
+        where: {
+          title: 'タスクの実行場所',
+          blocks: [
+            '新しいタスクは <strong>This Mac</strong> で実行されます。組織につないだフォルダでは、組織がコンピューターを選ぶ <strong>Automatic</strong> や、名前で指定した 1 台のコンピューターも選べます。',
+            'タスクを別のコンピューターに送るには、<strong>One agent</strong> を選びます。',
+            'macOS、Linux、Windows のいずれかのシステムを必須にすることもできます。',
+          ],
+        },
+        paid: {
+          title: '支払い元',
+          blocks: [
+            'タスクの開始前に、<strong>Runs on</strong> と <strong>Paid by</strong> が表示されます。タスクを実行するのは作業するコンピューターのエージェントアプリなので、<strong>Paid by</strong> には誰のアカウントが支払うか、つまり個人か組織のキーかが表示されます。',
+          ],
+        },
+        stations: {
+          title: 'ステーション',
+          blocks: [
+            'ステーションは、組織からタスクを受け取るコンピューターです。共有の Mac か、<code>rig-server</code> を実行する画面のないマシンです。',
+            'ステーションはプッシュ済みのブランチで作業し、リポジトリをクローンまたはプルします。プッシュしていない変更がステーションに送られることはありません。RigOne は、ブランチをプッシュするか、タスクをこの Mac に残すかを求めます。',
+            'ステーションでは、RigOne、GitHub、エージェントアプリに、個人のアカウントではなく組織の作業用のアカウントでサインインしてください。',
+            'Mac を共有するには、<strong>Computers</strong> を開き、<strong>Share this Mac</strong> でレベルを選びます：<strong>Don’t share this Mac</strong>、<strong>Only my teams</strong>、<strong>My teams in this organization</strong>、<strong>Organization work</strong>。稼働時間、費用の上限、誰のプランで支払うか、電源に接続しているときだけ作業を受けるかどうかも設定します。',
+            'RigOne 専用の macOS ユーザーを別に作ると、あなたのファイル、パスワード、サインイン情報をチームのステップから切り離せます。これは推奨であり、必須ではありません。',
+          ],
+        },
+        logs: {
+          title: '組織から見えるもの',
+          blocks: [
+            'ステップのログは、作業したコンピューターに残ります。組織から見えるのは、メッセージ、質問、進捗、結果です。',
+          ],
+        },
+        add: {
+          title: 'コンピューターを追加する',
+          blocks: [
+            '<strong>Settings → Organizations</strong> で組織を開き、<strong>Computers → Add a computer</strong> を選びます。選択肢は <strong>On this computer</strong>、<strong>On another computer (command)</strong>、<strong>Server from MonoOne</strong> の 3 つです。',
+            '<strong>On another computer (command)</strong> は、Ubuntu または Docker 上で動くウィンドウのない RigOne、<code>rig-server</code> 用のコマンドを用意します。コマンドを作成するのは Owner または Admin です。コマンドは 1 回だけ使え、すぐに期限が切れます。期限が切れたら、新しく作成してください。',
+            'そのコンピューターで、組織に参加させる別のアカウントで <code>rig-server</code> にサインインします。ほかの人と共有していない Bash ターミナルで履歴をオフにしてコマンドを貼り付け、<code>rig-server</code> を起動します。するとコンピューターが一覧に表示されます。',
+          ],
+        },
+        offline: {
+          title: 'コンピューターが使えなくなったとき',
+          blocks: [
+            'タスクを実行中のコンピューターがスリープしたり、応答しなくなったり、そのコンピューターの RigOne が終了またはアップデートしたりすると、RigOne は作業を組織の別のコンピューターに移せます。その場合、タスクには作業がどのコンピューターから移ってきたかと、その理由が表示されます。',
+            '<strong>Computers</strong> には、各コンピューターが <strong>Working</strong>、<strong>Idle</strong>、<strong>Leaving</strong>、<strong>Asleep</strong>、<strong>Offline</strong> のいずれかで表示されます。バッテリー駆動中に蓋を閉じると、Mac はオフラインになります。',
+          ],
+        },
+      },
+    },
+    servers: {
+      title: 'MonoOne が提供するサーバー',
+      summary: 'MonoOne が提供するサーバーは、1 つの組織専用の独立したマシンです。組織のほかのコンピューターと同じように動きます。',
+      sections: {
+        machine: {
+          title: 'マシン',
+          blocks: [
+            '各組織には、Amazon Web Services のストックホルムリージョン（eu-north-1）に専用の仮想マシンが用意されます。準備ができると <strong>Computers</strong> に表示されます。',
+            'プランによってマシンとディスクのサイズが異なります：',
+            [
+              '<strong>{planStart}</strong>：{specsStart}、月額 {priceStart}。',
+              '<strong>{planBusiness}</strong>：{specsBusiness}、月額 {priceBusiness}。',
+              '<strong>{planPro}</strong>：{specsPro}、月額 {pricePro}。',
+            ],
+            '価格は VAT 別です。年払いにすると {discount} 安くなります。',
+          ],
+        },
+        sleep: {
+          title: 'スリープと復帰',
+          blocks: [
+            'サーバーは作業のない状態が {idle} 分続くとスリープし、組織からタスクが送られると復帰します。',
+          ],
+        },
+        ai: {
+          title: '費用の負担',
+          blocks: [
+            'マシンの費用は MonoOne が負担します。サーバー上のエージェントが使う AI モデルの利用料は、あなたが自分のアカウントで各プロバイダーに直接支払います。',
+            'サーバーでは、プロバイダーのサブスクリプションでサインインするか、API キーを使えます。あなたがいなくても動く作業には、プロバイダーが API キーを提供している場合、API キーを推奨します。',
+          ],
+        },
+        buy: {
+          title: 'サーバーを購入する',
+          blocks: [
+            'サーバーは組織のオーナーが RigOne で購入します。<strong>Add a computer → Server from MonoOne</strong> から、または<a href="{pricing}">料金ページ</a>の <strong>{openApp}</strong> から購入できます。支払いは Stripe で行います。',
+            'サーバーは Free と Team のどちらでも使えます。サーバーは別契約です。',
+            '購入時に、<a href="{terms}">有料サービス利用規約</a>と<a href="{dpa}">データ処理契約</a>に同意します。MonoOne は、サーバー上の組織のデータをあなたに代わって処理します。',
+          ],
+        },
+        end: {
+          title: 'プランが終了したら',
+          blocks: [
+            'サービスの終了前に、サーバーからデータをダウンロードできます。終了時に MonoOne はサーバーをディスクごと削除し、バックアップはその保存期間が満了したときに削除します。依頼すると、MonoOne が削除を確認します。',
+          ],
+        },
+      },
+    },
+    engines: {
+      title: 'エンジンとローカルモデル',
+      summary: 'RigOne は、あなたが自分でインストールしてサインインしたコーディングエージェントを起動します：Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI、ACP エージェント。',
+      sections: {
+        apps: {
+          title: 'エージェントアプリ',
+          blocks: [
+            'RigOne は Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI で動きます。使いたいものをインストールし、それぞれターミナルでサインインしてください。各実行は、そのプロバイダーとのあなた自身のプランまたはキーを使います。',
+            'それぞれ <strong>Settings → Agent apps</strong> でオン・オフを切り替えます。RigOne が見つけられない場合は、インストールしてから、サイドバーの <strong>Retry</strong> を押します。',
+          ],
+        },
+        acp: {
+          title: 'ACP エージェント',
+          blocks: [
+            'Agent Client Protocol (ACP) に対応したほかのコーディングエージェントも使えます。<strong>Settings → ACP agents</strong> でオンにします。RigOne はこの Mac にインストールされているものを探します。<strong>Custom ACP agent</strong> では独自のエージェントを追加できます。',
+            'ACP エージェントには RigOne のコマンドチェックがありません。代わりに、エージェントの作業用コピーと、あなたに表示される承認カードがファイルを守ります。',
+          ],
+        },
+        local: {
+          title: 'ローカルモデル',
+          blocks: [
+            'Ollama と LM Studio は、それ自体はエンジンではありません。Mac 上でモデルを提供し、エンジンがそれを使います。',
+            'エージェントのモデル一覧で、この Mac のモデルを選びます。Claude Code はこの Mac のモデルを実行できないので、その場合は Codex を使ってください。',
+            'この Mac のモデルには、localhost、127.0.0.1、[::1] のいずれかとポート番号でアクセスします。Ollama は通常 <code>http://127.0.0.1:11434</code>、LM Studio は <code>http://127.0.0.1:1234</code> で待ち受けます。',
+          ],
+        },
+        missing: {
+          title: 'ほかのコンピューターにないエンジン',
+          blocks: [
+            'エージェントアプリはコンピューターごとに別々です。エージェントが必要とするアプリがないコンピューターでは、そのエージェントは <strong>not on this computer</strong> と表示されます。そのコンピューターでアプリをインストールするかサインインするか、ほかのアプリを選んでください。',
+          ],
+        },
+      },
+    },
+    routines: {
+      title: 'ルーティンと Webhook',
+      summary: 'チームのルーティンは、選んだタイミングでメッセージを送るか、タスクを作ります。公開アドレスがあれば、インターネット上のサービスからも開始できます。',
+      sections: {
+        routine: {
+          title: 'ルーティン',
+          blocks: [
+            'ルーティンはチームに属し、選んだタイミングでメッセージを送るか、タスクを作ります。タイミングは数分ごと、1 時間ごと、毎日、平日、毎週、または cron の行で指定します。',
+            'チームのルーティンを開き、<strong>Add routine</strong> を選びます。',
+          ],
+        },
+        address: {
+          title: '公開アドレス',
+          blocks: [
+            '組織のチームのルーティンには、公開アドレスを付けられます。<strong>Turn on public address</strong> を選ぶと、インターネット上のサービスが署名付きの POST リクエストでルーティンを開始できるようになります。',
+            '<strong>Turn off</strong> で公開アドレスは終了し、サービスはインターネットからルーティンを開始できなくなります。',
+          ],
+        },
+        signature: {
+          title: '署名付きリクエスト',
+          blocks: [
+            '送信するサービスに、アドレスと署名用のシークレットを渡します。シークレットはルーティンごとに異なります。サービスは Standard Webhooks の方式でリクエストに署名し、RigOne は署名が正しくないリクエストを拒否します。',
+            '<strong>Make new secret</strong> でシークレットを置き換えます。現在のシークレットはすぐに使えなくなります。',
+          ],
+        },
+        waiting: {
+          title: 'コンピューターがスリープしているとき',
+          blocks: [
+            'ルーティンは組織のコンピューターで実行されます。そのコンピューターがスリープしている間、リクエストは待機します。',
+          ],
+        },
+        requests: {
+          title: '最近のリクエスト',
+          blocks: [
+            '<strong>Recent requests</strong> には、届いたリクエストとその結果が表示されます：<strong>Waits for this computer</strong>、<strong>Started the routine</strong>、<strong>Refused</strong>、<strong>Did not work</strong>。',
+            '<strong>Send again</strong> でリクエストをもう一度届けます。',
+          ],
+        },
+      },
+    },
+    chrome: {
+      title: 'Chrome パネルとプラグイン',
+      summary: 'RigOne 拡張機能を使うと、あなたが共有した Chrome のタブでエージェントが作業でき、サイドパネルからエージェントとチャットできます。プラグインでは、必要な部分だけを追加できます。',
+      sections: {
+        panel: {
+          title: 'Chrome 拡張機能',
+          blocks: [
+            '仕事で使う Chrome プロフィールに RigOne 拡張機能を追加し、<strong>Settings → Chrome</strong> でつなぎます。',
+            'エージェントは、あなたが共有したタブか、開くのを許可したタブでだけ、あなたのサインイン状態のまま作業します。新しいサイトで作業する前には RigOne があなたに確認し、タブはいつでも取り戻せます。RigOne はパスワード、コード、カード番号を入力しません。',
+            '拡張機能がデータをどう扱うかは、<a href="{chromePrivacy}">プライバシーポリシー</a>（英語）をご覧ください。',
+          ],
+        },
+        chat: {
+          title: 'サイドパネルでチャットする',
+          blocks: [
+            'Chrome のツールバーから RigOne パネルを開きます。<strong>Chat</strong> でフォルダとエージェントを選び、メッセージを書きます。<strong>Attach current tab</strong> を使うと、表示中のページをエージェントに渡せます。',
+            'チャットは <strong>Private chat</strong> か <strong>Organization task</strong> のどちらかです。エージェントがカードを開いたら、次のメッセージを送る前に回答してください。',
+          ],
+        },
+        plugins: {
+          title: 'プラグイン',
+          blocks: [
+            'プラグインは <strong>Settings → Plugins</strong> にあり、<strong>Installed</strong> と <strong>Store</strong> のタブがあります。ストアのパッケージは署名済みで、変更は RigOne の再起動後に有効になります。',
+            'どんなプラグインがあるかは、<a href="{plugins}">プラグインページ</a>をご覧ください。プラグイン作成者向けのツールキットは MIT License で提供されています。詳しくは<a href="{license}">ライセンス</a>をご覧ください。',
+          ],
+        },
+      },
+    },
+    billing: {
+      title: 'プランと請求',
+      summary: 'RigOne は無料です。組織が支払うのは、参加する人数を増やす場合と、MonoOne が提供するサーバーを使う場合だけです。',
+      sections: {
+        free: {
+          title: 'Free',
+          blocks: [
+            'アプリは仕事での利用も含めて無料です。Free の組織には最大 {freeSeats} 人が参加できます。',
+          ],
+        },
+        team: {
+          title: 'Team',
+          blocks: [
+            'Team は 1 人あたり月額 {priceTeam} です。有料のメンバー枠の数を選べます。',
+            '年払いにすると、すべての有料プランが {discount} 安くなり、Team は 1 人あたり月額 {priceTeamYear} になります。',
+          ],
+        },
+        servers: {
+          title: 'サーバー',
+          blocks: [
+            '月額料金は、{planStart} が {priceStart}、{planBusiness} が {priceBusiness}、{planPro} が {pricePro} です。各プランの内容は<a href="{servers}">MonoOne が提供するサーバー</a>をご覧ください。',
+          ],
+        },
+        tax: {
+          title: '価格と VAT',
+          blocks: [
+            '価格はユーロ建てで、VAT 別です。Stripe Tax が請求先情報をもとに税額を計算し、EU の VAT 番号を VIES で確認します。支払い前に合計額を確認できます。',
+            '組織のオーナーは RigOne から Stripe で支払い、請求書は Stripe の請求ポータルで確認できます。',
+          ],
+        },
+        cancel: {
+          title: '解約',
+          blocks: [
+            '更新前に RigOne で解約してください。支払い済みの期間が終わるまで利用できます。Team とサーバーは別々に解約します。',
+            'すべてのプランの比較は<a href="{pricing}">料金</a>をご覧ください。',
+          ],
+        },
+      },
+    },
+    license: {
+      title: 'ライセンス',
+      summary: 'RigOne は仕事での利用も含めて無料です。AGPL-3.0 で公開されたリリースは引き続き AGPL-3.0 の下にあり、同意画面のある最初のリリースから EULA が適用されます。',
+      sections: {
+        free: {
+          title: '仕事での利用も無料',
+          blocks: [
+            'RigOne は、個人でも、会社でも、クライアントのための仕事でも、無料で使えます。支払うのは AI プロバイダーへの利用料と、Team またはサーバーを選んだ場合の MonoOne への料金だけです。',
+          ],
+        },
+        agpl: {
+          title: 'AGPL-3.0 で公開されたリリース',
+          blocks: [
+            '初回起動時に画面でライセンスへの同意を求める最初のリリースより前のリリースは、すべて GNU AGPL-3.0 で公開されました。これらのリリースは、AGPL-3.0 が与える権利（ソースコードに対する権利を含む）とともに、引き続き AGPL-3.0 の下にあります。',
+          ],
+        },
+        eula: {
+          title: '使用許諾契約（EULA）',
+          blocks: [
+            '同意画面のある最初のリリースから、<a href="{eula}">使用許諾契約（EULA）</a>が適用され、ソースコードは非公開になります。そのリリースを初めて開くときに、この契約に同意します。',
+            '有料サービスには<a href="{terms}">有料サービス利用規約</a>が適用されます。',
+          ],
+        },
+        mit: {
+          title: 'プラグインのツールキット',
+          blocks: [
+            'プラグイン作成者向けのツールキット（SDK）とサンプルプラグインは MIT License で提供されます。EULA はこれらには適用されません。',
+          ],
+        },
+      },
+    },
+  },
+  legal: {
+    eyebrow: '法的文書',
+    documentsLabel: '法的文書',
+    onThisPage: 'このページの内容',
+    updated: '最終更新',
+    version: 'バージョン {version}',
+    bindingHtml: 'この翻訳は参考用です。拘束力を持つのは<a href="{polish}">ポーランド語版</a>です。',
+    bindingSelf: 'この版が拘束力を持ちます。',
+    extensionPrivacy: 'RigOne for Chrome のプライバシー',
+    controller: {
+      role: {
+        eula: 'ライセンサー',
+        terms: 'サービス提供者',
+        privacy: '管理者',
+        dpa: '処理者',
+      },
+      entity: '{name}（個人事業主、商号「{firm}」、ブランド {brand}）',
+      address: '住所',
+      country: 'ポーランド',
+    },
+    documents: {
+      eula: { short: '使用許諾契約（EULA）' },
+      terms: { short: '有料サービス利用規約' },
+      privacy: { short: 'プライバシーポリシー' },
+      dpa: { short: 'データ処理契約（DPA）' },
+    },
+    eula: {
+      title: '使用許諾契約（EULA） — RigOne',
+      description: 'macOS 用 RigOne アプリを、仕事での利用も含めて無料で使うための条件：ライセンスの範囲、AGPL でリリースされた版、テレメトリー、責任、準拠法。',
+      breadcrumb: '使用許諾契約',
+      heading: 'エンドユーザー使用許諾契約（EULA）',
+      lead: 'この契約は、macOS 用 RigOne アプリを使うための条件を定めます。RigOne は、会社での仕事やクライアントのための仕事を含めて無料です。この契約が適用されるバージョンを初めて起動するときに、同意画面でワンクリックして契約に同意します。',
+      sections: {
+        scope: {
+          title: '当事者と契約の対象',
+          blocks: [
+            'この契約は、MonoOne のブランドで RigOne を提供する上記のライセンサー（以下「MonoOne」または「当方」）と、RigOne をインストールまたは起動する個人または会社（以下「あなた」）との間で締結されます。会社その他の組織を代表して同意する場合、あなたは、この目的のためにその組織を代表する権限があることを表明します。',
+            'この契約は、macOS 用 RigOne アプリと、そのアップデート、ドキュメント、アプリに含まれるプラグイン（以下「本プログラム」）を対象とします。本プログラムは、ポーランド消費者権利法上のデジタルコンテンツ、つまりデジタル形式で作成され提供されるデータです。MonoOne アカウントの機能はデジタルサービスであり、第 6 項で説明します。',
+            'RigOne を初めて開いたときに表示されるウィンドウで <strong>Accept</strong> をクリックすると、この契約が成立します。ウィンドウには契約の全文へのリンクがあります。全文はこのページにも掲載されており、いつでも保存または印刷できます。',
+          ],
+        },
+        versions: {
+          title: 'AGPL でリリースされた版とこの契約に基づく版',
+          blocks: [
+            '初回起動時に同意画面でこの契約への同意を求める最初のリリースより前の RigOne の各版は、すべて GNU Affero General Public License バージョン 3（AGPL-3.0）でリリースされました。これらの版は、新しい版がリリースされた後も、AGPL-3.0 がその受領者に与える権利（これらの版のソースコードに対する権利を含む）とともに、引き続き AGPL-3.0 の下にあります。',
+            'この契約は、初回起動時に同意画面でこの契約への同意を求める最初のリリースから適用されます。この契約に同意すると、あなたはそのような版をこの契約の条件で使用することになります。これによって、AGPL-3.0 でリリースされた版の複製に対するあなたの権利が変わることはありません。',
+            'プラグイン作成者向けのツールキット（SDK）とサンプルプラグインは MIT License で提供され、その条文が添付されています。この契約はこれらには適用されません。',
+          ],
+        },
+        license: {
+          title: 'ライセンス',
+          blocks: [
+            '当方はあなたに、本プログラムを使用するための非独占的かつ無償のライセンスを、地域の制限なく、契約期間中（第 12 項）許諾します。このライセンスは、会社での利用やクライアントのための仕事を含む、私的利用と商業利用の両方に及びます。',
+            'ライセンスに基づき、あなたは次のことができます。',
+            [
+              'このウェブサイトに記載された入手先から本プログラムをダウンロードし、あなたまたはあなたの組織が使用する任意の台数の Mac にインストールすること',
+              '本プログラムを起動、表示、使用すること。これには、その使用に必要な範囲での永続的または一時的な複製を含みます（ポーランド著作権及び著作隣接権法第 74 条第 4 項第 1 号）',
+              '本プログラムの使用に必要な場合に、バックアップコピーを作成すること（同法第 75 条第 2 項第 1 号）',
+            ],
+            'このライセンスは譲渡できず、サブライセンスを許諾する権利を含みません。本プログラムを使うあなたの組織の各メンバーは、初めて開くときに自分の名義でこの契約に同意します。',
+            'この契約で明示的に許諾されていない権利は、すべて当方に留保されます。このライセンスは、RigOne、MonoOne、IndexOne の名称と標章には及びません。',
+          ],
+        },
+        limits: {
+          title: 'ライセンスの対象外',
+          blocks: [
+            '当方の同意なしに、あなたは次のことをしてはなりません。',
+            [
+              '本プログラムを逆コンパイルもしくは逆アセンブルし、またはその他の方法でソースコードを復元すること。ただし、下記の段落に従います',
+              '本プログラムを翻訳、改作、変更すること。その署名と保護を除去または回避することを含みます',
+              '本プログラムまたはその複製を頒布、賃貸、貸与すること。その代わりに、このウェブサイトへのリンクを共有することはでき、誰でもそこから本プログラムを自分でダウンロードできます',
+              '著作権、ライセンス、作成者に関する表示を削除または変更すること',
+              '本プログラムを違法に、または他人の権利を侵害する方法で使用すること',
+            ],
+            'これらの制限は、ポーランド著作権及び著作隣接権法が権利者の同意なしに認める行為には適用されません。特に、あなたは、本プログラムのアイデアと原理を理解するためにその動作を観察、研究、テストする権利、および独立して作成されたプログラムとの相互運用性を実現するために必要な場合にコードを複製し、またはその形式を翻訳する権利を、同法第 75 条第 2 項および第 3 項の条件のもとで保持します。これらの規定に反する条項は無効です（第 76 条）。',
+            'これらの制限は、それぞれ独自のライセンスが適用されるオープンソースコンポーネントにも適用されません（第 5 項）。',
+          ],
+        },
+        components: {
+          title: '第三者のコンポーネント、エージェントアプリ、モデル',
+          blocks: [
+            '本プログラムにはオープンソースコンポーネントが含まれています。各コンポーネントにはそれぞれのライセンスが適用され、その一覧とライセンス条文が本プログラムに添付されています。あるコンポーネントのライセンスがこの契約より広い権利をあなたに与える場合、そのコンポーネントにはそのライセンスが適用されます。',
+            'RigOne は、Claude Code、Codex、OpenCode、Gemini CLI などのエージェントアプリを起動し、あなたが選んだモデル提供者やサービスに接続します。あなたは、それらの提供者とのあなた自身の契約に基づいて、それらをインストールし、サインインし、その料金を支払います。この契約はそれらに対する権利をあなたに与えるものではなく、当方はそれらの動作、可用性、費用について責任を負いません。',
+          ],
+        },
+        services: {
+          title: 'MonoOne アカウント、有料サービス、個人データ',
+          blocks: [
+            '本プログラムはアカウントなしで動作します。Boards、組織、チームプロジェクト、共有、Remote access には MonoOne アカウントが必要です。これらの機能は、当方がこの契約の条件で無料で提供するデジタルサービスです。',
+            'Team プランや MonoOne が提供するサーバーなどの有料サービスは、<a href="{terms}">有料サービス利用規約</a>に基づいて提供されます。MonoOne が提供するサーバーを使う場合、当方は<a href="{dpa}">データ処理契約</a>に基づき、処理者としてあなたの組織のデータを処理します。',
+            '当方が個人データをどのように処理するかは、<a href="{privacy}">プライバシーポリシー</a>に記載されています。',
+          ],
+        },
+        content: {
+          title: 'あなたのコードとファイル',
+          blocks: [
+            '当方は、あなたが RigOne で扱うコード、ファイルその他のコンテンツ、およびエージェントの作業結果に対して、いかなる権利も取得しません。本プログラムは、あなたの Mac 上で、あなたが開いたフォルダーで動作します。',
+            'エージェントは、あなたのフォルダー内でファイルを作成、変更、削除し、コマンドを実行することができます。RigOne はこれらの変更を確認できるように表示しますが、何を受け入れ、何を公開するかを決めるのはあなたです。エージェントが重要なデータを扱う前に、そのバックアップを取ってください。',
+          ],
+        },
+        telemetry: {
+          title: 'テレメトリー',
+          blocks: [
+            '本プログラムは、テレメトリー、アクセス解析、クラッシュレポートを当方にも他の誰にも送信しません。本プログラムが行う接続（たとえばアップデートとプラグイン一覧のダウンロードや、アカウント機能の提供のための接続）は、<a href="{privacy}">プライバシーポリシー</a>に記載されています。',
+            '将来、本プログラムが利用データを収集することになった場合は、どのデータを、いつ、何の目的で収集するかを、この契約とプライバシーポリシーの新しいバージョンで事前に説明します。収集はあなたの同意がある場合にのみ行われ、あなたはアプリの設定でいつでもオフにできます。',
+          ],
+        },
+        updates: {
+          title: 'アップデート',
+          blocks: [
+            '当方はアップデートをこのウェブサイトの GitHub 上のリリースで公開し、RigOne はそこからダウンロードします（Settings → About）。各版の変更内容は、このウェブサイトのリリースノートに記載されています。',
+            'あなたが消費者である場合、当方は、本プログラムの契約適合性を維持するために必要なアップデート（セキュリティアップデートを含む）と、それをインストールしなかった場合の結果についてお知らせします。あなたがそのようなアップデートを合理的な期間内にインストールしなかったことのみに起因する不適合について、当方は責任を負いません（ポーランド消費者権利法第 43k 条第 3 項および第 4 項）。',
+          ],
+        },
+        warranty: {
+          title: '無保証',
+          blocks: [
+            '本プログラムは無料であり、当方は現状のまま提供します。法律が認める範囲で、当方は、本プログラムが中断や誤りなく動作すること、あなたの期待を満たすこと、すべてのエージェントアプリおよびすべてのモデルと連携することを約束しません。',
+            'あなたが消費者または消費者と同等の権利を有する個人事業主である場合、契約によって排除できないすべての権利、特にデジタルコンテンツおよびデジタルサービスの契約適合性に関するポーランド消費者権利法第 5b 章に基づく権利を保持します。同法よりあなたに不利な条項は、あなたを拘束しません（同法第 7 条）。',
+          ],
+        },
+        liability: {
+          title: '責任',
+          blocks: [
+            '当方は、本プログラムの使用または使用不能から生じる損害（データ、コード、利益の損失、およびエージェントの行動やあなたが承認したコマンドの結果を含みます）について、当方が故意に損害を生じさせた場合を除き、責任を負いません。',
+            'この制限は、人身損害、法律が排除または大幅な制限を認めない消費者または消費者と同等の権利を有する個人事業主に対する責任（ポーランド民法典第 385³ 条第 1 号および第 2 号ならびに第 385⁵ 条）、その他法律が責任の制限を禁じる場合には適用されません。',
+          ],
+        },
+        term: {
+          title: '期間と終了',
+          blocks: [
+            'この契約の期間は無期限です。あなたは、すべてのコンピューターから本プログラムを削除することで、いつでも契約を終了できます。',
+            '当方は、正当な理由がある場合、特に第 4 項への重大な違反があった場合に、30 日前の予告をもってこの契約を解約できます。',
+            '契約が終了したら、あなたは本プログラムの使用をやめ、その複製を削除します。本プログラムがあなたの Mac に保存したファイルはあなたのものであり、そのまま残ります。契約の終了は、AGPL-3.0 でリリースされた版に対するあなたの権利に影響しません。',
+          ],
+        },
+        changes: {
+          title: '契約のバージョンと本プログラムの変更',
+          blocks: [
+            '契約のバージョンと最終更新日は、このページの上部にあります。当方が新しいバージョンを発行した場合、RigOne は、そのバージョンが適用される本プログラムの版を初めて開くときに同意を求めます。同意しない場合は、インストール済みの版を従前の条件で引き続き使用できます。',
+            '当方は、次の正当な理由により、本プログラムと無料のアカウント機能を変更することがあります。',
+            [
+              'セキュリティを維持するため、またはエラーを修正するため',
+              '法律、macOS、または連携するサービス（エージェントアプリやモデル提供者を含む）の変更に対応するため',
+              '機能を追加、変更、廃止して、それらを発展させるため',
+            ],
+            '変更によってあなたに費用が生じることはなく、当方は変更をリリースノートでお知らせします。あなたが消費者であり、変更がデジタルサービスへのあなたのアクセスまたはその利用に重大かつ不利な影響を与える場合、当方は事前にお知らせし、あなたはポーランド消費者権利法第 43q 条に基づく権利を有します。',
+          ],
+        },
+        law: {
+          title: '準拠法と紛争',
+          blocks: [
+            'この契約にはポーランド法が適用されます。あなたが他の国に常居所を有する消費者である場合、ポーランド法の選択によって、その国の法律の強行規定による保護が奪われることはありません（ローマ I 規則第 6 条第 2 項）。',
+            '事業者との紛争は、Człuchów にあるライセンサーの所在地を管轄する裁判所が解決します。これは、消費者および消費者と同等の権利を有する個人事業主には適用されません。これらの者の紛争は法律に基づく管轄裁判所が解決し、他の欧州連合加盟国の消費者は、自身の居住地の裁判所で当方を訴えることもできます（ブリュッセル I bis 規則第 18 条）。',
+            '消費者は、裁判外紛争解決を利用することもできます。ポーランド競争・消費者保護庁は、これを支援する機関の一覧を <a href="https://polubowne.uokik.gov.pl">polubowne.uokik.gov.pl</a> で公開しています。',
+            'この契約はポーランド語で作成され、その版が拘束力を持ちます。その他の言語版は参考用の翻訳です。',
+          ],
+        },
+        contact: {
+          title: 'お問い合わせ',
+          blocks: [
+            'この契約については、このページ上部に記載したライセンサーの郵送先住所宛てに書面でご連絡ください。',
+            '個人データを含まない質問や不具合の報告は、<a href="{issues}">公開の課題トラッカー</a>に投稿できます。そこには個人データ、アカウント情報、秘密情報を投稿しないでください。',
+          ],
+        },
+      },
+    },
+    terms: {
+      title: '有料サービス利用規約 — RigOne',
+      description: 'Team プランと MonoOne が提供するサーバーのルール：プラン、支払い、期間と更新、解約、返金、撤回権、苦情。',
+      breadcrumb: '有料サービス利用規約',
+      heading: '有料サービス利用規約',
+      lead: 'この規約は、RigOne の有料サービスである Team プランと MonoOne が提供するサーバーのルールを定めます。プラン、支払い、期間と更新、解約、返金、撤回権、苦情について説明します。有料サービスはまだ販売されていません。',
+      sections: {
+        scope: {
+          title: 'サービス提供者と適用範囲',
+          blocks: [
+            '有料サービスは、MonoOne のブランドで RigOne を提供する上記のサービス提供者（以下「MonoOne」または「当方」）が提供します。この規約は、これらのサービスを電子的手段で提供するためのルールを定め、あなた（以下「あなた」または「顧客」）が当方と締結する契約の一部となります。',
+            'RigOne アプリは無料です。同意画面が表示される最初のリリースから、<a href="{eula}">使用許諾契約（EULA）</a>が適用されます。この規約はその契約を変更しません。個人データの処理は<a href="{privacy}">プライバシーポリシー</a>に、MonoOne が提供するサーバー上の組織データの処理は<a href="{dpa}">データ処理契約</a>に記載されています。',
+            '有料サービスはまだ販売されていません。開始されるまで、この規約は参考情報であり、契約の申込みではありません。契約を締結する前に、あなたは再度この規約を確認し、その時点で有効なバージョンに同意します。',
+          ],
+        },
+        definitions: {
+          title: '定義',
+          blocks: [
+            [
+              '<strong>消費者</strong>：自身の事業または職業に直接関係しない契約を当方と締結する自然人',
+              '<strong>消費者と同等の権利を有する個人事業主</strong>：自身の事業に直接関係する契約を締結する自然人で、その契約がその者にとって職業的性質を持たないことが契約から明らかな者（ポーランド消費者権利法第 7aa 条、ポーランド民法典第 385⁵ 条）。第 10 項および第 11 項に記載された権利を有します',
+              '<strong>組織</strong>：顧客がサービスを購入する対象となる RigOne 内の組織とそのメンバー',
+              '<strong>デジタルコンテンツ</strong>：デジタル形式で作成され提供されるデータ（ポーランド消費者権利法第 2 条第 5 号）',
+              '<strong>デジタルサービス</strong>：デジタル形式のデータの作成、処理、保存もしくはそれへのアクセス、そのデータの共有、またはそのデータとのその他のやり取りを可能にするサービス（同法第 2 条第 5a 号）',
+              '<strong>請求期間</strong>：前払いで支払う 1 か月または 1 年',
+            ],
+            'この規約の有料サービスは、継続的に提供されるデジタルサービスです。RigOne アプリは、当方が無料で提供するデジタルコンテンツです。',
+          ],
+        },
+        plans: {
+          title: 'プラン',
+          blocks: [
+            '当方は次のプランを提供します。',
+            [
+              '<strong>Free</strong>：RigOne アプリと MonoOne アカウントの機能を無料で利用できます',
+              '<strong>Team</strong>：組織向けのプランで、組織内の人数に応じて課金されます',
+              '<strong>Server Start、Server Business、Server Pro</strong>：MonoOne が提供するサーバー。Amazon Web Services のストックホルムリージョン（eu-north-1）にある 1 つの組織専用の仮想マシンで、RigOne がその組織のタスクを実行します。プランによってマシンとディスクのサイズが異なります',
+            ],
+            'サーバーは作業のない状態が 5 分続くとスリープし、組織がタスクを送ると起動します。マシンの費用は当方が支払い、サーバー上のエージェントが使う AI モデルの費用は、あなたが自分のアカウントで各提供者に直接支払います。サーバーでは、提供者のサブスクリプションでサインインするか、API キーを使用できます。当方は API キーを推奨します。',
+            'プランの内容と価格は購入前に表示します。価格はユーロ建てです。消費者には VAT 込みの価格を表示します。有効な EU VAT 番号を持つ他の欧州連合加盟国の事業者には、リバースチャージの請求書を発行します。',
+          ],
+        },
+        requirements: {
+          title: '技術要件',
+          blocks: [
+            '有料サービスを利用するには、次のものが必要です。',
+            [
+              'Apple シリコンを搭載し macOS 13 以降を実行する Mac と、最新版の RigOne アプリ',
+              'MonoOne アカウントとインターネット接続',
+              'Stripe の支払いページで支払うためのウェブブラウザー',
+              '使用したいエージェントアプリまたはモデルの提供者のアカウント（MonoOne が提供するサーバー上で使う場合を含む）',
+            ],
+            'サービスを通じて違法なコンテンツを提供してはなりません。',
+          ],
+        },
+        order: {
+          title: '契約の締結',
+          blocks: [
+            '契約は RigOne アプリで次のように締結します。',
+            [
+              'プランと請求期間を選びます',
+              'この規約に同意し、MonoOne が提供するサーバーの場合はデータ処理契約にも同意します。当方は同意したバージョンと時刻を記録します',
+              'あなたが消費者または消費者と同等の権利を有する個人事業主で、撤回期間の終了前にサービスの提供開始を希望する場合は、そのことを明示的に求めます（第 10 項）',
+              'ブラウザーで開く Stripe の支払いページで支払います',
+            ],
+            '契約は支払いが確認された時点で成立します。当方は、契約成立の確認を、この規約およびサービスの早期開始を求めたあなたの請求の記録とともに、あなたの MonoOne アカウントのメールアドレスに送信します。',
+            '第 10 項に別段の定めがない限り、当方は契約成立後ただちにサービスを利用可能にします。MonoOne が提供するサーバーは、準備ができると組織のコンピューター一覧に表示されます。',
+          ],
+        },
+        payment: {
+          title: '支払いと請求書',
+          blocks: [
+            '支払いは Stripe（Stripe Payments Europe, Ltd.、アイルランド）が処理します。利用可能な支払い方法は支払いページに表示されます。各請求期間の料金は、その開始時に前払いで支払います。',
+            'Stripe は VAT を計算して請求書を発行し、あなたはそれをメールで受け取ります。事業者として購入する場合は、支払いページで名称、住所、VAT 番号を入力してください。当方は EU VAT 番号を VIES システムで確認します。',
+            '次の期間の支払いに失敗した場合、当方はメールでお知らせします。それでも支払いがない場合、当方は支払いがあるまで有料サービスを停止することがあります。停止によって組織のデータが削除されることはありません。',
+          ],
+        },
+        renewal: {
+          title: '期間と更新',
+          blocks: [
+            'プランの料金は月払いまたは年払いで支払います。年払いの場合は 1 か月あたりの価格が安くなります。購入前に両方の価格を表示します。',
+            '契約は、あなたが解約するまで（第 8 項）、同じ長さの次の請求期間に自動的に更新されます。更新日と金額はアプリに表示されます。',
+            '当方は、インフラ費用、税金、または法律の変更を理由とする場合に限り、将来の期間の価格を変更できます。新しい価格は、それが適用される期間の開始の少なくとも 30 日前までにメールでお知らせします。同意しない場合は、更新前に費用なしで解約できます。',
+          ],
+        },
+        cancel: {
+          title: '解約とプランの変更',
+          blocks: [
+            'プランはいつでも、アプリで、またはサービス提供者の郵送先住所宛てに書面で連絡することで解約できます。解約は現在の請求期間の終了時に効力を生じます。それまでは支払い済みの有料サービスを利用でき、その後は契約が更新されず、組織は Free プランに移行します。',
+            'サーバーのプランが終了すると、当方はサーバーを停止し、データ処理契約に従ってその上のデータを削除します。プランが終了する前に、必要なものをダウンロードできます。',
+            'プランや人数はアプリで変更します。変更を確定する前に、いつから有効になるか、料金がどう変わるかを表示します。',
+          ],
+        },
+        refunds: {
+          title: '返金',
+          blocks: [
+            '解約後、支払い済みの請求期間の未使用分は返金しません。次の場合は返金します。',
+            [
+              '契約を撤回した後（第 10 項）',
+              'サービスが契約に適合しないことを理由に価格を減額し、または契約を撤回した後（第 11 項）',
+              'サービスの変更（第 13 項）またはこの規約の変更（第 15 項）を理由にあなたが契約を解約したとき（期間の未使用分）',
+              'あなたの側にない理由で当方がサービスの提供をやめたとき（期間の未使用分）',
+            ],
+            '返金は、不当な遅滞なく、遅くとも 14 日以内に、支払いに使われたものと同じ支払い方法で行います。ただし、あなたが費用のかからない別の方法に明示的に同意した場合を除きます。',
+          ],
+        },
+        withdrawal: {
+          title: '撤回権',
+          blocks: [
+            'あなたが消費者または消費者と同等の権利を有する個人事業主である場合、遠隔で締結した契約を、締結日から 14 日以内に、理由を示さず費用なしで撤回できます。ただし、以下に記載する例外があります（ポーランド消費者権利法第 27 条および第 28 条第 2 号）。',
+            '撤回するには、このページ上部に記載したサービス提供者の郵送先住所宛てに撤回の意思表示を送ってください。ポーランド消費者権利法附属書 2 の書式例を使うこともできますが、義務ではありません。期限内に意思表示を発送すれば足ります（第 30 条）。',
+            '有料サービスはデジタルサービスです。14 日が経過する前に、あなたがサービスの開始を明示的に求め、サービスが完全に履行されると撤回権を失うことを了承した場合（第 21 条第 2 項）、当方はただちにサービスを開始します。そのような請求の後に撤回した場合、あなたは撤回までに提供されたサービスについて、その範囲に比例した料金を支払います（第 35 条）。撤回権は、あなたの明示的な事前の同意のもとでサービスが完全に履行されたときに消滅します（第 38 条第 1 項第 1 号）。そのような請求がない場合、当方は契約締結から 14 日が経過した後にサービスを開始します。',
+            '有形の媒体で提供されない有料のデジタルコンテンツの場合は異なります。撤回権は、当方があなたの明示的な事前の同意のもとで、その権利を失うことをあなたに知らせ、あなたがそれを了承し、あなたに確認を送付した後に、その提供を開始した時点で消滅します（第 38 条第 1 項第 13 号）。RigOne アプリは無料であるため、このルールは適用されません。',
+            '撤回後の返金については第 9 項に記載されています。',
+          ],
+        },
+        conformity: {
+          title: 'サービスの契約適合性',
+          blocks: [
+            '当方は、契約に基づき有料サービスを提供すべき期間全体を通じて、そのサービスが契約に適合することについて責任を負います（ポーランド消費者権利法第 43l 条第 3 項）。',
+            'あなたが消費者または消費者と同等の権利を有する個人事業主で、サービスが契約に適合しない場合、あなたは次のことができます。',
+            [
+              '契約への適合を求めること。当方は、合理的な期間内に、あなたに重大な不便をかけず、当方の費用でこれを行います（第 43m 条）',
+              '第 43n 条に定める場合、特に当方がサービスを契約に適合させない場合に、価格の減額または契約の撤回を表明すること。不適合が軽微な場合は契約を撤回できません',
+            ],
+            '価格の減額または撤回の後に支払うべき金額は、あなたの意思表示を受け取ってから 14 日以内に返金します（第 43o 条第 6 項）。サービスが契約に適合していなかった期間の料金は請求しません。',
+          ],
+        },
+        complaints: {
+          title: '苦情',
+          blocks: [
+            '苦情は、このページ上部に記載したサービス提供者の郵送先住所宛てに送ってください。何についての苦情で、何を求めるかを記載し、当方があなたの契約と照合できるよう MonoOne アカウントのメールアドレスを記入してください。',
+            '当方は苦情を受け取ってから 14 日以内に、書面またはメールで回答します。あなたが消費者で、当方がこの期間内に回答しない場合、苦情は認められたものとみなされます（ポーランド消費者権利法第 7a 条）。当方はすべての顧客に同じ回答期間を適用します。',
+          ],
+        },
+        changes: {
+          title: 'サービスの変更',
+          blocks: [
+            '当方は、契約適合性の維持に必要でない有料サービスの変更を、次の正当な理由がある場合に限り行うことができます。',
+            [
+              'サービスまたはデータのセキュリティを維持するため',
+              '法律の変更または当局の決定のため',
+              '当方が利用するサービスの提供者、特に Amazon Web Services と Stripe の条件または提供内容の変更のため',
+              '機能を追加し、またはその動作を変更して、サービスを発展させるため',
+            ],
+            '変更によってあなたに費用が生じることはなく、当方は各変更について明確にお知らせします（第 43p 条）。変更があなたのサービスへのアクセスまたはその利用に重大かつ不利な影響を与える場合、当方は合理的な期間をおいて事前にメールでお知らせします。その場合、消費者は、変更またはその通知から 30 日以内に、予告期間なしで契約を解約できます（第 43q 条）。',
+          ],
+        },
+        use: {
+          title: '利用ルール',
+          blocks: [
+            '有料サービスを利用する際、あなたは次のことを守ります。',
+            [
+              'サービスを通じて違法なコンテンツを提供せず、他人の権利の侵害に使用しないこと',
+              '使用するエージェントアプリとモデルの提供者の条件（MonoOne が提供するサーバー上での使用を含む）を遵守すること',
+              'アカウントのサインイン情報と、あなたが設定する提供者の鍵とアカウントを保護すること',
+              '他の組織のサーバー、データ、アカウントにアクセスしようとしないこと',
+            ],
+            'あなたがこれらのルールに重大な違反をした場合、当方は違反をやめるよう求め、違反が続く場合は 14 日前の予告をもって契約を解約できます。違反がサービスまたは他の組織のセキュリティを直接脅かす場合、当方は必要な範囲でただちにアクセスを停止し、遅滞なくお知らせします。',
+          ],
+        },
+        amendments: {
+          title: 'この規約の変更',
+          blocks: [
+            'この規約のバージョンと最終更新日は、このページの上部にあります。当方は、法律の変更、第 13 項に記載するサービスの変更、または支払い方法の変更という正当な理由がある場合に、この規約を変更できます。',
+            '当方は、変更が効力を生じる少なくとも 14 日前にメールでお知らせします。同意しない場合は、その日までに、変更が効力を生じる日をもって契約を解約でき、期間の未使用分の返金を受けられます。',
+          ],
+        },
+        disputes: {
+          title: '準拠法、紛争、お問い合わせ',
+          blocks: [
+            'この契約にはポーランド法が適用されます。他の国の消費者は、その常居所がある国の法律の強行規定による保護を保持します（ローマ I 規則第 6 条第 2 項）。',
+            '事業者との紛争は、Człuchów にあるサービス提供者の所在地を管轄する裁判所が解決します。これは、消費者および消費者と同等の権利を有する個人事業主には適用されません。これらの者の紛争は法律に基づく管轄裁判所が解決し、他の欧州連合加盟国の消費者は、自身の居住地の裁判所で当方を訴えることもできます（ブリュッセル I bis 規則第 18 条）。',
+            '消費者は、裁判外紛争解決を利用することもできます。ポーランド競争・消費者保護庁は、これを支援する機関の一覧を <a href="https://polubowne.uokik.gov.pl">polubowne.uokik.gov.pl</a> で公開しています。',
+            '有料サービスについては、このページ上部に記載したサービス提供者の郵送先住所宛てに書面でご連絡ください。この規約はポーランド語版が拘束力を持ち、その他の言語版は参考用の翻訳です。',
+          ],
+        },
+      },
+    },
+    privacy: {
+      title: 'プライバシーポリシー — RigOne',
+      description: 'RigOne のウェブサイト、Mac アプリ、MonoOne アカウントが処理するデータ、その保存場所、受領者、GDPR に基づく権利の行使方法について説明します。',
+      breadcrumb: 'プライバシーポリシー',
+      heading: 'プライバシーポリシー',
+      lead: 'このポリシーは、このウェブサイトを訪問したとき、Mac で RigOne アプリを使うとき、または MonoOne アカウントにサインインしたときに処理される個人データについて、その目的、法的根拠、受領者、保存期間、およびあなたの権利を説明します。',
+      sections: {
+        scope: {
+          title: '責任者と対象範囲',
+          blocks: [
+            'あなたの個人データの管理者は、上記の事業者です。この事業者は MonoOne のブランドで RigOne を提供しています（以下「MonoOne」または「当方」）。このポリシーの対象は次のとおりです。',
+            [
+              'このウェブサイトとその各言語版',
+              'macOS 用 RigOne アプリ。MonoOne アカウントが必要な機能（Boards、組織とチームプロジェクト、共有、Remote access）を含みます',
+              'このウェブサイトの公開 GitHub リポジトリにあるダウンロード、リリースノート、課題報告',
+            ],
+            'RigOne for Chrome 拡張機能には、英語で書かれた独自の<a href="{extensionPrivacy}">プライバシーポリシー</a>があります。エージェントアプリ、モデル提供者、あなたが接続するその他のサービスは、それぞれ独自の条件でデータを処理します（第 4 項）。',
+          ],
+        },
+        website: {
+          title: 'ウェブサイト',
+          blocks: [
+            'このウェブサイトは、GitHub が GitHub Pages で配信する静的なページの集まりです。ページを開くと、ブラウザーは通常のリクエストデータ（IP アドレス、ページのアドレス、時刻、ブラウザーと端末の種類）を GitHub に送信します。',
+            'GitHub はサービスの提供と保護のためにこのデータを処理し、その内容は <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a> に記載されています。GitHub Pages はこれらのログを当方に提供しません。',
+            'このウェブサイトには、アクセス解析、広告、トラッキングはありません。フォント、アイコン、画像はウェブサイト自体から配信されるため、訪問によって他社に何かが送信されることはありません。',
+            'ブラウザーは、このウェブサイトについて次の 2 つの設定を保存します。',
+            [
+              'Cookie <code>rig-one-locale</code> は選んだ言語を記憶します',
+              'ローカルストレージの <code>rig-one-theme</code> はライト、ダーク、システムの外観を記憶します',
+            ],
+            'これらはあなたが求めた機能に必要なものであるため、同意は不要です。ブラウザーでいつでも削除できます。',
+            'ダウンロードとリリースノートは GitHub から配信されます。<a href="{issues}">課題報告</a>は公開されています。そこに書いた内容は GitHub のユーザー名とともに誰でも見られるため、個人データや秘密情報は投稿しないでください。',
+          ],
+        },
+        app: {
+          title: 'Mac 上の RigOne アプリ',
+          blocks: [
+            'RigOne はあなたの Mac 上で動作し、あなたが開いたフォルダーで作業します。エージェント、ワークフロー、スキル、メモ、設定、実行履歴、ログは Mac 上のファイルです（<a href="{files}">Files on disk</a>）。',
+            'アカウントのトークン、デバイスの鍵、ボードの鍵は macOS のキーチェーンに保存されます。第 5 項で説明する機能を使わない限り、当方がこれらを受け取ることはありません。',
+            'Analytics 画面はあなたの Mac 上で計算されます。Settings → About の <strong>Copy diagnostics</strong> はレポートをクリップボードにコピーするだけです。公開の場に貼り付ける前に内容を確認してください。',
+            '音声モードは、macOS に組み込まれた音声認識を使ってあなたの Mac 上で音声を認識します。認識されたテキストは、他のメッセージと同じく、使用中のエージェントアプリに送られます（第 4 項）。',
+            'RigOne が話すときの音声は Hugging Face からダウンロードされ、その際に Hugging Face はあなたの IP アドレスを受け取ります。',
+            'アプリのデータを削除するには、ドキュメントに記載されたフォルダーを削除してください。アプリをゴミ箱に移しても、ファイルは残ります。',
+          ],
+        },
+        providers: {
+          title: 'エージェントアプリ、モデル提供者、接続',
+          blocks: [
+            'RigOne は、あなたがインストールしてサインインしたエージェントアプリ（Claude Code、Codex、OpenCode、Gemini CLI など）を起動します。これらのアプリは、読み取った内容（フォルダー内のコードやファイルを含む）を、あなた自身のアカウントでそれぞれのモデル提供者に送信します。これはターミナルで実行した場合とまったく同じです。あなたが設定したモデルゲートウェイや、トリガーや接続があなたのキーで利用するサービス（Linear、Discord など）も同様です。',
+            '当方はこれらのやり取りの当事者ではなく、このデータを受け取りません。各提供者は、あなたがその提供者と合意した独自の規約とプライバシーポリシーに基づいてデータを処理します。ローカルモデル（たとえば Ollama 経由）では、プロンプトはあなたの Mac 上に留まります。',
+          ],
+        },
+        account: {
+          title: 'MonoOne アカウント、Boards、組織、Remote access',
+          blocks: [
+            'Boards、組織、チームプロジェクト、共有、Remote access には MonoOne アカウントが必要です。RigOne のその他の機能はアカウントなしで動作します。',
+            '共有する内容と、それを読める人は次のとおりです。',
+            [
+              'ボード、組織、チームプロジェクトに追加した内容は、そのボードまたは組織のメンバーが見ることができます。すべてのメンバーが同じ状態を見られるように、MonoOne サーバーに平文で保存され、通信経路では HTTPS で保護されます。エンドツーエンドでは暗号化されておらず、サーバーはその内容を読むことができます',
+              'RigOne が組織のメンバーの Mac 間でやり取りするメッセージと、Remote access での Mac と電話の間のメッセージは、それらのデバイスだけが読めます。エンドツーエンドで暗号化され、サーバーは転送するだけで読むことはできません',
+              'フォルダーが Mac 上のどこにあるかが共有されることはありません。共有の前に、RigOne はホームフォルダーを <code>~</code> に置き換え、秘密情報に見えるテキストを取り除き、Mac から送信される内容を表示します',
+            ],
+            'これらの機能のために、当方は次のデータを処理します。',
+            [
+              'アカウントデータ：メールアドレス、ユーザー識別子、メールで送られるサインインコード、および有効にした場合は認証アプリのコードとリカバリーフレーズ',
+              'Boards：項目、コメント、アクティビティ、およびそれらの作成者',
+              '組織とチームプロジェクト：名前、メンバーとそのメールアドレスおよび役割、招待、プロジェクト設定、あなたが共有するスキル、エージェント、ワークフロー、資料、接続定義',
+              '組織のメンバーの Mac 間のメッセージ：サーバーは配信されるまでの間だけ保存します',
+              'Remote access：ペアリングしたデバイスとその名前、および通知を許可した場合はプッシュ通知トークン',
+            ],
+            'パスワードは OPAQUE プロトコルで確認されるため、当方に送信されることはありません。',
+            'MonoOne サーバーは、欧州連合内の Amazon Web Services ストックホルムリージョン（eu-north-1）で稼働しています。',
+          ],
+        },
+        updates: {
+          title: 'アップデート、プラグイン、その他のダウンロード',
+          blocks: [
+            'Settings → About でアップデートを確認すると、RigOne はこのウェブサイトの GitHub 上のリリースから、アップデート情報とアップデート本体をダウンロードします。プラグインストアは一覧をこのウェブサイトから読み込み、GitHub からインポートしたスキルは GitHub からダウンロードされます。これらのリクエストでは、ウェブサイトの場合と同様に、IP アドレスと通常のリクエストデータが GitHub に送られます（第 2 項）。',
+          ],
+        },
+        telemetry: {
+          title: 'テレメトリー',
+          blocks: [
+            'RigOne は、テレメトリー、アクセス解析、クラッシュレポートを当方にも他の誰にも送信しません。',
+            '将来、利用データを収集する場合は、あなたの同意を得たうえで、このポリシーを更新してから行います。その収集はアプリの設定でオフにできるようにします。',
+          ],
+        },
+        bases: {
+          title: '目的と法的根拠',
+          blocks: [
+            [
+              'あなたが使うアカウント機能（アカウント、Boards、組織、共有、Remote access）の提供とサインインの安全確保：契約の履行、GDPR第6条第1項(b)',
+              '有料サービスの支払いと請求書の処理：契約の履行、GDPR第6条第1項(b)、および税法・会計法上の法的義務、GDPR第6条第1項(c)',
+              '組織のメンバーが入力したメールアドレスへの招待の送信と、メンバー同士の表示：チームが共同で作業できるようにするという組織および当方の正当な利益、GDPR第6条第1項(f)',
+              'ウェブサイト、アップデート、プラグイン一覧の提供と不正利用からの保護：正常かつ安全なサービスという当方の正当な利益、GDPR第6条第1項(f)',
+              'ウェブサイトの言語と外観の記憶：あなたが選んだ版を表示するという当方の正当な利益、GDPR第6条第1項(f)',
+              '権利に関する請求への回答と、その対応記録の保持：法的義務、GDPR第6条第1項(c)',
+              '法的請求の立証、行使、防御：当方の正当な利益、GDPR第6条第1項(f)',
+            ],
+            'データの提供は任意です。アカウントがない場合、第 5 項の機能は使えませんが、その他の機能はすべて動作します。',
+          ],
+        },
+        recipients: {
+          title: 'データの受領者',
+          blocks: [
+            '当方は、サービスの一部を当方のために運用する提供者にのみ、必要な範囲で個人データを共有します。',
+            [
+              'Amazon Web Services：ストックホルムリージョンでの MonoOne サーバーのホスティング',
+              'Cloudflare（R2）：MonoOne サーバーのデータベースの暗号化バックアップの保管。バックアップはサーバーを離れる前に暗号化されます',
+              'Resend：サインインコードや招待などのメール送信',
+              'Apple（Apple Push Notification service）と Google（Firebase Cloud Messaging）：ペアリングした電話への通知の配信。通知に含まれるのは固定の一般的なテキストとリンクだけで、あなたのコンテンツは含まれません',
+              'Stripe：有料サービスを開始し、あなたが購入した場合の支払い、VAT、請求書の処理（第 13 項）',
+              'GitHub：このウェブサイト、ダウンロード、アップデート情報、プラグイン一覧のホスティング',
+            ],
+            '組織のメンバーは、あなたがその組織と共有した内容を見ることができます（第 5 項）。当方は個人データを販売せず、広告にも使用しません。',
+            'GitHub、Resend、Cloudflare は米国を拠点としており、Apple、Google、Stripe も米国でデータを処理することがあります。GitHub は、そのプライバシーステートメントに記載のとおり、EU–U.S. Data Privacy Framework と標準契約条項に基づいて欧州連合からデータを移転します。データは GDPR 第 V 章が求める保護措置がある場合にのみ欧州経済領域の外に移転されます。保護措置については当方に問い合わせることができます（第 15 項）。',
+          ],
+        },
+        retention: {
+          title: 'データの保存期間',
+          blocks: [
+            [
+              'Mac 上のファイル：あなたが削除するまで',
+              'アカウント、Boards、組織のデータ：アカウントが存在し、これらの機能を使用している間。アカウントが削除されると、ボードとプッシュ通知トークンとともにアカウントを削除します',
+              'サーバーのデータベースの暗号化バックアップ：作成から 30 日間。サーバーから削除したデータも、遅くともこの期間を過ぎるとバックアップから消えます',
+              '組織のメンバーの Mac 間のメッセージ：配信されるまで、最長 7 日間',
+              'ウェブサイトへのリクエストとダウンロード：GitHub のプライバシーステートメントに記載のとおり',
+              '権利に関するやり取り：回答と請求への防御に必要な期間。ポーランド法の消滅時効期間の範囲内',
+            ],
+            'RigOne には、MonoOne アカウントを削除するボタンはまだありません。アカウントの削除を希望する場合は、当方に連絡してください（第 15 項）。',
+          ],
+        },
+        rights: {
+          title: 'あなたの権利',
+          blocks: [
+            'GDPR に基づき、あなたには次の権利があります。',
+            [
+              '自分のデータにアクセスし、その写しを受け取る権利（第 15 条）',
+              'データの訂正を求める権利（第 16 条）',
+              'データの消去を求める権利（第 17 条）',
+              '処理の制限を求める権利（第 18 条）',
+              '当方に提供したデータを機械可読な形式で受け取る権利（第 20 条）',
+              'あなたの特別な状況に関する理由により、当方の正当な利益に基づく処理に異議を述べる権利（第 21 条）',
+            ],
+            'これらの権利を行使するには、当方に連絡してください（第 15 項）。当方は 1 か月以内に回答します。複雑な請求の場合はさらに 2 か月延長することがあり、その場合は理由をお知らせします。',
+            'あなたは、ポーランドの個人データ保護局長（Prezes Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl">uodo.gov.pl</a>）、またはあなたが居住もしくは勤務する国の監督機関に苦情を申し立てることができます。',
+          ],
+        },
+        decisions: {
+          title: '自動化された意思決定',
+          blocks: [
+            '当方は、あなたに法的効果またはそれと同様の重大な影響を及ぼす、プロファイリングを含む自動化された処理のみに基づく決定を行いません。',
+          ],
+        },
+        paid: {
+          title: '有料サービス',
+          blocks: [
+            'RigOne は無料です。現在、有料プランやサーバーは販売していないため、支払いデータは処理しません。有料サービスのルールは<a href="{terms}">有料サービス利用規約</a>に定められています。MonoOne が提供するサーバー上の組織のデータは、<a href="{dpa}">データ処理契約</a>に基づき、当方が処理者として顧客に代わって処理します。',
+            'チームプランや MonoOne が提供するサーバーなどの有料サービスの支払いは、Stripe（Stripe Payments Europe, Ltd.、アイルランド）が処理する予定です。サービスを購入するときは、Stripe の支払いページで次の情報を入力します。',
+            [
+              'カードまたはその他の支払い方法の情報',
+              '氏名または会社名と請求先住所',
+              'VAT 番号（入力した場合）',
+            ],
+            'Stripe は支払いを処理し、VAT を計算し、請求書を発行します。当方がカード情報の全体を受け取ることはありません。当方が確認できるのは、支払いとサブスクリプションの状態、および請求書に必要なデータです。不正防止など Stripe 自身の義務については、Stripe は独立した管理者として、その<a href="https://stripe.com/privacy">プライバシーポリシー</a>に従ってデータを処理します。',
+            '請求書その他の会計書類は、税法および会計法が求める期間、原則として納税期限が到来した年の末日から 5 年間保存します。',
+          ],
+        },
+        changes: {
+          title: 'このポリシーの変更',
+          blocks: [
+            'バージョンと最終更新日はこのページの上部にあります。データの処理方法が変わる場合は、変更が有効になる前に新しいバージョンをここで公開します。',
+            'このポリシーは複数の言語で公開されています。拘束力を持つのはポーランド語版で、その他は参考用の翻訳です。',
+          ],
+        },
+        contact: {
+          title: 'お問い合わせ',
+          blocks: [
+            'このポリシーやあなたのデータについては、このページ上部に記載した管理者の郵送先住所宛てに書面でご連絡ください。',
+            '個人データを含まない質問は、<a href="{issues}">公開の課題トラッカー</a>でも受け付けています。そこには個人データ、アカウント情報、秘密情報を投稿しないでください。',
+          ],
+        },
+      },
+    },
+    dpa: {
+      title: 'データ処理契約（DPA） — RigOne',
+      description: 'MonoOne が提供するサーバーのためのデータ処理契約のひな形（GDPR 第 28 条）：対象、期間、データの種類、セキュリティ措置、再処理者、監査、データの削除。',
+      breadcrumb: 'データ処理契約',
+      heading: 'データ処理契約',
+      lead: 'これは、MonoOne が提供するサーバーのためのデータ処理契約のひな形です（GDPR 第 28 条）。自分の組織のためにサーバーを購入する顧客は、そのサーバーで処理されるデータの管理者であり、当方はその顧客に代わってデータを処理します。MonoOne が提供するサーバーはまだ販売されていません。この契約はサーバーの購入時に締結されます。',
+      sections: {
+        conclusion: {
+          title: '当事者と契約の締結',
+          blocks: [
+            'この契約は、<a href="{terms}">有料サービス利用規約</a>に基づいて MonoOne からサーバーを購入する顧客（以下「管理者」）と、上記のサービス提供者（以下「処理者」または「当方」）との間で締結されます。',
+            '管理者は、サーバーの購入時に RigOne アプリでこの契約に同意することで契約を締結します。当方は契約のバージョンと同意の時刻を記録します。この契約は、GDPR 第 28 条第 9 項が認める電子的形式によるものです。',
+            '個人データ、処理、管理者、処理者、個人データ侵害などの用語は、規則（EU）2016/679（以下「GDPR」）で与えられた意味を持ちます。',
+          ],
+        },
+        subject: {
+          title: '処理の対象、性質、目的',
+          blocks: [
+            '管理者は、利用規約に記載された MonoOne が提供するサーバーを提供するために必要な範囲で、個人データの処理を当方に委託します。すなわち、管理者の組織のために専用の仮想マシンを維持し、その上で、その組織のタスクを実行する RigOne を動かすことです。',
+            '処理には、サーバーのディスクとそのバックアップへのデータの保存、タスクを実行するエージェントによるデータの読み取りと変更、組織のメンバーのデバイスへの結果の送信、およびデータの削除が含まれます。処理の唯一の目的は、このサービスを提供することです。',
+            'サーバー上のタスクは、管理者がモデル提供者の自身のアカウントで設定するエージェントアプリによって実行されます。それらの提供者は管理者との契約に基づいてデータを処理し、当方の再処理者ではありません。',
+          ],
+        },
+        duration: {
+          title: '期間',
+          blocks: [
+            'この契約は、MonoOne が提供するサーバーが提供される間、およびその後は第 13 項に従ってデータが削除または返還されるまで適用されます。',
+          ],
+        },
+        data: {
+          title: 'データの種類とデータ主体の区分',
+          blocks: [
+            'どのデータをサーバーに置くかは管理者が決めます。特に次のものが含まれる場合があります。',
+            [
+              '組織のメンバーのデータ：氏名またはユーザー名、メールアドレス、役割、タスクを依頼した人',
+              'コードリポジトリ、ファイル、タスク、メッセージ、エージェントの作業結果に含まれるデータ（リポジトリの履歴にある変更の作成者のデータを含む）',
+              '管理者のコンテンツが関係する人（その顧客、ユーザー、従業員など）のデータ',
+              '管理者がサーバー上で設定するサービスの認証情報（API キーやトークンなど）',
+            ],
+            'データ主体の区分は、管理者の組織のメンバーと、それらのコンテンツにデータが含まれる人です。管理者は、法的根拠があり、当方と追加の保護措置について合意した場合を除き、特別な種類のデータ（GDPR 第 9 条）や有罪判決に関するデータ（GDPR 第 10 条）をサーバーに置きません。',
+          ],
+        },
+        instructions: {
+          title: '管理者の指示',
+          blocks: [
+            '当方は、管理者の文書化された指示に基づいてのみデータを処理します。これは第三国への移転についても同様ですが、EU 法または加盟国の法律により処理が義務付けられる場合を除きます。その場合、当方は処理の前にその法的義務を管理者に通知します。ただし、その法律が通知を禁じる場合を除きます（GDPR 第 28 条第 3 項(a)）。',
+            '指示とは、この契約、利用規約、RigOne における管理者とその組織のメンバーの設定および操作（サーバーに送られるタスクを含む）、ならびに書面または文書形式で当方に与えられたその他の指示です。',
+            '当方は、指示が GDPR その他のデータ保護法に違反すると考える場合、遅滞なく管理者に通知します。',
+          ],
+        },
+        confidentiality: {
+          title: '守秘義務',
+          blocks: [
+            'データにアクセスできるのは、サービスの提供ならびにサーバーの保守と保護のためにアクセスを必要とする者だけであり、必要な範囲に限られます。それぞれの者は守秘を約束しているか、法律上の守秘義務を負っています（GDPR 第 28 条第 3 項(b)）。',
+            '当方は、障害の修正に必要な場合、管理者から依頼された場合、または法律で求められる場合を除き、サーバー上のコンテンツを閲覧しません。',
+          ],
+        },
+        security: {
+          title: '技術的および組織的措置',
+          blocks: [
+            '当方は、リスクに応じた適切なセキュリティレベルを確保する措置を講じます（GDPR 第 32 条）。特に次のものです。',
+            [
+              '組織ごとに専用の仮想マシンを用意し、独自の権限ロールを付与して、他の組織のデータにアクセスできないようにすること',
+              'サーバーのディスクとそのバックアップを暗号化すること',
+              '通信を暗号化すること。サーバーはインターネットからの着信接続を受け付けず、サーバー自身が MonoOne サーバーに接続します',
+              '鍵とトークンを暗号化された保管庫に保存し、その保管庫の鍵を AWS の鍵管理サービスで保護すること',
+              '管理権限を必要最小限に限定すること',
+              '障害後にデータへのアクセスを復旧できるよう、ディスクのバックアップを取ること',
+              'サーバーソフトウェアを定期的に更新し、これらの措置の有効性を評価すること',
+            ],
+            'サーバー上の組織データはエンドツーエンドで暗号化されていません。サーバーがタスクを実行するためにそれを読む必要があるためです。当方は、セキュリティのレベルを下げない限り、これらの措置を変更することがあります。',
+          ],
+        },
+        subprocessors: {
+          title: '再委託',
+          blocks: [
+            '管理者は、当方が他の処理者を利用することについて一般的な許可を与えます（GDPR 第 28 条第 2 項）。現在の処理者は次のとおりです。',
+            [
+              'Amazon Web Services：サーバーの仮想マシン、そのディスクとバックアップ、および鍵管理。ストックホルムリージョン（eu-north-1）',
+            ],
+            '当方は、再処理者の追加または変更を予定している場合、少なくとも 30 日前までにメールで管理者に通知します。管理者はその期間中に異議を述べることができます。合意に至らない場合、管理者は変更の前に効力を生じるようサーバーの契約を解約でき、期間の未使用分の返金を受けます。',
+            '当方は、各再処理者に対し、この契約と同じデータ保護義務を契約によって課し、その履行について管理者に対して責任を負います（GDPR 第 28 条第 4 項）。',
+          ],
+        },
+        transfers: {
+          title: '処理の場所',
+          blocks: [
+            '当方は、サーバー上のデータを欧州連合内のストックホルムリージョン（eu-north-1）に保存します。管理者の指示による場合、または GDPR 第 V 章が求める保護措置がある場合を除き、データを欧州経済領域の外に移転しません。',
+            '管理者のタスクが欧州経済領域外のサービス（モデル提供者など）に接続する場合、データは管理者の指示により、その提供者との管理者の契約に基づいて移転されます。',
+          ],
+        },
+        assistance: {
+          title: '管理者への支援',
+          blocks: [
+            '当方は、処理の性質を考慮して、管理者が次のことを行うのを支援します。',
+            [
+              'GDPR 第 III 章に基づく権利を行使するデータ主体からの請求に対応すること。当方に届いた請求は不当な遅滞なく管理者に転送し、当方が自ら回答することはありません（GDPR 第 28 条第 3 項(e)）',
+              '当方が入手できる情報の範囲で、データ保護影響評価や監督機関との事前協議を含む GDPR 第 32 条から第 36 条に基づく義務を果たすこと（GDPR 第 28 条第 3 項(f)）',
+            ],
+          ],
+        },
+        breaches: {
+          title: '個人データ侵害',
+          blocks: [
+            '当方は、個人データ侵害を認識した後、不当な遅滞なく管理者に通知します（GDPR 第 33 条第 2 項）。これにより、管理者は 72 時間以内に監督機関に届け出ることができます。',
+            '通知には、可能な範囲で、侵害の性質、関係するデータ主体と記録の区分およびおおよその数、考えられる結果、講じたまたは提案する措置、連絡窓口を含めます。すぐに提供できない情報は、段階的に提供します。',
+          ],
+        },
+        audit: {
+          title: '情報提供と監査',
+          blocks: [
+            '当方は、GDPR 第 28 条の遵守を証明するために必要なすべての情報を管理者に提供し、管理者または管理者が委任した監査人による検査を含む監査を受け入れ、これに協力します（GDPR 第 28 条第 3 項(h)）。',
+            '監査は、少なくとも 14 日前までに、その範囲の説明を添えて通知されます。監査は営業日に、他の顧客のサービスを妨げず、そのデータを開示しない方法で行われ、監査人は守秘を約束します。監査の費用は管理者が負担します。ただし、監査によってこの契約の重大な違反が明らかになった場合を除きます。',
+          ],
+        },
+        end: {
+          title: '契約の終了とデータの削除',
+          blocks: [
+            'サーバーのサービスが終了したときは、管理者の選択に従って、当方はすべての個人データを削除または返還し、既存のすべての複製を削除します。ただし、EU 法または加盟国の法律がデータの保存を求める場合を除きます（GDPR 第 28 条第 3 項(g)）。',
+            'サービスが終了する前に、管理者は自らサーバーからデータをダウンロードできます。管理者が別段の指示をしない限り、サービスの終了時に当方はサーバーをそのディスクとともに削除し、バックアップはその保存期間が満了したときに削除します。管理者の求めに応じて、当方は削除を確認します。',
+          ],
+        },
+        final: {
+          title: '責任と最終規定',
+          blocks: [
+            '当事者は、GDPR 第 82 条に従い、処理によって生じた損害について責任を負います。その他の事項には、消費者および消費者と同等の権利を有する個人事業主の権利に関する規定を含む有料サービス利用規約が適用されます。個人データ保護に関する事項については、この契約が利用規約に優先します。',
+            '当方は、利用規約と同じルールでこの契約を変更します。変更によってデータ保護のレベルを下げることはできません。この契約にはポーランド法が適用され、紛争は利用規約に定める裁判所が解決します。',
+            'この契約はポーランド語版が拘束力を持ち、その他の言語版は参考用の翻訳です。この契約については、このページ上部に記載した処理者の郵送先住所宛てに書面でご連絡ください。',
+          ],
+        },
+      },
+    },
   },
   footer: {
     tagline: "AIエージェントとアプリ開発。",

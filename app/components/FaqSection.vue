@@ -11,12 +11,11 @@ const lead = computed(() => fill(c.value.faq.leadHtml, { docs: asset(localePath(
 <template>
   <section id="faq" class="section section--tinted" aria-labelledby="faq-title">
     <div class="wrap faq">
-      <SectionHead id="faq-title" :eyebrow="c.faq.eyebrow" :title="c.faq.title">
+      <SectionHead id="faq-title" :title="c.faq.title">
         <!-- eslint-disable-next-line vue/no-v-html -- our own copy, see i18n/content -->
         <span v-html="lead" />
       </SectionHead>
       <UAccordion
-        v-reveal
         class="faq__card"
         :items="items"
         type="multiple"
@@ -31,16 +30,15 @@ const lead = computed(() => fill(c.value.faq.leadHtml, { docs: asset(localePath(
 @use '~/assets/scss/mixins' as *;
 
 .faq {
+  overflow-wrap: anywhere;
+
+  :deep(button > span) {
+    min-width: 0;
+  }
   max-width: 820px;
 
   &__card {
-    @include card;
-
-    padding: 8px 28px;
-
-    @include below(xs) {
-      padding: 4px 20px;
-    }
+    border-top: 1px solid var(--border);
   }
 
   :deep(.section-head a) {

@@ -31,11 +31,11 @@ const groups = computed(() => comparison
 <template>
   <section id="compare" class="section section--tinted" aria-labelledby="compare-title">
     <div class="wrap wrap--table">
-      <SectionHead id="compare-title" :eyebrow="c.compare.eyebrow" :title="c.compare.table.title">
+      <SectionHead id="compare-title" :title="c.compare.table.title">
         {{ c.compare.table.lead }}
       </SectionHead>
 
-      <div v-reveal class="filters">
+      <div class="filters">
         <div class="filters__group" role="group" :aria-label="c.compare.table.products">
           <span class="filters__label">{{ c.compare.table.products }}</span>
           <button
@@ -69,9 +69,9 @@ const groups = computed(() => comparison
         <p class="filters__note">{{ c.compare.table.note }}</p>
       </div>
 
-      <div v-reveal class="compare">
+      <div class="compare">
         <div class="compare__scroll" tabindex="0" role="region" aria-labelledby="compare-title">
-          <table :style="{ minWidth: `${360 + (columns.length - 1) * 140}px` }">
+          <table :style="{ '--products': columns.length }">
             <caption class="sr-only">{{ c.compare.table.caption }}</caption>
             <thead>
               <tr>
@@ -124,9 +124,19 @@ const groups = computed(() => comparison
 <style lang="scss" scoped>
 @use '~/assets/scss/mixins' as *;
 
-// Eight products fit side by side on a wide screen without scrolling
 .wrap--table {
   max-width: 1440px;
+}
+
+.filters,
+.compare__foot,
+.section-head {
+  overflow-wrap: anywhere;
+}
+
+.chip {
+  max-width: 100%;
+  text-align: left;
 }
 
 .filters {
@@ -230,11 +240,13 @@ const groups = computed(() => comparison
 }
 
 .compare {
-  @include card;
-
+  border: 1px solid var(--border);
+  border-radius: var(--round-md);
+  background: var(--surface-raised);
   overflow: hidden;
 
   &__scroll {
+    container-type: inline-size;
     // Contains the absolutely positioned .sr-only labels; without it WebKit lets them escape the
     // scroller and widen the page on phones.
     position: relative;
@@ -243,17 +255,26 @@ const groups = computed(() => comparison
 
   table {
     width: 100%;
+    min-width: calc(200px + var(--products) * 131px);
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
   }
 
   th,
   td {
-    padding: 14px 16px;
+    padding: 14px 10px;
     border-top: 1px solid var(--border-subtle);
     font-size: 14px;
     text-align: left;
     vertical-align: top;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  td .mark {
+    flex-direction: column;
+    gap: 4px;
   }
 
   thead th {
@@ -292,16 +313,10 @@ const groups = computed(() => comparison
     left: 0;
     z-index: 1;
     width: 200px;
-    min-width: 170px;
     background: var(--surface-raised);
     color: var(--text-primary);
     font-weight: 600;
     box-shadow: 1px 0 0 var(--border-subtle);
-
-    @include below(sm) {
-      width: 140px;
-      min-width: 140px;
-    }
 
     .verdict {
       display: flex;
@@ -337,6 +352,25 @@ const groups = computed(() => comparison
       color: var(--accent-text);
       text-decoration: underline;
       text-underline-offset: 3px;
+    }
+  }
+}
+
+@include below(sm) {
+  .compare {
+    table {
+      width: max(100%, calc(31cqi + var(--products) * 34.5cqi));
+      min-width: 0;
+    }
+
+    th,
+    td {
+      padding: 12px 8px;
+      font-size: 13px;
+    }
+
+    thead &__criterion {
+      width: 31cqi;
     }
   }
 }

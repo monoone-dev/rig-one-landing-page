@@ -371,6 +371,16 @@ export interface SiteContent {
     chrome: { title: string, body: string, privacy: string }
     older: { title: string, body: string, changelog: string, github: string }
   }
+  billingReturn: {
+    title: string
+    description: string
+    paid: { title: string, lead: string }
+    cancelled: { title: string, lead: string }
+    portal: { title: string, lead: string }
+    unknown: { title: string, lead: string }
+    where: string
+    help: string
+  }
   docs: {
     eyebrow: string
     title: string

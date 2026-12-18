@@ -23,7 +23,7 @@ const docsPages = docsPageIds('docs/user-guide.md').map(id => `/docs/${id}/`)
 const takenTwice = guidePaths.filter(path => docsPages.includes(path))
 if (takenTwice.length) throw new Error(`app/data/guides.ts: ${takenTwice.join(', ')} is already a page of docs/user-guide.md`)
 // /extension-privacy/ is the Chrome extension's privacy policy, linked from its Chrome Web Store listing
-const pages = ['/', '/download/', '/features/', '/docs/', ...guidePaths, ...docsPages, '/compare/', '/pricing/', '/plugins/', '/changelog/', '/extension-privacy/', '/eula/', '/terms/', '/privacy/', '/dpa/']
+const pages = ['/', '/download/', '/features/', '/docs/', ...guidePaths, ...docsPages, '/compare/', '/pricing/', '/plugins/', '/changelog/', '/extension-privacy/', '/eula/', '/terms/', '/privacy/', '/dpa/', '/billing/return/']
 
 const localizedRoutes = locales.flatMap(({ code }) =>
   pages.map(page => (code === 'en' ? page : `/${code}${page}`)),

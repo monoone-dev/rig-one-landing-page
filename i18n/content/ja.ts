@@ -977,6 +977,16 @@ export default {
     copyChecksum: 'SHA-256 をコピー',
     copied: 'コピーしました',
   },
+  billingReturn: {
+    title: 'お支払い · RigOne',
+    description: 'プランのお支払い後に RigOne に戻ります。',
+    paid: { title: 'お支払いを受け付けました', lead: 'RigOne に戻ってください。まもなくプランが有効になります。' },
+    cancelled: { title: 'お支払いはキャンセルされました', lead: '請求は発生していません。RigOne に戻ってもう一度プランを選べます。' },
+    portal: { title: '請求情報を保存しました', lead: 'RigOne に戻ってください。' },
+    unknown: { title: 'RigOne に戻る', lead: 'このページを閉じてアプリに戻れます。' },
+    where: 'RigOne で 設定 → 組織 → プランと支払い を開きます。プランがまだ変わっていない場合は 更新 をクリックしてください。',
+    help: 'プランとお支払い',
+  },
   download: {
     title: 'RigOne をダウンロード',
     lead: 'Apple Silicon の Mac 向けに署名・公証された 1 つのアプリです。仕事での利用も無料で、各ベンダーとのあなた自身のプランでエージェントアプリを動かします。',

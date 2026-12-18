@@ -977,6 +977,16 @@ export default {
     copyChecksum: 'SHA-256 kopieren',
     copied: 'Kopiert',
   },
+  billingReturn: {
+    title: 'Zahlung · RigOne',
+    description: 'Nach der Zahlung für einen Plan zurück zu RigOne.',
+    paid: { title: 'Zahlung erhalten', lead: 'Kehre zu RigOne zurück. Der Plan wird gleich aktiv.' },
+    cancelled: { title: 'Zahlung abgebrochen', lead: 'Es wurde nichts berechnet. Kehre zu RigOne zurück, um erneut einen Plan zu wählen.' },
+    portal: { title: 'Abrechnungsdaten gespeichert', lead: 'Kehre zu RigOne zurück.' },
+    unknown: { title: 'Zurück zu RigOne', lead: 'Du kannst diese Seite schließen und zur App zurückkehren.' },
+    where: 'Öffne in RigOne Einstellungen → Organisationen → Plan und Zahlungen. Klicke auf Aktualisieren, wenn sich der Plan noch nicht geändert hat.',
+    help: 'Pläne und Zahlungen',
+  },
   download: {
     title: 'RigOne laden',
     lead: 'Eine signierte und notarisierte App für Macs mit Apple Silicon. Sie ist kostenlos, auch für die Arbeit, und startet Ihre Agenten-Apps mit Ihrem eigenen Plan beim jeweiligen Anbieter.',

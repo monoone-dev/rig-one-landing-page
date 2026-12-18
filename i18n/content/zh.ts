@@ -977,6 +977,16 @@ export default {
     copyChecksum: '复制 SHA-256',
     copied: '已复制',
   },
+  billingReturn: {
+    title: '付款 · RigOne',
+    description: '为方案付款后返回 RigOne。',
+    paid: { title: '已收到付款', lead: '请返回 RigOne。方案稍后即会生效。' },
+    cancelled: { title: '付款已取消', lead: '未扣任何费用。返回 RigOne 可重新选择方案。' },
+    portal: { title: '账单信息已保存', lead: '请返回 RigOne。' },
+    unknown: { title: '返回 RigOne', lead: '你可以关闭此页面并返回应用。' },
+    where: '在 RigOne 中打开 设置 → 组织 → 套餐与付款。如果方案尚未变化，请点击刷新。',
+    help: '方案和付款',
+  },
   download: {
     title: '下载 RigOne',
     lead: '一款为 Apple Silicon Mac 签名并经过公证的应用。它免费，工作中使用也免费，并用你在各家供应商的自有套餐运行你的智能体应用。',

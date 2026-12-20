@@ -49,12 +49,13 @@ export function sleeve(T, parent, coat, back = false) {
     } else part.scale.set(0.149, 0.177, 0.125)
     palm.add(part)
   }
-  function bend(x, y, z, curl, twist) {
+  function bend(x, y, z, curl, twist, grip = 1) {
     const side = back ? -1 : 1
     tip.set(side * x, y, z)
     curve.v1.set(side * 0.58, z > 0.8 ? 0.12 : -0.16 + curl * 0.3, z > 0.8 ? 1.13 : 0.03)
     curve.v2.set(side * (x + 0.08), y - 0.39 + curl * 0.65, z > 0.8 ? z : z - 0.26)
     palm.position.copy(tip)
+    palm.scale.setScalar(grip)
     palm.rotation.set(-0.19 + y * 0.26, side * (-0.16 + 0.25 * twist), -side * (twist + 0.26))
     for (let i = 0; i <= rings; i++) {
       const t = i / rings
@@ -66,8 +67,9 @@ export function sleeve(T, parent, coat, back = false) {
       width.crossVectors(normal, tangent).normalize()
       const cap = Math.min(1, (1 - t) * 9)
       const bevel = 0.035 + 0.965 * Math.sqrt(cap * (2 - cap))
-      const halfWidth = bevel * (0.145 + 0.027 * Math.sin(Math.PI * t) - 0.036 * t)
-      const halfThickness = 0.093 * bevel
+      const taper = 1 + (grip - 1) * t
+      const halfWidth = bevel * taper * (0.145 + 0.027 * Math.sin(Math.PI * t) - 0.036 * t)
+      const halfThickness = 0.093 * bevel * taper
       for (let j = 0; j < sides; j++) {
         const w = cross[j][0] * halfWidth,
           h = cross[j][1] * halfThickness

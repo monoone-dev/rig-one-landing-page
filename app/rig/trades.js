@@ -174,132 +174,130 @@ function engineer({ body, head, front, rear, eyes }) {
 }
 
 function reviewer({ body, head, rear, front, eyes }) {
-  const brass = amber(),
-    binding = night(),
-    pages = metal(0xf6f7ff)
+  const brass = metal(0xca9256),
+    ink = metal(0x687889),
+    spine = metal(0x275363),
+    pages = metal(0xfff9ea)
   const specs = add(head)
   for (const side of [-1, 1]) {
-    const rim = wire(
+    const rim = add(specs, new T.TorusGeometry(0.137, 0.013, 8, 48), brass, side * 0.161, 0, 0)
+    rim.scale.y = 0.88
+    const lens = add(
       specs,
-      brass,
-      0.027,
-      [
-        [-0.111, 0.102, 0],
-        [-0.06, 0.148, 0],
-        [0.064, 0.148, 0],
-        [0.12, 0.094, 0],
-        [0.12, -0.085, 0],
-        [0.062, -0.139, 0],
-        [-0.064, -0.139, 0],
-        [-0.121, -0.08, 0],
-      ],
-      true,
+      new T.CircleGeometry(0.132, 44),
+      new T.MeshBasicMaterial({ color: 0xd2fbff, transparent: true, opacity: 0.071, depthWrite: false }),
+      side * 0.161,
+      0,
+      -0.003,
     )
-    rim.position.x = side * 0.154
+    lens.scale.y = 0.87
   }
-  wire(specs, brass, 0.023, [
-    [-0.049, 0.036, 0],
-    [0, 0.062, 0],
-    [0.049, 0.036, 0],
+  wire(specs, brass, 0.012, [
+    [-0.031, 0.031, 0],
+    [0, 0.047, 0.008],
+    [0.031, 0.031, 0],
   ])
-  wire(specs, brass, 0.022, [
-    [-0.275, 0.075, 0],
-    [-0.45, 0.086, -0.045],
-    [-0.77, 0.019, -0.16],
-    [-0.86, 0.02, -0.38],
+  wire(specs, brass, 0.011, [
+    [-0.287, 0.035, 0],
+    [-0.48, 0.062, -0.048],
+    [-0.77, 0.082, -0.16],
+    [-0.86, 0.05, -0.38],
   ])
-  wire(specs, brass, 0.022, [
-    [0.27, 0.074, 0],
-    [0.467, 0.15, -0.102],
-    [0.51, 0.19, -0.35],
+  wire(specs, brass, 0.011, [
+    [0.287, 0.035, 0],
+    [0.465, 0.082, -0.116],
+    [0.51, 0.121, -0.35],
   ])
   const desk = add(body),
     book = add(desk),
     pen = add(desk)
+  const leaf = add(book)
   for (const side of [-1, 1]) {
-    const section = add(book)
-    section.rotation.z = side * 0.179
-    section.rotation.y = side * 0.22
-    block(section, binding, 0.541, 0.416, 0.068, 0.025, side * 0.26, 0, 0)
-    block(section, pages, 0.479, 0.353, 0.065, 0.028, side * 0.24, 0.021, 0.045)
+    const section = side === -1 ? leaf : add(book)
+    section.rotation.z = side * 0.135
+    section.rotation.y = side * 0.165
+    block(section, spine, 0.51, 0.367, 0.047, 0.018, side * 0.248, 0, 0)
+    block(section, pages, 0.474, 0.331, 0.062, 0.017, side * 0.238, 0.011, 0.043)
     if (side > 0) {
-      for (let i = 0; i < 3; i++)
+      for (let i = 0; i < 4; i++)
         block(
           section,
-          binding,
-          0.284 - i * 0.036,
-          0.022,
-          0.015,
-          0.007,
-          0.235 - i * 0.018,
-          0.108 - i * 0.077,
-          0.08,
+          ink,
+          [0.219, 0.296, 0.243, 0.178][i],
+          0.012,
+          0.008,
+          0.004,
+          [0.172, 0.21, 0.184, 0.151][i],
+          0.104 - i * 0.057,
+          0.076,
         )
     }
   }
-  const check = wire(book, metal(0x009f67), 0.027, [
-    [-0.096, 0.082, 0.107],
-    [-0.21, -0.018, 0.106],
-    [-0.382, 0.18, 0.084],
+  block(book, spine, 0.053, 0.351, 0.059, 0.026, 0, 0, -0.006)
+  const check = wire(leaf, metal(0x228870), 0.016, [
+    [-0.146, 0.023, 0.081],
+    [-0.216, -0.036, 0.081],
+    [-0.346, 0.098, 0.081],
   ])
-  block(pen, brass, 0.066, 0.634, 0.069, 0.024, 0, 0.368, 0)
-  add(pen, new T.ConeGeometry(0.034, 0.094, 12), binding, 0, 0.046, 0).rotation.z = Math.PI
+  add(pen, new T.CylinderGeometry(0.024, 0.017, 0.477, 12), spine, 0, 0.294, 0)
+  add(pen, new T.ConeGeometry(0.021, 0.079, 12), brass, 0, 0.039, 0).rotation.z = Math.PI
+  add(pen, new T.CylinderGeometry(0.028, 0.027, 0.052, 12), brass, 0, 0.523, 0)
   const quill = new T.Shape()
   quill.moveTo(0, 0)
-  quill.bezierCurveTo(-0.141, 0.075, -0.126, 0.229, -0.053, 0.454)
-  quill.bezierCurveTo(0.104, 0.289, 0.161, 0.118, 0, 0)
+  quill.bezierCurveTo(-0.109, 0.098, -0.069, 0.218, 0.045, 0.386)
+  quill.bezierCurveTo(0.066, 0.258, 0.103, 0.196, 0.056, 0.119)
+  quill.lineTo(0.031, 0.102)
+  quill.lineTo(0.059, 0.103)
+  quill.quadraticCurveTo(0.044, 0.038, 0, 0)
   add(
     pen,
-    new T.ExtrudeGeometry(quill, { depth: 0.022, bevelSegments: 2, bevelThickness: 0.008, bevelSize: 0.006 }),
-    metal(0x56cace),
+    new T.ExtrudeGeometry(quill, { depth: 0.013, bevelSegments: 2, bevelThickness: 0.005, bevelSize: 0.004 }),
+    metal(0x8dd5c8),
     0,
-    0.64,
+    0.538,
     0,
   )
-  wire(pen, pages, 0.009, [
-    [0, 0.648, 0.028],
-    [0.014, 0.823, 0.03],
-    [-0.033, 1.022, 0.032],
+  wire(pen, pages, 0.006, [
+    [0, 0.544, 0.021],
+    [-0.009, 0.697, 0.022],
+    [0.022, 0.864, 0.021],
   ])
-  const tip = point()
+  const tip = point(),
+    rest = point(-0.372, 0.144, 0.104)
   return (amount, stroke, writing, suspended) => {
     specs.position.set(
-      0.103 + (eyes.position.x - 0.103) * 0.56,
-      0.149 + 0.28 * (eyes.position.y - 0.148),
-      0.436,
+      0.103 + (eyes.position.x - 0.103) * 0.64,
+      0.151 + 0.65 * (eyes.position.y - 0.148),
+      0.4,
     )
-    specs.rotation.z = 0.034 - 0.048 * stroke
+    specs.rotation.z = 0.041 - 0.036 * stroke
     desk.visible = !suspended
     if (suspended) return
-    const y = -0.172 + 0.12 * amount
-    desk.position.set(0.04, y, 0.936)
-    book.rotation.x = -0.167 + 0.112 * amount
-    const trace = T.MathUtils.smoothstep(writing, 0.11, 0.77)
-    const dip = T.MathUtils.smoothstep(writing, 0.02, 0.17) * (1 - T.MathUtils.smoothstep(writing, 0.78, 1))
-    tip.set(-0.32 - 0.05 * amount, 0.124 + stroke * 0.071, 0.164)
-    tip.x = T.MathUtils.lerp(tip.x, -0.096 - 0.286 * trace, dip)
-    tip.y = T.MathUtils.lerp(
-      tip.y,
-      0.082 - Math.min(1, trace * 2.5) * 0.1 + Math.max(0, (trace - 0.4) / 0.6) * 0.198,
-      dip,
-    )
-    const index = check.geometry.index
-    check.geometry.setDrawRange(
-      0,
-      writing > 0 && writing < 0.8 ? Math.floor((index.count * trace) / 3) * 3 : index.count,
-    )
-    const angle = 0.694 + 0.21 * stroke + 0.26 * dip
+    const y = -0.155 + 0.083 * amount
+    desk.position.set(0.049, y, 0.936)
+    book.rotation.x = -0.173 + 0.141 * amount
+    const trace = T.MathUtils.smoothstep(writing, 0.17, 0.74)
+    const dip = T.MathUtils.smoothstep(writing, 0.016, 0.166) * (1 - T.MathUtils.smoothstep(writing, 0.75, 0.995))
+    const path = check.geometry.parameters.path
+    path.getPointAt(trace, tip)
+    tip.applyEuler(leaf.rotation).applyEuler(book.rotation)
+    tip.lerp(rest, 1 - dip)
+    const count = check.geometry.index.count
+    const progress = writing <= 0 || writing >= 0.74 ? 1 : trace
+    check.geometry.setDrawRange(0, Math.floor((count * progress) / 3) * 3)
+    const angle = 0.88 + 0.099 * stroke + 0.173 * dip
     pen.position.copy(tip)
     pen.rotation.z = angle
-    const grip = 0.457
+    const grip = 0.297
     rear.bend(
       -(desk.position.x + tip.x - grip * Math.sin(angle)),
       y + tip.y + grip * Math.cos(angle),
-      1.156,
-      0.21,
-      0.19,
+      1.095,
+      0.265,
+      0.152,
+      0.74,
     )
-    front.bend(0.491, y + 0.039, 1.005, 0.197, 0.143)
+    front.bend(0.487, y + 0.039, 1.021, 0.207, 0.162, 0.79)
   }
 }
 

@@ -1,6 +1,7 @@
 import { lifetime } from './lifetime.js'
 import { descent } from './descent.js'
-import { felt, worldLight } from './material.js'
+import { felt } from './material.js'
+import { outfit } from './trades.js'
 import { sleeve } from './sleeves.js'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -158,10 +159,11 @@ export function scene(rootEl, signal) {
     return { body, head, eyes, front, rear, leading, trailing, arcs, bars }
   }
   const cast = [
-    makeAgent(0xa6a7fc, 0x737bc6, 0x272540),
-    makeAgent(0xb7c7ae, 0x718762, 0x273329),
-    makeAgent(0xe4afd9, 0x995d94, 0x39263d),
+    makeAgent(0x599bff, 0x2663c4, 0x152546),
+    makeAgent(0x57b8c2, 0x227685, 0x122e33),
+    makeAgent(0x63d791, 0x25835d, 0x102e28),
   ]
+  outfit(cast)
   const $ = (q) => rootEl.querySelector(q),
     all = (q) => [...rootEl.querySelectorAll(q)]
   const v = Number(rootEl.dataset.n),
@@ -195,13 +197,14 @@ export function scene(rootEl, signal) {
     if (!signal.aborted && !raf && !document.hidden) raf = requestAnimationFrame(frame)
   }
   function fallback() {
+    renderer?.dispose()
     renderer = null
     box.classList.add('flat')
     wake()
   }
   try {
     renderer = new T.WebGLRenderer({ canvas: $('.picture canvas'), alpha: true, antialias: true })
-    renderer.domElement.addEventListener('webglcontextlost', fallback)
+    renderer.domElement.addEventListener('webglcontextlost', fallback, { signal })
   } catch {
     fallback()
   }
@@ -226,24 +229,22 @@ export function scene(rootEl, signal) {
   const move = (q, x, y, r = 0) =>
     $(q).setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + r + ')')
   const world = vec()
-  function rig(n, x, y, size, dir, left, right, lean = 0, aim = [x, y], squash = 0, smile = false) {
+  function rig(
+    n,
+    x,
+    y,
+    size,
+    dir,
+    left,
+    right,
+    lean = 0,
+    aim = [x, y],
+    squash = 0,
+    smile = false,
+    action = null,
+  ) {
     const { body, front, rear, head, eyes, arcs, bars, leading, trailing } = cast[n]
-    const standin = all('.flatRig')[n]
-    if (!renderer) {
-      Object.assign(standin.style, {
-        display: 'block',
-        width: ((size * 2.15) / W) * 100 + '%',
-        left: (x / W) * 100 + '%',
-        top: (y / H) * 100 + '%',
-        transform: 'translate(-50%,-50%) scaleX(' + dir + ')',
-        clipPath: mask.visible
-          ? 'inset(0 0 ' +
-            clamp(0.5 - (H / 2 - mask.position.y - mask.scale.y / 2 - y) / (2.15 * size)) * 100 +
-            '% 0)'
-          : 'none',
-      })
-      return
-    }
+    if (!renderer) return
     body.visible = true
     body.position.set(x - W / 2, H / 2 - y, 0)
     body.rotation.z = lean
@@ -270,11 +271,14 @@ export function scene(rootEl, signal) {
     }
     reach(front, dir === 1 ? right : left, 1)
     reach(rear, dir === 1 ? left : right, -1)
+    cast[n].pose(action?.lift ?? 0, action?.stroke ?? 0, action?.writing ?? 0, action === null)
   }
 
   let preview = null,
     blinkTimer
-  const blinkDistance = (n) => ((elapsed + [1.1, 3.8, 0.2][n]) % [5.6, 4.35, 6.17][n]) - 3.2
+  const periods = [5.6, 4.35, 6.17]
+  const offsets = [1.1, 3.8, 0.2]
+  const blinkDistance = (n) => ((last / 1000 + offsets[n]) % periods[n]) - 3.2
   const pointer = { x: 245, y: 171, inside: false }
   const attention = [0, 1, 2].map(() => ({ dx: 0, dy: 0, hover: 0 }))
   let delta = 0,
@@ -293,12 +297,12 @@ export function scene(rootEl, signal) {
     wake()
   }
   const stage = $('.opening')
-  stage.addEventListener('pointermove', followPointer)
-  stage.addEventListener('pointerleave', releasePointer)
+  stage.addEventListener('pointermove', followPointer, { signal })
+  stage.addEventListener('pointerleave', releasePointer, { signal })
   window.addEventListener('blur', releasePointer, { signal })
   function response(j, x, t) {
     const a = attention[j],
-      active = preview === agentTargets[j]
+      active = preview === agentTargets[j] || agentTargets[j]?.matches(':focus-visible')
     const rest = t === 1 && !quiet
     const target = rest && active ? 1 : 0
     // Orion watches the pointer. Mika attends to her task. Iris follows the incoming handoff.
@@ -326,7 +330,6 @@ export function scene(rootEl, signal) {
   const anchors = [245, 589, 941]
   function sceneAt(t) {
     cast.forEach((a) => (a.body.visible = false))
-    if (!renderer) all('.flatRig').forEach((el) => (el.style.display = 'none'))
     mask.visible = false
     const settle = Math.sin(Math.PI * ease(t, 0.79, 1))
     if (v === 1) {
@@ -383,6 +386,11 @@ export function scene(rootEl, signal) {
             aim,
             0.06 * send + 0.05 * nod,
             j === 2 && nod > 0.38,
+            {
+              lift: clamp(weight),
+              stroke: to === j ? Math.sin(Math.PI * [3, 5, 4][j] * t) * receive : 0,
+              writing: j === 2 && to === j && !quiet ? t : 0,
+            },
           )
       }
     }
@@ -392,6 +400,7 @@ export function scene(rootEl, signal) {
     raf = 0
     if (document.hidden) return
     const descending = ride.animate(ms, quiet, !!renderer)
+    if (!renderer) return
     if (!inView && !ride.active && !quiet) return
     delta = Math.max(0, Math.min(0.05, (ms - last) / 1000))
     elapsed += Math.max(0, Math.min(0.1, (ms - last) / 1000))
@@ -405,7 +414,15 @@ export function scene(rootEl, signal) {
     else if (!quiet && renderer && inView) {
       const blink = cast.some(({ body }, i) => body.visible && Math.abs(blinkDistance(i)) < 0.2)
       if (blink || tracking) wake()
-      else blinkTimer = setTimeout(wake, 130)
+      else {
+        const next = Math.min(
+          ...periods.map((seconds, i) => {
+            const until = -blinkDistance(i) - 0.173
+            return until > 0 ? until : seconds + until
+          }),
+        )
+        blinkTimer = setTimeout(wake, Math.max(16, 1000 * next))
+      }
     }
   }
   function run(i) {
@@ -419,22 +436,36 @@ export function scene(rootEl, signal) {
   }
   const agentTargets = all('.operator')
   agentTargets.forEach((btn, i) => {
-    btn.onclick = () => {
-      preview = null
-      run(i)
-    }
-    btn.onpointerenter = () => {
-      if (!quiet) {
-        preview = btn
-        wake()
-      }
-    }
-    btn.onpointerleave = () => {
-      if (preview === btn) {
+    btn.addEventListener('focus', wake, { signal })
+    btn.addEventListener('blur', wake, { signal })
+    btn.addEventListener(
+      'click',
+      () => {
         preview = null
-        wake()
-      }
-    }
+        run(i)
+      },
+      { signal },
+    )
+    btn.addEventListener(
+      'pointerenter',
+      (event) => {
+        if (!quiet && event.pointerType !== 'touch') {
+          preview = btn
+          wake()
+        }
+      },
+      { signal },
+    )
+    btn.addEventListener(
+      'pointerleave',
+      () => {
+        if (preview === btn) {
+          preview = null
+          wake()
+        }
+      },
+      { signal },
+    )
   })
   function motion(value) {
     quiet = value
@@ -455,6 +486,7 @@ export function scene(rootEl, signal) {
     () => {
       clearTimeout(blinkTimer)
       cancelAnimationFrame(raf)
+      if (ride.active) scene.add(cast[1].body)
       scene.traverse((item) => {
         item.geometry?.dispose()
         item.material?.dispose()

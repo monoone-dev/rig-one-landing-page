@@ -229,16 +229,14 @@ onBeforeUnmount(() => {
               />
             </button>
             <img class="agentPoster" :src="poster" fetchpriority="high" alt="" />
-            <img
-              v-for="name in ['Mika', 'Iris', 'Orion']"
-              :key="name"
-              class="flatRig"
-              loading="lazy"
-              alt=""
-              :src="avatar(name)"
-            />
             <canvas aria-hidden="true" />
-            <button v-for="agent in agents" :key="agent.name" class="operator" :aria-label="agent.name" />
+            <button
+              v-for="(agent, index) in agents"
+              :key="agent.name"
+              type="button"
+              class="operator"
+              :aria-label="agent.name + ' · ' + tasks[index]"
+            />
           </div>
         </div>
         <div class="caption">

@@ -216,11 +216,8 @@
   .picture canvas {
     z-index: 2;
   }
-  .flatRig {
-    position: absolute;
-    display: none;
-  }
-  .flat canvas {
+  .flat canvas,
+  .flat .operator {
     display: none;
   }
   .window {
@@ -542,7 +539,7 @@
     height: 120%;
     pointer-events: none;
   }
-  .picture[data-phase] .agentPoster {
+  .picture[data-phase]:not(.flat) .agentPoster {
     display: none;
   }
   & .copy > p {

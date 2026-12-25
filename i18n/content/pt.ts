@@ -1032,7 +1032,7 @@ export default {
         telemetry: {
           title: 'Telemetria',
           blocks: [
-            'O Programa não envia telemetria, análises nem relatórios de falhas, nem para nós nem para ninguém. As conexões que o Programa faz, por exemplo para baixar atualizações e a lista de plugins ou para oferecer os recursos da conta, estão descritas na <a href="{privacy}">política de privacidade</a>.',
+            'O Programa não envia telemetria, análises nem relatórios automáticos de falhas, nem para nós nem para ninguém. Ele só envia um relato de problema quando você clica em Enviar; você vê todo o conteúdo antes e pode remover qualquer parte. As conexões que o Programa faz, por exemplo para baixar atualizações e a lista de plugins ou para oferecer os recursos da conta, estão descritas na <a href="{privacy}">política de privacidade</a>.',
             'Se o Programa vier a coletar dados de uso, primeiro descreveremos, em uma nova versão deste contrato e da política de privacidade, quais dados ele coleta, quando e com qual finalidade. A coleta só acontecerá com o seu consentimento, e você poderá desativá-la a qualquer momento nas configurações do app.',
           ],
         },
@@ -1358,7 +1358,8 @@ export default {
         telemetry: {
           title: 'Telemetria',
           blocks: [
-            'O RigOne não envia telemetria, análises nem relatórios de falhas para nós nem para ninguém.',
+            'O RigOne não envia telemetria, análises nem relatórios automáticos de falhas para nós nem para ninguém.',
+            'Relatos de problemas. Quando você clica em Enviar, sua descrição e os detalhes mostrados no formulário vão para o servidor do RigOne: versão do app, sistema, idioma, versões dos apps de agentes, quantidade de tarefas e conversas e quantas falharam, descrição das falhas mais recentes e, quando o relato tratar disso, o erro exibido na tela e o identificador do servidor ou da organização. O relato não é vinculado a uma conta. Antes de enviar, o app remove caminhos, endereços de e-mail, senhas e chaves que reconhece, mas confira a prévia porque ele pode deixar algo passar. Usamos seu endereço de rede para o limite diário de relatos. A chave que lê a resposta fica guardada nas Chaves do seu Mac, e o app verifica seus relatos quando você abre Configurações, Sobre. Guardamos os relatos por 12 meses.',
             'Se um dia quisermos coletar dados de uso, faremos isso só com o seu consentimento e depois de atualizar esta política, e você poderá desativar isso nas configurações do app.',
           ],
         },
@@ -1401,6 +1402,7 @@ export default {
               'dados da conta, de Boards e das organizações: enquanto sua conta existir e você usar esses recursos. Quando sua conta é excluída, nós a apagamos junto com seus quadros e seus tokens de notificações push;',
               'backups criptografados do banco de dados do servidor: 30 dias a partir da criação do backup, então os dados excluídos do servidor somem dos backups no máximo após esse prazo;',
               'mensagens entre os Macs dos membros de uma organização: até a entrega, no máximo 7 dias;',
+              'relatos de problemas enviados pelo RigOne: 12 meses;',
               'requisições ao site e downloads: conforme a declaração de privacidade do GitHub;',
               'correspondência sobre os seus direitos: pelo tempo necessário para responder e nos defender de reclamações, dentro dos prazos de prescrição da lei polonesa.',
             ],

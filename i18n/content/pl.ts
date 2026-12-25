@@ -1032,7 +1032,7 @@ export default {
         telemetry: {
           title: 'Telemetria',
           blocks: [
-            'Program nie wysyła telemetrii, analityki ani raportów o awariach ani do nas, ani do nikogo innego. Połączenia, które Program nawiązuje, na przykład w celu pobrania aktualizacji i listy wtyczek albo obsługi funkcji konta, opisuje <a href="{privacy}">polityka prywatności</a>.',
+            'Program nie wysyła telemetrii, analityki ani automatycznych raportów o awariach ani do nas, ani do nikogo innego. Zgłoszenie problemu wysyła wyłącznie wtedy, gdy klikniesz „Wyślij”, a całą jego treść widzisz wcześniej i możesz usunąć z niej dowolną część. Połączenia, które Program nawiązuje, na przykład w celu pobrania aktualizacji i listy wtyczek albo obsługi funkcji konta, opisuje <a href="{privacy}">polityka prywatności</a>.',
             'Jeżeli Program ma zacząć zbierać dane o użyciu, najpierw opiszemy w nowej wersji tej umowy i polityki prywatności, jakie dane zbiera, kiedy i w jakim celu. Zbieranie nastąpi wyłącznie za Twoją zgodą, a wyłączysz je w dowolnej chwili w ustawieniach aplikacji.',
           ],
         },
@@ -1358,7 +1358,8 @@ export default {
         telemetry: {
           title: 'Telemetria',
           blocks: [
-            'RigOne nie wysyła telemetrii, analityki ani raportów o awariach ani do nas, ani do nikogo innego.',
+            'RigOne nie wysyła telemetrii, analityki ani automatycznych raportów o awariach ani do nas, ani do nikogo innego.',
+            'Zgłoszenie problemu. Gdy klikniesz „Wyślij”, na serwer RigOne trafia Twój opis oraz pokazane w formularzu szczegóły: wersja aplikacji, system, język, wersje aplikacji agentów, liczba zadań i rozmów z niepowodzeniami, opis ostatnich niepowodzeń, a gdy ich dotyczy zgłoszenie, także błąd ekranu oraz identyfikator serwera lub organizacji. Zgłoszenie nie jest powiązane z kontem. Przed wysłaniem program usuwa rozpoznane ścieżki, adresy e-mail, hasła i klucze, ale sprawdź podgląd, bo może czegoś nie rozpoznać. Adresu sieciowego używamy do dziennego limitu zgłoszeń. Klucz do odczytu odpowiedzi jest zapisany w pęku kluczy Twojego Maca, a program sprawdza stan zgłoszeń, gdy otwierasz Ustawienia, O aplikacji. Zgłoszenia przechowujemy przez 12 miesięcy.',
             'Jeśli kiedyś zechcemy zbierać dane o użyciu, zrobimy to wyłącznie za Twoją zgodą i po aktualizacji tej polityki, a wyłączysz to w ustawieniach aplikacji.',
           ],
         },
@@ -1401,6 +1402,7 @@ export default {
               'dane konta, Boards i organizacji: dopóki istnieje Twoje konto i korzystasz z tych funkcji. Po usunięciu konta usuwamy je razem z Twoimi tablicami i tokenami powiadomień push;',
               'zaszyfrowane kopie zapasowe bazy danych serwera: 30 dni od wykonania kopii, więc dane usunięte z serwera znikają z kopii najpóźniej po tym czasie;',
               'wiadomości między Macami członków organizacji: do chwili doręczenia, najdłużej 7 dni;',
+              'zgłoszenia problemów wysłane z RigOne: 12 miesięcy;',
               'żądania do strony i pobrania: zgodnie z oświadczeniem o prywatności GitHub;',
               'korespondencja w sprawie Twoich praw: tak długo, jak potrzebujemy jej do odpowiedzi i obrony przed roszczeniami, w granicach terminów przedawnienia według prawa polskiego.',
             ],

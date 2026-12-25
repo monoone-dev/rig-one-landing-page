@@ -1032,7 +1032,7 @@ export default {
         telemetry: {
           title: 'Télémétrie',
           blocks: [
-            'Le Programme n’envoie ni télémétrie, ni données d’analyse, ni rapports de plantage, ni à nous ni à qui que ce soit. Les connexions qu’établit le Programme, par exemple pour télécharger les mises à jour et la liste des plugins ou pour fournir les fonctions du compte, sont décrites dans la <a href="{privacy}">politique de confidentialité</a>.',
+            'Le Programme n’envoie ni télémétrie, ni données d’analyse, ni rapports de plantage automatiques, ni à nous ni à qui que ce soit. Il n’envoie un signalement de problème que lorsque vous cliquez sur Envoyer ; vous en voyez d’abord tout le contenu et pouvez en retirer n’importe quelle partie. Les connexions qu’établit le Programme, par exemple pour télécharger les mises à jour et la liste des plugins ou pour fournir les fonctions du compte, sont décrites dans la <a href="{privacy}">politique de confidentialité</a>.',
             'Si le Programme doit un jour collecter des données d’utilisation, nous décrirons d’abord, dans une nouvelle version de ce contrat et de la politique de confidentialité, quelles données il collecte, quand et dans quel but. La collecte n’aura lieu qu’avec votre consentement, et vous pourrez la désactiver à tout moment dans les réglages de l’app.',
           ],
         },
@@ -1358,7 +1358,8 @@ export default {
         telemetry: {
           title: 'Télémétrie',
           blocks: [
-            'RigOne n’envoie ni télémétrie, ni données d’analyse, ni rapports de plantage, ni à nous ni à qui que ce soit.',
+            'RigOne n’envoie ni télémétrie, ni données d’analyse, ni rapports de plantage automatiques, ni à nous ni à qui que ce soit.',
+            'Signalements de problème. Lorsque vous cliquez sur Envoyer, votre description et les détails affichés dans le formulaire sont envoyés au serveur RigOne : version de l’app, système, langue, versions des apps d’agents, nombre de tâches et de conversations et combien ont échoué, description des derniers échecs et, lorsque le signalement les concerne, l’erreur affichée et l’identifiant du serveur ou de l’organisation. Le signalement n’est lié à aucun compte. Avant l’envoi, l’app retire les chemins, adresses e-mail, mots de passe et clés qu’elle reconnaît, mais vérifiez l’aperçu car elle peut en manquer. Nous utilisons votre adresse réseau pour la limite quotidienne de signalements. La clé qui lit la réponse est stockée dans le trousseau de votre Mac, et l’app vérifie vos signalements lorsque vous ouvrez Réglages, À propos. Nous conservons les signalements pendant 12 mois.',
             'Si nous souhaitons un jour collecter des données d’utilisation, nous le ferons uniquement avec votre consentement et après avoir mis à jour cette politique, et vous pourrez le désactiver dans les réglages de l’app.',
           ],
         },
@@ -1401,6 +1402,7 @@ export default {
               'données du compte, de Boards et des organisations : tant que votre compte existe et que vous utilisez ces fonctions. Lorsque votre compte est supprimé, nous le supprimons avec vos tableaux et vos jetons de notification push ;',
               'sauvegardes chiffrées de la base de données du serveur : 30 jours à compter de leur création ; les données supprimées du serveur disparaissent donc des sauvegardes au plus tard après ce délai ;',
               'messages entre les Mac des membres d’une organisation : jusqu’à leur remise, 7 jours au plus ;',
+              'signalements de problème envoyés depuis RigOne : 12 mois ;',
               'requêtes vers le site et téléchargements : comme le décrit la déclaration de confidentialité de GitHub ;',
               'correspondance relative à vos droits : aussi longtemps que nécessaire pour répondre et nous défendre contre des réclamations, dans les délais de prescription du droit polonais.',
             ],

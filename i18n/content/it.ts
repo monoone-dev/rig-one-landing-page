@@ -1032,7 +1032,7 @@ export default {
         telemetry: {
           title: 'Telemetria',
           blocks: [
-            'Il Programma non invia telemetria, analisi statistiche né rapporti sugli arresti anomali, né a noi né ad altri. Le connessioni che il Programma stabilisce, per esempio per scaricare gli aggiornamenti e l’elenco dei plugin o per fornire le funzioni dell’account, sono descritte nell’<a href="{privacy}">informativa sulla privacy</a>.',
+            'Il Programma non invia telemetria, analisi statistiche né rapporti automatici sugli arresti anomali, né a noi né ad altri. Invia una segnalazione di problema solo quando fai clic su Invia; prima ne vedi l’intero contenuto e puoi rimuoverne qualsiasi parte. Le connessioni che il Programma stabilisce, per esempio per scaricare gli aggiornamenti e l’elenco dei plugin o per fornire le funzioni dell’account, sono descritte nell’<a href="{privacy}">informativa sulla privacy</a>.',
             'Se un giorno il Programma dovesse raccogliere dati di utilizzo, descriveremo prima, in una nuova versione di questo contratto e dell’informativa sulla privacy, quali dati raccoglie, quando e per quale finalità. La raccolta avverrà solo con il tuo consenso, e potrai disattivarla in qualsiasi momento nelle impostazioni dell’app.',
           ],
         },
@@ -1358,7 +1358,8 @@ export default {
         telemetry: {
           title: 'Telemetria',
           blocks: [
-            'RigOne non invia telemetria, analisi statistiche né rapporti sugli arresti anomali, né a noi né ad altri.',
+            'RigOne non invia telemetria, analisi statistiche né rapporti automatici sugli arresti anomali, né a noi né ad altri.',
+            'Segnalazioni di problemi. Quando fai clic su Invia, la tua descrizione e i dettagli mostrati nel modulo vengono inviati al server RigOne: versione dell’app, sistema, lingua, versioni delle app degli agenti, numero di attività e conversazioni e quante non sono riuscite, descrizione degli ultimi errori e, quando la segnalazione li riguarda, l’errore mostrato sullo schermo e l’identificativo del server o dell’organizzazione. La segnalazione non è collegata a un account. Prima dell’invio l’app rimuove percorsi, indirizzi e-mail, password e chiavi riconosciuti, ma controlla l’anteprima perché potrebbe sfuggirle qualcosa. Usiamo il tuo indirizzo di rete per il limite giornaliero di segnalazioni. La chiave per leggere la risposta è salvata nel portachiavi del tuo Mac e l’app controlla le tue segnalazioni quando apri Impostazioni, Informazioni. Conserviamo le segnalazioni per 12 mesi.',
             'Se un giorno volessimo raccogliere dati di utilizzo, lo faremo solo con il tuo consenso e dopo aver aggiornato questa informativa, e potrai disattivarlo nelle impostazioni dell’app.',
           ],
         },
@@ -1401,6 +1402,7 @@ export default {
               'dati dell’account, di Boards e delle organizzazioni: finché esiste il tuo account e usi queste funzioni. Quando il tuo account viene eliminato, lo cancelliamo insieme alle tue bacheche e ai tuoi token per le notifiche push;',
               'backup cifrati del database del server: 30 giorni dalla loro creazione, quindi i dati eliminati dal server spariscono dai backup al più tardi dopo questo periodo;',
               'messaggi tra i Mac dei membri di un’organizzazione: fino alla consegna, al massimo 7 giorni;',
+              'segnalazioni di problemi inviate da RigOne: 12 mesi;',
               'richieste al sito e download: come descritto nell’informativa sulla privacy di GitHub;',
               'corrispondenza sui tuoi diritti: per il tempo necessario a rispondere e a difenderci da eventuali pretese, entro i termini di prescrizione previsti dalla legge polacca.',
             ],

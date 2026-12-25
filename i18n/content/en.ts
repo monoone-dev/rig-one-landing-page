@@ -1032,7 +1032,7 @@ export default {
         telemetry: {
           title: 'Telemetry',
           blocks: [
-            'The Program sends no telemetry, analytics or crash reports, to us or to anyone else. The connections the Program makes, for example to download updates and the plugin list or to provide account features, are described in the <a href="{privacy}">privacy policy</a>.',
+            'The Program sends no telemetry, analytics or automatic crash reports, to us or to anyone else. It sends a problem report only when you click Send. You see its full content first and can remove any part of it. The connections the Program makes, for example to download updates and the plugin list or to provide account features, are described in the <a href="{privacy}">privacy policy</a>.',
             'If the Program is ever to collect usage data, we will first describe in a new version of this agreement and of the privacy policy what data it collects, when and for what purpose. Collection will happen only with your consent, and you can turn it off at any time in the app’s settings.',
           ],
         },
@@ -1358,7 +1358,8 @@ export default {
         telemetry: {
           title: 'Telemetry',
           blocks: [
-            'RigOne sends no telemetry, analytics or crash reports to us or to anyone else.',
+            'RigOne sends no telemetry, analytics or automatic crash reports to us or to anyone else.',
+            'Problem reports. When you click Send, your description and the details shown in the form go to the RigOne server: app version, system, language, agent app versions, the number of tasks and conversations and how many failed, a description of the latest failures and, where the report concerns them, the screen error and the server or organization ID. The report is not linked to an account. Before sending, the app removes the paths, email addresses, passwords and keys it recognizes, but check the preview, because it may miss something. We use your network address for the daily report limit. The key that reads the answer is stored in your Mac’s keychain, and the app checks your reports when you open Settings, About. We keep reports for 12 months.',
             'If we ever want to collect usage data, we will do it only with your consent and after updating this policy, and you will be able to turn it off in the app’s settings.',
           ],
         },
@@ -1401,6 +1402,7 @@ export default {
               'account, Boards and organization data: while your account exists and you use these features. When your account is deleted, we delete it with your boards and your push notification tokens;',
               'encrypted backups of the server database: 30 days from when the backup is made, so data deleted from the server is gone from backups after that time at the latest;',
               'messages between the Macs of an organization’s members: until they are delivered, at most 7 days;',
+              'problem reports sent from RigOne: 12 months;',
               'requests to the website and downloads: as described in GitHub’s privacy statement;',
               'correspondence about your rights: as long as we need it to answer and to defend against claims, within the limitation periods of Polish law.',
             ],

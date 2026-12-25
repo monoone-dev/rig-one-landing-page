@@ -1032,7 +1032,7 @@ export default {
         telemetry: {
           title: 'Telemetrie',
           blocks: [
-            'Das Programm sendet weder Telemetrie noch Analysedaten oder Absturzberichte, weder an uns noch an andere. Die Verbindungen, die das Programm herstellt, etwa um Updates und die Plugin-Liste herunterzuladen oder Kontofunktionen bereitzustellen, beschreibt die <a href="{privacy}">Datenschutzerklärung</a>.',
+            'Das Programm sendet weder Telemetrie noch Analysedaten oder automatische Absturzberichte, weder an uns noch an andere. Es sendet eine Problembeschreibung nur dann, wenn Sie auf „Senden“ klicken; Sie sehen vorher den gesamten Inhalt und können jeden Teil daraus entfernen. Die Verbindungen, die das Programm herstellt, etwa um Updates und die Plugin-Liste herunterzuladen oder Kontofunktionen bereitzustellen, beschreibt die <a href="{privacy}">Datenschutzerklärung</a>.',
             'Falls das Programm einmal Nutzungsdaten erheben soll, beschreiben wir zuerst in einer neuen Fassung dieses Vertrags und der Datenschutzerklärung, welche Daten es erhebt, wann und zu welchem Zweck. Die Erhebung erfolgt nur mit Ihrer Einwilligung, und Sie können sie jederzeit in den Einstellungen der App ausschalten.',
           ],
         },
@@ -1358,7 +1358,8 @@ export default {
         telemetry: {
           title: 'Telemetrie',
           blocks: [
-            'RigOne sendet weder Telemetrie noch Analysedaten oder Absturzberichte an uns oder an andere.',
+            'RigOne sendet weder Telemetrie noch Analysedaten oder automatische Absturzberichte an uns oder an andere.',
+            'Problemberichte. Wenn Sie auf „Senden“ klicken, gehen Ihre Beschreibung und die im Formular angezeigten Angaben an den RigOne-Server: App-Version, System, Sprache, Versionen der Agenten-Apps, Anzahl der Aufgaben und Gespräche sowie wie viele fehlgeschlagen sind, eine Beschreibung der letzten Fehler und, sofern der Bericht sie betrifft, der Bildschirmfehler sowie die Server- oder Organisations-ID. Der Bericht ist nicht mit einem Konto verknüpft. Vor dem Senden entfernt die App erkannte Pfade, E-Mail-Adressen, Passwörter und Schlüssel; prüfen Sie jedoch die Vorschau, da sie etwas übersehen kann. Ihre Netzwerkadresse nutzen wir für das tägliche Berichtslimit. Der Schlüssel zum Lesen der Antwort liegt im Schlüsselbund Ihres Mac, und die App prüft Ihre Berichte, wenn Sie Einstellungen, Über öffnen. Wir speichern Berichte 12 Monate lang.',
             'Falls wir je Nutzungsdaten erheben wollen, tun wir das nur mit Ihrer Einwilligung und nach einer Aktualisierung dieser Erklärung, und Sie können es in den Einstellungen der App ausschalten.',
           ],
         },
@@ -1401,6 +1402,7 @@ export default {
               'Konto-, Board- und Organisationsdaten: solange Ihr Konto besteht und Sie diese Funktionen nutzen. Wird Ihr Konto gelöscht, löschen wir es zusammen mit Ihren Boards und Ihren Push-Tokens;',
               'verschlüsselte Sicherungskopien der Serverdatenbank: 30 Tage ab Erstellung, sodass vom Server gelöschte Daten spätestens danach auch aus den Kopien verschwunden sind;',
               'Nachrichten zwischen den Macs der Mitglieder einer Organisation: bis zur Zustellung, höchstens 7 Tage;',
+              'aus RigOne gesendete Problemberichte: 12 Monate;',
               'Anfragen an die Website und Downloads: wie in der Datenschutzerklärung von GitHub beschrieben;',
               'Schriftverkehr zu Ihren Rechten: solange wir ihn zur Antwort und zur Abwehr von Ansprüchen benötigen, im Rahmen der Verjährungsfristen nach polnischem Recht.',
             ],

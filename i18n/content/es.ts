@@ -1032,7 +1032,7 @@ export default {
         telemetry: {
           title: 'Telemetría',
           blocks: [
-            'El Programa no envía telemetría, analítica ni informes de fallos ni a nosotros ni a nadie. Las conexiones que hace el Programa, por ejemplo para descargar actualizaciones y la lista de plugins o para ofrecer las funciones de la cuenta, se describen en la <a href="{privacy}">política de privacidad</a>.',
+            'El Programa no envía telemetría, analítica ni informes automáticos de fallos ni a nosotros ni a nadie. Solo envía un informe de problema cuando haces clic en Enviar; antes ves todo su contenido y puedes eliminar cualquier parte. Las conexiones que hace el Programa, por ejemplo para descargar actualizaciones y la lista de plugins o para ofrecer las funciones de la cuenta, se describen en la <a href="{privacy}">política de privacidad</a>.',
             'Si algún día el Programa va a recoger datos de uso, primero describiremos en una nueva versión de este contrato y de la política de privacidad qué datos recoge, cuándo y con qué finalidad. La recogida solo se hará con tu consentimiento, y podrás desactivarla en cualquier momento en los ajustes de la app.',
           ],
         },
@@ -1358,7 +1358,8 @@ export default {
         telemetry: {
           title: 'Telemetría',
           blocks: [
-            'RigOne no envía telemetría, analítica ni informes de fallos ni a nosotros ni a nadie.',
+            'RigOne no envía telemetría, analítica ni informes automáticos de fallos ni a nosotros ni a nadie.',
+            'Informes de problemas. Cuando haces clic en Enviar, tu descripción y los datos mostrados en el formulario se envían al servidor de RigOne: versión de la app, sistema, idioma, versiones de las apps de agentes, número de tareas y conversaciones y cuántas fallaron, descripción de los últimos fallos y, cuando el informe se refiera a ellos, el error en pantalla y el identificador del servidor o de la organización. El informe no está vinculado a ninguna cuenta. Antes de enviarlo, la app elimina las rutas, direcciones de correo, contraseñas y claves que reconoce, pero revisa la vista previa porque puede pasar algo por alto. Usamos tu dirección de red para el límite diario de informes. La clave para leer la respuesta se guarda en el llavero de tu Mac, y la app comprueba tus informes cuando abres Ajustes, Acerca de. Conservamos los informes durante 12 meses.',
             'Si algún día queremos recoger datos de uso, lo haremos solo con tu consentimiento y después de actualizar esta política, y podrás desactivarlo en los ajustes de la app.',
           ],
         },
@@ -1401,6 +1402,7 @@ export default {
               'datos de la cuenta, de Boards y de las organizaciones: mientras exista tu cuenta y uses estas funciones. Cuando se elimina tu cuenta, la borramos junto con tus tableros y tus tokens de notificaciones push;',
               'copias de seguridad cifradas de la base de datos del servidor: 30 días desde que se hace la copia, de modo que los datos borrados del servidor desaparecen de las copias como muy tarde pasado ese plazo;',
               'mensajes entre los Mac de los miembros de una organización: hasta su entrega, como máximo 7 días;',
+              'informes de problemas enviados desde RigOne: 12 meses;',
               'solicitudes al sitio web y descargas: según la declaración de privacidad de GitHub;',
               'correspondencia sobre tus derechos: mientras la necesitemos para responder y defendernos de reclamaciones, dentro de los plazos de prescripción de la legislación polaca.',
             ],

@@ -5,7 +5,8 @@ import { site } from '~/data/site'
 // It is written in English only, like the documentation; every language prefix shows the same text.
 
 const title = 'RigOne for Chrome Privacy Policy'
-const updated = { iso: '2026-12-06', label: 'December 6, 2026' }
+const updated = { iso: '2026-12-25', label: 'December 25, 2026' }
+const to = useLocalLink()
 
 usePageSeo({
   path: '/extension-privacy',
@@ -34,6 +35,10 @@ usePageSeo({
           RigOne for Chrome connects the RigOne app on your Mac to Chrome tabs you choose to share.
           This policy describes what data the extension uses for that purpose, where it goes, where it
           is kept, and how you can stop sharing and revoke the extension’s access.
+        </p>
+        <p>
+          This page covers only the Chrome extension. For the RigOne app and connected Google
+          services, see the <NuxtLink :to="to('/privacy')">RigOne Privacy Policy</NuxtLink>.
         </p>
 
         <h2 id="data">

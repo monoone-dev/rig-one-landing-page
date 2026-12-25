@@ -53,6 +53,7 @@ const faq = [
   [t.q1, t.a1],
   [t.q2, t.a2],
   [t.q3, t.a3],
+  [t.q4, t.a4],
 ]
 const ctrl = new AbortController()
 let timer: ReturnType<typeof setTimeout>
@@ -494,9 +495,14 @@ onBeforeUnmount(() => {
       <section id="faq" class="pageBlock faq">
         <h2>FAQ</h2>
         <div>
-          <details v-for="pair in faq" :key="pair[0]">
+          <details v-for="(pair, index) in faq" :key="pair[0]">
             <summary>{{ pair[0] }}</summary>
-            <p>{{ pair[1] }}</p>
+            <p>
+              {{ pair[1] }}
+              <template v-if="index === faq.length - 1">
+                {{ ' ' }}<NuxtLink :to="to('/privacy')">{{ c.legal.documents.privacy.short }}</NuxtLink>
+              </template>
+            </p>
           </details>
         </div>
       </section>

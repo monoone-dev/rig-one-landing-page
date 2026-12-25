@@ -1,5 +1,5 @@
 // What does not get translated: ids, icons, link targets and the comparison's yes/no values.
-import type { ComparisonGroupId, ComparisonRowId, CompetitorId, DifferentiatorId, FeatureId, HonestId, PluginId, PluginStatus, ScreenId, Verdict } from '~~/i18n/content/types'
+import type { ComparisonGroupId, ComparisonRowId, CompetitorId, DifferentiatorId, DpaSectionId, EulaSectionId, FeatureId, HonestId, LegalDocumentId, PluginId, PluginStatus, PrivacySectionId, ScreenId, TermsSectionId, Verdict } from '~~/i18n/content/types'
 
 export type Support = 'yes' | 'partial' | 'no' | 'unknown' | 'info'
 
@@ -172,4 +172,31 @@ export const comparison: { group: ComparisonGroupId, rows: { id: ComparisonRowId
 export const plugins: { id: PluginId, icon: string, status: PluginStatus }[] = [
   { id: 'lab', icon: 'i-lucide-flask-conical', status: 'included' },
   { id: 'discord', icon: 'i-simple-icons-discord', status: 'store' },
+]
+
+export const legalDocuments: { id: LegalDocumentId, path: string, version: string, updated: string }[] = [
+  { id: 'eula', path: '/eula', version: '1.0', updated: '2026-12-12' },
+  { id: 'terms', path: '/terms', version: '1.0', updated: '2026-12-12' },
+  { id: 'privacy', path: '/privacy', version: '1.0', updated: '2026-12-25' },
+  { id: 'dpa', path: '/dpa', version: '1.0', updated: '2026-12-12' },
+]
+
+export const eulaSections: EulaSectionId[] = [
+  'scope', 'versions', 'license', 'limits', 'components', 'services', 'content', 'telemetry',
+  'updates', 'warranty', 'liability', 'term', 'changes', 'law', 'contact',
+]
+
+export const termsSections: TermsSectionId[] = [
+  'scope', 'definitions', 'plans', 'requirements', 'order', 'payment', 'renewal', 'cancel',
+  'refunds', 'withdrawal', 'conformity', 'complaints', 'changes', 'use', 'amendments', 'disputes',
+]
+
+export const privacySections: PrivacySectionId[] = [
+  'scope', 'website', 'app', 'providers', 'account', 'updates', 'telemetry', 'bases',
+  'recipients', 'retention', 'rights', 'decisions', 'paid', 'changes', 'contact', 'google',
+]
+
+export const dpaSections: DpaSectionId[] = [
+  'conclusion', 'subject', 'duration', 'data', 'instructions', 'confidentiality', 'security',
+  'subprocessors', 'transfers', 'assistance', 'breaches', 'audit', 'end', 'final',
 ]

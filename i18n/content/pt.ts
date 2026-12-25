@@ -64,6 +64,8 @@ export default {
     a2: "O Auto planeja tarefas novas. Salve um fluxo quando quiser repetir as mesmas etapas.",
     q3: "E se não houver modelo de reserva disponível?",
     a3: "O trabalho pode parar. Você pode definir uma lista para o app ou para cada agente.",
+    q4: 'Como o RigOne usa o Google Calendar e meus dados?',
+    a4: 'Conecte o Google Calendar em Plugins para que os agentes consultem sua agenda, encontrem um horário livre e adicionem ou atualizem eventos quando você pedir. O RigOne usa dados do Google apenas para isso e nunca para treinar modelos de IA.',
     cta: "O que você quer criar?",
     back: "Anterior",
     next: "Próximo",
@@ -926,6 +928,684 @@ export default {
     pager: 'Página anterior e próxima',
     englishNote: 'A documentação é escrita em inglês.',
     helpHtml: 'Algo confuso ou errado aqui? <a href="{issues}">Abra uma issue</a>.',
+  },
+  legal: {
+    eyebrow: 'Jurídico',
+    documentsLabel: 'Documentos legais',
+    onThisPage: 'Nesta página',
+    updated: 'Última atualização',
+    version: 'Versão {version}',
+    bindingHtml: 'Esta tradução é informativa. Prevalece a <a href="{polish}">versão em polonês</a>.',
+    bindingSelf: 'Esta versão prevalece.',
+    extensionPrivacy: 'Privacidade do RigOne for Chrome',
+    controller: {
+      role: {
+        eula: 'Licenciante',
+        terms: 'Prestador',
+        privacy: 'Controlador',
+        dpa: 'Operador',
+      },
+      entity: '{name}, empresário individual que atua com o nome empresarial “{firm}” (marca {brand})',
+      address: 'Endereço',
+      country: 'Polônia',
+    },
+    documents: {
+      eula: { short: 'Contrato de licença (EULA)' },
+      terms: { short: 'Termos dos serviços pagos' },
+      privacy: { short: 'Política de privacidade' },
+      dpa: { short: 'Contrato de tratamento de dados (DPA)' },
+    },
+    eula: {
+      title: 'Contrato de licença (EULA) — RigOne',
+      description: 'Os termos em que você pode usar gratuitamente o app RigOne para macOS, inclusive no trabalho: escopo da licença, versões sob a AGPL, telemetria, responsabilidade e lei aplicável.',
+      breadcrumb: 'Contrato de licença',
+      heading: 'Contrato de licença de usuário final (EULA)',
+      lead: 'Este contrato define os termos em que você pode usar o app RigOne para macOS. O RigOne é gratuito, inclusive para trabalhar em uma empresa e para clientes. Ao abrir pela primeira vez uma versão abrangida pelo contrato, você o aceita com um clique na tela de aceite.',
+      sections: {
+        scope: {
+          title: 'Partes e objeto do contrato',
+          blocks: [
+            'O contrato é celebrado entre o licenciante indicado acima, que publica o RigOne com a marca MonoOne (“MonoOne”, “nós”), e a pessoa ou empresa que instala ou abre o RigOne (“você”). Se você o aceita em nome de uma empresa ou de outra organização, declara que pode representá-la para esse fim.',
+            'O contrato abrange o app RigOne para macOS com as suas atualizações, a sua documentação e os plugins incluídos no app (o “Programa”). O Programa é conteúdo digital no sentido da Lei polonesa de Direitos do Consumidor, ou seja, dados produzidos e fornecidos em formato digital. Os recursos de uma conta MonoOne são serviços digitais; a seção 6 os descreve.',
+            'Você celebra o contrato clicando em <strong>Accept</strong> na janela que o RigOne mostra na primeira vez que você o abre. A janela leva ao texto completo do contrato, que também está nesta página e que você pode salvar ou imprimir a qualquer momento.',
+          ],
+        },
+        versions: {
+          title: 'Versões sob a AGPL e versões sob este contrato',
+          blocks: [
+            'Todas as versões do RigOne anteriores à primeira que exige o aceite deste contrato em uma tela ao abrir o app pela primeira vez foram lançadas sob a GNU Affero General Public License versão 3 (AGPL-3.0). Essas versões continuam sob a AGPL-3.0, também depois do lançamento de versões mais novas, junto com os direitos que essa licença dá a quem as recebe, incluindo o direito ao código-fonte dessas versões.',
+            'Este contrato se aplica a partir da primeira versão que exige o aceite em uma tela ao abrir o app pela primeira vez. Ao aceitá-lo, você usa uma dessas versões nos termos deste contrato. Isso não altera os seus direitos sobre cópias das versões lançadas sob a AGPL-3.0.',
+            'O kit de ferramentas para autores de plugins (SDK) e os plugins de exemplo são disponibilizados sob a licença MIT, cujo texto os acompanha. Este contrato não os abrange.',
+          ],
+        },
+        license: {
+          title: 'Licença',
+          blocks: [
+            'Concedemos a você uma licença não exclusiva e gratuita para usar o Programa, sem limites territoriais, pelo prazo do contrato (seção 12). A licença abrange o uso privado e comercial, inclusive em uma empresa e no trabalho para clientes.',
+            'Pela licença, você pode:',
+            [
+              'baixar o Programa das fontes indicadas neste site e instalá-lo em qualquer número de Macs usados por você ou pela sua organização;',
+              'executar, exibir e usar o Programa, incluindo reproduzi-lo de forma permanente ou temporária na medida em que o uso dele o exija (art. 74(4)(1) da Lei polonesa de Direito Autoral e Direitos Conexos);',
+              'fazer uma cópia de segurança quando isso for necessário para usar o Programa (art. 75(2)(1) dessa lei).',
+            ],
+            'A licença não é transferível e não inclui o direito de conceder sublicenças. Cada pessoa da sua organização que usa o Programa aceita este contrato em nome próprio na primeira vez que o abre.',
+            'Todos os direitos não concedidos expressamente pelo contrato continuam conosco. A licença não abrange os nomes e as marcas RigOne, MonoOne e IndexOne.',
+          ],
+        },
+        limits: {
+          title: 'O que a licença não abrange',
+          blocks: [
+            'Sem o nosso consentimento, você não pode:',
+            [
+              'descompilar, desmontar ou reconstruir de outra forma o código-fonte do Programa, ressalvado o parágrafo abaixo;',
+              'traduzir, adaptar ou modificar o Programa, incluindo remover ou contornar a sua assinatura e as suas proteções;',
+              'distribuir, alugar ou emprestar o Programa ou cópias dele; em vez disso, você pode compartilhar um link para este site, de onde cada pessoa baixa o Programa por conta própria;',
+              'remover ou alterar avisos sobre direitos autorais, licenças e autores;',
+              'usar o Programa de forma ilegal ou de modo que viole os direitos de outras pessoas.',
+            ],
+            'Essas restrições não se aplicam aos atos que a Lei polonesa de Direito Autoral e Direitos Conexos permite sem o consentimento do titular dos direitos. Em especial, você mantém o direito de observar, estudar e testar o funcionamento do Programa para entender as suas ideias e princípios, e de reproduzir o código ou traduzir a sua forma quando isso for necessário para obter a interoperabilidade de um programa criado de forma independente, nas condições do art. 75(2) e (3) dessa lei. As disposições contrárias a essas regras são nulas (art. 76).',
+            'As restrições também não se aplicam aos componentes de código aberto, que são regidos pelas próprias licenças (seção 5).',
+          ],
+        },
+        components: {
+          title: 'Componentes de terceiros, apps de agentes e modelos',
+          blocks: [
+            'O Programa contém componentes de código aberto. Cada um é regido pela própria licença, e uma lista deles com os textos das licenças acompanha o Programa. Quando a licença de um componente dá a você direitos mais amplos que este contrato, essa licença se aplica ao componente.',
+            'O RigOne inicia apps de agentes como Claude Code, Codex, OpenCode ou Gemini CLI e se conecta aos provedores de modelos e aos serviços que você escolhe. Você os instala, entra neles e paga por eles segundo os seus próprios contratos com os provedores deles. Este contrato não lhe dá nenhum direito sobre eles, e não respondemos pelo funcionamento, pela disponibilidade nem pelos custos deles.',
+          ],
+        },
+        services: {
+          title: 'Conta MonoOne, serviços pagos e dados pessoais',
+          blocks: [
+            'O Programa funciona sem conta. Boards, organizações, projetos de equipe, compartilhamento e Remote access precisam de uma conta MonoOne. Esses recursos são serviços digitais que prestamos gratuitamente nos termos deste contrato.',
+            'Os serviços pagos, como o plano Team e os servidores da MonoOne, são prestados segundo os <a href="{terms}">termos dos serviços pagos</a>. Quando você usa um servidor da MonoOne, tratamos os dados da sua organização como operador, segundo o <a href="{dpa}">contrato de tratamento de dados</a>.',
+            'A forma como tratamos dados pessoais está descrita na <a href="{privacy}">política de privacidade</a>.',
+          ],
+        },
+        content: {
+          title: 'Seu código e seus arquivos',
+          blocks: [
+            'Não adquirimos nenhum direito sobre o código, os arquivos ou outros conteúdos em que você trabalha no RigOne, nem sobre os resultados do trabalho dos agentes. O Programa trabalha no seu Mac, nas pastas que você abre.',
+            'Os agentes podem criar, alterar e apagar arquivos e executar comandos nas suas pastas. O RigOne mostra essas alterações para revisão, mas é você quem decide o que aceita e o que publica. Antes que os agentes trabalhem com dados importantes, faça um backup deles.',
+          ],
+        },
+        telemetry: {
+          title: 'Telemetria',
+          blocks: [
+            'O Programa não envia telemetria, análises nem relatórios de falhas, nem para nós nem para ninguém. As conexões que o Programa faz, por exemplo para baixar atualizações e a lista de plugins ou para oferecer os recursos da conta, estão descritas na <a href="{privacy}">política de privacidade</a>.',
+            'Se o Programa vier a coletar dados de uso, primeiro descreveremos, em uma nova versão deste contrato e da política de privacidade, quais dados ele coleta, quando e com qual finalidade. A coleta só acontecerá com o seu consentimento, e você poderá desativá-la a qualquer momento nas configurações do app.',
+          ],
+        },
+        updates: {
+          title: 'Atualizações',
+          blocks: [
+            'Publicamos as atualizações nas versões deste site no GitHub, e o RigOne as baixa de lá (Settings → About). As notas de versão neste site descrevem o que cada versão muda.',
+            'Se você é consumidor, informamos você sobre as atualizações, incluindo as de segurança, necessárias para manter o Programa em conformidade com o contrato, e sobre as consequências de não instalá-las. Não respondemos pela falta de conformidade que resulte apenas de você não instalar essa atualização em um prazo razoável (art. 43k(3) e (4) da Lei polonesa de Direitos do Consumidor).',
+          ],
+        },
+        warranty: {
+          title: 'Sem garantia',
+          blocks: [
+            'O Programa é gratuito e o disponibilizamos no estado em que se encontra. Na medida permitida pela lei, não garantimos que ele funcione sem interrupções ou erros, atenda às suas expectativas ou funcione com todo app de agente e todo modelo.',
+            'Se você é consumidor ou empresário individual com direitos de consumidor, mantém todos os direitos que não podem ser excluídos por contrato, em especial os previstos no capítulo 5b da Lei polonesa de Direitos do Consumidor sobre a conformidade do conteúdo digital e dos serviços digitais com o contrato. As disposições menos favoráveis a você do que essa lei não o vinculam (art. 7 dessa lei).',
+          ],
+        },
+        liability: {
+          title: 'Responsabilidade',
+          blocks: [
+            'Não respondemos por danos resultantes do uso ou da impossibilidade de usar o Programa, incluindo a perda de dados, de código ou de lucros e os efeitos das ações dos agentes e dos comandos que você aprova, a menos que tenhamos causado o dano intencionalmente.',
+            'Essa limitação não se aplica a danos à pessoa, à responsabilidade perante um consumidor ou um empresário individual com direitos de consumidor que a lei não permite excluir nem limitar substancialmente (arts. 385³(1) e (2) e 385⁵ do Código Civil polonês), nem a outros casos em que a lei proíbe limitar a responsabilidade.',
+          ],
+        },
+        term: {
+          title: 'Prazo e encerramento',
+          blocks: [
+            'O contrato é por prazo indeterminado. Você pode encerrá-lo a qualquer momento removendo o Programa de todos os seus computadores.',
+            'Podemos rescindir o contrato por justa causa, em especial por uma violação grave da seção 4, com aviso prévio de 30 dias.',
+            'Quando o contrato termina, você deixa de usar o Programa e apaga as cópias dele. Os arquivos que o Programa salvou no seu Mac pertencem a você e continuam lá. O fim do contrato não afeta os seus direitos sobre as versões lançadas sob a AGPL-3.0.',
+          ],
+        },
+        changes: {
+          title: 'Versões do contrato e alterações do Programa',
+          blocks: [
+            'A versão e a data da última alteração do contrato estão no topo desta página. Quando publicarmos uma nova versão, o RigOne pedirá que você a aceite na primeira vez que abrir a versão do Programa a que ela se aplica. Se você não a aceitar, pode continuar usando a versão instalada nos termos anteriores.',
+            'Podemos alterar o Programa e os recursos gratuitos da conta pelos seguintes motivos legítimos:',
+            [
+              'para mantê-los seguros ou corrigir um erro;',
+              'para adaptá-los a mudanças na lei, no macOS ou nos serviços com que funcionam, incluindo apps de agentes e provedores de modelos;',
+              'para desenvolvê-los, adicionando, alterando ou retirando recursos.',
+            ],
+            'Uma alteração não custa nada a você, e a anunciamos nas notas de versão. Se você é consumidor e uma alteração afeta de forma significativa e negativa o seu acesso a um serviço digital ou o uso dele, avisaremos você com antecedência, e você tem os direitos previstos no art. 43q da Lei polonesa de Direitos do Consumidor.',
+          ],
+        },
+        law: {
+          title: 'Lei aplicável e disputas',
+          blocks: [
+            'O contrato é regido pela lei polonesa. Se você é consumidor com residência habitual em outro país, a escolha da lei polonesa não o priva da proteção das normas imperativas da lei desse país (art. 6(2) do Regulamento Roma I).',
+            'As disputas com empresas são decididas pelo tribunal competente da sede do licenciante, em Człuchów. Isso não se aplica a consumidores nem a empresários individuais com direitos de consumidor: as disputas deles são decididas pelo tribunal competente segundo a lei, e um consumidor de outro país da União Europeia também pode nos processar nos tribunais do lugar onde mora (art. 18 do Regulamento Bruxelas I bis).',
+            'Um consumidor também pode recorrer à resolução extrajudicial de disputas. O Escritório de Concorrência e Proteção do Consumidor da Polônia lista as instituições que ajudam com isso em <a href="https://polubowne.uokik.gov.pl">polubowne.uokik.gov.pl</a>.',
+            'O contrato é redigido em polonês, e essa versão prevalece. As versões em outros idiomas são traduções informativas.',
+          ],
+        },
+        contact: {
+          title: 'Contato',
+          blocks: [
+            'Para assuntos relacionados a este contrato, escreva para o endereço postal do licenciante indicado no topo desta página.',
+            'Perguntas sem dados pessoais e relatos de bugs podem ir para o <a href="{issues}">sistema público de relatos de problemas</a>. Não publique lá dados pessoais, dados da conta nem segredos.',
+          ],
+        },
+      },
+    },
+    terms: {
+      title: 'Termos dos serviços pagos — RigOne',
+      description: 'As regras do plano Team e dos servidores da MonoOne: planos, pagamentos, prazo e renovação, cancelamento, reembolsos, direito de arrependimento e reclamações.',
+      breadcrumb: 'Termos dos serviços pagos',
+      heading: 'Termos dos serviços pagos',
+      lead: 'Estes termos definem as regras dos serviços pagos do RigOne: o plano Team e os servidores da MonoOne. Eles descrevem os planos, os pagamentos, o prazo e a renovação, o cancelamento, os reembolsos, o direito de arrependimento e as reclamações. Os serviços pagos ainda não estão à venda.',
+      sections: {
+        scope: {
+          title: 'Prestador e escopo',
+          blocks: [
+            'Os serviços pagos são prestados pelo prestador indicado acima, que publica o RigOne com a marca MonoOne (“MonoOne”, “nós”). Estes termos definem as regras para a prestação desses serviços por meio eletrônico e fazem parte do contrato que você celebra conosco (“você”, o “Cliente”).',
+            'O app RigOne é gratuito. O <a href="{eula}">contrato de licença (EULA)</a> se aplica a partir da primeira versão com tela de aceite. Estes termos não alteram o contrato. O tratamento de dados pessoais está descrito na <a href="{privacy}">política de privacidade</a>, e o tratamento dos dados da organização nos servidores da MonoOne, no <a href="{dpa}">contrato de tratamento de dados</a>.',
+            'Os serviços pagos ainda não estão à venda. Até o lançamento deles, estes termos são informativos e não constituem uma oferta. Antes de celebrar um contrato, você os verá novamente e aceitará a versão em vigor naquele momento.',
+          ],
+        },
+        definitions: {
+          title: 'Definições',
+          blocks: [
+            [
+              '<strong>Consumidor</strong> — pessoa física que celebra conosco um contrato que não está diretamente relacionado à sua atividade empresarial ou profissional;',
+              '<strong>Empresário individual com direitos de consumidor</strong> — pessoa física que celebra um contrato diretamente relacionado à sua atividade empresarial quando o contrato mostra que ele não tem caráter profissional para ela (art. 7aa da Lei polonesa de Direitos do Consumidor, art. 385⁵ do Código Civil polonês); tem os direitos descritos nas seções 10 e 11;',
+              '<strong>Organização</strong> — a organização no RigOne para a qual o Cliente compra o serviço, junto com os seus membros;',
+              '<strong>Conteúdo digital</strong> — dados produzidos e fornecidos em formato digital (art. 2(5) da Lei polonesa de Direitos do Consumidor);',
+              '<strong>Serviço digital</strong> — serviço que permite criar, tratar ou armazenar dados em formato digital ou acessá-los, compartilhar esses dados ou interagir com eles de outra forma (art. 2(5a) dessa lei);',
+              '<strong>Período de cobrança</strong> — um mês ou um ano, pago antecipadamente.',
+            ],
+            'Os serviços pagos destes termos são serviços digitais fornecidos de forma contínua. O app RigOne é conteúdo digital que fornecemos gratuitamente.',
+          ],
+        },
+        plans: {
+          title: 'Planos',
+          blocks: [
+            'Oferecemos estes planos:',
+            [
+              '<strong>Free</strong> — o app RigOne e os recursos da conta MonoOne sem custo;',
+              '<strong>Team</strong> — um plano para uma organização, cobrado por pessoa na organização;',
+              '<strong>Servidor Start, Servidor Business e Servidor Pro</strong> — um servidor da MonoOne: uma máquina virtual separada para uma única organização na Amazon Web Services, na região de Estocolmo (eu-north-1), na qual o RigOne executa as tarefas da organização. Os planos diferem no tamanho da máquina e do disco.',
+            ],
+            'O servidor entra em repouso após 5 minutos sem trabalho e desperta quando a organização lhe envia uma tarefa. Nós pagamos pela máquina; você paga pelos modelos de IA que os agentes no servidor usam diretamente aos provedores deles, com as suas próprias contas. No servidor, você pode entrar com uma assinatura do provedor ou usar uma chave de API; recomendamos uma chave de API.',
+            'Mostramos o escopo dos planos e os preços antes da compra. Os preços são em euros. Os consumidores veem o preço com IVA. Uma empresa de outro país da União Europeia com um número de IVA da UE válido recebe uma fatura com inversão do sujeito passivo.',
+          ],
+        },
+        requirements: {
+          title: 'Requisitos técnicos',
+          blocks: [
+            'Para usar os serviços pagos, você precisa de:',
+            [
+              'um Mac com Apple silicon, macOS 13 ou posterior e uma versão atual do app RigOne;',
+              'uma conta MonoOne e conexão com a internet;',
+              'um navegador para pagar na página de pagamento da Stripe;',
+              'contas nos provedores dos apps de agentes ou dos modelos que você quer usar, inclusive em um servidor da MonoOne.',
+            ],
+            'Você não pode fornecer conteúdo ilegal por meio dos serviços.',
+          ],
+        },
+        order: {
+          title: 'Celebração do contrato',
+          blocks: [
+            'Você celebra o contrato no app RigOne:',
+            [
+              'escolhe um plano e um período de cobrança;',
+              'aceita estes termos e, no caso de um servidor da MonoOne, também o contrato de tratamento de dados; registramos a versão e o momento da aceitação;',
+              'se você é consumidor ou empresário individual com direitos de consumidor e quer que comecemos a prestar o serviço antes do fim do prazo de arrependimento, pede isso expressamente (seção 10);',
+              'paga na página de pagamento da Stripe, que abre no seu navegador.',
+            ],
+            'O contrato é celebrado quando o pagamento é confirmado. Enviamos a confirmação do contrato, junto com estes termos e um registro do seu pedido de início antecipado do serviço, para o endereço de e-mail da sua conta MonoOne.',
+            'Disponibilizamos o serviço imediatamente após a celebração do contrato, salvo disposição em contrário da seção 10. Um servidor da MonoOne aparece na lista de computadores da organização quando está pronto.',
+          ],
+        },
+        payment: {
+          title: 'Pagamentos e faturas',
+          blocks: [
+            'Os pagamentos são processados pela Stripe (Stripe Payments Europe, Ltd., Irlanda). A página de pagamento mostra os meios de pagamento disponíveis. Você paga cada período de cobrança antecipadamente, no início dele.',
+            'A Stripe calcula o IVA e emite uma fatura, que você recebe por e-mail. Se você compra como empresa, informe na página de pagamento o nome, o endereço e o número de IVA; verificamos os números de IVA da UE no sistema VIES.',
+            'Se o pagamento do período seguinte falhar, avisamos você por e-mail. Se o pagamento ainda assim não chegar, podemos suspender o serviço pago até que ele seja pago. A suspensão não apaga os dados da organização.',
+          ],
+        },
+        renewal: {
+          title: 'Prazo e renovação',
+          blocks: [
+            'Você paga um plano mensal ou anualmente. Com o pagamento anual, o preço por mês é menor; mostramos os dois preços antes da compra.',
+            'O contrato é renovado automaticamente por outro período de cobrança de mesma duração até que você o cancele (seção 8). O app mostra a data e o valor da renovação.',
+            'Só podemos alterar o preço dos períodos futuros por causa de mudanças nos custos de infraestrutura, nos impostos ou na lei. Anunciamos um novo preço por e-mail pelo menos 30 dias antes do início do período a que ele se aplica. Se você não concordar com ele, pode cancelar antes da renovação sem custo.',
+          ],
+        },
+        cancel: {
+          title: 'Cancelamento e mudança de plano',
+          blocks: [
+            'Você pode cancelar um plano a qualquer momento no app ou escrevendo para o endereço postal do prestador. O cancelamento produz efeito no fim do período de cobrança em curso: até lá, você mantém o serviço pago; depois, o contrato não é renovado e a organização passa para o plano Free.',
+            'Quando um plano de servidor termina, desligamos o servidor e apagamos os dados dele conforme o contrato de tratamento de dados. Antes do fim do plano, você pode baixar o que precisar.',
+            'Você muda o plano ou o número de pessoas no app. Antes de você confirmar uma mudança, mostramos quando ela entra em vigor e como a cobrança muda.',
+          ],
+        },
+        refunds: {
+          title: 'Reembolsos',
+          blocks: [
+            'Após o cancelamento, não reembolsamos a parte não utilizada de um período de cobrança pago. Reembolsamos o dinheiro:',
+            [
+              'após a desistência do contrato (seção 10);',
+              'após uma redução do preço ou a desistência do contrato porque o serviço não está em conformidade com o contrato (seção 11);',
+              'quando você rescinde o contrato por causa de uma alteração do serviço (seção 13) ou destes termos (seção 15) — pela parte não utilizada do período;',
+              'quando deixamos de prestar o serviço por motivos que não dependem de você — pela parte não utilizada do período.',
+            ],
+            'Fazemos os reembolsos sem demora injustificada e em no máximo 14 dias, pelo mesmo meio de pagamento usado no pagamento, a menos que você concorde expressamente com outro meio que não lhe custe nada.',
+          ],
+        },
+        withdrawal: {
+          title: 'Direito de arrependimento',
+          blocks: [
+            'Se você é consumidor ou empresário individual com direitos de consumidor, pode desistir de um contrato celebrado a distância em até 14 dias a partir do dia em que ele foi celebrado, sem indicar o motivo e sem custo, exceto como descrito abaixo (arts. 27 e 28(2) da Lei polonesa de Direitos do Consumidor).',
+            'Para desistir, envie-nos uma declaração de desistência para o endereço postal do prestador indicado no topo desta página. Você pode, mas não é obrigado a, usar o formulário modelo do anexo 2 da Lei polonesa de Direitos do Consumidor. Basta enviar a declaração antes do fim do prazo (art. 30).',
+            'Os serviços pagos são serviços digitais. Se, antes do fim dos 14 dias, você nos pedir expressamente que comecemos o serviço e reconhecer que perderá o direito de arrependimento depois que ele for integralmente prestado (art. 21(2)), começamos imediatamente. Se você desistir depois desse pedido, paga pelo serviço prestado até a desistência, proporcionalmente ao seu escopo (art. 35). O direito de arrependimento se extingue quando o serviço tiver sido integralmente prestado com o seu consentimento expresso e prévio (art. 38(1)(1)). Sem esse pedido, começamos o serviço depois de decorridos 14 dias da celebração do contrato.',
+            'O conteúdo digital pago não fornecido em suporte material é diferente: o direito de arrependimento se extingue quando começamos a fornecê-lo com o seu consentimento expresso e prévio, depois de informar você de que perde esse direito, o que você reconhece, e depois de lhe enviar uma confirmação (art. 38(1)(13)). O app RigOne é gratuito, então essa regra não se aplica a ele.',
+            'A seção 9 descreve o reembolso após a desistência.',
+          ],
+        },
+        conformity: {
+          title: 'Conformidade do serviço com o contrato',
+          blocks: [
+            'Respondemos pela conformidade do serviço pago com o contrato durante todo o tempo em que devemos prestá-lo segundo o contrato (art. 43l(3) da Lei polonesa de Direitos do Consumidor).',
+            'Se você é consumidor ou empresário individual com direitos de consumidor e o serviço não está em conformidade com o contrato, você pode:',
+            [
+              'exigir que ele seja posto em conformidade; fazemos isso em um prazo razoável, sem inconvenientes significativos para você e às nossas custas (art. 43m);',
+              'declarar a redução do preço ou a desistência do contrato nos casos previstos no art. 43n, em especial quando não pusermos o serviço em conformidade. Você não pode desistir do contrato quando a falta de conformidade é insignificante.',
+            ],
+            'Reembolsamos o valor devido após uma redução do preço ou a desistência em até 14 dias a partir do recebimento da sua declaração (art. 43o(6)). Não cobramos pelo tempo em que o serviço não esteve em conformidade com o contrato.',
+          ],
+        },
+        complaints: {
+          title: 'Reclamações',
+          blocks: [
+            'Envie uma reclamação para o endereço postal do prestador indicado no topo desta página. Descreva do que se trata e o que você pede, e informe o endereço de e-mail da sua conta MonoOne para que possamos associá-la ao seu contrato.',
+            'Respondemos em até 14 dias a partir do recebimento da reclamação, em papel ou por e-mail. Se você é consumidor e não respondermos nesse prazo, considera-se que a reclamação foi aceita (art. 7a da Lei polonesa de Direitos do Consumidor). Aplicamos o mesmo prazo de resposta a todos os Clientes.',
+          ],
+        },
+        changes: {
+          title: 'Alterações dos serviços',
+          blocks: [
+            'Só podemos alterar um serviço pago, quando isso não for necessário para mantê-lo em conformidade com o contrato, pelos seguintes motivos legítimos:',
+            [
+              'para manter o serviço ou os dados seguros;',
+              'por causa de uma mudança na lei ou de uma decisão de uma autoridade;',
+              'por causa de uma mudança nos termos ou na oferta dos provedores cujos serviços usamos, em especial a Amazon Web Services e a Stripe;',
+              'para desenvolver o serviço, adicionando recursos ou mudando a forma como eles funcionam.',
+            ],
+            'Uma alteração não custa nada a você, e informamos cada uma de forma clara (art. 43p). Se uma alteração afetar de forma significativa e negativa o seu acesso ao serviço ou o uso dele, avisamos você por e-mail com uma antecedência razoável. Um consumidor pode então rescindir o contrato sem aviso prévio em até 30 dias a partir da alteração ou de ter sido informado dela (art. 43q).',
+          ],
+        },
+        use: {
+          title: 'Regras de uso',
+          blocks: [
+            'Ao usar os serviços pagos, você:',
+            [
+              'não fornece conteúdo ilegal por meio deles nem os usa para violar os direitos de outras pessoas;',
+              'cumpre os termos dos provedores dos apps de agentes e dos modelos que usa, inclusive em um servidor da MonoOne;',
+              'protege os dados de acesso da sua conta e as chaves e contas de provedores que configura;',
+              'não tenta acessar os servidores, os dados ou as contas de outras organizações.',
+            ],
+            'Se você violar gravemente essas regras, pediremos que pare e, se a violação continuar, podemos rescindir o contrato com aviso prévio de 14 dias. Se uma violação ameaçar diretamente a segurança do serviço ou de outras organizações, podemos suspender o acesso imediatamente na medida necessária e avisaremos você sem demora.',
+          ],
+        },
+        amendments: {
+          title: 'Alterações destes termos',
+          blocks: [
+            'A versão e a data da última alteração destes termos estão no topo desta página. Podemos alterá-los por motivos justificados: uma mudança na lei, uma alteração do serviço descrita na seção 13 ou uma mudança nos meios de pagamento.',
+            'Avisamos você de uma alteração por e-mail pelo menos 14 dias antes de ela entrar em vigor. Se você não a aceitar, pode rescindir o contrato antes dessa data, com efeito a partir do dia em que a alteração entra em vigor, e recebe o reembolso da parte não utilizada do período.',
+          ],
+        },
+        disputes: {
+          title: 'Lei aplicável, disputas e contato',
+          blocks: [
+            'O contrato é regido pela lei polonesa. Um consumidor de outro país mantém a proteção das normas imperativas da lei do país onde tem residência habitual (art. 6(2) do Regulamento Roma I).',
+            'As disputas com empresas são decididas pelo tribunal competente da sede do prestador, em Człuchów. Isso não se aplica a consumidores nem a empresários individuais com direitos de consumidor: as disputas deles são decididas pelo tribunal competente segundo a lei, e um consumidor de outro país da União Europeia também pode nos processar nos tribunais do lugar onde mora (art. 18 do Regulamento Bruxelas I bis).',
+            'Um consumidor também pode recorrer à resolução extrajudicial de disputas. O Escritório de Concorrência e Proteção do Consumidor da Polônia lista as instituições que ajudam com isso em <a href="https://polubowne.uokik.gov.pl">polubowne.uokik.gov.pl</a>.',
+            'Para assuntos relacionados aos serviços pagos, escreva para o endereço postal do prestador indicado no topo desta página. Prevalece a versão em polonês destes termos; as versões em outros idiomas são traduções informativas.',
+          ],
+        },
+      },
+    },
+    privacy: {
+      title: 'Política de privacidade — RigOne',
+      description: 'O que o site do RigOne, o app para Mac e uma conta MonoOne tratam, onde os dados ficam, quem os recebe e como exercer seus direitos pelo RGPD.',
+      breadcrumb: 'Política de privacidade',
+      heading: 'Política de privacidade',
+      lead: 'Esta política explica quais dados pessoais são tratados quando você visita este site, usa o app RigOne no seu Mac ou entra em uma conta MonoOne: com qual finalidade, com qual base legal, quem os recebe, por quanto tempo são guardados e quais direitos você tem.',
+      sections: {
+        scope: {
+          title: 'Quem é responsável e o que esta política cobre',
+          blocks: [
+            'O controlador dos seus dados pessoais é a empresa indicada acima, que publica o RigOne com a marca MonoOne (“MonoOne”, “nós”). Esta política cobre:',
+            [
+              'este site e suas versões em outros idiomas;',
+              'o app RigOne para macOS, incluindo os recursos que precisam de uma conta MonoOne: Boards, organizações e projetos de equipe, compartilhamento e Remote access;',
+              'os downloads, as notas de versão e os relatos de problemas no repositório público deste site no GitHub.',
+            ],
+            'A extensão RigOne for Chrome tem a própria <a href="{extensionPrivacy}">política de privacidade</a>, em inglês. Os apps de agentes, os provedores de modelos e outros serviços que você conecta tratam os dados segundo os próprios termos (seção 4).',
+          ],
+        },
+        website: {
+          title: 'O site',
+          blocks: [
+            'Este site é um conjunto de páginas estáticas hospedadas pelo GitHub no GitHub Pages. Quando você abre uma página, o navegador envia ao GitHub os dados normais da requisição: seu endereço IP, o endereço da página, o horário e o tipo de navegador e de dispositivo.',
+            'O GitHub trata esses dados para prestar e proteger o serviço, conforme descrito na <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. O GitHub Pages não nos dá acesso a esses registros.',
+            'O site não tem análise de tráfego, publicidade nem rastreamento. Fontes, ícones e imagens vêm do próprio site, então uma visita não envia nada a outras empresas.',
+            'Seu navegador guarda duas configurações deste site:',
+            [
+              'o cookie <code>rig-one-locale</code> lembra o seu idioma;',
+              'a entrada <code>rig-one-theme</code> no armazenamento local lembra a aparência clara, escura ou do sistema.',
+            ],
+            'Elas são necessárias para o que você pediu, por isso não exigem consentimento. Você pode apagá-las no navegador a qualquer momento.',
+            'Os downloads e as notas de versão são servidos pelo GitHub. Os <a href="{issues}">relatos de problemas</a> são públicos: o que você escreve lá, com o seu nome de usuário do GitHub, fica visível para todos, então não publique dados pessoais nem segredos.',
+          ],
+        },
+        app: {
+          title: 'O app RigOne no seu Mac',
+          blocks: [
+            'O RigOne roda no seu Mac e trabalha nas pastas que você abre. Seus agentes, workflows, skills, notas, configurações, histórico de execuções e logs são arquivos no seu Mac (<a href="{files}">Files on disk</a>).',
+            'Os tokens da conta, as chaves de dispositivo e as chaves de quadros ficam nas Chaves do macOS. Não recebemos nada disso, a menos que você use um recurso descrito na seção 5.',
+            'A tela Analytics é calculada no seu Mac. <strong>Copy diagnostics</strong> em Settings → About apenas copia um relatório para a área de transferência; confira-o antes de colá-lo em um lugar público.',
+            'O modo de voz reconhece a fala com o reconhecimento de fala integrado ao macOS, no seu Mac. O texto reconhecido vai para o app de agente que você usa, como qualquer outra mensagem (seção 4).',
+            'Para apagar os dados do app, apague as pastas indicadas na documentação. Mover o app para o Lixo mantém os seus arquivos.',
+          ],
+        },
+        providers: {
+          title: 'Apps de agentes, provedores de modelos e conexões',
+          blocks: [
+            'O RigOne inicia os apps de agentes que você instala e nos quais entra, como Claude Code, Codex, OpenCode ou Gemini CLI. Eles enviam o que leem, incluindo código e arquivos das suas pastas, aos seus provedores de modelos com as suas próprias contas, exatamente como quando você os executa em um terminal. O mesmo vale para um gateway de modelos que você configura e para os serviços que um gatilho ou uma conexão acessa com a sua chave, como Linear ou Discord.',
+            'Não somos parte dessas trocas e não recebemos esses dados. Cada provedor os trata segundo os próprios termos e a própria política de privacidade, que você aceita com esse provedor. Um modelo local, por exemplo via Ollama, mantém os prompts no seu Mac.',
+          ],
+        },
+        account: {
+          title: 'Conta MonoOne, Boards, organizações e Remote access',
+          blocks: [
+            'Boards, organizações, projetos de equipe, compartilhamento e Remote access precisam de uma conta MonoOne; o resto do RigOne funciona sem ela.',
+            'O que você compartilha e quem pode ler:',
+            [
+              'o que você adiciona a um quadro, a uma organização ou a um projeto de equipe é visto pelos membros desse quadro ou dessa organização. O servidor da MonoOne guarda esse conteúdo sem criptografia de conteúdo, protegido por HTTPS no caminho, para que todos os membros vejam o mesmo estado. Ele não é criptografado de ponta a ponta, e o servidor consegue lê-lo;',
+              'as mensagens que o RigOne troca entre os Macs dos membros de uma organização, e as mensagens entre o seu Mac e o seu celular no Remote access, só podem ser lidas por esses dispositivos. Elas são criptografadas de ponta a ponta: o servidor as repassa e não consegue lê-las;',
+              'a localização de uma pasta no seu Mac nunca é compartilhada. Antes de compartilhar qualquer coisa, o RigOne substitui sua pasta pessoal por <code>~</code>, remove o texto que parece um segredo e mostra o que vai sair do seu Mac.',
+            ],
+            'Para esses recursos, tratamos:',
+            [
+              'dados da conta: seu endereço de e-mail, um identificador de usuário e os códigos de acesso enviados por e-mail e, se você os ativar, códigos de um app autenticador e uma frase de recuperação;',
+              'Boards: itens, comentários, atividade e quem os fez;',
+              'organizações e projetos de equipe: seus nomes, os membros com seus endereços de e-mail e funções, os convites, as configurações dos projetos e as skills, agentes, workflows, materiais e definições de conexões que você compartilha;',
+              'as mensagens entre os Macs dos membros de uma organização, que o servidor guarda só até a entrega;',
+              'Remote access: seus dispositivos pareados e os nomes deles e, se você permitir notificações, um token de notificações push.',
+            ],
+            'Sua senha é verificada com o protocolo OPAQUE, então ela nunca chega até nós.',
+            'O servidor da MonoOne roda na Amazon Web Services, na região de Estocolmo (eu-north-1), na União Europeia.',
+          ],
+        },
+        updates: {
+          title: 'Atualizações, plugins e outros downloads',
+          blocks: [
+            'Quando você procura atualizações em Settings → About, o RigOne baixa as informações da atualização e a própria atualização das versões deste site no GitHub. A loja de plugins lê a lista deste site, e uma skill importada do GitHub é baixada do GitHub. Cada uma dessas requisições passa ao GitHub o seu endereço IP e os dados normais da requisição, como no site (seção 2).',
+            'A cada seis horas, o RigOne também consulta neste site uma lista assinada de versões defeituosas conhecidas de aplicativos de agentes e versões mínimas de CLI exigidas pelos modelos.',
+          ],
+        },
+        telemetry: {
+          title: 'Telemetria',
+          blocks: [
+            'O RigOne não envia telemetria, análises nem relatórios de falhas para nós nem para ninguém.',
+            'Se um dia quisermos coletar dados de uso, faremos isso só com o seu consentimento e depois de atualizar esta política, e você poderá desativar isso nas configurações do app.',
+          ],
+        },
+        bases: {
+          title: 'Finalidades e bases legais',
+          blocks: [
+            [
+              'oferecer os recursos de conta que você usa (a conta, Boards, organizações, compartilhamento e Remote access) e manter o acesso seguro: execução de contrato, art. 6(1)(b) do RGPD;',
+              'processar pagamentos e faturas dos serviços pagos: execução de contrato, art. 6(1)(b) do RGPD, e as nossas obrigações legais fiscais e contábeis, art. 6(1)(c) do RGPD;',
+              'enviar um convite ao endereço de e-mail que um membro de uma organização informa e mostrar os membros uns aos outros: o legítimo interesse da organização e o nosso em permitir que equipes trabalhem juntas, art. 6(1)(f) do RGPD;',
+              'disponibilizar o site, as atualizações e a lista de plugins e protegê-los contra abusos: nosso legítimo interesse em um serviço que funcione e seja seguro, art. 6(1)(f) do RGPD;',
+              'lembrar o seu idioma e a aparência do site: nosso legítimo interesse em mostrar a versão que você escolheu, art. 6(1)(f) do RGPD;',
+              'responder a pedidos sobre os seus direitos e registrar como os tratamos: obrigação legal, art. 6(1)(c) do RGPD;',
+              'apurar, exercer ou defender direitos em processos: nosso legítimo interesse, art. 6(1)(f) do RGPD.',
+            ],
+            'Fornecer dados é voluntário. Sem uma conta, você não pode usar os recursos da seção 5; todo o resto funciona.',
+          ],
+        },
+        recipients: {
+          title: 'Quem recebe os dados',
+          blocks: [
+            'Compartilhamos dados pessoais só com provedores que operam partes do serviço para nós, e só na medida em que precisam:',
+            [
+              'Amazon Web Services: hospedagem do servidor da MonoOne na região de Estocolmo;',
+              'Cloudflare (R2): armazenamento de backups criptografados do banco de dados do servidor da MonoOne. Os backups são criptografados antes de sair do servidor;',
+              'Resend: envio de e-mails, como códigos de acesso e convites;',
+              'Apple (Apple Push Notification service) e Google (Firebase Cloud Messaging): entrega de notificações a um celular pareado. Uma notificação traz um texto fixo e genérico e um link, nunca o seu conteúdo;',
+              'Stripe: pagamentos, IVA e faturas dos serviços pagos, quando os lançarmos e você contratar um (seção 13);',
+              'GitHub: hospedagem deste site, dos downloads, das informações de atualização e da lista de plugins.',
+            ],
+            'Os membros de uma organização veem o que você compartilha com ela (seção 5). Não vendemos dados pessoais nem os usamos para publicidade.',
+            'GitHub, Resend e Cloudflare têm sede nos Estados Unidos, e Apple, Google e Stripe também podem tratar dados lá. O GitHub transfere dados da União Europeia com base no EU–U.S. Data Privacy Framework e em cláusulas contratuais padrão, como descreve a sua declaração de privacidade. Os dados só saem do Espaço Econômico Europeu com as salvaguardas exigidas pelo capítulo V do RGPD; você pode nos perguntar sobre elas (seção 15).',
+          ],
+        },
+        retention: {
+          title: 'Por quanto tempo os dados são guardados',
+          blocks: [
+            [
+              'arquivos no seu Mac: até você apagá-los;',
+              'dados da conta, de Boards e das organizações: enquanto sua conta existir e você usar esses recursos. Quando sua conta é excluída, nós a apagamos junto com seus quadros e seus tokens de notificações push;',
+              'backups criptografados do banco de dados do servidor: 30 dias a partir da criação do backup, então os dados excluídos do servidor somem dos backups no máximo após esse prazo;',
+              'mensagens entre os Macs dos membros de uma organização: até a entrega, no máximo 7 dias;',
+              'requisições ao site e downloads: conforme a declaração de privacidade do GitHub;',
+              'correspondência sobre os seus direitos: pelo tempo necessário para responder e nos defender de reclamações, dentro dos prazos de prescrição da lei polonesa.',
+            ],
+            'O RigOne ainda não tem um botão para excluir uma conta MonoOne. Para excluir sua conta, escreva para nós (seção 15).',
+          ],
+        },
+        rights: {
+          title: 'Seus direitos',
+          blocks: [
+            'Pelo RGPD, você tem direito a:',
+            [
+              'acessar seus dados e receber uma cópia deles (art. 15);',
+              'corrigi-los (art. 16);',
+              'apagá-los (art. 17);',
+              'limitar o tratamento deles (art. 18);',
+              'receber os dados que você nos forneceu em formato legível por máquina (art. 20);',
+              'se opor, por motivos relacionados à sua situação particular, ao tratamento baseado no nosso legítimo interesse (art. 21).',
+            ],
+            'Para exercer esses direitos, escreva para nós (seção 15). Respondemos em até um mês; em pedidos complexos, podemos prorrogar por mais dois meses e diremos o motivo.',
+            'Você pode apresentar uma reclamação ao Presidente do Escritório de Proteção de Dados Pessoais da Polônia (Prezes Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl">uodo.gov.pl</a>) ou à autoridade de controle do país onde você mora ou trabalha.',
+          ],
+        },
+        decisions: {
+          title: 'Decisões automatizadas',
+          blocks: [
+            'Não tomamos decisões sobre você baseadas apenas em tratamento automatizado, incluindo a definição de perfis, que produzam efeitos jurídicos para você ou o afetem de forma igualmente significativa.',
+          ],
+        },
+        paid: {
+          title: 'Serviços pagos',
+          blocks: [
+            'O RigOne é gratuito. Hoje não vendemos planos nem servidores pagos, então não tratamos dados de pagamento. As regras dos serviços pagos estão definidas nos <a href="{terms}">termos dos serviços pagos</a>. Tratamos os dados de uma organização em um servidor da MonoOne em nome do cliente, como operador, segundo o <a href="{dpa}">contrato de tratamento de dados</a>.',
+            'Os pagamentos dos serviços pagos, como planos de equipe e servidores da MonoOne, serão processados pela Stripe (Stripe Payments Europe, Ltd., Irlanda). Ao contratar um serviço, você informa na página de pagamento da Stripe:',
+            [
+              'os dados do cartão ou de outro meio de pagamento;',
+              'seu nome ou o nome da empresa e o endereço de cobrança;',
+              'seu número de IVA, se você o informar.',
+            ],
+            'A Stripe processa o pagamento, calcula o IVA e emite a fatura. Não recebemos os dados completos do cartão: vemos o status do pagamento e da assinatura e os dados necessários para a fatura. Para as suas próprias obrigações, como a prevenção de fraudes, a Stripe atua como controladora independente segundo a sua <a href="https://stripe.com/privacy">política de privacidade</a>.',
+            'Guardamos as faturas e outros documentos contábeis pelo prazo exigido pela legislação fiscal e contábil, em regra 5 anos a partir do fim do ano civil em que venceu o pagamento do imposto.',
+          ],
+        },
+        changes: {
+          title: 'Alterações desta política',
+          blocks: [
+            'A versão e a data da última alteração estão no topo desta página. Quando a forma como tratamos os dados mudar, publicaremos aqui uma nova versão antes que a mudança entre em vigor.',
+            'Esta política é publicada em vários idiomas. Prevalece a versão em polonês; as outras são traduções informativas.',
+          ],
+        },
+        contact: {
+          title: 'Contato',
+          blocks: [
+            'Para falar sobre esta política ou sobre os seus dados, escreva para o endereço postal do controlador indicado no topo desta página.',
+            'Perguntas sem dados pessoais também podem ir para o <a href="{issues}">sistema público de relatos de problemas</a>. Não publique lá dados pessoais, dados da conta nem segredos.',
+          ],
+        },
+        google: {
+          title: 'Dados de usuário do Google',
+          blocks: [
+            'Você pode conectar serviços do Google ao RigOne em Plugins. Cada serviço tem seu próprio login e o RigOne solicita apenas o acesso de que esse serviço precisa.',
+            [
+              '<strong>O que o RigOne acessa:</strong> para o Google Calendar, sua lista de agendas e os eventos contidos nela (títulos, horários, descrições e convidados); quando Gmail ou Google Drive são conectados separadamente, as mensagens, rascunhos, marcadores ou arquivos necessários para a tarefa solicitada.',
+              '<strong>Como o RigOne os usa:</strong> os agentes usam dados do Google apenas para executar o que você pede, como consultar sua agenda, encontrar um horário livre ou adicionar, alterar, responder ou excluir um evento. O RigOne pede sua aprovação antes que um agente altere dados, salvo se você já tiver permitido esse tipo de ação.',
+              '<strong>Quem os recebe:</strong> as solicitações vão do seu Mac para os servidores MCP do Google. O que um agente lê no Google é enviado ao provedor de IA do aplicativo de agente que você escolheu (por exemplo, Anthropic para Claude Code ou OpenAI para Codex) para realizar a tarefa. Se você compartilhar uma conversa com uma organização, os dados do Google nela contidos também serão compartilhados com seus membros. Não repassamos dados de usuário do Google a terceiros, salvo exigência legal.',
+              '<strong>Onde tokens e dados ficam guardados:</strong> os tokens OAuth de acesso e atualização permanecem nas Chaves do macOS no seu Mac. No login e na renovação, o código ou token de atualização passa por HTTPS pelo servidor da MonoOne apenas para anexar o segredo de cliente do RigOne e encaminhar o pedido ao Google; o servidor não armazena tokens nem conteúdo do Google. O que o agente leu pode permanecer nos arquivos locais de conversa no seu Mac.',
+              '<strong>Treinamento de IA:</strong> a MonoOne não utiliza APIs do Google Workspace nem dados recebidos delas para desenvolver, aprimorar ou treinar modelos de IA ou aprendizado de máquina não personalizados. Não vendemos dados de usuário do Google nem os usamos para publicidade, análise de crédito ou empréstimos. Alguns provedores de IA podem treinar modelos em contas pessoais se essa opção estiver ativada; desative-a na sua conta antes de conectar o Google.',
+              '<strong>Como excluí-los:</strong> remova a conexão do Google em Plugins, apague as conversas locais no seu Mac e revogue o acesso do RigOne a qualquer momento na sua <a href="https://myaccount.google.com/connections">Conta do Google</a>. Para excluir dados mantidos pelo provedor de IA, use as configurações desse provedor.',
+            ],
+            '<strong>Uso limitado (Limited Use).</strong> O uso pelo RigOne das informações recebidas das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso limitado. O uso das informações recebidas por escopos do Google Workspace segue a <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Política de Dados do Usuário das APIs do Google Workspace</a>, incluindo os requisitos de Uso limitado.',
+          ],
+        },
+      },
+    },
+    dpa: {
+      title: 'Contrato de tratamento de dados (DPA) — RigOne',
+      description: 'O modelo de contrato de tratamento de dados (art. 28 do RGPD) para os servidores da MonoOne: objeto, duração, tipos de dados, medidas de segurança, suboperadores, auditorias e eliminação dos dados.',
+      breadcrumb: 'Contrato de tratamento de dados',
+      heading: 'Contrato de tratamento de dados',
+      lead: 'Este é o modelo de contrato de tratamento de dados (art. 28 do RGPD) para os servidores da MonoOne. O Cliente que compra um servidor para a sua organização é o controlador dos dados tratados nesse servidor, e nós os tratamos em nome dele. Os servidores da MonoOne ainda não estão à venda; o contrato é celebrado quando um servidor é comprado.',
+      sections: {
+        conclusion: {
+          title: 'Partes e celebração',
+          blocks: [
+            'O contrato é celebrado entre o Cliente que compra um servidor da MonoOne segundo os <a href="{terms}">termos dos serviços pagos</a> (o “Controlador”) e o prestador indicado acima (o “Operador”, “nós”).',
+            'O Controlador celebra o contrato ao aceitá-lo no app RigOne quando compra o servidor; registramos a versão do contrato e o momento da aceitação. O contrato tem forma eletrônica, que o art. 28(9) do RGPD permite.',
+            'Termos como dados pessoais, tratamento, controlador, operador e violação de dados pessoais têm o significado que lhes dá o Regulamento (UE) 2016/679 (o “RGPD”).',
+          ],
+        },
+        subject: {
+          title: 'Objeto, natureza e finalidade do tratamento',
+          blocks: [
+            'O Controlador nos confia o tratamento de dados pessoais na medida necessária para prestar o serviço de servidor da MonoOne descrito nos termos: manter uma máquina virtual separada para a organização do Controlador e executar nela o RigOne, que realiza as tarefas dessa organização.',
+            'O tratamento abrange armazenar os dados no disco do servidor e nos seus backups, a leitura e a alteração deles pelos agentes que executam as tarefas, o envio dos resultados aos dispositivos dos membros da organização e a eliminação dos dados. A única finalidade do tratamento é prestar esse serviço.',
+            'As tarefas no servidor são executadas por apps de agentes que o Controlador configura com as próprias contas nos provedores de modelos. Esses provedores tratam os dados segundo os seus contratos com o Controlador e não são nossos suboperadores.',
+          ],
+        },
+        duration: {
+          title: 'Duração',
+          blocks: [
+            'O contrato vigora enquanto o servidor da MonoOne for fornecido e, depois disso, até que os dados sejam apagados ou devolvidos conforme a seção 13.',
+          ],
+        },
+        data: {
+          title: 'Tipos de dados e categorias de titulares',
+          blocks: [
+            'O Controlador decide quais dados vão para o servidor. Eles podem incluir, em especial:',
+            [
+              'dados dos membros da organização: nomes ou nomes de usuário, endereços de e-mail, funções e quem pediu uma tarefa;',
+              'dados contidos em repositórios de código, arquivos, tarefas, mensagens e nos resultados do trabalho dos agentes, incluindo dados dos autores de alterações no histórico dos repositórios;',
+              'dados das pessoas a quem se refere o conteúdo do Controlador, como os seus clientes, usuários ou funcionários;',
+              'credenciais de serviços que o Controlador configura no servidor, como chaves de API e tokens.',
+            ],
+            'As categorias de titulares são os membros da organização do Controlador e as pessoas cujos dados aparecem nesse conteúdo. O Controlador não coloca no servidor categorias especiais de dados (art. 9 do RGPD) nem dados relativos a condenações penais (art. 10 do RGPD), a menos que tenha base legal para isso e combine conosco salvaguardas adicionais.',
+          ],
+        },
+        instructions: {
+          title: 'Instruções do Controlador',
+          blocks: [
+            'Tratamos os dados apenas mediante instruções documentadas do Controlador, inclusive no que diz respeito a transferências para um país terceiro, a menos que o direito da União ou de um Estado-Membro nos obrigue a isso. Nesse caso, informamos o Controlador dessa exigência legal antes do tratamento, a menos que esse direito o proíba (art. 28(3)(a) do RGPD).',
+            'São instruções este contrato, os termos, as configurações e as ações do Controlador e dos membros da sua organização no RigOne, incluindo as tarefas enviadas ao servidor, e outras instruções que nos forem dadas por escrito ou em forma documental.',
+            'Informamos o Controlador sem demora se, na nossa opinião, uma instrução violar o RGPD ou outra lei de proteção de dados.',
+          ],
+        },
+        confidentiality: {
+          title: 'Confidencialidade',
+          blocks: [
+            'Só têm acesso aos dados as pessoas que precisam dele para prestar o serviço e para manter e proteger o servidor, e apenas na medida necessária. Cada uma delas assumiu um compromisso de confidencialidade ou está sujeita a uma obrigação legal de confidencialidade (art. 28(3)(b) do RGPD).',
+            'Não olhamos o conteúdo do servidor, a menos que isso seja necessário para corrigir uma falha, que o Controlador nos peça ou que a lei o exija.',
+          ],
+        },
+        security: {
+          title: 'Medidas técnicas e organizativas',
+          blocks: [
+            'Aplicamos medidas que garantem um nível de segurança adequado ao risco (art. 32 do RGPD), em especial:',
+            [
+              'uma máquina virtual separada para cada organização, com a sua própria função de permissões e sem acesso aos dados de outras organizações;',
+              'criptografia do disco do servidor e dos seus backups;',
+              'criptografia das conexões; o servidor não aceita conexões de entrada da internet e ele mesmo se conecta ao servidor da MonoOne;',
+              'chaves e tokens guardados em um cofre criptografado cuja chave é protegida pelo serviço de gerenciamento de chaves da AWS;',
+              'permissões administrativas limitadas ao mínimo necessário;',
+              'backups do disco que permitem restaurar o acesso aos dados após uma falha;',
+              'atualizações regulares do software do servidor e avaliação da eficácia dessas medidas.',
+            ],
+            'Os dados da organização no servidor não são criptografados de ponta a ponta, porque o servidor precisa lê-los para executar as tarefas. Podemos mudar as medidas desde que não reduzamos o nível de segurança.',
+          ],
+        },
+        subprocessors: {
+          title: 'Subcontratação do tratamento',
+          blocks: [
+            'O Controlador nos dá autorização geral para contratar outros operadores (art. 28(2) do RGPD). Atualmente, trata-se de:',
+            [
+              'Amazon Web Services: a máquina virtual do servidor, o seu disco e backups e o gerenciamento de chaves, na região de Estocolmo (eu-north-1).',
+            ],
+            'Avisamos o Controlador por e-mail, com pelo menos 30 dias de antecedência, sobre qualquer inclusão ou substituição prevista de um suboperador. O Controlador pode se opor nesse prazo. Se não chegarmos a um acordo, ele pode rescindir o contrato do servidor com efeito antes da mudança e recebe o reembolso da parte não utilizada do período.',
+            'Impomos a cada suboperador, por contrato, as mesmas obrigações de proteção de dados deste contrato e continuamos responsáveis perante o Controlador pelo cumprimento delas (art. 28(4) do RGPD).',
+          ],
+        },
+        transfers: {
+          title: 'Local do tratamento',
+          blocks: [
+            'Armazenamos os dados do servidor na União Europeia, na região de Estocolmo (eu-north-1). Não os transferimos para fora do Espaço Econômico Europeu, exceto por instrução do Controlador ou com as salvaguardas exigidas pelo capítulo V do RGPD.',
+            'Quando uma tarefa do Controlador se conecta a um serviço fora do Espaço Econômico Europeu, como um provedor de modelos, os dados são transferidos por instrução do Controlador e segundo o contrato dele com esse provedor.',
+          ],
+        },
+        assistance: {
+          title: 'Assistência ao Controlador',
+          blocks: [
+            'Considerando a natureza do tratamento, ajudamos o Controlador a:',
+            [
+              'responder a pedidos de titulares que exercem os seus direitos previstos no capítulo III do RGPD; um pedido que chegue até nós é repassado ao Controlador sem demora injustificada, e nós mesmos não o respondemos (art. 28(3)(e) do RGPD);',
+              'cumprir as suas obrigações previstas nos arts. 32 a 36 do RGPD, incluindo avaliações de impacto sobre a proteção de dados e a consulta prévia à autoridade de controle, na medida das informações de que dispomos (art. 28(3)(f) do RGPD).',
+            ],
+          ],
+        },
+        breaches: {
+          title: 'Violações de dados pessoais',
+          blocks: [
+            'Depois de tomar conhecimento de uma violação de dados pessoais, notificamos o Controlador sem demora injustificada (art. 33(2) do RGPD), para que ele possa notificar a autoridade de controle em até 72 horas.',
+            'A notificação inclui, sempre que possível, a natureza da violação, as categorias e o número aproximado de titulares e de registros afetados, as consequências prováveis, as medidas adotadas ou propostas e um ponto de contato. As informações que não puderem ser dadas de uma só vez são fornecidas por etapas.',
+          ],
+        },
+        audit: {
+          title: 'Informações e auditorias',
+          blocks: [
+            'Disponibilizamos ao Controlador todas as informações necessárias para demonstrar o cumprimento do art. 28 do RGPD e permitimos e contribuímos para auditorias, incluindo inspeções, feitas pelo Controlador ou por um auditor por ele mandatado (art. 28(3)(h) do RGPD).',
+            'Uma auditoria é anunciada com pelo menos 14 dias de antecedência, com uma descrição do seu escopo. Ela ocorre em dias úteis, de forma que não perturbe os serviços de outros clientes nem revele os dados deles, e o auditor assume um compromisso de confidencialidade. O Controlador arca com o custo da auditoria, a menos que ela revele uma violação significativa deste contrato.',
+          ],
+        },
+        end: {
+          title: 'Fim do contrato e eliminação dos dados',
+          blocks: [
+            'Quando o serviço de servidor termina, à escolha do Controlador, apagamos ou devolvemos todos os dados pessoais e apagamos todas as cópias existentes, a menos que o direito da União ou de um Estado-Membro exija o armazenamento dos dados (art. 28(3)(g) do RGPD).',
+            'Antes do fim do serviço, o Controlador pode baixar ele mesmo os dados do servidor. Salvo instrução em contrário, quando o serviço termina apagamos o servidor junto com o seu disco e apagamos os backups quando o prazo de retenção deles expira. A pedido do Controlador, confirmamos a eliminação.',
+          ],
+        },
+        final: {
+          title: 'Responsabilidade e disposições finais',
+          blocks: [
+            'As partes respondem pelos danos causados pelo tratamento nos termos do art. 82 do RGPD. As demais questões são regidas pelos termos dos serviços pagos, incluindo as disposições sobre os direitos dos consumidores e dos empresários individuais com direitos de consumidor; em matéria de proteção de dados pessoais, este contrato prevalece sobre os termos.',
+            'Alteramos este contrato segundo as mesmas regras dos termos, e uma alteração não pode reduzir o nível de proteção de dados. O contrato é regido pela lei polonesa, e as disputas são decididas pelo tribunal indicado nos termos.',
+            'Prevalece a versão em polonês do contrato; as versões em outros idiomas são traduções informativas. Para assuntos relacionados a este contrato, escreva para o endereço postal do Operador indicado no topo desta página.',
+          ],
+        },
+      },
+    },
   },
   footer: {
     tagline: "Crie apps com agentes de IA.",

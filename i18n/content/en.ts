@@ -64,6 +64,8 @@ export default {
     a2: "Use Auto to plan a new task. Save a workflow to repeat the same steps on every change.",
     q3: "What if no backup is available?",
     a3: "Work may pause. You can set a backup list for the whole app or for a specific agent.",
+    q4: 'How does RigOne use Google Calendar and my data?',
+    a4: 'Connect Google Calendar in Plugins, and agents can check your schedule, find a free time and add or update events when you ask. RigOne uses Google user data only for this and never to train AI models.',
     cta: "What will you build?",
     back: "Previous",
     next: "Next",
@@ -926,6 +928,684 @@ export default {
     pager: 'Previous and next page',
     englishNote: 'The documentation is written in English.',
     helpHtml: 'Something unclear or wrong here? <a href="{issues}">Open an issue</a>.',
+  },
+  legal: {
+    eyebrow: 'Legal',
+    documentsLabel: 'Legal documents',
+    onThisPage: 'On this page',
+    updated: 'Last updated',
+    version: 'Version {version}',
+    bindingHtml: 'This translation is for information. The <a href="{polish}">Polish version</a> is binding.',
+    bindingSelf: 'This version is binding.',
+    extensionPrivacy: 'RigOne for Chrome privacy',
+    controller: {
+      role: {
+        eula: 'Licensor',
+        terms: 'Provider',
+        privacy: 'Controller',
+        dpa: 'Processor',
+      },
+      entity: '{name}, sole trader doing business as “{firm}” (brand {brand})',
+      address: 'Address',
+      country: 'Poland',
+    },
+    documents: {
+      eula: { short: 'License agreement (EULA)' },
+      terms: { short: 'Terms of paid services' },
+      privacy: { short: 'Privacy policy' },
+      dpa: { short: 'Data processing agreement (DPA)' },
+    },
+    eula: {
+      title: 'License agreement (EULA) — RigOne',
+      description: 'The terms on which you may use the RigOne app for macOS free of charge, including at work: scope of the license, AGPL releases, telemetry, liability and governing law.',
+      breadcrumb: 'License agreement',
+      heading: 'End user license agreement (EULA)',
+      lead: 'This agreement sets out the terms on which you may use the RigOne app for macOS. RigOne is free, including for work at a company and for clients. You accept the agreement with one click on the acceptance screen when you first launch a version it covers.',
+      sections: {
+        scope: {
+          title: 'Parties and subject of the agreement',
+          blocks: [
+            'The agreement is made between the licensor named above, who publishes RigOne under the MonoOne brand (“MonoOne”, “we”), and the person or company that installs or opens RigOne (“you”). If you accept it on behalf of a company or other organization, you confirm that you may represent it for this purpose.',
+            'The agreement covers the RigOne app for macOS with its updates, documentation and the plugins included in the app (the “Program”). The Program is digital content within the meaning of the Polish Consumer Rights Act, that is, data produced and supplied in digital form. The features of a MonoOne account are digital services; section 6 describes them.',
+            'You enter into the agreement by clicking <strong>Accept</strong> in the window RigOne shows the first time you open it. The window links to the full text of the agreement, which is also on this page and which you can save or print at any time.',
+          ],
+        },
+        versions: {
+          title: 'Versions under the AGPL and versions under this agreement',
+          blocks: [
+            'Every RigOne version before the first release that requires acceptance of this agreement on the license screen at first launch was released under the GNU Affero General Public License version 3 (AGPL-3.0). Those versions remain under AGPL-3.0, also after newer ones are released, together with the rights that license gives their recipients, including the right to the source code of those versions.',
+            'This agreement applies starting with the first release that requires acceptance on the license screen at first launch. By accepting it, you use such a version on the terms of this agreement. This does not change your rights to copies of versions released under AGPL-3.0.',
+            'The toolkit for plugin authors (SDK) and the example plugins are made available under the MIT License, whose text accompanies them. This agreement does not cover them.',
+          ],
+        },
+        license: {
+          title: 'License',
+          blocks: [
+            'We grant you a non-exclusive, free-of-charge license to use the Program, without territorial limits, for the term of the agreement (section 12). The license covers private and commercial use, including at a company and in work for clients.',
+            'Under the license you may:',
+            [
+              'download the Program from the sources named on this website and install it on any number of Macs used by you or your organization;',
+              'run, display and use the Program, including reproducing it permanently or temporarily to the extent its use requires (Article 74(4)(1) of the Polish Act on Copyright and Related Rights);',
+              'make a backup copy where this is necessary to use the Program (Article 75(2)(1) of that Act).',
+            ],
+            'The license is not transferable and does not include the right to grant sublicenses. Each person in your organization who uses the Program accepts this agreement in their own name when they first open it.',
+            'All rights not expressly granted by the agreement remain with us. The license does not cover the names and marks RigOne, MonoOne and IndexOne.',
+          ],
+        },
+        limits: {
+          title: 'What the license does not cover',
+          blocks: [
+            'Without our consent you may not:',
+            [
+              'decompile, disassemble or otherwise reconstruct the source code of the Program, subject to the paragraph below;',
+              'translate, adapt or modify the Program, including removing or circumventing its signature and protections;',
+              'distribute, rent or lend the Program or copies of it; you may instead share a link to this website, from which anyone downloads the Program themselves;',
+              'remove or change notices about copyright, licenses and authors;',
+              'use the Program unlawfully or in a way that infringes the rights of others.',
+            ],
+            'These restrictions do not apply to acts the Polish Act on Copyright and Related Rights allows without the rightholder’s consent. In particular, you keep the right to observe, study and test how the Program works in order to understand its ideas and principles, and to reproduce the code or translate its form where this is necessary to achieve interoperability of an independently created program, on the conditions of Article 75(2) and (3) of that Act. Provisions contrary to those rules are void (Article 76).',
+            'The restrictions also do not apply to open source components, which are governed by their own licenses (section 5).',
+          ],
+        },
+        components: {
+          title: 'Third-party components, agent apps and models',
+          blocks: [
+            'The Program contains open source components. Each is governed by its own license, and a list of them with the license texts accompanies the Program. Where a component’s license gives you broader rights than this agreement, that license applies to the component.',
+            'RigOne starts agent apps such as Claude Code, Codex, OpenCode or Gemini CLI, and connects to the model providers and services you choose. You install them, sign in to them and pay for them under your own agreements with their providers. This agreement gives you no rights to them, and we are not responsible for how they work, their availability or their costs.',
+          ],
+        },
+        services: {
+          title: 'MonoOne account, paid services and personal data',
+          blocks: [
+            'The Program works without an account. Boards, organizations, team projects, sharing and Remote access need a MonoOne account. These features are digital services we provide free of charge on the terms of this agreement.',
+            'Paid services, such as the Team plan and servers from MonoOne, are provided under the <a href="{terms}">terms of paid services</a>. When you use a server from MonoOne, we process your organization’s data as a processor under the <a href="{dpa}">data processing agreement</a>.',
+            'How we process personal data is described in the <a href="{privacy}">privacy policy</a>.',
+          ],
+        },
+        content: {
+          title: 'Your code and your files',
+          blocks: [
+            'We acquire no rights to the code, files or other content you work on in RigOne, or to the results of the agents’ work. The Program works on your Mac, in the folders you open.',
+            'Agents can create, change and delete files and run commands in your folders. RigOne shows these changes for review, but you decide what you accept and what you publish. Before agents work on important data, back it up.',
+          ],
+        },
+        telemetry: {
+          title: 'Telemetry',
+          blocks: [
+            'The Program sends no telemetry, analytics or crash reports, to us or to anyone else. The connections the Program makes, for example to download updates and the plugin list or to provide account features, are described in the <a href="{privacy}">privacy policy</a>.',
+            'If the Program is ever to collect usage data, we will first describe in a new version of this agreement and of the privacy policy what data it collects, when and for what purpose. Collection will happen only with your consent, and you can turn it off at any time in the app’s settings.',
+          ],
+        },
+        updates: {
+          title: 'Updates',
+          blocks: [
+            'We publish updates in this website’s releases on GitHub, and RigOne downloads them from there (Settings → About). The release notes on this website describe what each version changes.',
+            'If you are a consumer, we inform you about updates, including security updates, that are necessary to keep the Program in conformity with the agreement, and about the consequences of not installing them. We are not liable for a lack of conformity that results solely from you not installing such an update within a reasonable time (Article 43k(3) and (4) of the Polish Consumer Rights Act).',
+          ],
+        },
+        warranty: {
+          title: 'No warranty',
+          blocks: [
+            'The Program is free and we make it available as it is. To the extent the law allows, we do not promise that it will work without interruptions or errors, meet your expectations or work with every agent app and every model.',
+            'If you are a consumer or a sole trader with consumer rights, you keep all rights that cannot be excluded by contract, in particular those under Chapter 5b of the Polish Consumer Rights Act on the conformity of digital content and digital services with the contract. Provisions less favorable to you than the Act do not bind you (Article 7 of that Act).',
+          ],
+        },
+        liability: {
+          title: 'Liability',
+          blocks: [
+            'We are not liable for damage resulting from using or being unable to use the Program, including loss of data, code or profit and the effects of agents’ actions and commands you approve, unless we caused the damage intentionally.',
+            'This limitation does not apply to personal injury, to liability towards a consumer or a sole trader with consumer rights that the law does not allow to be excluded or materially limited (Articles 385³(1) and (2) and 385⁵ of the Polish Civil Code), or to other cases in which the law prohibits limiting liability.',
+          ],
+        },
+        term: {
+          title: 'Term and termination',
+          blocks: [
+            'The agreement is for an indefinite term. You can end it at any time by removing the Program from all your computers.',
+            'We may terminate the agreement for good cause, in particular a serious breach of section 4, with 30 days’ notice.',
+            'When the agreement ends, you stop using the Program and delete its copies. The files the Program saved on your Mac belong to you and stay. Ending the agreement does not affect your rights to versions released under AGPL-3.0.',
+          ],
+        },
+        changes: {
+          title: 'Versions of the agreement and changes to the Program',
+          blocks: [
+            'The version and date of the last change of the agreement are at the top of this page. When we issue a new version, RigOne asks you to accept it the first time you open the version of the Program it applies to. If you do not accept it, you may keep using the installed version on the previous terms.',
+            'We may change the Program and the free account features for the following legitimate reasons:',
+            [
+              'to keep them secure or fix an error;',
+              'to adapt them to changes in the law, in macOS or in the services they work with, including agent apps and model providers;',
+              'to develop them by adding, changing or withdrawing features.',
+            ],
+            'A change costs you nothing, and we announce it in the release notes. If you are a consumer and a change materially and negatively affects your access to or use of a digital service, we will tell you in advance, and you have the rights under Article 43q of the Polish Consumer Rights Act.',
+          ],
+        },
+        law: {
+          title: 'Governing law and disputes',
+          blocks: [
+            'Polish law governs the agreement. If you are a consumer habitually resident in another country, the choice of Polish law does not deprive you of the protection of the mandatory rules of that country’s law (Article 6(2) of the Rome I Regulation).',
+            'Disputes with businesses are decided by the court with jurisdiction over the licensor’s seat in Człuchów. This does not apply to consumers or sole traders with consumer rights: their disputes are decided by the court with jurisdiction under the law, and a consumer from another European Union country may also sue us in the courts of the place where they live (Article 18 of the Brussels I bis Regulation).',
+            'A consumer may also use out-of-court dispute resolution. The Polish Office of Competition and Consumer Protection lists the institutions that help with this at <a href="https://polubowne.uokik.gov.pl">polubowne.uokik.gov.pl</a>.',
+            'The agreement is drawn up in Polish and that version is binding. The other language versions are translations for information.',
+          ],
+        },
+        contact: {
+          title: 'Contact',
+          blocks: [
+            'For matters concerning this agreement, write to the licensor’s postal address at the top of this page.',
+            'Questions without personal data and bug reports can go to the <a href="{issues}">public issue tracker</a>. Do not post personal data, account details or secrets there.',
+          ],
+        },
+      },
+    },
+    terms: {
+      title: 'Terms of paid services — RigOne',
+      description: 'The rules for the Team plan and servers from MonoOne: plans, payments, term and renewal, cancellation, refunds, the right of withdrawal and complaints.',
+      breadcrumb: 'Terms of paid services',
+      heading: 'Terms of paid services',
+      lead: 'These terms set out the rules for RigOne’s paid services: the Team plan and servers from MonoOne. They describe the plans, payments, term and renewal, cancellation, refunds, the right of withdrawal and complaints. Paid services are not on sale yet.',
+      sections: {
+        scope: {
+          title: 'Provider and scope',
+          blocks: [
+            'Paid services are provided by the provider named above, who publishes RigOne under the MonoOne brand (“MonoOne”, “we”). These terms set out the rules for providing those services electronically and form part of the agreement you make with us (“you”, the “Customer”).',
+            'The RigOne app is free. The <a href="{eula}">license agreement (EULA)</a> applies from the first release with an acceptance screen, and these terms do not change it. The processing of personal data is described in the <a href="{privacy}">privacy policy</a>, and the processing of organization data on servers from MonoOne in the <a href="{dpa}">data processing agreement</a>.',
+            'Paid services are not on sale yet. Until they launch, these terms are for information and are not an offer. Before you make an agreement, you will see them again and accept the version in force at that moment.',
+          ],
+        },
+        definitions: {
+          title: 'Definitions',
+          blocks: [
+            [
+              '<strong>Consumer</strong> — a natural person who makes an agreement with us that is not directly related to their business or profession;',
+              '<strong>Sole trader with consumer rights</strong> — a natural person who makes an agreement directly related to their business where the agreement shows that it is not of a professional nature for them (Article 7aa of the Polish Consumer Rights Act, Article 385⁵ of the Polish Civil Code); they have the rights described in sections 10 and 11;',
+              '<strong>Organization</strong> — the organization in RigOne for which the Customer buys the service, together with its members;',
+              '<strong>Digital content</strong> — data produced and supplied in digital form (Article 2(5) of the Polish Consumer Rights Act);',
+              '<strong>Digital service</strong> — a service that allows the creation, processing or storage of, or access to, data in digital form, the sharing of such data, or other interaction with it (Article 2(5a) of that Act);',
+              '<strong>Billing period</strong> — a month or a year, paid in advance.',
+            ],
+            'The paid services in these terms are digital services supplied continuously. The RigOne app is digital content, which we supply free of charge.',
+          ],
+        },
+        plans: {
+          title: 'Plans',
+          blocks: [
+            'We offer these plans:',
+            [
+              '<strong>Free</strong> — the RigOne app and the MonoOne account features at no charge;',
+              '<strong>Team</strong> — a plan for an organization, charged per person in the organization;',
+              '<strong>Server Start, Server Business and Server Pro</strong> — a server from MonoOne: a separate virtual machine for one organization at Amazon Web Services, in the Stockholm region (eu-north-1), on which RigOne carries out the organization’s tasks. The plans differ in the size of the machine and the disk.',
+            ],
+            'The server goes to sleep after 5 minutes without work and wakes up when the organization sends it a task. We pay for the machine; you pay for the AI models the agents on the server use directly to their providers, under your own accounts. On the server you can sign in with a provider subscription or use an API key; we recommend an API key.',
+            'We show the scope of the plans and their prices before you buy. Prices are in euros. Consumers see the price including VAT. A business from another European Union country with a valid EU VAT number receives a reverse-charge invoice.',
+          ],
+        },
+        requirements: {
+          title: 'Technical requirements',
+          blocks: [
+            'To use the paid services you need:',
+            [
+              'a Mac with Apple silicon, macOS 13 or later and a current version of the RigOne app;',
+              'a MonoOne account and an internet connection;',
+              'a web browser to pay on the Stripe payment page;',
+              'accounts with the providers of the agent apps or models you want to use, including on a server from MonoOne.',
+            ],
+            'You may not supply unlawful content through the services.',
+          ],
+        },
+        order: {
+          title: 'Making the agreement',
+          blocks: [
+            'You make the agreement in the RigOne app:',
+            [
+              'you choose a plan and a billing period;',
+              'you accept these terms and, for a server from MonoOne, also the data processing agreement; we record the version and time of acceptance;',
+              'if you are a consumer or a sole trader with consumer rights and want us to start the service before the withdrawal period ends, you expressly ask for it (section 10);',
+              'you pay on the Stripe payment page, which opens in your browser.',
+            ],
+            'The agreement is made when the payment is confirmed. We send confirmation of the agreement, together with these terms and a record of your request to start the service early, to the email address of your MonoOne account.',
+            'We make the service available immediately after the agreement is made, unless section 10 provides otherwise. A server from MonoOne appears in the organization’s list of computers when it is ready.',
+          ],
+        },
+        payment: {
+          title: 'Payments and invoices',
+          blocks: [
+            'Payments are handled by Stripe (Stripe Payments Europe, Ltd., Ireland). The payment page shows the available payment methods. You pay for each billing period in advance, at its start.',
+            'Stripe calculates VAT and issues an invoice, which you receive by email. If you buy as a business, enter your name, address and VAT number on the payment page; we check EU VAT numbers in the VIES system.',
+            'If the payment for the next period fails, we tell you by email. If the payment still does not arrive, we may suspend the paid service until it is paid. Suspension does not delete the organization’s data.',
+          ],
+        },
+        renewal: {
+          title: 'Term and renewal',
+          blocks: [
+            'You pay for a plan monthly or yearly. With yearly payment the price per month is lower; we show both prices before you buy.',
+            'The agreement renews automatically for another billing period of the same length until you cancel it (section 8). The app shows the renewal date and amount.',
+            'We may change the price for future periods only because of changes in infrastructure costs, taxes or the law. We announce a new price by email at least 30 days before the start of the period it applies to. If you do not agree to it, you can cancel before renewal at no cost.',
+          ],
+        },
+        cancel: {
+          title: 'Cancellation and plan changes',
+          blocks: [
+            'You can cancel a plan at any time in the app or by writing to the provider’s postal address. Cancellation takes effect at the end of the current billing period: until then you keep the paid service, after that the agreement does not renew and the organization moves to the Free plan.',
+            'When a server plan ends, we shut the server down and delete the data on it according to the data processing agreement. Before the plan ends, you can download what you need.',
+            'You change the plan or the number of people in the app. Before you confirm a change, we show when it takes effect and how the charge changes.',
+          ],
+        },
+        refunds: {
+          title: 'Refunds',
+          blocks: [
+            'After cancellation we do not refund the unused part of a paid billing period. We do refund money:',
+            [
+              'after withdrawal from the agreement (section 10);',
+              'after a price reduction or withdrawal because the service does not conform to the agreement (section 11);',
+              'when you terminate the agreement because of a change to the service (section 13) or to these terms (section 15) — for the unused part of the period;',
+              'when we stop providing the service for reasons not on your side — for the unused part of the period.',
+            ],
+            'We make refunds without undue delay and within 14 days at the latest, using the same payment method that was used to pay, unless you expressly agree to another method that costs you nothing.',
+          ],
+        },
+        withdrawal: {
+          title: 'Right of withdrawal',
+          blocks: [
+            'If you are a consumer or a sole trader with consumer rights, you may withdraw from an agreement made at a distance within 14 days of the day it was made, without giving a reason and without cost, except as described below (Articles 27 and 28(2) of the Polish Consumer Rights Act).',
+            'To withdraw, send us a withdrawal statement to the provider’s postal address at the top of this page. You may, but do not have to, use the model form in Annex 2 to the Polish Consumer Rights Act. Sending the statement before the deadline is enough (Article 30).',
+            'The paid services are digital services. If before the 14 days end you expressly ask us to start the service and acknowledge that you will lose the right of withdrawal once it has been fully performed (Article 21(2)), we start it right away. If you withdraw after such a request, you pay for the service provided up to the withdrawal, in proportion to its scope (Article 35). The right of withdrawal ends when the service has been fully performed with your express prior consent (Article 38(1)(1)). Without such a request, we start the service once 14 days have passed since the agreement was made.',
+            'Paid digital content not supplied on a tangible medium is different: the right of withdrawal ends when we start supplying it with your express prior consent, after informing you that you lose this right, which you acknowledge, and after sending you a confirmation (Article 38(1)(13)). The RigOne app is free, so this rule does not apply to it.',
+            'Section 9 describes the refund after withdrawal.',
+          ],
+        },
+        conformity: {
+          title: 'Conformity of the service with the agreement',
+          blocks: [
+            'We are responsible for the paid service conforming to the agreement throughout the time we are to provide it under the agreement (Article 43l(3) of the Polish Consumer Rights Act).',
+            'If you are a consumer or a sole trader with consumer rights and the service does not conform to the agreement, you may:',
+            [
+              'demand that it is brought into conformity; we do this within a reasonable time, without significant inconvenience to you and at our cost (Article 43m);',
+              'declare a price reduction or withdrawal from the agreement in the cases set out in Article 43n, in particular when we do not bring the service into conformity. You cannot withdraw when the lack of conformity is minor.',
+            ],
+            'We refund the amount due after a price reduction or withdrawal within 14 days of receiving your statement (Article 43o(6)). We do not charge for the time when the service did not conform to the agreement.',
+          ],
+        },
+        complaints: {
+          title: 'Complaints',
+          blocks: [
+            'Send a complaint to the provider’s postal address at the top of this page. Describe what it is about and what you ask for, and give the email address of your MonoOne account so we can match it to your agreement.',
+            'We reply within 14 days of receiving the complaint, on paper or by email. If you are a consumer and we do not reply within that time, the complaint is deemed accepted (Article 7a of the Polish Consumer Rights Act). We apply the same reply time to all Customers.',
+          ],
+        },
+        changes: {
+          title: 'Changes to the services',
+          blocks: [
+            'We may change a paid service, where this is not necessary to keep it in conformity with the agreement, only for the following legitimate reasons:',
+            [
+              'to keep the service or data secure;',
+              'because of a change in the law or a decision of an authority;',
+              'because of a change in the terms or offer of the providers whose services we use, in particular Amazon Web Services and Stripe;',
+              'to develop the service by adding features or changing how they work.',
+            ],
+            'A change costs you nothing, and we tell you about each one clearly (Article 43p). If a change materially and negatively affects your access to or use of the service, we tell you by email reasonably in advance. A consumer may then terminate the agreement without notice within 30 days of the change or of being told about it (Article 43q).',
+          ],
+        },
+        use: {
+          title: 'Rules of use',
+          blocks: [
+            'When you use the paid services, you:',
+            [
+              'do not supply unlawful content through them or use them to infringe the rights of others;',
+              'comply with the terms of the providers of the agent apps and models you use, including on a server from MonoOne;',
+              'protect your account sign-in details and the provider keys and accounts you configure;',
+              'do not try to access the servers, data or accounts of other organizations.',
+            ],
+            'If you seriously breach these rules, we will ask you to stop, and if the breach continues we may terminate the agreement with 14 days’ notice. If a breach directly threatens the security of the service or of other organizations, we may suspend access right away to the extent needed and tell you without delay.',
+          ],
+        },
+        amendments: {
+          title: 'Changes to these terms',
+          blocks: [
+            'The version and date of the last change of these terms are at the top of this page. We may change them for good reasons: a change in the law, a change to the service described in section 13, or a change in payment methods.',
+            'We tell you about a change by email at least 14 days before it takes effect. If you do not accept it, you may terminate the agreement before that date with effect from the day the change takes effect, and you receive a refund for the unused part of the period.',
+          ],
+        },
+        disputes: {
+          title: 'Governing law, disputes and contact',
+          blocks: [
+            'Polish law governs the agreement. A consumer from another country keeps the protection of the mandatory rules of the law of the country where they habitually reside (Article 6(2) of the Rome I Regulation).',
+            'Disputes with businesses are decided by the court with jurisdiction over the provider’s seat in Człuchów. This does not apply to consumers or sole traders with consumer rights: their disputes are decided by the court with jurisdiction under the law, and a consumer from another European Union country may also sue us in the courts of the place where they live (Article 18 of the Brussels I bis Regulation).',
+            'A consumer may also use out-of-court dispute resolution. The Polish Office of Competition and Consumer Protection lists the institutions that help with this at <a href="https://polubowne.uokik.gov.pl">polubowne.uokik.gov.pl</a>.',
+            'For matters concerning paid services, write to the provider’s postal address at the top of this page. The Polish version of these terms is binding; the other language versions are translations for information.',
+          ],
+        },
+      },
+    },
+    privacy: {
+      title: 'Privacy policy — RigOne',
+      description: 'What the RigOne website, the Mac app and a MonoOne account process, where the data is kept, who receives it and how to use your rights under the GDPR.',
+      breadcrumb: 'Privacy policy',
+      heading: 'Privacy policy',
+      lead: 'This policy explains which personal data is processed when you visit this website, use the RigOne app on your Mac or sign in to a MonoOne account: for what purpose, on what legal basis, who receives it, how long it is kept and what rights you have.',
+      sections: {
+        scope: {
+          title: 'Who is responsible and what this covers',
+          blocks: [
+            'The controller of your personal data is the business named above, which publishes RigOne under the brand MonoOne (“MonoOne”, “we”). This policy covers:',
+            [
+              'this website and its language versions;',
+              'the RigOne app for macOS, including the features that need a MonoOne account: Boards, organizations and team projects, sharing and Remote access;',
+              'downloads, release notes and issue reports in the public GitHub repository of this website.',
+            ],
+            'The RigOne for Chrome extension has its own <a href="{extensionPrivacy}">privacy policy</a>, in English. Agent apps, model providers and other services you connect process data under their own terms (section 4).',
+          ],
+        },
+        website: {
+          title: 'The website',
+          blocks: [
+            'This website is a set of static pages hosted on GitHub Pages by GitHub. When you open a page, your browser sends GitHub the usual request data: your IP address, the page address, the time, and your browser and device type.',
+            'GitHub processes this data to deliver and protect the service, as described in the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. GitHub Pages does not give us these logs.',
+            'The website has no analytics, no advertising and no tracking. Fonts, icons and images come from the website itself, so a visit sends nothing to other companies.',
+            'Your browser keeps two settings for this website:',
+            [
+              'the cookie <code>rig-one-locale</code> remembers your language;',
+              'the <code>rig-one-theme</code> entry in local storage remembers the light, dark or system appearance.',
+            ],
+            'They are needed for what you asked for, so they need no consent. You can delete them in your browser at any time.',
+            'Downloads and release notes are served by GitHub. <a href="{issues}">Issue reports</a> are public: what you write there, with your GitHub user name, is visible to everyone, so do not post personal data or secrets.',
+          ],
+        },
+        app: {
+          title: 'The RigOne app on your Mac',
+          blocks: [
+            'RigOne runs on your Mac and works in the folders you open. Your agents, workflows, skills, notes, settings, run history and logs are files on your Mac (<a href="{files}">Files on disk</a>).',
+            'Account tokens, device keys and board keys are kept in the macOS Keychain. We do not receive any of this unless you use a feature described in section 5.',
+            'The Analytics screen is computed on your Mac. <strong>Copy diagnostics</strong> in Settings → About only copies a report to your clipboard; check it before you paste it anywhere public.',
+            'Voice mode recognizes speech with the speech recognition built into macOS, on your Mac. The recognized text goes to the agent app you use, like any other message (section 4).',
+            'To delete the app’s data, delete the folders listed in the documentation. Moving the app to the Trash keeps your files.',
+          ],
+        },
+        providers: {
+          title: 'Agent apps, model providers and connections',
+          blocks: [
+            'RigOne starts the agent apps you install and sign in to, such as Claude Code, Codex, OpenCode or Gemini CLI. They send what they read, including code and files from your folders, to their model providers under your own accounts, exactly as when you run them in a terminal. The same goes for a model gateway you set up, and for services a trigger or a connection reaches with your key, such as Linear or Discord.',
+            'We are not a party to these exchanges and do not receive this data. Each provider processes it under its own terms and privacy policy, which you accept with that provider. A local model, for example through Ollama, keeps the prompts on your Mac.',
+          ],
+        },
+        account: {
+          title: 'MonoOne account, Boards, organizations and Remote access',
+          blocks: [
+            'Boards, organizations, team projects, sharing and Remote access need a MonoOne account; the rest of RigOne works without one.',
+            'What you share and who can read it:',
+            [
+              'what you add to a board, an organization or a team project is seen by the members of that board or organization. The MonoOne server keeps it as plain data, protected by HTTPS on the way, so that every member sees the same state. It is not end-to-end encrypted, and the server can read it;',
+              'messages that RigOne exchanges between the Macs of an organization’s members, and messages between your Mac and your phone in Remote access, can be read only by those devices. They are end-to-end encrypted: the server forwards them and cannot read them;',
+              'where a folder lives on your Mac is never shared. Before anything is shared, RigOne replaces your home folder with <code>~</code>, removes text that looks like a secret and shows you what will leave your Mac.',
+            ],
+            'For these features we process:',
+            [
+              'account data: your email address, a user identifier and sign-in codes sent by email and, if you turn them on, authenticator app codes and a recovery phrase;',
+              'Boards: items, comments, activity and who made them;',
+              'organizations and team projects: their names, members with their email addresses and roles, invitations, project settings, and the skills, agents, workflows, materials and connection definitions you share;',
+              'messages between the Macs of an organization’s members, which the server keeps only until they are delivered;',
+              'Remote access: your paired devices and their names and, if you allow notifications, a push notification token.',
+            ],
+            'Your password is checked with the OPAQUE protocol, so it is never sent to us.',
+            'The MonoOne server runs on Amazon Web Services in the Stockholm region (eu-north-1), in the European Union.',
+          ],
+        },
+        updates: {
+          title: 'Updates, plugins and other downloads',
+          blocks: [
+            'When you check for updates in Settings → About, RigOne downloads the update information and the update from this website’s releases on GitHub. The plugin store reads its list from this website, and a skill imported from GitHub is downloaded from GitHub. Each of these requests gives GitHub your IP address and the usual request data, as on the website (section 2).',
+            'Every six hours, RigOne also checks this website for a signed list of known broken agent app versions and minimum CLI versions for models.',
+          ],
+        },
+        telemetry: {
+          title: 'Telemetry',
+          blocks: [
+            'RigOne sends no telemetry, analytics or crash reports to us or to anyone else.',
+            'If we ever want to collect usage data, we will do it only with your consent and after updating this policy, and you will be able to turn it off in the app’s settings.',
+          ],
+        },
+        bases: {
+          title: 'Purposes and legal bases',
+          blocks: [
+            [
+              'providing the account features you use (the account, Boards, organizations, sharing and Remote access) and keeping sign-in secure: performance of a contract, art. 6(1)(b) GDPR;',
+              'payments and invoices for paid services: performance of a contract, art. 6(1)(b) GDPR, and our legal obligations under tax and accounting law, art. 6(1)(c) GDPR;',
+              'sending an invitation to the email address a member of an organization enters, and showing members to each other: the legitimate interest of the organization and ours in letting teams work together, art. 6(1)(f) GDPR;',
+              'delivering the website, updates and the plugin list and protecting them from abuse: our legitimate interest in a working and secure service, art. 6(1)(f) GDPR;',
+              'remembering your language and appearance on the website: our legitimate interest in showing you the version you chose, art. 6(1)(f) GDPR;',
+              'answering requests about your rights and keeping a record of how we handled them: a legal obligation, art. 6(1)(c) GDPR;',
+              'establishing, pursuing or defending legal claims: our legitimate interest, art. 6(1)(f) GDPR.',
+            ],
+            'Giving us data is voluntary. Without an account you cannot use the features in section 5; everything else works.',
+          ],
+        },
+        recipients: {
+          title: 'Who receives the data',
+          blocks: [
+            'We share personal data only with providers that run parts of the service for us, and only as far as they need it:',
+            [
+              'Amazon Web Services: hosting of the MonoOne server in the Stockholm region;',
+              'Cloudflare (R2): storing encrypted backups of the MonoOne server database. Backups are encrypted before they leave the server;',
+              'Resend: sending emails, such as sign-in codes and invitations;',
+              'Apple (Apple Push Notification service) and Google (Firebase Cloud Messaging): delivering notifications to a paired phone. A notification carries a fixed, generic text and a link, never your content;',
+              'Stripe: payments, VAT and invoices for paid services, once we launch them and you buy one (section 13);',
+              'GitHub: hosting of this website, the downloads, the update information and the plugin list.',
+            ],
+            'Members of an organization see what you share with it (section 5). We do not sell personal data and do not use it for advertising.',
+            'GitHub, Resend and Cloudflare are based in the United States, and Apple, Google and Stripe may also process data there. GitHub transfers data from the European Union under the EU–U.S. Data Privacy Framework and standard contractual clauses, as its privacy statement describes. Data leaves the European Economic Area only with the safeguards required by Chapter V of the GDPR; you can ask us about them (section 15).',
+          ],
+        },
+        retention: {
+          title: 'How long data is kept',
+          blocks: [
+            [
+              'files on your Mac: until you delete them;',
+              'account, Boards and organization data: while your account exists and you use these features. When your account is deleted, we delete it with your boards and your push notification tokens;',
+              'encrypted backups of the server database: 30 days from when the backup is made, so data deleted from the server is gone from backups after that time at the latest;',
+              'messages between the Macs of an organization’s members: until they are delivered, at most 7 days;',
+              'requests to the website and downloads: as described in GitHub’s privacy statement;',
+              'correspondence about your rights: as long as we need it to answer and to defend against claims, within the limitation periods of Polish law.',
+            ],
+            'RigOne has no button to delete a MonoOne account yet. To have your account deleted, write to us (section 15).',
+          ],
+        },
+        rights: {
+          title: 'Your rights',
+          blocks: [
+            'Under the GDPR you have the right to:',
+            [
+              'access your data and receive a copy of it (art. 15);',
+              'have it corrected (art. 16);',
+              'have it deleted (art. 17);',
+              'restrict its processing (art. 18);',
+              'receive the data you gave us in a machine-readable format (art. 20);',
+              'object, on grounds relating to your particular situation, to processing based on our legitimate interest (art. 21).',
+            ],
+            'To use these rights, write to us (section 15). We answer within one month; for complex requests we can extend this by two more months and will tell you why.',
+            'You can lodge a complaint with the President of the Personal Data Protection Office (Prezes Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl">uodo.gov.pl</a>) or with the supervisory authority where you live or work.',
+          ],
+        },
+        decisions: {
+          title: 'Automated decisions',
+          blocks: [
+            'We do not make decisions about you based solely on automated processing, including profiling, that have legal or similarly significant effects for you.',
+          ],
+        },
+        paid: {
+          title: 'Paid services',
+          blocks: [
+            'RigOne is free. We sell no paid plans or servers today, so we process no payment data. The rules for paid services are set out in the <a href="{terms}">terms of paid services</a>. We process an organization’s data on a server from MonoOne on the customer’s behalf, as a processor, under the <a href="{dpa}">data processing agreement</a>.',
+            'Payments for paid services, such as team plans and servers from MonoOne, will be handled by Stripe (Stripe Payments Europe, Ltd., Ireland). When you buy a service, you enter these on Stripe’s payment page:',
+            [
+              'your card or other payment method details;',
+              'your name or company name and billing address;',
+              'your VAT number, if you give one.',
+            ],
+            'Stripe processes the payment, calculates VAT and issues the invoice. We do not receive your full card details: we see the payment and subscription status and the data needed for the invoice. For its own obligations, such as fraud prevention, Stripe acts as a separate controller under its <a href="https://stripe.com/privacy">privacy policy</a>.',
+            'We keep invoices and other accounting records for as long as tax and accounting law requires, as a rule 5 years from the end of the calendar year in which the tax payment was due.',
+          ],
+        },
+        changes: {
+          title: 'Changes to this policy',
+          blocks: [
+            'The version and the date of the last change are at the top of this page. When the way we process data changes, we publish a new version here before the change takes effect.',
+            'This policy is published in several languages. The Polish version is binding; the others are translations for information.',
+          ],
+        },
+        contact: {
+          title: 'Contact',
+          blocks: [
+            'Write about this policy or your data to the postal address of the controller at the top of this page.',
+            'Questions that contain no personal data can also go to the <a href="{issues}">public issue tracker</a>. Do not post personal data, account details or secrets there.',
+          ],
+        },
+        google: {
+          title: 'Google user data',
+          blocks: [
+            'You can connect Google services to RigOne in Plugins. Each service has its own sign-in, and RigOne asks only for the access that service needs.',
+            [
+              '<strong>What RigOne accesses:</strong> for Google Calendar, your list of calendars and the events in them (titles, times, descriptions and guests); when Gmail or Google Drive is connected separately, the messages, drafts, labels or files needed for the task you ask for.',
+              '<strong>How RigOne uses it:</strong> agents use Google user data only to carry out what you ask, such as checking your schedule, finding a free time, or adding, updating, answering or deleting an event. RigOne asks for your approval before an agent changes data, unless you have already allowed that kind of action.',
+              '<strong>Who receives it:</strong> requests go from your Mac to Google’s MCP servers. What an agent reads from Google is sent to the AI provider of the agent app you chose (for example Anthropic for Claude Code or OpenAI for Codex) so it can answer you. If you share a conversation with an organization, any Google data in it is shared with that organization’s members. We do not pass Google user data to anyone else, except when required by law.',
+              '<strong>Where tokens and data are kept:</strong> OAuth access and refresh tokens stay in the macOS Keychain on your Mac. During sign-in and token renewal, the authorization code or refresh token passes over HTTPS through the MonoOne server solely so it can attach RigOne’s client secret and forward the request to Google; the server does not store tokens or Google content. What an agent read can remain in the local conversation files on your Mac.',
+              '<strong>AI training:</strong> MonoOne does not use Google Workspace APIs, or data received from them, to develop, improve or train non-personalized AI or machine learning models. We do not sell Google user data and do not use it for advertising, creditworthiness or lending. Some AI providers may train models on personal accounts if that setting is turned on; turn it off in your provider account before connecting Google.',
+              '<strong>How to delete it:</strong> remove the Google connection in Plugins, delete the local conversations on your Mac, and revoke RigOne’s access at any time in your <a href="https://myaccount.google.com/connections">Google Account</a>. To delete data held by your AI provider, use that provider’s settings.',
+            ],
+            '<strong>Limited Use.</strong> RigOne’s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The use of information received from Google Workspace scopes adheres to the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace API User Data Policy</a>, including the Limited Use requirements.',
+          ],
+        },
+      },
+    },
+    dpa: {
+      title: 'Data processing agreement (DPA) — RigOne',
+      description: 'The model data processing agreement (Article 28 GDPR) for servers from MonoOne: subject, duration, types of data, security measures, sub-processors, audits and deletion of data.',
+      breadcrumb: 'Data processing agreement',
+      heading: 'Data processing agreement',
+      lead: 'This is the model data processing agreement (Article 28 GDPR) for servers from MonoOne. A Customer who buys a server for their organization is the controller of the data processed on that server, and we process it on their behalf. Servers from MonoOne are not on sale yet; the agreement is made when a server is bought.',
+      sections: {
+        conclusion: {
+          title: 'Parties and conclusion',
+          blocks: [
+            'The agreement is made between the Customer who buys a server from MonoOne under the <a href="{terms}">terms of paid services</a> (the “Controller”) and the provider named above (the “Processor”, “we”).',
+            'The Controller makes the agreement by accepting it in the RigOne app when buying the server; we record the version of the agreement and the time of acceptance. The agreement is in electronic form, which Article 28(9) GDPR allows.',
+            'Terms such as personal data, processing, controller, processor and personal data breach have the meaning given to them in Regulation (EU) 2016/679 (the “GDPR”).',
+          ],
+        },
+        subject: {
+          title: 'Subject, nature and purpose of processing',
+          blocks: [
+            'The Controller entrusts us with processing personal data to the extent needed to provide the server from MonoOne described in the terms: keeping a separate virtual machine for the Controller’s organization and running RigOne on it, which carries out that organization’s tasks.',
+            'Processing covers storing data on the server’s disk and in its backups, reading and changing it by agents carrying out tasks, sending results to the devices of the organization’s members, and deleting data. The only purpose of processing is to provide this service.',
+            'Tasks on the server are carried out by agent apps the Controller configures with its own accounts at model providers. Those providers process data under their agreements with the Controller and are not our sub-processors.',
+          ],
+        },
+        duration: {
+          title: 'Duration',
+          blocks: [
+            'The agreement applies for as long as the server from MonoOne is provided and, after that, until the data is deleted or returned under section 13.',
+          ],
+        },
+        data: {
+          title: 'Types of data and categories of data subjects',
+          blocks: [
+            'The Controller decides what data goes onto the server. It may include in particular:',
+            [
+              'data of organization members: names or user names, email addresses, roles and who requested a task;',
+              'data contained in code repositories, files, tasks, messages and the results of agents’ work, including data of the authors of changes in repository history;',
+              'data of people the Controller’s content is about, such as its customers, users or employees;',
+              'credentials for services the Controller configures on the server, such as API keys and tokens.',
+            ],
+            'The categories of data subjects are the members of the Controller’s organization and the people whose data appears in that content. The Controller does not put special categories of data (Article 9 GDPR) or data relating to criminal convictions (Article 10 GDPR) on the server, unless it has a legal basis for doing so and agrees additional safeguards with us.',
+          ],
+        },
+        instructions: {
+          title: 'Controller’s instructions',
+          blocks: [
+            'We process data only on documented instructions from the Controller, including with regard to transfers to a third country, unless Union or Member State law requires us to do so. In that case we inform the Controller of that legal requirement before processing, unless that law prohibits it (Article 28(3)(a) GDPR).',
+            'Instructions are this agreement, the terms, the settings and actions of the Controller and the members of its organization in RigOne, including tasks sent to the server, and other instructions given to us in writing or in documentary form.',
+            'We tell the Controller without delay if, in our opinion, an instruction infringes the GDPR or other data protection law.',
+          ],
+        },
+        confidentiality: {
+          title: 'Confidentiality',
+          blocks: [
+            'Only people who need access to provide the service and to maintain and protect the server have access to the data, and only to the extent needed. Each of them has committed to confidentiality or is under a statutory obligation of confidentiality (Article 28(3)(b) GDPR).',
+            'We do not look at content on the server unless this is needed to fix a fault, the Controller asks us to, or the law requires it.',
+          ],
+        },
+        security: {
+          title: 'Technical and organizational measures',
+          blocks: [
+            'We apply measures that ensure a level of security appropriate to the risk (Article 32 GDPR), in particular:',
+            [
+              'a separate virtual machine for each organization, with its own permissions role and no access to other organizations’ data;',
+              'encryption of the server’s disk and its backups;',
+              'encryption of connections; the server accepts no incoming connections from the internet and itself connects to the MonoOne server;',
+              'keys and tokens kept in an encrypted vault whose key is protected by the AWS key management service;',
+              'administrative permissions limited to the necessary minimum;',
+              'disk backups that allow access to data to be restored after a failure;',
+              'regular updates of the server software and evaluation of the effectiveness of these measures.',
+            ],
+            'Organization data on the server is not end-to-end encrypted, because the server must read it to carry out tasks. We may change the measures as long as we do not lower the level of security.',
+          ],
+        },
+        subprocessors: {
+          title: 'Sub-processing',
+          blocks: [
+            'The Controller gives us general authorization to engage other processors (Article 28(2) GDPR). Currently this is:',
+            [
+              'Amazon Web Services: the server’s virtual machine, its disk and backups, and key management, in the Stockholm region (eu-north-1).',
+            ],
+            'We tell the Controller by email at least 30 days in advance about any intended addition or replacement of a sub-processor. The Controller may object during that time. If we cannot agree, it may terminate the server agreement with effect before the change and receives a refund for the unused part of the period.',
+            'We impose on each sub-processor, by contract, the same data protection obligations as in this agreement and remain liable to the Controller for their performance (Article 28(4) GDPR).',
+          ],
+        },
+        transfers: {
+          title: 'Place of processing',
+          blocks: [
+            'We store the data on the server in the European Union, in the Stockholm region (eu-north-1). We do not transfer it outside the European Economic Area, except on the Controller’s instructions or with the safeguards required by Chapter V GDPR.',
+            'When a task of the Controller connects to a service outside the European Economic Area, such as a model provider, data is transferred on the Controller’s instructions and under its agreement with that provider.',
+          ],
+        },
+        assistance: {
+          title: 'Assistance to the Controller',
+          blocks: [
+            'Taking into account the nature of the processing, we help the Controller:',
+            [
+              'respond to requests from data subjects exercising their rights under Chapter III GDPR; a request that reaches us is passed to the Controller without undue delay and we do not answer it ourselves (Article 28(3)(e) GDPR);',
+              'meet its obligations under Articles 32 to 36 GDPR, including data protection impact assessments and prior consultation with the supervisory authority, to the extent of the information available to us (Article 28(3)(f) GDPR).',
+            ],
+          ],
+        },
+        breaches: {
+          title: 'Personal data breaches',
+          blocks: [
+            'After becoming aware of a personal data breach, we notify the Controller without undue delay (Article 33(2) GDPR), so that it can notify the supervisory authority within 72 hours.',
+            'The notification includes, where possible, the nature of the breach, the categories and approximate number of data subjects and records concerned, the likely consequences, the measures taken or proposed, and a contact point. Information that cannot be given at once is provided in phases.',
+          ],
+        },
+        audit: {
+          title: 'Information and audits',
+          blocks: [
+            'We make available to the Controller all information necessary to demonstrate compliance with Article 28 GDPR and allow for and contribute to audits, including inspections, by the Controller or an auditor it mandates (Article 28(3)(h) GDPR).',
+            'An audit is announced at least 14 days in advance with a description of its scope. It takes place on working days, in a way that does not disrupt other customers’ services or disclose their data, and the auditor commits to confidentiality. The Controller bears the cost of the audit, unless it reveals a material breach of this agreement.',
+          ],
+        },
+        end: {
+          title: 'End of the agreement and deletion of data',
+          blocks: [
+            'When the server service ends, at the Controller’s choice we delete or return all personal data and delete all existing copies, unless Union or Member State law requires the data to be stored (Article 28(3)(g) GDPR).',
+            'Before the service ends, the Controller can download the data from the server itself. Unless it instructs otherwise, when the service ends we delete the server together with its disk, and we delete backups when their retention period expires. At the Controller’s request we confirm the deletion.',
+          ],
+        },
+        final: {
+          title: 'Liability and final provisions',
+          blocks: [
+            'The parties are liable for damage caused by processing in accordance with Article 82 GDPR. Other matters are governed by the terms of paid services, including the provisions on the rights of consumers and sole traders with consumer rights; in matters of personal data protection this agreement takes precedence over the terms.',
+            'We change this agreement on the same rules as the terms, and a change may not lower the level of data protection. Polish law governs the agreement, and disputes are decided by the court named in the terms.',
+            'The Polish version of the agreement is binding; the other language versions are translations for information. For matters concerning this agreement, write to the Processor’s postal address at the top of this page.',
+          ],
+        },
+      },
+    },
   },
   footer: {
     tagline: "Build apps with AI agents.",

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { legalDocuments } from '~/data/shared'
 import { site } from '~/data/site'
 
 const c = useContent()
@@ -14,6 +15,8 @@ const links = computed(() => [
   { label: c.value.nav.issues, to: site.links.issues, external: true },
   { label: c.value.nav.github, to: site.links.repo, external: true },
 ])
+
+const legalLinks = computed(() => legalDocuments.map(d => ({ label: c.value.legal.documents[d.id].short, to: to(d.path) })))
 
 const legal = computed(() => fill(c.value.footer.legalHtml, { year: 2026, org: site.organizationUrl, license: site.links.license }))
 </script>
@@ -36,8 +39,15 @@ const legal = computed(() => fill(c.value.footer.legalHtml, { year: 2026, org: s
           </NuxtLink>
         </nav>
       </div>
-      <!-- eslint-disable-next-line vue/no-v-html -- our own copy, see i18n/content -->
-      <p class="foot__legal" v-html="legal" />
+      <div class="foot__bottom">
+        <!-- eslint-disable-next-line vue/no-v-html -- our own copy, see i18n/content -->
+        <p class="foot__legal" v-html="legal" />
+        <nav class="foot__docs" :aria-label="c.legal.documentsLabel">
+          <NuxtLink v-for="link in legalLinks" :key="link.label" :to="link.to">
+            {{ link.label }}
+          </NuxtLink>
+        </nav>
+      </div>
     </div>
   </footer>
 </template>
@@ -88,6 +98,15 @@ const legal = computed(() => fill(c.value.footer.legalHtml, { year: 2026, org: s
     }
   }
 
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 28px;
+  }
+
   &__mail {
     display: inline-flex;
     align-items: center;
@@ -117,8 +136,29 @@ const legal = computed(() => fill(c.value.footer.legalHtml, { year: 2026, org: s
     }
   }
 
+  &__docs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+
+    a {
+      color: var(--text-muted);
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.15s;
+
+      &:hover {
+        color: var(--text-primary);
+      }
+
+      @include coarse-pointer {
+        padding: 10px 4px;
+      }
+    }
+  }
+
   &__legal {
-    margin-top: 28px;
     color: var(--text-muted);
     font-size: 13px;
 

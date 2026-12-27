@@ -5,7 +5,7 @@ import { site } from '~/data/site'
 // It is written in English only, like the documentation; every language prefix shows the same text.
 
 const title = 'RigOne for Chrome Privacy Policy'
-const updated = { iso: '2026-12-25', label: 'December 25, 2026' }
+const updated = { iso: '2026-12-27', label: 'December 27, 2026' }
 const to = useLocalLink()
 
 usePageSeo({
@@ -66,9 +66,20 @@ usePageSeo({
           used within the extension to let you choose what to share.
         </p>
         <p>
-          The extension can also perform navigation, clicks, form changes and file uploads requested by
-          the agent. Publishing actions that require approval are shown in the side panel so you can
-          approve or decline the specific action.
+          The extension can also perform navigation, clicks, form changes, file uploads and, when you
+          turn on no-confirmations mode, same-site downloads requested by the agent. Publishing actions
+          that require approval are shown in the side panel so you can approve or decline the specific
+          action.
+        </p>
+        <p>
+          When you write to OneBrain in the side panel and leave the page button on, the extension
+          sends the title and address of that page and the text you selected on it to the RigOne app
+          on your Mac, together with your message. The agent that does the task may then work in that
+          tab. The page button turns this off.
+        </p>
+        <p>
+          The side panel shows OneBrain conversations, tasks, results and questions from the RigOne
+          app on your Mac. The extension keeps only which project you chose last.
         </p>
 
         <h2 id="transfer">
@@ -91,8 +102,9 @@ usePageSeo({
         </h2>
         <ul>
           <li>
-            <strong>Local extension storage:</strong> a random identifier for the Chrome profile, so
-            RigOne can tell your profiles apart.
+            <strong>Local extension storage:</strong> a random identifier for the Chrome profile (so
+            RigOne can tell your profiles apart), your saved site access choices and panel
+            preferences, and the project you chose last in OneBrain.
           </li>
           <li>
             <strong>Session storage:</strong> information used to manage and resume sharing, such as a
@@ -126,7 +138,9 @@ usePageSeo({
         <p>
           You can share one tab, a tab group or a work profile. Sharing a group or work profile uses
           Chrome’s optional permission to access websites in that profile, which Chrome asks you to
-          grant first.
+          grant first. Optional permissions to list open tab titles and addresses or to allow
+          same-site downloads in no-confirmations mode are also off by default and requested only when
+          you turn those features on.
         </p>
         <p>
           You can stop sharing from RigOne or take over a tab from the side panel. If an action was

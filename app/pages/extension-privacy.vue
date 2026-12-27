@@ -45,8 +45,10 @@ usePageSeo({
           Data used to operate a shared tab
         </h2>
         <p>
-          The extension operates only tabs you share. It uses the identity and address of shared tabs
-          to pair them with the right RigOne conversation. At an agent’s request, it can:
+          Normally, the extension operates only tabs you share or attach to a OneBrain message; if you
+          turn on no-confirmations mode, it can also automatically share your active tab or open and
+          share a new tab when an agent asks. It uses the identity and address of shared tabs to
+          pair them with the right RigOne conversation. At an agent’s request, it can:
         </p>
         <ul>
           <li>read the title, address and text of the current page;</li>
@@ -68,8 +70,22 @@ usePageSeo({
         <p>
           The extension can also perform navigation, clicks, form changes, file uploads and, when you
           turn on no-confirmations mode, same-site downloads requested by the agent. Publishing actions
-          that require approval are shown in the side panel so you can approve or decline the specific
-          action.
+          normally require approval in the side panel so you can approve or decline the specific
+          action; if you turn on no-confirmations mode (off by default), publishing actions are
+          approved automatically without asking.
+        </p>
+        <p>
+          If you turn on page watching for a tab, the extension reads the page’s text once a minute
+          to check for changes, stores the page address and a SHA-256 digest of that text in session
+          storage, and shows a Chrome notification when it changes. Watching stops when you turn it
+          off, navigate away, close the tab or disconnect.
+        </p>
+        <p>
+          If you record steps on a page, the extension listens for clicks and changes on controls
+          (skipping password, hidden, payment-card and one-time-code fields) and records only the
+          event type, control tag and label—never the values you type. Up to 80 steps are kept in
+          the page until you stop recording, the document changes or 10 minutes pass, and are placed
+          into your message draft for you to review before sending.
         </p>
         <p>
           When you write to OneBrain in the side panel and leave the page button on, the extension
@@ -107,9 +123,11 @@ usePageSeo({
             preferences, and the project you chose last in OneBrain.
           </li>
           <li>
-            <strong>Session storage:</strong> information used to manage and resume sharing, such as a
-            tab’s title and address, its agent, recent activity and approval decisions. Chrome clears
-            session storage when the browser closes.
+            <strong>Session storage:</strong> information used to manage and resume sharing (such as a
+            tab’s title and address, its agent, recent activity and approval decisions), the address
+            and SHA-256 text digest for watched tabs, and the target and prompt of any hourly
+            recurring task you schedule (until cancelled or the browser closes). Chrome clears session
+            storage when the browser closes.
           </li>
           <li>
             <strong>Outside the extension:</strong> the RigOne app and the configured agent can keep

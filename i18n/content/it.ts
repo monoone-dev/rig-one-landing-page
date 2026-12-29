@@ -966,7 +966,7 @@ export default {
           title: 'Parti e oggetto del contratto',
           blocks: [
             'Il contratto è concluso tra il licenziante indicato sopra, che pubblica RigOne con il marchio MonoOne (“MonoOne”, “noi”), e la persona o l’azienda che installa o apre RigOne (“tu”). Se lo accetti per conto di un’azienda o di un’altra organizzazione, dichiari di poterla rappresentare a questo fine.',
-            'Il contratto riguarda l’app RigOne per macOS con i suoi aggiornamenti, la documentazione e i plugin inclusi nell’app (il “Programma”). Il Programma è un contenuto digitale ai sensi della legge polacca sui diritti dei consumatori, cioè dati prodotti e forniti in formato digitale. Le funzioni di un account MonoOne sono servizi digitali; le descrive il punto 6.',
+            'Il contratto riguarda l’app RigOne per macOS con i suoi aggiornamenti, la documentazione e i plugin inclusi nell’app (il “Programma”). Il Programma è un contenuto digitale ai sensi della legge polacca sui diritti dei consumatori, cioè dati prodotti e forniti in formato digitale. Le funzioni di un account RigOne sono servizi digitali; le descrive il punto 6.',
             'Concludi il contratto facendo clic su <strong>Accept</strong> nella finestra che RigOne mostra la prima volta che lo apri. La finestra rimanda al testo completo del contratto, che si trova anche in questa pagina e che puoi salvare o stampare in qualsiasi momento.',
           ],
         },
@@ -974,7 +974,7 @@ export default {
           title: 'Versioni con licenza AGPL e versioni con questo contratto',
           blocks: [
             'Tutte le versioni di RigOne precedenti alla prima che, al primo avvio, richiede di accettare questo contratto tramite una schermata sono state pubblicate con la licenza GNU Affero General Public License versione 3 (AGPL-3.0). Queste versioni restano soggette ad AGPL-3.0, anche dopo la pubblicazione di versioni più recenti, insieme ai diritti che quella licenza dà a chi le riceve, compreso il diritto al codice sorgente di queste versioni.',
-            'Questo contratto si applica dalla prima versione che, al primo avvio, richiede di accettarlo tramite una schermata. Accettandolo, usi una tale versione alle condizioni di questo contratto. Ciò non modifica i tuoi diritti sulle copie delle versioni pubblicate con AGPL-3.0.',
+            'Questo contratto si applica dalla prima versione che, al primo avvio, richiede di accettarlo tramite una schermata. Accettandolo, usi una tale versione alle condizioni di questo contratto. Ciò non modifica i tuoi diritti sulle copie delle versioni pubblicate con AGPL-3.0. In questo punto, “questo contratto” comprende anche le sue versioni precedenti.',
             'Gli strumenti per gli autori di plugin (SDK) e i plugin di esempio sono messi a disposizione con la licenza MIT, il cui testo li accompagna. Questo contratto non li riguarda.',
           ],
         },
@@ -1015,9 +1015,9 @@ export default {
           ],
         },
         services: {
-          title: 'Account MonoOne, servizi a pagamento e dati personali',
+          title: 'Account RigOne, servizi a pagamento e dati personali',
           blocks: [
-            'Il Programma funziona senza account. Boards, organizzazioni, progetti di team, condivisione e Remote access richiedono un account MonoOne. Queste funzioni sono servizi digitali che forniamo gratuitamente alle condizioni di questo contratto.',
+            'Il Programma funziona senza account. Organizzazioni, progetti di team, condivisione e Remote access richiedono un account RigOne. Queste funzioni sono servizi digitali che forniamo gratuitamente alle condizioni di questo contratto.',
             'I servizi a pagamento, come il piano Team e i server di MonoOne, sono forniti in base alle <a href="{terms}">condizioni dei servizi a pagamento</a>. Quando usi un server di MonoOne, trattiamo i dati della tua organizzazione come responsabile del trattamento in base all’<a href="{dpa}">accordo sul trattamento dei dati</a>.',
             'Come trattiamo i dati personali è descritto nell’<a href="{privacy}">informativa sulla privacy</a>.',
           ],

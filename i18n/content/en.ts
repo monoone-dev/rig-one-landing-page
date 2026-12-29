@@ -966,7 +966,7 @@ export default {
           title: 'Parties and subject of the agreement',
           blocks: [
             'The agreement is made between the licensor named above, who publishes RigOne under the MonoOne brand (“MonoOne”, “we”), and the person or company that installs or opens RigOne (“you”). If you accept it on behalf of a company or other organization, you confirm that you may represent it for this purpose.',
-            'The agreement covers the RigOne app for macOS with its updates, documentation and the plugins included in the app (the “Program”). The Program is digital content within the meaning of the Polish Consumer Rights Act, that is, data produced and supplied in digital form. The features of a MonoOne account are digital services; section 6 describes them.',
+            'The agreement covers the RigOne app for macOS with its updates, documentation and the plugins included in the app (the “Program”). The Program is digital content within the meaning of the Polish Consumer Rights Act, that is, data produced and supplied in digital form. The features of a RigOne account are digital services; section 6 describes them.',
             'You enter into the agreement by clicking <strong>Accept</strong> in the window RigOne shows the first time you open it. The window links to the full text of the agreement, which is also on this page and which you can save or print at any time.',
           ],
         },
@@ -974,7 +974,7 @@ export default {
           title: 'Versions under the AGPL and versions under this agreement',
           blocks: [
             'Every RigOne version before the first release that requires acceptance of this agreement on the license screen at first launch was released under the GNU Affero General Public License version 3 (AGPL-3.0). Those versions remain under AGPL-3.0, also after newer ones are released, together with the rights that license gives their recipients, including the right to the source code of those versions.',
-            'This agreement applies starting with the first release that requires acceptance on the license screen at first launch. By accepting it, you use such a version on the terms of this agreement. This does not change your rights to copies of versions released under AGPL-3.0.',
+            'This agreement applies starting with the first release that requires acceptance on the license screen at first launch. By accepting it, you use such a version on the terms of this agreement. This does not change your rights to copies of versions released under AGPL-3.0. In this section, “this agreement” also means its earlier versions.',
             'The toolkit for plugin authors (SDK) and the example plugins are made available under the MIT License, whose text accompanies them. This agreement does not cover them.',
           ],
         },
@@ -1015,9 +1015,9 @@ export default {
           ],
         },
         services: {
-          title: 'MonoOne account, paid services and personal data',
+          title: 'RigOne account, paid services and personal data',
           blocks: [
-            'The Program works without an account. Boards, organizations, team projects, sharing and Remote access need a MonoOne account. These features are digital services we provide free of charge on the terms of this agreement.',
+            'The Program works without an account. Organizations, team projects, sharing and Remote access need a RigOne account. These features are digital services we provide free of charge on the terms of this agreement.',
             'Paid services, such as the Team plan and servers from MonoOne, are provided under the <a href="{terms}">terms of paid services</a>. When you use a server from MonoOne, we process your organization’s data as a processor under the <a href="{dpa}">data processing agreement</a>.',
             'How we process personal data is described in the <a href="{privacy}">privacy policy</a>.',
           ],

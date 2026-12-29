@@ -175,7 +175,7 @@ export const plugins: { id: PluginId, icon: string, status: PluginStatus }[] = [
 ]
 
 export const legalDocuments: { id: LegalDocumentId, path: string, version: string, updated: string }[] = [
-  { id: 'eula', path: '/eula', version: '1.0', updated: '2026-12-12' },
+  { id: 'eula', path: '/eula', version: '1.1', updated: '2026-12-30' },
   { id: 'terms', path: '/terms', version: '1.0', updated: '2026-12-12' },
   { id: 'privacy', path: '/privacy', version: '1.0', updated: '2026-12-25' },
   { id: 'dpa', path: '/dpa', version: '1.0', updated: '2026-12-12' },

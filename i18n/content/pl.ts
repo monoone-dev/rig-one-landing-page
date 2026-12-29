@@ -966,7 +966,7 @@ export default {
           title: 'Strony i przedmiot umowy',
           blocks: [
             'Umowę zawierają licencjodawca wskazany powyżej, który wydaje RigOne pod marką MonoOne („MonoOne”, „my”), oraz osoba lub firma, która instaluje albo uruchamia RigOne („Ty”). Jeżeli akceptujesz umowę w imieniu firmy lub innej organizacji, oświadczasz, że możesz ją w tym zakresie reprezentować.',
-            'Umowa dotyczy aplikacji RigOne na macOS wraz z jej aktualizacjami, dokumentacją i wtyczkami dołączonymi do aplikacji („Program”). Program jest treścią cyfrową w rozumieniu ustawy o prawach konsumenta, czyli danymi wytwarzanymi i dostarczanymi w postaci cyfrowej. Funkcje konta MonoOne są usługami cyfrowymi; opisuje je punkt 6.',
+            'Umowa dotyczy aplikacji RigOne na macOS wraz z jej aktualizacjami, dokumentacją i wtyczkami dołączonymi do aplikacji („Program”). Program jest treścią cyfrową w rozumieniu ustawy o prawach konsumenta, czyli danymi wytwarzanymi i dostarczanymi w postaci cyfrowej. Funkcje konta RigOne są usługami cyfrowymi; opisuje je punkt 6.',
             'Umowę zawierasz, klikając <strong>Akceptuję</strong> w oknie, które RigOne pokazuje przy pierwszym uruchomieniu. Okno prowadzi do pełnego tekstu umowy, który jest też na tej stronie i który możesz w każdej chwili zapisać lub wydrukować.',
           ],
         },
@@ -974,7 +974,7 @@ export default {
           title: 'Wersje na licencji AGPL i wersje na tej umowie',
           blocks: [
             'Wszystkie wersje RigOne sprzed pierwszego wydania, które przy pierwszym uruchomieniu wymaga zaakceptowania tej umowy na ekranie, zostały wydane na licencji GNU Affero General Public License w wersji 3 (AGPL-3.0). Te wersje nadal podlegają AGPL-3.0, także po wydaniu nowszych, razem z prawami, które ta licencja daje ich odbiorcom, w tym z prawem do kodu źródłowego tych wersji.',
-            'Ta umowa obowiązuje od pierwszego wydania, które przy pierwszym uruchomieniu wymaga jej zaakceptowania na ekranie. Akceptując ją, korzystasz z takiej wersji na warunkach tej umowy. Nie zmienia to Twoich praw do kopii wersji wydanych na AGPL-3.0.',
+            'Ta umowa obowiązuje od pierwszego wydania, które przy pierwszym uruchomieniu wymaga jej zaakceptowania na ekranie. Akceptując ją, korzystasz z takiej wersji na warunkach tej umowy. Nie zmienia to Twoich praw do kopii wersji wydanych na AGPL-3.0. W tym punkcie „ta umowa” oznacza także jej wcześniejsze wersje.',
             'Zestaw narzędzi dla autorów wtyczek (SDK) i przykładowe wtyczki są udostępniane na licencji MIT, której tekst jest do nich dołączony. Ta umowa ich nie obejmuje.',
           ],
         },
@@ -1015,9 +1015,9 @@ export default {
           ],
         },
         services: {
-          title: 'Konto MonoOne, usługi płatne i dane osobowe',
+          title: 'Konto RigOne, usługi płatne i dane osobowe',
           blocks: [
-            'Program działa bez konta. Boards, organizacje, projekty zespołowe, udostępnianie i dostęp zdalny wymagają konta MonoOne. Te funkcje są usługami cyfrowymi, które świadczymy bezpłatnie na warunkach tej umowy.',
+            'Program działa bez konta. Organizacje, projekty zespołowe, udostępnianie i dostęp zdalny wymagają konta RigOne. Te funkcje są usługami cyfrowymi, które świadczymy bezpłatnie na warunkach tej umowy.',
             'Usługi płatne, takie jak plan Team i serwery od MonoOne, świadczymy na podstawie <a href="{terms}">regulaminu usług płatnych</a>. Gdy korzystasz z serwera od MonoOne, przetwarzamy dane Twojej organizacji jako podmiot przetwarzający, na podstawie <a href="{dpa}">umowy powierzenia</a>.',
             'Jak przetwarzamy dane osobowe, opisuje <a href="{privacy}">polityka prywatności</a>.',
           ],

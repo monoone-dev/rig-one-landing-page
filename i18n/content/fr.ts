@@ -966,7 +966,7 @@ export default {
           title: 'Parties et objet du contrat',
           blocks: [
             'Le contrat est conclu entre le concédant indiqué ci-dessus, qui publie RigOne sous la marque MonoOne (« MonoOne », « nous »), et la personne ou l’entreprise qui installe ou ouvre RigOne (« vous »). Si vous acceptez le contrat au nom d’une entreprise ou d’une autre organisation, vous déclarez pouvoir la représenter à cette fin.',
-            'Le contrat porte sur l’app RigOne pour macOS, avec ses mises à jour, sa documentation et les plugins inclus dans l’app (le « Programme »). Le Programme est un contenu numérique au sens de la loi polonaise relative aux droits des consommateurs, c’est-à-dire des données produites et fournies sous forme numérique. Les fonctions d’un compte MonoOne sont des services numériques ; la section 6 les décrit.',
+            'Le contrat porte sur l’app RigOne pour macOS, avec ses mises à jour, sa documentation et les plugins inclus dans l’app (le « Programme »). Le Programme est un contenu numérique au sens de la loi polonaise relative aux droits des consommateurs, c’est-à-dire des données produites et fournies sous forme numérique. Les fonctions d’un compte RigOne sont des services numériques ; la section 6 les décrit.',
             'Vous concluez le contrat en cliquant sur <strong>Accept</strong> dans la fenêtre que RigOne affiche à la première ouverture. Cette fenêtre renvoie au texte complet du contrat, qui figure aussi sur cette page et que vous pouvez enregistrer ou imprimer à tout moment.',
           ],
         },
@@ -974,7 +974,7 @@ export default {
           title: 'Versions sous AGPL et versions sous ce contrat',
           blocks: [
             'Toutes les versions de RigOne antérieures à la première qui exige d’accepter ce contrat à l’écran au premier lancement ont été publiées sous la GNU Affero General Public License version 3 (AGPL-3.0). Ces versions restent sous AGPL-3.0, y compris après la publication de versions plus récentes, avec les droits que cette licence donne à leurs destinataires, dont le droit au code source de ces versions.',
-            'Ce contrat s’applique dès la première version qui exige de l’accepter à l’écran au premier lancement. En l’acceptant, vous utilisez une telle version aux conditions de ce contrat. Cela ne modifie pas vos droits sur les copies des versions publiées sous AGPL-3.0.',
+            'Ce contrat s’applique dès la première version qui exige de l’accepter à l’écran au premier lancement. En l’acceptant, vous utilisez une telle version aux conditions de ce contrat. Cela ne modifie pas vos droits sur les copies des versions publiées sous AGPL-3.0. Dans cette section, « ce contrat » désigne aussi ses versions antérieures.',
             'La boîte à outils pour les auteurs de plugins (SDK) et les plugins d’exemple sont mis à disposition sous la licence MIT, dont le texte les accompagne. Ce contrat ne les couvre pas.',
           ],
         },
@@ -1015,9 +1015,9 @@ export default {
           ],
         },
         services: {
-          title: 'Compte MonoOne, services payants et données personnelles',
+          title: 'Compte RigOne, services payants et données personnelles',
           blocks: [
-            'Le Programme fonctionne sans compte. Boards, les organisations, les projets d’équipe, le partage et l’accès à distance nécessitent un compte MonoOne. Ces fonctions sont des services numériques que nous fournissons gratuitement aux conditions de ce contrat.',
+            'Le Programme fonctionne sans compte. Les organisations, les projets d’équipe, le partage et l’accès à distance nécessitent un compte RigOne. Ces fonctions sont des services numériques que nous fournissons gratuitement aux conditions de ce contrat.',
             'Les services payants, comme l’offre Team et les serveurs fournis par MonoOne, sont fournis selon les <a href="{terms}">conditions des services payants</a>. Lorsque vous utilisez un serveur fourni par MonoOne, nous traitons les données de votre organisation en tant que sous-traitant, sur la base du <a href="{dpa}">contrat de sous-traitance</a>.',
             'La façon dont nous traitons les données personnelles est décrite dans la <a href="{privacy}">politique de confidentialité</a>.',
           ],

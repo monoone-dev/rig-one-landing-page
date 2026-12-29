@@ -65,7 +65,7 @@ export default {
     q3: "Co jeśli żaden model zapasowy nie jest dostępny?",
     a3: "Praca może się zatrzymać. Listę modeli zapasowych ustawisz dla całej aplikacji lub konkretnego agenta.",
     q4: 'Jak RigOne używa Kalendarza Google i moich danych?',
-    a4: 'Połącz Kalendarz Google w sekcji Wtyczki, a agenci sprawdzą plan dnia, znajdą wolny termin i dodadzą lub zmienią wydarzenia na wyraźne polecenie. RigOne używa danych z Google wyłącznie do tego i nigdy nie uczy na nich modeli AI.',
+    a4: 'Połącz Kalendarz Google w Settings → Connections, a agenci sprawdzą plan dnia, znajdą wolny termin i dodadzą lub zmienią wydarzenia na wyraźne polecenie. RigOne używa danych z Google wyłącznie do tego i nigdy nie uczy na nich modeli AI.',
     cta: "Co chcesz zbudować?",
     back: "Wstecz",
     next: "Dalej",
@@ -77,12 +77,12 @@ export default {
     },
     features: {
       title: 'Możliwości RigOne: workflow, Auto, przegląd, Score i koszty',
-      description: 'Wizualne workflow, cele Auto z przeglądem planu i wyglądu, równoległe biegi, sprawdzenia uruchamiane przez RigOne, przegląd jak w IDE, Score projektu, koszty i tablice.',
+      description: 'Wizualne workflow, cele Auto z przeglądem planu i wyglądu, równoległe biegi, sprawdzenia uruchamiane przez RigOne, przegląd jak w IDE, Score projektu, koszty i zespoły.',
       breadcrumb: 'Możliwości',
     },
     docs: {
       title: 'Dokumentacja RigOne: instalacja, samouczek i każdy ekran',
-      description: 'Zainstaluj RigOne i przejdź krótki samouczek: stwórz agenta, zbuduj workflow, uruchom go i przekaż cel do Auto. Do tego Score, tablice, projekty zespołu i koszty.',
+      description: 'Zainstaluj RigOne i przejdź krótki samouczek: stwórz agenta, zbuduj workflow, uruchom go i przekaż cel do Auto. Do tego OneBrain, zespoły, Score, projekty zespołu i koszty.',
       breadcrumb: 'Dokumentacja',
     },
     compare: {
@@ -273,13 +273,13 @@ export default {
         tab: 'Review',
         title: 'Krok, który przeglądasz jak pull request',
         body: 'Każdy plik i każda linia zmienione przez krok. Kliknij linię, żeby ją skomentować; komentarze trafiają do agenta jako jedna wiadomość, która podaje każdy plik i linię.',
-        alt: 'Krok Fix w Ship a feature: zmienione linie validate.ts i jego testu, komentarz w linii 15 z prośbą o usuwanie spacji o zerowej szerokości oraz Send comments to the agent.',
+        alt: 'Krok Fix w Ship a feature: zmienione linie validate.ts i jego testu, komentarz przy linii i jeden komentarz czekający na wysłanie do agenta.',
       },
       'review-tools': {
         tab: 'Preview',
         title: 'Podgląd, wersje i funkcje, których dotknął',
         body: 'Uruchom aplikację z folderu kroku i otwórz podgląd, wróć do wcześniejszej wersji jego plików i zobacz, gdzie jest używana każda zmieniona funkcja.',
-        alt: 'Krok Fix: dwie zmienione funkcje, każda używana w dwóch miejscach, aplikacja uruchomiona z kroku pod lokalnym adresem z Open preview oraz trzy zapisane wersje plików.',
+        alt: 'Krok Fix: dwie zmienione funkcje i typy, strona rejestracji aplikacji uruchomionej z kroku pod Preview this step oraz trzy zapisane wersje plików.',
       },
       projects: {
         tab: 'Projects',
@@ -303,7 +303,7 @@ export default {
         tab: 'Overview',
         title: 'Cały projekt na jednej stronie',
         body: 'Najpierw podsumowanie — liczby i to, co wymaga twojej uwagi — a potem osobne zakładki: Score, Repository, Agents, Workflows, Playbook i Automation.',
-        alt: 'Overview projektu client-website na zakładce Summary: Score 78, czterech agentów, trzy workflowy, dziewięć elementów w Playbook, brak zmian i dwa wyzwalacze, a pod Needs your attention dwie nowe lekcje.',
+        alt: 'Overview projektu client-website na karcie Summary: dwie nowe lekcje pod Needs your attention, a niżej po jednym wierszu: wynik 78, czterech agentów, trzy workflow, Playbook, brak zmian i dwa triggery.',
       },
       knowledge: {
         tab: 'Playbook',
@@ -314,20 +314,20 @@ export default {
       settings: {
         tab: 'Settings',
         title: 'Ustawienia we własnym oknie',
-        body: 'Kategorie dla pracy, projektów, agentów, konta i aplikacji oraz Health check, który mówi, co działa, i strona Storage, która pokazuje, na co RigOne zajmuje miejsce na dysku, i pozwala je zwolnić w jednym miejscu. Wybierz tryb jasny, ciemny lub zgodny z macOS, to, jak bardzo prześwituje pulpit, i kolor akcentu.',
-        alt: 'Settings → Appearance: język aplikacji, System, Light albo Dark, przezroczystość okna, kolory akcentu i widok rozmowy.',
+        body: 'Kategorie dla pracy, projektów, agentów, konta i aplikacji oraz Health check, który mówi, co działa, i strona Storage, która pokazuje, na co RigOne zajmuje miejsce na dysku, i pozwala je zwolnić w jednym miejscu. Wybierz tryb jasny, ciemny lub zgodny z macOS, motyw zgodny z porą roku albo opisany własnymi słowami i kolor akcentu.',
+        alt: 'Settings → Appearance: Theme z opcjami Seasons, Desert, No background i Create your own, motyw dla każdego miejsca, język aplikacji, tryb i kolory akcentu.',
       },
       'run-panel': {
         tab: 'Auto',
         title: 'Cel podzielony na części, które widać',
-        body: 'Lead pyta tylko o to, co musi; Agents & work pokazuje każdą część celu w grupach Needs attention, In progress, Up next i Finished, z tym, co robi teraz i ile jeszcze zostało.',
-        alt: 'Cel Auto „Export invoices as CSV”: Lead pyta, jakiego formatu daty ma użyć CSV, a po prawej Agents & work z pięcioma częściami, jedna w toku rozwinięta z zakresem i Open workflow.',
+        body: 'OneBrain pyta tylko o to, o co musi; Agents & work pokazuje każdą część celu pod Needs you, Working now, Waiting to start i Done, razem z tym, co się w niej teraz dzieje.',
+        alt: 'Cel Auto Export invoices as CSV: OneBrain pyta, jakiego formatu daty użyć w pliku CSV, a po prawej Agents & work z 2 z 5 części gotowymi i Open workflow.',
       },
-      'boards': {
-        tab: 'Boards',
-        title: 'Zaplanuj pracę, potem przekaż ją agentom',
-        body: 'Epiki, funkcje, historyjki użytkownika, zadania i błędy na tablicy wspólnej dla zespołu. Każda karta pokazuje koszt swojej pracy, a funkcja sumuje wszystko, co jest pod nią.',
-        alt: 'Tablica sprintu Product roadmap: Sprint 12 z datami, liczbą dni do końca i postępem oraz kolumny epików, funkcji, historyjek, zadań i błędów, każda karta z rodzajem, identyfikatorem i kosztem.',
+      teams: {
+        tab: 'Teams',
+        title: 'Agenci, którzy pilnują jednego obszaru',
+        body: 'Napisz jednym zdaniem, czym ma się zająć zespół. Jego członkowie dzielą się pracą, powtarzają ją według harmonogramu i przynoszą wyniki, które przyjmujesz albo odsyłasz do poprawy.',
+        alt: 'Zespół Website launch na karcie Work: zadanie, które wymaga uwagi, dwa do zrobienia, dwa skończone i ostatnia aktywność oraz Launch lead, Copywriter, Page builder i Quality checker.',
       },
       score: {
         tab: 'Score',
@@ -410,12 +410,12 @@ export default {
         points: [
           'Pytania, uruchomione komendy, wyjście i koszty są w jednym miejscu',
           'Wyniki mówią, co się stało: gotowe, nieudane, zatrzymane lub nieuruchomione',
-          'Agent prowadzący może coś z tobą omówić — pracę rozpoczyna tylko /run',
-          'Model i wybór Auto, Plan first albo One agent są pod polem wiadomości',
-          'Wydatki zadania do tej pory, obok modelu; kliknij, żeby zobaczyć tokeny i podział na agentów',
+          'Porozmawiaj z jednym agentem, uruchom workflow przez /run albo oddaj cały cel Auto',
+          'Model oraz Auto, Plan first albo One agent wybierasz tuż przy polu wiadomości',
+          'Wydatki zadania do tej pory, w Task options; kliknij, żeby zobaczyć tokeny i podział na agentów',
           'Każda odpowiedź pokazuje model i wysiłek, które ją napisały',
           'Dodawaj pliki, zdjęcia albo foldery przyciskiem plusa lub upuść je na rozmowę',
-          'Enter zawsze przyjmuje wiadomość; gdy Lead jest zajęty, czeka ona w kolejce, aż zostanie dostarczona',
+          'Enter zawsze przyjmuje wiadomość; gdy agent jest zajęty, czeka ona w kolejce i można ją zmienić, przesunąć albo usunąć',
           'Wspomnij w wiadomości jednego z zapisanych agentów projektu, żeby go wywołać; działa z własnymi ustawieniami',
           'History znajduje i ponownie otwiera wcześniejsze rozmowy projektu; nowa rozmowa dostaje czytelny tytuł po pierwszej odpowiedzi',
         ],
@@ -458,14 +458,14 @@ export default {
       auto: {
         eyebrow: 'Auto',
         title: 'Od jednego zdania do sprawdzonego wyniku',
-        body: 'Daj Leadowi cel. Auto dobiera potrzebne role i umiejętności, buduje zwykłe workflow dla każdej części i działa, aż sprawdzenia i przeglądy potwierdzą pracę. O tym, czy cel jest sprawdzony, decyduje RigOne, nie Lead.',
+        body: 'Daj OneBrain cel. Auto dobiera potrzebne role i umiejętności, buduje zwykłe workflow dla każdej części i działa, aż sprawdzenia i przeglądy potwierdzą pracę. O tym, czy cel jest sprawdzony, decyduje RigOne, nie OneBrain.',
         points: [
           'Każda decyzja, która czeka na ciebie, jest na jednej liście: Needs you',
           'Profile od Low do Ultra decydują, jak mocne modele Auto może dać każdemu rodzajowi kroku',
           'Jedno końcowe sprawdzenie na repozytorium przed dostarczeniem, a test, który już przeszedł, nie jest uruchamiany ponownie',
           'Gdy aplikacji agenta skończy się limit w trakcie kroku, krok działa dalej w innej dozwolonej aplikacji, z dotychczasową pracą',
-          'Napisz „zatwierdzam wszystko” albo „approve everything”, a nic w tym celu nie będzie już czekać na twoją zgodę',
-          'Pause Auto i Resume; w jednym folderze mogą pracować naraz do trzech celów',
+          'Z karty zadania scalisz pracę, otworzysz jej pull request albo przeniesiesz zmiany do swojego folderu',
+          'Pause Auto i Resume w dowolnej chwili',
           'YOLO mode daje agentom pełny dostęp na całą rozmowę; domyślne ustawienie jest w Settings → Auto',
           'Cele wznawiają się same po ponownym uruchomieniu albo aktualizacji; zamknięcie aplikacji mówi, ile trwającej pracy przerwie',
         ],
@@ -486,10 +486,10 @@ export default {
         title: 'Przejrzyj ekran, gdy agent go zmienia',
         body: 'Gdy część zmienia interfejs, Needs you pokazuje Design review. Otwiera się na zrzutach ekranu agenta, zrobionych po zalogowaniu i z realistycznymi danymi. Przypnij komentarze, a ten sam agent je poprawi, gdy przegląd jest nadal otwarty.',
         points: [
-          'Projekty ze stroną internetową mogą przełączyć się na Live i wskazać element w działającej aplikacji',
+          'Gdy projekt ma stronę WWW, Open preview ją uruchamia, więc możesz wypróbować zmianę',
           'Nowe zrzuty zastępują stare; stan przed i po zostaje zachowany',
           'Przegląd mówi, co się zmieniło i gdzie patrzeć w aplikacji',
-          'Approve design kończy pracę nad tym wyglądem; sprawdzenia działają na zatwierdzonej wersji',
+          'Z Design first komentujesz podgląd i zatwierdzasz go, zanim Auto zacznie budować',
         ],
       },
       agents: {
@@ -535,29 +535,27 @@ export default {
         title: 'Zmiany czekają na własnej gałęzi',
         body: 'Każdy krok pracuje na własnej kopii kodu, więc agenci nie wchodzą sobie w drogę. Gdy bieg się kończy, praca czeka na gałęzi w projekcie.',
         points: [
-          'Nic nie jest wypychane, chyba że pozwolisz Auto wypchnąć zmiany i otworzyć pull request',
+          'Nic nie jest wypychane, chyba że pozwolisz wypchnąć zmiany albo poprosisz o pull request',
           'Nic nie trafia na twoją gałąź, dopóki tego nie weźmiesz',
           'Prawdziwy konflikt podaje gałęzie, na których zachowano pracę',
         ],
       },
-      boards: {
-        eyebrow: 'Boards',
-        title: 'Wspólne tablice dla ludzi i agentów',
-        body: 'Planuj epiki, funkcje, historyjki użytkownika, zadania i błędy na tablicy Kanban albo ze sprintami. Uruchom element jako workflow albo cel Auto na tym Macu; jego postęp, odpowiedzi agentów i koszt widzi każdy.',
+      teams: {
+        eyebrow: 'Teams',
+        title: 'Zespoły, które stale pracują nad jednym obszarem',
+        body: 'Napisz jednym zdaniem, czego pilnować albo co przygotować, a RigOne zaplanuje zespół. Każdy członek ma swoją rolę i może używać innej aplikacji agenta i innego modelu.',
         points: [
-          'Elementy się zagnieżdżają: epiki zawierają funkcje, funkcje historyjki, a historyjki zadania i błędy',
-          'Każda karta pokazuje koszt i tokeny, a historyjka, funkcja lub epik sumuje wszystko, co jest pod nimi',
-          'Sprinty z kompaktowym nagłówkiem, backlog pogrupowany według sprintów, własne kolumny i szablon dla każdego rodzaju',
-          'Filtr po osobie lub rodzaju; rozmowa może dodać swoją pracę do tablicy, z krótkim tytułem i kryteriami akceptacji',
-          'Każdy w organizacji widzi każdą jej tablicę, projekt i element biblioteki',
-          'Organizacje dzielą umiejętności, role agentów i workflow przez bibliotekę; udostępniony element zaktualizujesz do nowej wersji w oknie udostępniania',
-          'Wymaga konta MonoOne, tak jak Remote access',
+          'Results, Work, Calendar i Chat w jednym miejscu dla każdego zespołu',
+          'Rutyny powtarzają pracę o ustalonej porze, a zespół może czuwać i działać tylko wtedy, gdy coś się zmieni',
+          'Narzędzia, które coś zapisują, najpierw pytają, dopóki nie zezwolisz na stałe',
+          'Przyjmij wynik albo poproś o zmiany i udostępnij go jako link tylko do odczytu',
+          'Przenieś zespół na serwer organizacji, a będzie pracować także wtedy, gdy Mac śpi',
         ],
       },
       analytics: {
         eyebrow: 'Analytics',
         title: 'Wiesz, ile kosztowało każde zadanie',
-        body: 'RigOne liczy wydatki agentów w trakcie pracy. Każde zadanie pokazuje swoje wydatki obok modelu, a Analytics sumuje je za wybrany okres.',
+        body: 'RigOne liczy wydatki agentów w trakcie pracy. Każde zadanie pokazuje swoje wydatki w Task options, a Analytics sumuje je za wybrany okres.',
         points: [
           'Wydatki, tokeny, zadania i czas agentów za 7, 30 lub 90 dni, za cały czas albo wybrane daty',
           'Wydatki dziennie oraz tury agentów według aplikacji, modelu, wysiłku, osoby i projektu',
@@ -605,14 +603,14 @@ export default {
       remote: {
         eyebrow: 'Remote access',
         title: 'twoje biegi w telefonie',
-        body: 'Sparuj telefon lub tablet kodem i śledź pracę z dowolnego miejsca. Każdy projekt otwiera się na rozmowie z Leadem: odpowiadaj na to, co Lead ci przekaże, uruchom cel Auto, napisz do Leada albo zatrzymaj pracę.',
+        body: 'Sparuj telefon lub tablet kodem i śledź pracę z dowolnego miejsca. Odpowiadaj na to, co czeka w Needs you, uruchom cel Auto, napisz do OneBrain albo zatrzymaj pracę.',
         points: [
           'Każda wysłana akcja mówi, na jakim jest etapie: czeka na Maca, przyjęta, wykonana albo odrzucona',
           'Strona mówi, czy to, co pokazuje, potwierdził twój Mac',
           'Face ID lub Touch ID jest zawsze włączone',
-          'Pisanie poza kopią i pełny dostęp Auto zatwierdzasz tylko na Macu',
+          'Pełny dostęp Auto przyznasz tylko na Macu',
           'Wybierz, które projekty są dostępne, i odbierz dostęp urządzeniu w każdej chwili',
-          'Wymaga konta MonoOne, tak jak Boards',
+          'Wymaga konta RigOne',
         ],
       },
       evidence: {
@@ -631,7 +629,7 @@ export default {
     eyebrow: 'Pluginy',
     title: 'Zainstaluj tylko to, czego używasz',
     lead: 'RigOne domyślnie robi jedną rzecz: układasz graf agentów i go uruchamiasz. Wszystko inne to plugin, który możesz wyłączyć, a wyłączenie nigdy nie kasuje jego plików.',
-    howTo: 'Plugin instalujesz ze sklepu w Ustawienia, Pluginy. Pakiety są podpisane, a RigOne odrzuca wszystko inne. Zmiana działa po ponownym uruchomieniu RigOne.',
+    howTo: 'Plugin instalujesz ze sklepu w Marketplace, na karcie Plugins. Pakiety są podpisane, a RigOne odrzuca wszystko inne. Zmiana działa po ponownym uruchomieniu RigOne.',
     status: { included: 'W zestawie', store: 'W sklepie', soon: 'Wkrótce' },
     items: {
       lab: {
@@ -699,11 +697,10 @@ export default {
       items: [
         { title: 'Tylko Mac, tylko Apple Silicon', body: 'Orca, Paseo, Nimbalyst i aplikacja ChatGPT działają też na Windows i Linuksie. Orca obsługuje także Maki z procesorami Intel.' },
         { title: 'Kod źródłowy nie jest opublikowany', body: 'RigOne jest darmowe, ale nie można czytać ani forkować jego kodu. Orca i Nimbalyst mają licencję MIT, Paseo — Apache 2.0.' },
-        { title: 'Cztery aplikacje agentów', body: 'Claude Code, Codex, OpenCode i Gemini CLI. Orca, Paseo i Superset uruchamiają dowolnego agenta wiersza poleceń i wymieniają od 20 do 30 lub więcej.' },
-        { title: 'Brak wbudowanego edytora i terminala', body: 'RigOne otwiera plik w twoim własnym edytorze. Orca, Paseo i Nimbalyst mają wbudowane jedno i drugie; większość pozostałych ma terminal.' },
-        { title: 'Pull requesty tylko przez Auto', body: 'Praca czeka na lokalnej gałęzi; tylko Auto wypycha zmiany i otwiera pull request, gdy na to pozwolisz. Orca, Paseo, Superset, Conductor i Cursor otwierają pull requesty z każdego zadania, a kilka z nich je scala.' },
-        { title: 'Mało integracji, brak harmonogramów', body: 'Bieg może uruchomić tylko zgłoszenie Linear przypisane do ciebie albo wzmianka o twoim bocie na Discordzie. Inne działają według harmonogramu albo startują z GitHuba, Slacka lub Jiry.' },
-        { title: 'Dostęp z telefonu przez stronę WWW', body: 'Wymaga konta MonoOne. Paseo ma aplikacje na iOS i Androida bez konta; Nimbalyst, ChatGPT i Cursor też mają aplikacje.' },
+        { title: 'Mniej wbudowanych aplikacji agentów', body: 'Claude Code, Codex, OpenCode, Gemini CLI, Antigravity CLI, GitHub Copilot CLI i agenci zgodni z ACP. Orca, Paseo i Superset uruchamiają dowolnego agenta wiersza poleceń i wymieniają od 20 do 30 lub więcej.' },
+        { title: 'Brak edytora kodu w środku', body: 'RigOne ma terminal, ale pliki otwiera w twoim edytorze. Orca, Paseo i Nimbalyst mają wbudowany edytor.' },
+        { title: 'Mało zdarzeń, które uruchamiają pracę', body: 'Bieg może uruchomić harmonogram, zgłoszenie Linear przypisane do ciebie albo wzmianka o twoim bocie na Discordzie. Inne startują też z GitHuba, Slacka lub Jiry.' },
+        { title: 'Dostęp z telefonu przez stronę WWW', body: 'Wymaga konta RigOne. Paseo ma aplikacje na iOS i Androida bez konta; Nimbalyst, ChatGPT i Cursor też mają aplikacje.' },
         { title: 'Ostrzeżenie o kosztach, nie limit', body: 'RigOne pokazuje koszt każdego zadania i ostrzega, gdy bieg osiągnie daną kwotę, ale go nie zatrzymuje. Cursor zatrzymuje się na limicie wydatków.' },
       ],
     },
@@ -747,7 +744,7 @@ export default {
       },
       agents: {
         criterion: 'Agenci, których może uruchamiać',
-        cells: ['Claude Code, Codex, OpenCode, Gemini CLI; lokalne modele przez Ollama', 'Dowolny agent CLI; wymienionych około 30', '7 wbudowanych, 30+ przez ACP', '21 wymienionych plus dowolny agent CLI', 'Claude Code, Codex, Cursor, OpenCode', 'Claude Code, Codex; OpenCode i Copilot w wersji alfa', 'Tylko Codex', 'Własny agent Cursora'],
+        cells: ['Claude Code, Codex, OpenCode, Gemini CLI, Antigravity CLI, Copilot CLI, ACP; modele lokalne', 'Dowolny agent CLI; wymienionych około 30', '7 wbudowanych, 30+ przez ACP', '21 wymienionych plus dowolny agent CLI', 'Claude Code, Codex, Cursor, OpenCode', 'Claude Code, Codex; OpenCode i Copilot w wersji alfa', 'Tylko Codex', 'Własny agent Cursora'],
       },
       mix: {
         criterion: 'Różni dostawcy przekazują sobie pracę',
@@ -759,7 +756,7 @@ export default {
       },
       triggers: {
         criterion: 'Uruchamianie według harmonogramu lub zdarzenia',
-        cells: ['Zgłoszenie Linear albo wzmianka na Discordzie; bez harmonogramu czasowego', 'Harmonogramy, ze sprawdzeniem przed każdym uruchomieniem', 'Harmonogramy; wzmianki z GitHuba, Slacka i Discorda w becie', 'Automatyzacje w Pro', '', '', 'Zaplanowane zadania; Linear i Slack uruchamiają czaty w chmurze', 'Harmonogramy i zdarzenia z GitHuba, Slacka, Linear i innych'],
+        cells: ['Harmonogram, zgłoszenie Linear albo wzmianka na Discordzie', 'Harmonogramy, ze sprawdzeniem przed każdym uruchomieniem', 'Harmonogramy; wzmianki z GitHuba, Slacka i Discorda w becie', 'Automatyzacje w Pro', '', '', 'Zaplanowane zadania; Linear i Slack uruchamiają czaty w chmurze', 'Harmonogramy i zdarzenia z GitHuba, Slacka, Linear i innych'],
       },
       concurrency: {
         criterion: 'Limit agentów pracujących naraz',
@@ -767,7 +764,7 @@ export default {
       },
       spend: {
         criterion: 'Ostrzeżenie lub limit wydatków',
-        cells: ['Wydatki na zadanie i element tablicy, Analytics, ostrzeżenie na bieg; bez limitu', 'Ostrzeżenia o limitach zapytań, szacowany koszt', 'Limity i salda', '', '', '', 'Limity planu, dodatkowe kredyty', 'Limit wydatków'],
+        cells: ['Koszt zadania, Analytics, ostrzeżenie dla biegu; bez limitu', 'Ostrzeżenia o limitach zapytań, szacowany koszt', 'Limity i salda', '', '', '', 'Limity planu, dodatkowe kredyty', 'Limit wydatków'],
       },
       checks: {
         criterion: 'Sprawdzenia uruchamiane przez narzędzie, niezależnie od deklaracji agenta',
@@ -787,11 +784,11 @@ export default {
       },
       terminal: {
         criterion: 'Wbudowany terminal',
-        cells: ['Wyjście agenta jako log, bez powłoki', 'Terminale z akceleracją GPU', 'Terminale w podzielonych panelach', 'Karty, podziały, zachowane sesje', 'Jeden na przestrzeń', '', '', 'Zdalny pulpit maszyny wirtualnej'],
+        cells: ['Jeden w folderze projektu', 'Terminale z akceleracją GPU', 'Terminale w podzielonych panelach', 'Karty, podziały, zachowane sesje', 'Jeden na przestrzeń', '', '', 'Zdalny pulpit maszyny wirtualnej'],
       },
       prs: {
         criterion: 'Otwieranie i scalanie pull requestów',
-        cells: ['Tylko Auto wypycha i otwiera, gdy pozwolisz; poza tym lokalna gałąź', 'Otwieranie, scalanie, automatyczne scalanie', 'GitHub, GitLab, Gitea i inne', 'Agenci otwierają je przez gh', 'Otwieranie, scalanie i archiwizacja', 'Przegląd pull requestów', 'Commit i push', 'Pull requesty gotowe do scalenia'],
+        cells: ['Z karty zadania scalisz pracę albo otworzysz jej pull request', 'Otwieranie, scalanie, automatyczne scalanie', 'GitHub, GitLab, Gitea i inne', 'Agenci otwierają je przez gh', 'Otwieranie, scalanie i archiwizacja', 'Przegląd pull requestów', 'Commit i push', 'Pull requesty gotowe do scalenia'],
       },
       trackers: {
         criterion: 'Trackery zgłoszeń i czat',
@@ -799,7 +796,7 @@ export default {
       },
       boards: {
         criterion: 'Wspólna tablica zadań',
-        cells: ['Od epików po błędy, sprinty, koszt elementu, tablice organizacji; wymaga konta', 'Tablice Jira w aplikacji', 'Przez wtyczki', '', 'Tryb wieloosobowy w Pro', 'Kanban sesji, tracker zadań, wiki zespołu', '', ''],
+        cells: ['Bez tablicy; zadania w aplikacji i w zespołach', 'Tablice Jira w aplikacji', 'Przez wtyczki', '', 'Tryb wieloosobowy w Pro', 'Kanban sesji, tracker zadań, wiki zespołu', '', ''],
       },
       price: {
         criterion: 'Cena',
@@ -834,7 +831,7 @@ export default {
       },
       {
         question: 'Czy RigOne gdzieś wysyła mój kod?',
-        answer: 'Samo RigOne działa na twoim Macu i pracuje w twoim folderze. Uruchamiani agenci to Claude Code, Codex, OpenCode lub Gemini CLI, więc kod, który czytają, trafia do ich dostawców dokładnie tak, jak przy uruchomieniu ich w terminalu. Boards, organizacje i Remote access to jedyne części, które wymagają konta; zadania i komentarze z tablic są przechowywane na serwerze MonoOne, więc każdy z dostępem widzi tę samą tablicę.',
+        answer: 'Samo RigOne działa na twoim Macu i pracuje w twoim folderze. Uruchamiani agenci to Claude Code, Codex, OpenCode lub Gemini CLI, więc kod, który czytają, trafia do ich dostawców dokładnie tak, jak przy uruchomieniu ich w terminalu. Organizacje, udostępnianie i Remote access wymagają konta; to, co udostępnisz organizacji, jest przechowywane na serwerze MonoOne.',
       },
       {
         question: 'Ile to kosztuje?',
@@ -846,7 +843,7 @@ export default {
       },
       {
         question: 'Jak sprawdzić, ile kosztują agenci?',
-        answer: 'Każde zadanie pokazuje swoje wydatki obok modelu; kliknij je, żeby zobaczyć tokeny, użycie cache, czas agentów i podział na agentów. Analytics sumuje je według dnia, aplikacji, modelu, wysiłku, osoby i projektu, a każda karta na tablicy pokazuje koszt swojej pracy, sumowany przez historyjki, funkcje i epiki.',
+        answer: 'Każde zadanie pokazuje swoje wydatki w Task options; kliknij je, żeby zobaczyć tokeny, użycie cache, czas agentów i podział na agentów. Analytics sumuje je według dnia, aplikacji, modelu, wysiłku, osoby i projektu.',
       },
       {
         question: 'Czy można pracować nad kilkoma projektami naraz?',
@@ -854,7 +851,7 @@ export default {
       },
       {
         question: 'Czy agent wypchnie coś do mojego repozytorium?',
-        answer: 'Nie sam z siebie. Każdy krok pracuje we własnej kopii kodu, a wynik czeka na gałęzi w twoim projekcie. Tylko Auto może wypchnąć zmiany i otworzyć pull request, i tylko gdy na to pozwolisz; nic nie trafia na twoją gałąź, dopóki tego nie przyjmiesz.',
+        answer: 'Nie sam z siebie. Każdy krok pracuje we własnej kopii kodu, a wynik czeka na gałęzi w twoim projekcie. Zmiany są wypychane, a pull request otwierany tylko wtedy, gdy o to poprosisz albo na to pozwolisz. Nic nie trafia na twoją gałąź, dopóki tego nie przyjmiesz, chyba że w danym projekcie wybierzesz scalanie skończonych zadań od razu.',
       },
       {
         question: 'Czy można używać tylko Claude Code albo tylko Codex?',
@@ -1130,7 +1127,7 @@ export default {
           blocks: [
             'Oferujemy plany:',
             [
-              '<strong>Free</strong> — aplikacja RigOne i funkcje konta MonoOne bez opłat;',
+              '<strong>Free</strong> — aplikacja RigOne i funkcje konta RigOne bez opłat;',
               '<strong>Team</strong> — plan dla organizacji, rozliczany za każdą osobę w organizacji;',
               '<strong>Serwer Start, Serwer Biznes i Serwer Pro</strong> — serwer od MonoOne: osobna maszyna wirtualna dla jednej organizacji w Amazon Web Services, w regionie Sztokholm (eu-north-1), na której RigOne wykonuje zadania organizacji. Plany różnią się wielkością maszyny i dysku.',
             ],
@@ -1144,7 +1141,7 @@ export default {
             'Do korzystania z usług płatnych potrzebujesz:',
             [
               'komputera Mac z procesorem Apple, systemem macOS 13 lub nowszym i aktualną wersją aplikacji RigOne;',
-              'konta MonoOne i dostępu do internetu;',
+              'konta RigOne i dostępu do internetu;',
               'przeglądarki internetowej, aby zapłacić na stronie płatności Stripe;',
               'kont u dostawców aplikacji agentów lub modeli, których chcesz używać, także na serwerze od MonoOne.',
             ],
@@ -1161,7 +1158,7 @@ export default {
               'jeżeli jesteś konsumentem albo przedsiębiorcą na prawach konsumenta i chcesz, abyśmy zaczęli świadczyć usługę przed upływem terminu na odstąpienie od umowy, wyraźnie o to prosisz (punkt 10);',
               'płacisz na stronie płatności Stripe, która otwiera się w przeglądarce.',
             ],
-            'Umowa zostaje zawarta z chwilą potwierdzenia płatności. Potwierdzenie zawarcia umowy, razem z tym regulaminem i informacją o Twoim żądaniu wcześniejszego rozpoczęcia usługi, wysyłamy na adres e-mail konta MonoOne.',
+            'Umowa zostaje zawarta z chwilą potwierdzenia płatności. Potwierdzenie zawarcia umowy, razem z tym regulaminem i informacją o Twoim żądaniu wcześniejszego rozpoczęcia usługi, wysyłamy na adres e-mail konta RigOne.',
             'Usługę udostępniamy niezwłocznie po zawarciu umowy, chyba że punkt 10 stanowi inaczej. Serwer od MonoOne pojawia się na liście komputerów organizacji, gdy jest gotowy.',
           ],
         },
@@ -1227,7 +1224,7 @@ export default {
         complaints: {
           title: 'Reklamacje',
           blocks: [
-            'Reklamację wyślij na adres pocztowy usługodawcy podany na górze strony. Opisz, czego dotyczy i czego żądasz, oraz podaj adres e-mail konta MonoOne, abyśmy mogli przypisać ją do umowy.',
+            'Reklamację wyślij na adres pocztowy usługodawcy podany na górze strony. Opisz, czego dotyczy i czego żądasz, oraz podaj adres e-mail konta RigOne, abyśmy mogli przypisać ją do umowy.',
             'Odpowiadamy w ciągu 14 dni od otrzymania reklamacji, na papierze albo e-mailem. Jeżeli jesteś konsumentem, a nie odpowiemy w tym terminie, uważa się, że uznaliśmy reklamację (art. 7a ustawy o prawach konsumenta). Ten sam termin odpowiedzi stosujemy wobec wszystkich Klientów.',
           ],
         },
@@ -1277,10 +1274,10 @@ export default {
     },
     privacy: {
       title: 'Polityka prywatności — RigOne',
-      description: 'Jakie dane przetwarzają strona RigOne, aplikacja na Maca i konto MonoOne, gdzie są przechowywane, kto je otrzymuje i jak skorzystać z praw z RODO.',
+      description: 'Jakie dane przetwarzają strona RigOne, aplikacja na Maca i konto RigOne, gdzie są przechowywane, kto je otrzymuje i jak skorzystać z praw z RODO.',
       breadcrumb: 'Polityka prywatności',
       heading: 'Polityka prywatności',
-      lead: 'Ta polityka wyjaśnia, jakie dane osobowe są przetwarzane, gdy odwiedzasz tę stronę, korzystasz z aplikacji RigOne na Macu albo logujesz się do konta MonoOne: w jakim celu, na jakiej podstawie prawnej, kto je otrzymuje, jak długo są przechowywane i jakie masz prawa.',
+      lead: 'Ta polityka wyjaśnia, jakie dane osobowe są przetwarzane, gdy odwiedzasz tę stronę, korzystasz z aplikacji RigOne na Macu albo logujesz się do konta RigOne: w jakim celu, na jakiej podstawie prawnej, kto je otrzymuje, jak długo są przechowywane i jakie masz prawa.',
       sections: {
         scope: {
           title: 'Kto odpowiada za dane i czego dotyczy polityka',
@@ -1288,7 +1285,7 @@ export default {
             'Administratorem Twoich danych osobowych jest przedsiębiorca wskazany powyżej, który wydaje RigOne pod marką MonoOne („MonoOne”, „my”). Polityka obejmuje:',
             [
               'tę stronę internetową i jej wersje językowe;',
-              'aplikację RigOne na macOS, w tym funkcje wymagające konta MonoOne: Boards, organizacje i projekty zespołowe, udostępnianie oraz dostęp zdalny (Remote access);',
+              'aplikację RigOne na macOS, w tym funkcje wymagające konta RigOne: organizacje i projekty zespołowe, udostępnianie oraz dostęp zdalny (Remote access);',
               'pliki do pobrania, informacje o wydaniach i zgłoszenia w publicznym repozytorium tej strony w serwisie GitHub.',
             ],
             'Rozszerzenie RigOne for Chrome ma własną <a href="{extensionPrivacy}">politykę prywatności</a>, w języku angielskim. Aplikacje agentów, dostawcy modeli i inne podłączone przez Ciebie usługi przetwarzają dane na własnych zasadach (punkt 4).',
@@ -1313,7 +1310,7 @@ export default {
           title: 'Aplikacja RigOne na Macu',
           blocks: [
             'RigOne działa na Twoim Macu i pracuje w otwieranych przez Ciebie folderach. Agenci, workflow, umiejętności, notatki, ustawienia, historia uruchomień i logi to pliki na Twoim Macu (<a href="{files}">Files on disk</a>).',
-            'Tokeny konta, klucze urządzeń i klucze tablic są przechowywane w pęku kluczy macOS. Nie otrzymujemy żadnych z tych danych, chyba że korzystasz z funkcji opisanych w punkcie 5.',
+            'Tokeny konta, klucze urządzeń i klucze połączeń są przechowywane w pęku kluczy macOS. Nie otrzymujemy żadnych z tych danych, chyba że korzystasz z funkcji opisanych w punkcie 5.',
             'Ekran Analytics jest liczony na Twoim Macu. <strong>Copy diagnostics</strong> w Settings → About tylko kopiuje raport do schowka; sprawdź go, zanim wkleisz go w publicznym miejscu.',
             'Tryb głosowy rozpoznaje mowę za pomocą rozpoznawania mowy wbudowanego w macOS, na Twoim Macu. Rozpoznany tekst trafia do używanej aplikacji agenta jak każda inna wiadomość (punkt 4).',
             'Aby usunąć dane aplikacji, usuń foldery wskazane w dokumentacji. Przeniesienie aplikacji do Kosza zostawia Twoje pliki.',
@@ -1327,19 +1324,21 @@ export default {
           ],
         },
         account: {
-          title: 'Konto MonoOne, Boards, organizacje i dostęp zdalny',
+          title: 'Konto RigOne, organizacje i dostęp zdalny',
           blocks: [
-            'Boards, organizacje, projekty zespołowe, udostępnianie i dostęp zdalny wymagają konta MonoOne; reszta RigOne działa bez niego.',
+            'Organizacje, projekty zespołowe, udostępnianie i dostęp zdalny wymagają konta RigOne; reszta RigOne działa bez niego.',
             'Co udostępniasz i kto może to odczytać:',
             [
-              'to, co dodajesz do tablicy, organizacji lub projektu zespołowego, widzą członkowie tej tablicy lub organizacji. Serwer MonoOne przechowuje te dane w postaci jawnej, chronione w drodze przez HTTPS, aby każdy członek widział ten sam stan. Nie są szyfrowane end-to-end i serwer może je odczytać;',
+              'to, co dodajesz do organizacji lub projektu zespołowego, widzą członkowie tej organizacji. Serwer MonoOne przechowuje te dane w postaci jawnej, chronione w drodze przez HTTPS, aby każdy członek widział ten sam stan. Dopóki organizacja nie włączy szyfrowania, nie są szyfrowane end-to-end i serwer może je odczytać;',
+              'gdy właściciel lub administrator włączy szyfrowanie organizacji, jej udostępnione rozmowy i bibliotekę mogą odczytać tylko zatwierdzone komputery. Serwer nadal odczytuje dane potrzebne do działania usługi, takie jak nazwa organizacji, członkowie i role;',
+              'gdy publikujesz wynik jako link, każdy, kto ma ten link, może odczytać kopię bez logowania. Serwer przechowuje ją w postaci jawnej;',
               'wiadomości, które RigOne wymienia między Macami członków organizacji, oraz wiadomości między Twoim Macem a telefonem w dostępie zdalnym mogą odczytać tylko te urządzenia. Są szyfrowane end-to-end: serwer je przekazuje i nie może ich odczytać;',
               'położenie folderu na Twoim Macu nigdy nie jest udostępniane. Zanim cokolwiek zostanie udostępnione, RigOne zastępuje folder domowy znakiem <code>~</code>, usuwa tekst wyglądający na sekret i pokazuje, co opuści Twojego Maca.',
             ],
             'W ramach tych funkcji przetwarzamy:',
             [
               'dane konta: adres e-mail, identyfikator użytkownika i kody logowania wysyłane e-mailem oraz, jeśli je włączysz, kody z aplikacji uwierzytelniającej i frazę odzyskiwania;',
-              'Boards: elementy, komentarze, aktywność i ich autorów;',
+              'Boards z wcześniejszych wersji RigOne: elementy, komentarze, aktywność i ich autorów. RigOne nie ma już Boards, ale dodane do nich treści mogą nadal być na serwerze;',
               'organizacje i projekty zespołowe: ich nazwy, członków wraz z adresami e-mail i rolami, zaproszenia, ustawienia projektów oraz udostępniane przez Ciebie umiejętności, agentów, workflow, materiały i definicje połączeń;',
               'wiadomości między Macami członków organizacji, które serwer przechowuje tylko do chwili doręczenia;',
               'dostęp zdalny: sparowane urządzenia i ich nazwy oraz, jeśli zezwolisz na powiadomienia, token powiadomień push.',
@@ -1367,7 +1366,7 @@ export default {
           title: 'Cele i podstawy prawne',
           blocks: [
             [
-              'świadczenie funkcji konta, z których korzystasz (konto, Boards, organizacje, udostępnianie i dostęp zdalny), oraz bezpieczeństwo logowania: wykonanie umowy, art. 6 ust. 1 lit. b RODO;',
+              'świadczenie funkcji konta, z których korzystasz (konto, organizacje, udostępnianie, dostęp zdalny i Boards z wcześniejszych wersji), oraz bezpieczeństwo logowania: wykonanie umowy, art. 6 ust. 1 lit. b RODO;',
               'płatności i faktury za usługi płatne: wykonanie umowy, art. 6 ust. 1 lit. b RODO, oraz nasze obowiązki prawne wynikające z przepisów podatkowych i o rachunkowości, art. 6 ust. 1 lit. c RODO;',
               'wysłanie zaproszenia na adres e-mail podany przez członka organizacji i pokazywanie członków sobie nawzajem: prawnie uzasadniony interes organizacji i nasz, polegający na umożliwieniu wspólnej pracy zespołów, art. 6 ust. 1 lit. f RODO;',
               'udostępnianie strony, aktualizacji i listy wtyczek oraz ich ochrona przed nadużyciami: nasz prawnie uzasadniony interes w działającej i bezpiecznej usłudze, art. 6 ust. 1 lit. f RODO;',
@@ -1399,14 +1398,15 @@ export default {
           blocks: [
             [
               'pliki na Twoim Macu: do chwili, gdy je usuniesz;',
-              'dane konta, Boards i organizacji: dopóki istnieje Twoje konto i korzystasz z tych funkcji. Po usunięciu konta usuwamy je razem z Twoimi tablicami i tokenami powiadomień push;',
+              'dane konta i organizacji: dopóki istnieje Twoje konto i korzystasz z tych funkcji. Boards z wcześniejszych wersji: najdłużej do usunięcia konta. Po usunięciu konta usuwamy je razem z Twoimi tablicami i tokenami powiadomień push;',
               'zaszyfrowane kopie zapasowe bazy danych serwera: 30 dni od wykonania kopii, więc dane usunięte z serwera znikają z kopii najpóźniej po tym czasie;',
               'wiadomości między Macami członków organizacji: do chwili doręczenia, najdłużej 7 dni;',
+              'wyniki opublikowane jako link: do wygaśnięcia linku, najdłużej 30 dni, albo do jego cofnięcia. Tytuł i daty linku usuwamy 30 dni później;',
               'zgłoszenia problemów wysłane z RigOne: 12 miesięcy;',
               'żądania do strony i pobrania: zgodnie z oświadczeniem o prywatności GitHub;',
               'korespondencja w sprawie Twoich praw: tak długo, jak potrzebujemy jej do odpowiedzi i obrony przed roszczeniami, w granicach terminów przedawnienia według prawa polskiego.',
             ],
-            'RigOne nie ma jeszcze przycisku usunięcia konta MonoOne. Aby usunąć konto, napisz do nas (punkt 15).',
+            'RigOne nie ma jeszcze przycisku usunięcia konta. Aby usunąć konto RigOne albo konto MonoOne używane w starszej wersji, napisz do nas (punkt 15).',
           ],
         },
         rights: {
@@ -1462,14 +1462,14 @@ export default {
         google: {
           title: 'Dane z konta Google',
           blocks: [
-            'W sekcji Wtyczki można połączyć RigOne z usługami Google. Każda usługa ma osobne logowanie, a RigOne prosi wyłącznie o dostęp potrzebny tej usłudze.',
+            'W Settings → Connections można połączyć RigOne z usługami Google. Każda usługa ma osobne logowanie, a RigOne prosi wyłącznie o dostęp potrzebny tej usłudze.',
             [
               '<strong>Do czego RigOne ma dostęp:</strong> w przypadku Kalendarza Google — lista kalendarzy oraz wydarzenia w nich zawarte (tytuły, godziny, opisy i goście); po osobnym połączeniu Gmaila lub Dysku Google — wiadomości, szkice, etykiety lub pliki potrzebne do wykonania zleconego zadania.',
               '<strong>Jak RigOne ich używa:</strong> agenci korzystają z danych Google wyłącznie po to, aby wykonać polecenie użytkownika, na przykład sprawdzić plan dnia, znaleźć wolny termin albo dodać, zmienić, usunąć wydarzenie czy odpowiedzieć na zaproszenie. Zanim agent wprowadzi zmianę, RigOne prosi o zgodę, chyba że taki rodzaj działania został już wcześniej dopuszczony.',
               '<strong>Kto je otrzymuje:</strong> zapytania trafiają bezpośrednio z Twojego Maca do serwerów MCP Google. To, co agent przeczyta w Google, trafia do dostawcy AI wybranej aplikacji agenta (na przykład Anthropic dla Claude Code lub OpenAI dla Codex), aby mógł odpowiedzieć na polecenie. Udostępnienie rozmowy organizacji udostępnia jej członkom także zawarte w niej dane z Google. Nikomu innemu danych z Google nie przekazujemy, chyba że wymaga tego prawo.',
               '<strong>Gdzie są przechowywane tokeny i dane:</strong> tokeny OAuth dostępu i odświeżania są zapisane w Pęku kluczy macOS na Twoim Macu. Podczas logowania i odnawiania dostępu kod autoryzacji lub token odświeżania przechodzi szyfrowanym połączeniem HTTPS przez serwer MonoOne wyłącznie po to, aby dodać klucz identyfikujący aplikację RigOne przed wysłaniem żądania do Google; serwer nie zapisuje tokenów ani treści z Google. To, co agent przeczytał, może zostać w lokalnych plikach rozmowy na Macu.',
               '<strong>Uczenie modeli AI:</strong> MonoOne nie używa interfejsów API Google Workspace ani pochodzących z nich danych do tworzenia, ulepszania ani uczenia niespersonalizowanych modeli AI lub uczenia maszynowego. Nie sprzedajemy danych z Google i nie używamy ich do reklam, oceny zdolności kredytowej ani pożyczek. Niektórzy dostawcy AI mogą uczyć modele na danych z kont prywatnych, jeśli to ustawienie jest włączone; wyłącz je na koncie dostawcy przed połączeniem Google.',
-              '<strong>Jak je usunąć:</strong> usuń połączenie Google w sekcji Wtyczki, skasuj lokalne rozmowy na Macu oraz w dowolnym momencie cofnij dostęp RigOne na swoim <a href="https://myaccount.google.com/connections">koncie Google</a>. Dane przechowywane przez dostawcę AI można usunąć w jego ustawieniach.',
+              '<strong>Jak je usunąć:</strong> usuń połączenie Google w Settings → Connections, skasuj lokalne rozmowy na Macu oraz w dowolnym momencie cofnij dostęp RigOne na swoim <a href="https://myaccount.google.com/connections">koncie Google</a>. Dane przechowywane przez dostawcę AI można usunąć w jego ustawieniach.',
             ],
             '<strong>Ograniczone użycie (Limited Use).</strong> Korzystanie przez RigOne z informacji otrzymanych z interfejsów API Google jest zgodne z <a href="https://developers.google.com/terms/api-services-user-data-policy">Zasadami dotyczącymi danych użytkownika w usługach interfejsów API Google</a>, w tym z wymaganiami Limited Use. Korzystanie z informacji otrzymanych w ramach uprawnień Google Workspace jest zgodne z <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Zasadami Google Workspace dotyczącymi danych użytkownika</a>, w tym z wymaganiami Limited Use.',
           ],

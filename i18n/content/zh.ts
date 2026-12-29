@@ -65,7 +65,7 @@ export default {
     q3: "如果备用模型都不可用呢？",
     a3: "工作可能会暂停。你可以为整个应用或单个智能体设置备用列表。",
     q4: 'RigOne 如何使用 Google 日历和我的数据？',
-    a4: '在插件中连接 Google 日历后，智能体可在你的要求下查看日程、查找空闲时间并添加或更新活动。RigOne 仅将 Google 用户数据用于此目的，绝不用于训练 AI 模型。',
+    a4: '在 Settings → Connections 中连接 Google 日历后，智能体可在你的要求下查看日程、查找空闲时间并添加或更新活动。RigOne 仅将 Google 用户数据用于此目的，绝不用于训练 AI 模型。',
     cta: "你想开发什么？",
     back: "上一步",
     next: "下一步",
@@ -77,12 +77,12 @@ export default {
     },
     features: {
       title: 'RigOne 功能：工作流、Auto、审查、Score 与花费',
-      description: '可视化工作流、带计划评审和设计评审的 Auto 目标、并行运行、由 RigOne 自己运行的检查、IDE 式审查、项目 Score、花费分析和团队看板。',
+      description: '可视化工作流、带计划评审和设计评审的 Auto 目标、并行运行、由 RigOne 自己运行的检查、IDE 式审查、项目 Score、花费分析和智能体团队。',
       breadcrumb: '功能',
     },
     docs: {
       title: 'RigOne 文档：安装、教程和每个界面',
-      description: '安装 RigOne 并跟着简短教程操作：创建智能体、搭建工作流、运行它，再把目标交给 Auto。另有 Score、看板、团队项目和花费的说明。',
+      description: '安装 RigOne 并跟着简短教程操作：创建智能体、搭建工作流、运行它，再把目标交给 Auto。另有 OneBrain、团队、Score、团队项目和花费的说明。',
       breadcrumb: '文档',
     },
     compare: {
@@ -273,13 +273,13 @@ export default {
         tab: 'Review',
         title: '像拉取请求一样审查一个步骤',
         body: '步骤改动的每个文件和每一行。点一行即可评论；评论会作为一条消息发给智能体，并注明每个文件和行。',
-        alt: 'Ship a feature 的 Fix 步骤：validate.ts 及其测试中改动的行，第 15 行上要求去掉零宽空格的评论，以及 Send comments to the agent。',
+        alt: 'Ship a feature 的 Fix 步骤：validate.ts 及其测试中改动的行、某一行上的评论，以及一条等待发送给智能体的评论。',
       },
       'review-tools': {
         tab: 'Preview',
         title: '预览、版本和它改到的函数',
         body: '从步骤的文件夹启动应用并打开预览，回到它文件的早期版本，并查看每个改动的函数在哪里被用到。',
-        alt: 'Fix 步骤：两个改动的函数，各在两处被用到；应用从该步骤在本地地址上运行，带有 Open preview；以及文件的三个已保存版本。',
+        alt: 'Fix 步骤：两处改动的函数和类型，Preview this step 下从该步骤启动的应用注册页面，以及三个已保存的文件版本。',
       },
       projects: {
         tab: 'Projects',
@@ -303,7 +303,7 @@ export default {
         tab: 'Overview',
         title: '整个项目，一页看完',
         body: '先是摘要——各项数字和需要你处理的事项——然后是 Score、Repository、Agents、Workflows、Playbook 和 Automation 各自的标签页。',
-        alt: 'client-website 的 Overview（Summary 标签页）：Score 78、四个智能体、三个工作流、Playbook 中九项内容、没有改动、两个触发器，Needs your attention 下有两条新经验。',
+        alt: 'client-website 的 Overview，Summary 标签页：Needs your attention 下有两条新经验，下面各占一行：Score 78、四个智能体、三个工作流、Playbook、没有更改、两个触发器。',
       },
       knowledge: {
         tab: 'Playbook',
@@ -314,20 +314,20 @@ export default {
       settings: {
         tab: 'Settings',
         title: '独立窗口中的设置',
-        body: '按工作、项目、智能体、账户和应用分类，还有告诉你什么正常的 Health check，以及细分 RigOne 占用的磁盘空间并可在一处清理的 Storage 页面。可选浅色、深色或跟随 macOS，桌面透出的程度，以及强调色。',
-        alt: 'Settings → Appearance：应用语言、System、Light 或 Dark、窗口透明度、强调色和对话视图。',
+        body: '按工作、项目、智能体、账户和应用分类，还有告诉你什么正常的 Health check，以及细分 RigOne 占用的磁盘空间并可在一处清理的 Storage 页面。可选浅色、深色或跟随 macOS，随季节变化或由你描述的主题，以及强调色。',
+        alt: 'Settings → Appearance：Theme 中的 Seasons、Desert、No background 和 Create your own，各处可用不同主题，还有应用语言、模式和强调色。',
       },
       'run-panel': {
         tab: 'Auto',
         title: '把目标拆成可以跟进的部分',
-        body: 'Lead 只问必须问的；Agents & work 把目标的每个部分归入 Needs attention、In progress、Up next 和 Finished，并显示它正在做什么、还需要多久。',
-        alt: '一个 Auto 目标 Export invoices as CSV：Lead 询问 CSV 应使用哪种日期格式，右侧 Agents & work 列出五个部分，其中一个进行中的部分展开显示范围和 Open workflow。',
+        body: 'OneBrain 只问必须问的；Agents & work 把目标的每个部分列在 Needs you、Working now、Waiting to start 和 Done 下，并显示它正在做什么。',
+        alt: '一个 Auto 目标 Export invoices as CSV：OneBrain 询问 CSV 用哪种日期格式，右侧的 Agents & work 显示 5 个部分已完成 2 个，还有 Open workflow。',
       },
-      'boards': {
-        tab: 'Boards',
-        title: '先规划工作，再交给智能体',
-        body: '史诗、功能、用户故事、任务和缺陷，放在团队共享的看板上。每张卡片显示其工作的花费，功能会汇总其下所有内容。',
-        alt: '冲刺看板 Product roadmap：Sprint 12 的日期、剩余天数和进度，以及史诗、功能、故事、任务和缺陷各列，每张卡片标有类型、ID 和花费。',
+      teams: {
+        tab: 'Teams',
+        title: '负责一个领域的智能体',
+        body: '用一句话说明团队负责什么。成员会分工、按例程重复工作，并把结果交给你接受或退回。',
+        alt: 'Website launch 团队的 Work 标签页：一项需要处理的任务、两项待办、两项已完成和最近的动态，成员有 Launch lead、Copywriter、Page builder 和 Quality checker。',
       },
       score: {
         tab: 'Score',
@@ -410,12 +410,12 @@ export default {
         points: [
           '问题、启动的命令、输出和花费都放在一起',
           '结果如实说明发生了什么：完成、失败、停止或未运行',
-          '主导智能体可以先和你商量——只有 /run 才会开始工作',
-          '模型以及 Auto、Plan first 或 One agent 的选择都在消息框下方',
-          '任务目前的花费显示在模型旁边；点击可查看 token 和每个智能体的拆分',
+          '与一个智能体对话、用 /run 启动工作流，或把整个目标交给 Auto',
+          '在消息框旁选择模型，以及 Auto、Plan first 或 One agent',
+          '任务目前的花费显示在 Task options 中；点击可查看 token 和每个智能体的拆分',
           '每条回复都显示写出它的模型和思考深度',
           '用加号按钮添加文件、照片或文件夹，或直接拖到对话中',
-          '回车总会接收你的消息；Lead 忙碌时，消息按顺序等待，直到送达',
+          '回车总会接收你的消息；智能体忙碌时，消息按顺序等待，你可以编辑、移动或删除',
           '在消息中提及你保存的某个项目智能体即可调用它；它按自己的设置运行',
           'History 可以查找并重新打开项目过去的对话；新对话在第一条回复后获得清楚的标题',
         ],
@@ -458,14 +458,14 @@ export default {
       auto: {
         eyebrow: 'Auto',
         title: '从一句话到经过验证的结果',
-        body: '给 Lead 一个目标。Auto 选出所需的角色和技能，为每个部分搭建普通的工作流，一直推进到检查和审查证明工作成立。目标是否已验证由 RigOne 判断，而不是 Lead。',
+        body: '给 OneBrain 一个目标。Auto 选出所需的角色和技能，为每个部分搭建普通的工作流，一直推进到检查和审查证明工作成立。目标是否已验证由 RigOne 判断，而不是 OneBrain。',
         points: [
           '所有等你决定的事都在一个列表里：Needs you',
           '从 Low 到 Ultra 的配置档，决定 Auto 给每类步骤用的模型最强能到什么程度',
           '交付前每个仓库只做一次最终检查，已通过的测试不会再跑',
           '智能体应用在步骤中途用完额度时，该步骤会带着已完成的工作，在你允许的另一个应用中继续',
-          '写下“approve everything”后，这个目标中不会再有任何事等你批准',
-          'Pause Auto 与 Resume；同一个文件夹最多同时进行三个目标',
+          '在任务卡片上合并成果、打开拉取请求，或把更改移到你的文件夹',
+          '随时可用 Pause Auto 暂停、用 Resume 继续',
           'YOLO mode 让智能体在整个对话中拥有完全访问权限；默认值在 Settings → Auto 中设置',
           '重启或更新后目标会自动继续；退出时会说明将中断多少正在进行的工作',
         ],
@@ -486,10 +486,10 @@ export default {
         title: '在智能体修改界面时审查它',
         body: '某个部分改动界面时，Needs you 会显示 Design review。它先打开智能体的截图，截图在登录状态下用接近真实的数据拍摄。钉上评论，同一个智能体就会在审查保持打开时修复它们。',
         points: [
-          '有网页的项目可以切换到 Live，在运行中的应用上选取元素',
+          '项目有网页时，Open preview 会启动它，让你试用更改',
           '新截图会替换旧截图；修改前后的对比会保留',
           '审查会说明改了什么，以及在应用中该看哪里',
-          'Approve design 结束这次设计；检查在批准的版本上运行',
+          '使用 Design first 时，你先评论并批准预览，Auto 才开始构建',
         ],
       },
       agents: {
@@ -535,29 +535,27 @@ export default {
         title: '改动留在自己的分支上',
         body: '每个步骤都在自己的一份代码副本里工作，所以智能体之间不会互相干扰。运行结束后，成果留在你项目里的一个分支上。',
         points: [
-          '不会推送任何内容，除非你允许 Auto 推送并创建拉取请求',
+          '不会推送任何内容，除非你允许推送或要求创建拉取请求',
           '在你接收之前，什么都不会进入你自己的分支',
           '真正发生冲突时，会写明保存成果的分支',
         ],
       },
-      boards: {
-        eyebrow: 'Boards',
-        title: '人和智能体共用的看板',
-        body: '在 Kanban 或冲刺看板上规划史诗、功能、用户故事、任务和缺陷。在这台 Mac 上把条目作为工作流或 Auto 目标启动；进度、智能体的回复和花费所有人都能看到。',
+      teams: {
+        eyebrow: 'Teams',
+        title: '持续负责一个领域的团队',
+        body: '用一句话说明要负责什么或准备什么，RigOne 就会规划团队。每个成员都有自己的角色，可以使用不同的智能体应用和模型。',
         points: [
-          '条目可以嵌套：史诗包含功能，功能包含故事，故事包含任务和缺陷',
-          '每张卡片显示花费和 token，故事、功能或史诗会汇总其下所有内容',
-          '带紧凑标题栏的冲刺、按冲刺分组的待办列表、自定义列，以及每种类型的模板',
-          '按人员或类型筛选；对话可以把工作放到看板上，并附上简短标题和验收标准',
-          '组织中的每个人都能看到它拥有的所有看板、项目和库条目',
-          '组织通过库共享技能、智能体角色和工作流；可在共享对话框中把共享条目更新到新版本',
-          '需要 MonoOne 账户，Remote access 也一样',
+          '每个团队的 Results、Work、Calendar 和 Chat 都在一处',
+          '例程在设定时间重复工作，团队也可以持续关注，只在有变化时行动',
+          '会写入的工具先征求你的同意，直到你永久允许',
+          '接受结果或要求修改，并以只读链接分享',
+          '把团队移到组织的服务器上，Mac 休眠时它也会继续工作',
         ],
       },
       analytics: {
         eyebrow: 'Analytics',
         title: '清楚每个任务花了多少',
-        body: 'RigOne 在智能体工作时统计其花费。每个任务在模型旁边显示花费，Analytics 按你选择的时间段汇总。',
+        body: 'RigOne 在智能体工作时统计其花费。每个任务在 Task options 中显示花费，Analytics 按你选择的时间段汇总。',
         points: [
           '7、30 或 90 天、全部时间或自定日期内的花费、token、任务和智能体时长',
           '每日花费，以及按应用、模型、思考深度、人员和项目统计的智能体轮次',
@@ -605,14 +603,14 @@ export default {
       remote: {
         eyebrow: 'Remote access',
         title: '在手机上看你的运行',
-        body: '用一个代码配对手机或平板，随时随地跟进工作。每个项目都会打开它的 Lead 对话：回答 Lead 转给你的事项、启动 Auto 目标、给 Lead 发消息或停止工作。',
+        body: '用一个代码配对手机或平板，随时随地跟进工作。回答 Needs you 中等待的事项、启动 Auto 目标、给 OneBrain 发消息或停止工作。',
         points: [
           '你发出的每个操作都会显示所处状态：等待 Mac、已接受、已应用或已拒绝',
           '页面会说明它显示的内容是否已由你的 Mac 确认',
           'Face ID 或 Touch ID 始终开启',
-          '在副本外写入和 Auto 的完全访问只能在 Mac 上批准',
+          'Auto 的完全访问只能在 Mac 上授予',
           '选择哪些项目可用，随时撤销某台设备',
-          '需要 MonoOne 账户，Boards 也一样',
+          '需要 RigOne 账户',
         ],
       },
       evidence: {
@@ -631,7 +629,7 @@ export default {
     eyebrow: '插件',
     title: '只安装你用得到的',
     lead: 'RigOne 默认只做一件事：你排好智能体图并运行它。其他一切都是可以关闭的插件，关闭插件绝不会删除它的文件。',
-    howTo: '在 设置、插件 的商店中安装插件。插件包都经过签名，RigOne 会拒绝其他任何包。更改在 RigOne 重启后生效。',
+    howTo: '在 Marketplace 的 Plugins 标签页中安装插件。插件包都经过签名，RigOne 会拒绝其他任何包。更改在 RigOne 重启后生效。',
     status: { included: '已包含', store: '在商店中', soon: '即将推出' },
     items: {
       lab: {
@@ -699,11 +697,10 @@ export default {
       items: [
         { title: '只支持 Mac，且只支持 Apple Silicon', body: 'Orca、Paseo、Nimbalyst 和 ChatGPT 应用也能在 Windows 和 Linux 上运行。Orca 还支持 Intel Mac。' },
         { title: '源代码未公开', body: 'RigOne 可以免费使用，但你无法阅读或 fork 它的代码。Orca 和 Nimbalyst 采用 MIT，Paseo 采用 Apache 2.0。' },
-        { title: '四款智能体应用', body: 'Claude Code、Codex、OpenCode 和 Gemini CLI。Orca、Paseo 和 Superset 能运行任何命令行智能体，列出了 20 到 30 款甚至更多。' },
-        { title: '没有内置编辑器或终端', body: 'RigOne 在你自己的编辑器里打开文件。Orca、Paseo 和 Nimbalyst 两者都内置；其他大多数有终端。' },
-        { title: '只有 Auto 能创建拉取请求', body: '工作结果留在本地分支上；只有在你允许时，Auto 才会推送并创建拉取请求。Orca、Paseo、Superset、Conductor 和 Cursor 可以从任何任务创建拉取请求，其中几款还能合并。' },
-        { title: '集成少，没有定时运行', body: '只有分配给你的 Linear 问题或对你的 Discord 机器人的提及能启动运行。其他产品可以定时运行，或由 GitHub、Slack 或 Jira 触发。' },
-        { title: '手机上通过网页访问', body: '需要 MonoOne 账户。Paseo 有无需账户的 iOS 和 Android 应用；Nimbalyst、ChatGPT 和 Cursor 也有应用。' },
+        { title: '内置的智能体应用较少', body: 'Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI、GitHub Copilot CLI，以及支持 ACP 的智能体。Orca、Paseo 和 Superset 能运行任何命令行智能体，列出了 20 到 30 款甚至更多。' },
+        { title: '没有内置代码编辑器', body: 'RigOne 有终端，但会在你自己的编辑器中打开文件。Orca、Paseo 和 Nimbalyst 内置了编辑器。' },
+        { title: '能启动工作的事件较少', body: '定时计划、分配给你的 Linear 问题或对你的 Discord 机器人的提及可以启动运行。其他产品还能由 GitHub、Slack 或 Jira 触发。' },
+        { title: '手机上通过网页访问', body: '需要 RigOne 账户。Paseo 有无需账户的 iOS 和 Android 应用；Nimbalyst、ChatGPT 和 Cursor 也有应用。' },
         { title: '只有花费提醒，没有上限', body: 'RigOne 显示每个任务的花费，运行达到某个金额时会提醒，但不会停止运行。Cursor 会在达到花费上限时停止。' },
       ],
     },
@@ -747,7 +744,7 @@ export default {
       },
       agents: {
         criterion: '可运行的智能体',
-        cells: ['Claude Code、Codex、OpenCode、Gemini CLI；通过 Ollama 使用本地模型', '任何 CLI 智能体；列出约 30 款', '内置 7 款，通过 ACP 支持 30 款以上', '列出 21 款，另支持任何 CLI 智能体', 'Claude Code、Codex、Cursor、OpenCode', 'Claude Code、Codex；OpenCode 和 Copilot 为 alpha 版', '仅 Codex', 'Cursor 自己的智能体'],
+        cells: ['Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI、Copilot CLI、ACP；本地模型', '任何 CLI 智能体；列出约 30 款', '内置 7 款，通过 ACP 支持 30 款以上', '列出 21 款，另支持任何 CLI 智能体', 'Claude Code、Codex、Cursor、OpenCode', 'Claude Code、Codex；OpenCode 和 Copilot 为 alpha 版', '仅 Codex', 'Cursor 自己的智能体'],
       },
       mix: {
         criterion: '不同服务商之间相互交接工作',
@@ -759,7 +756,7 @@ export default {
       },
       triggers: {
         criterion: '定时或由事件触发运行',
-        cells: ['Linear 问题或 Discord 提及；没有按时钟定时', '定时运行，每次运行前先检查', '定时运行；GitHub、Slack 和 Discord 提及为测试版', 'Pro 提供自动化', '', '', '定时任务；Linear 和 Slack 可启动云端对话', '定时运行，以及来自 GitHub、Slack、Linear 等的事件'],
+        cells: ['定时计划、Linear 问题或 Discord 提及', '定时运行，每次运行前先检查', '定时运行；GitHub、Slack 和 Discord 提及为测试版', 'Pro 提供自动化', '', '', '定时任务；Linear 和 Slack 可启动云端对话', '定时运行，以及来自 GitHub、Slack、Linear 等的事件'],
       },
       concurrency: {
         criterion: '限制同时工作的智能体数量',
@@ -767,7 +764,7 @@ export default {
       },
       spend: {
         criterion: '花费提醒或上限',
-        cells: ['每个任务和看板条目的花费、Analytics、每次运行一个提醒；没有上限', '速率限制提醒，预估费用', '配额和余额', '', '', '', '套餐限额，额外额度', '花费上限'],
+        cells: ['按任务统计花费、Analytics、每次运行的提醒；没有上限', '速率限制提醒，预估费用', '配额和余额', '', '', '', '套餐限额，额外额度', '花费上限'],
       },
       checks: {
         criterion: '由工具运行的检查，与智能体的说法分开',
@@ -787,11 +784,11 @@ export default {
       },
       terminal: {
         criterion: '内置终端',
-        cells: ['智能体输出以日志显示，没有 shell', 'GPU 加速的终端', '分栏终端', '标签页、分栏、保留会话', '每个工作区一个', '', '', '虚拟机的远程桌面'],
+        cells: ['在项目文件夹中打开的终端', 'GPU 加速的终端', '分栏终端', '标签页、分栏、保留会话', '每个工作区一个', '', '', '虚拟机的远程桌面'],
       },
       prs: {
         criterion: '创建和合并拉取请求',
-        cells: ['仅 Auto 在获准后推送并创建；否则留在本地分支', '创建、合并、自动合并', 'GitHub、GitLab、Gitea 等', '智能体用 gh 创建', '创建、合并和归档', '拉取请求审查', '提交和推送', '可直接合并的拉取请求'],
+        cells: ['在任务卡片上合并成果或创建拉取请求', '创建、合并、自动合并', 'GitHub、GitLab、Gitea 等', '智能体用 gh 创建', '创建、合并和归档', '拉取请求审查', '提交和推送', '可直接合并的拉取请求'],
       },
       trackers: {
         criterion: '问题跟踪和聊天工具',
@@ -799,7 +796,7 @@ export default {
       },
       boards: {
         criterion: '共享任务看板',
-        cells: ['从史诗到缺陷、冲刺、每个条目的花费、组织看板；需要账户', '应用内的 Jira 看板', '通过插件', '', 'Pro 支持多人协作', '会话看板、任务跟踪、团队 wiki', '', ''],
+        cells: ['没有看板；任务在应用和团队中', '应用内的 Jira 看板', '通过插件', '', 'Pro 支持多人协作', '会话看板、任务跟踪、团队 wiki', '', ''],
       },
       price: {
         criterion: '价格',
@@ -834,7 +831,7 @@ export default {
       },
       {
         question: 'RigOne 会把我的代码发送到别处吗？',
-        answer: 'RigOne 本身在你的 Mac 上运行，在你的文件夹里工作。你启动的智能体是 Claude Code、Codex、OpenCode 或 Gemini CLI，所以它们读取的代码会像你在终端里运行它们时一样发送给各自的提供方。只有 Boards、组织和 Remote access 需要账户；看板的任务和评论保存在 MonoOne 服务器上，所以每个有权限的人看到的都是同一个看板。',
+        answer: 'RigOne 本身在你的 Mac 上运行，在你的文件夹里工作。你启动的智能体是 Claude Code、Codex、OpenCode 或 Gemini CLI，所以它们读取的代码会像你在终端里运行它们时一样发送给各自的提供方。组织、共享和 Remote access 需要账户；你与组织共享的内容保存在 MonoOne 服务器上。',
       },
       {
         question: '要花多少钱？',
@@ -846,7 +843,7 @@ export default {
       },
       {
         question: '怎样查看智能体花了多少？',
-        answer: '每个任务都在模型旁边显示已花费的金额；点击可查看 token、缓存使用、智能体时长和每个智能体的拆分。Analytics 按天、应用、模型、思考深度、人员和项目汇总，每张看板卡片显示其工作的花费，并逐级汇总到故事、功能和史诗。',
+        answer: '每个任务都在 Task options 中显示已花费的金额；点击可查看 token、缓存使用、智能体时长和每个智能体的拆分。Analytics 按天、应用、模型、思考深度、人员和项目汇总。',
       },
       {
         question: '可以同时处理多个项目吗？',
@@ -854,7 +851,7 @@ export default {
       },
       {
         question: '智能体会推送到我的仓库吗？',
-        answer: '不会自行推送。每个步骤都在自己的代码副本中工作，结果留在你项目的一个分支上。只有 Auto 能推送并创建拉取请求，而且必须经你允许；在你采纳之前，没有任何内容会进入你自己的分支。',
+        answer: '不会自行推送。每个步骤都在自己的代码副本中工作，结果留在你项目的一个分支上。只有在你要求或允许时，才会推送或创建拉取请求。在你采纳之前，没有任何内容会进入你自己的分支，除非你为某个项目选择立即合并已完成的任务。',
       },
       {
         question: '可以只用 Claude Code，或只用 Codex 吗？',
@@ -1130,7 +1127,7 @@ export default {
           blocks: [
             '我们提供以下方案：',
             [
-              '<strong>Free</strong>：RigOne 应用和 MonoOne 账户功能，不收费；',
+              '<strong>Free</strong>：RigOne 应用和 RigOne 账户功能，不收费；',
               '<strong>Team</strong>：面向组织的方案，按组织中的人数收费；',
               '<strong>Server Start、Server Business 和 Server Pro</strong>：MonoOne 提供的服务器，即在 Amazon Web Services 斯德哥尔摩区域（eu-north-1）为单个组织提供的独立虚拟机，RigOne 在其上执行该组织的任务。这些方案的区别在于机器和磁盘的大小。',
             ],
@@ -1144,7 +1141,7 @@ export default {
             '使用付费服务，你需要：',
             [
               '一台配备 Apple Silicon、运行 macOS 13 或更高版本并安装当前版本 RigOne 应用的 Mac；',
-              '一个 MonoOne 账户和互联网连接；',
+              '一个 RigOne 账户和互联网连接；',
               '一个网页浏览器，用于在 Stripe 付款页面上付款；',
               '你想使用的智能体应用或模型的提供商账户，包括在 MonoOne 提供的服务器上使用的。',
             ],
@@ -1161,7 +1158,7 @@ export default {
               '如果你是消费者或享有消费者权利的个体经营者，并希望我们在撤回期届满前开始提供服务，你需明确提出请求（第 10 节）；',
               '在浏览器中打开的 Stripe 付款页面上付款。',
             ],
-            '付款确认后，协议即告订立。我们会将协议订立的确认，连同本条款以及你提前开始服务请求的记录，发送到你的 MonoOne 账户的电子邮件地址。',
+            '付款确认后，协议即告订立。我们会将协议订立的确认，连同本条款以及你提前开始服务请求的记录，发送到你的 RigOne 账户的电子邮件地址。',
             '除第 10 节另有规定外，我们在协议订立后立即提供服务。MonoOne 提供的服务器准备就绪后，会出现在组织的电脑列表中。',
           ],
         },
@@ -1227,7 +1224,7 @@ export default {
         complaints: {
           title: '投诉',
           blocks: [
-            '请将投诉发送至本页顶部所列服务提供方的邮寄地址。请说明投诉涉及的内容和你的要求，并提供你的 MonoOne 账户的电子邮件地址，以便我们将投诉与你的协议对应起来。',
+            '请将投诉发送至本页顶部所列服务提供方的邮寄地址。请说明投诉涉及的内容和你的要求，并提供你的 RigOne 账户的电子邮件地址，以便我们将投诉与你的协议对应起来。',
             '我们会在收到投诉后 14 天内以书面或电子邮件方式答复。如果你是消费者，而我们未在该期限内答复，则视为投诉已被接受（波兰《消费者权利法》第7a条）。我们对所有客户适用相同的答复期限。',
           ],
         },
@@ -1277,10 +1274,10 @@ export default {
     },
     privacy: {
       title: '隐私政策 — RigOne',
-      description: 'RigOne 网站、Mac 应用和 MonoOne 账户处理哪些数据，数据存放在哪里，谁会收到，以及如何行使 GDPR 规定的权利。',
+      description: 'RigOne 网站、Mac 应用和 RigOne 账户处理哪些数据，数据存放在哪里，谁会收到，以及如何行使 GDPR 规定的权利。',
       breadcrumb: '隐私政策',
       heading: '隐私政策',
-      lead: '本政策说明当你访问本网站、在 Mac 上使用 RigOne 应用或登录 MonoOne 账户时会处理哪些个人数据：处理目的、法律依据、接收方、保存期限以及你享有的权利。',
+      lead: '本政策说明当你访问本网站、在 Mac 上使用 RigOne 应用或登录 RigOne 账户时会处理哪些个人数据：处理目的、法律依据、接收方、保存期限以及你享有的权利。',
       sections: {
         scope: {
           title: '责任方与适用范围',
@@ -1288,7 +1285,7 @@ export default {
             '你的个人数据的控制者是上方列明的经营者，该经营者以 MonoOne 品牌发布 RigOne（下称“MonoOne”或“我们”）。本政策适用于：',
             [
               '本网站及其各语言版本；',
-              'macOS 版 RigOne 应用，包括需要 MonoOne 账户的功能：Boards、组织和团队项目、共享以及 Remote access；',
+              'macOS 版 RigOne 应用，包括需要 RigOne 账户的功能：组织和团队项目、共享以及 Remote access；',
               '本网站公开 GitHub 仓库中的下载、发布说明和问题报告。',
             ],
             'RigOne for Chrome 扩展有其单独的<a href="{extensionPrivacy}">隐私政策</a>（英文）。智能体应用、模型提供商以及你连接的其他服务按照各自的条款处理数据（第 4 节）。',
@@ -1313,7 +1310,7 @@ export default {
           title: '你 Mac 上的 RigOne 应用',
           blocks: [
             'RigOne 在你的 Mac 上运行，并在你打开的文件夹中工作。你的智能体、工作流、技能、笔记、设置、运行历史和日志都是你 Mac 上的文件（<a href="{files}">Files on disk</a>）。',
-            '账户令牌、设备密钥和看板密钥保存在 macOS 钥匙串中。除非你使用第 5 节所述的功能，否则我们不会收到其中任何内容。',
+            '账户令牌、设备密钥和连接密钥保存在 macOS 钥匙串中。除非你使用第 5 节所述的功能，否则我们不会收到其中任何内容。',
             'Analytics 页面在你的 Mac 上计算。Settings → About 中的 <strong>Copy diagnostics</strong> 只会把报告复制到剪贴板；在将其粘贴到任何公开场合之前，请先检查内容。',
             '语音模式使用 macOS 内置的语音识别，在你的 Mac 上识别语音。识别出的文字会像其他消息一样发送给你使用的智能体应用（第 4 节）。',
             '要删除应用的数据，请删除文档中列出的文件夹。将应用移到废纸篓不会删除你的文件。',
@@ -1327,19 +1324,21 @@ export default {
           ],
         },
         account: {
-          title: 'MonoOne 账户、Boards、组织和 Remote access',
+          title: 'RigOne 账户、组织和 Remote access',
           blocks: [
-            'Boards、组织、团队项目、共享和 Remote access 需要 MonoOne 账户；RigOne 的其余功能无需账户即可使用。',
+            '组织、团队项目、共享和 Remote access 需要 RigOne 账户；RigOne 的其余功能无需账户即可使用。',
             '你共享的内容以及谁能读取：',
             [
-              '你添加到看板、组织或团队项目中的内容，该看板或组织的成员都能看到。MonoOne 服务器以明文形式保存这些内容，传输过程中受 HTTPS 保护，以便每位成员看到相同的状态。这些内容没有经过端到端加密，服务器可以读取；',
+              '你添加到组织或团队项目中的内容，该组织的成员都能看到。MonoOne 服务器以明文形式保存这些内容，传输过程中受 HTTPS 保护，以便每位成员看到相同的状态。在组织开启加密之前，这些内容没有经过端到端加密，服务器可以读取；',
+              '组织的所有者或管理员开启加密后，只有经批准的电脑才能读取其共享的对话和资料库。服务器仍会读取运行服务所需的数据，例如组织名称、成员和角色；',
+              '当你以链接形式发布结果时，任何持有该链接的人无需登录即可阅读该副本。服务器以明文形式保存该副本；',
               'RigOne 在组织成员的 Mac 之间交换的消息，以及 Remote access 中你的 Mac 与手机之间的消息，只有这些设备能够读取。它们经过端到端加密：服务器只负责转发，无法读取；',
               '文件夹在你 Mac 上的位置永远不会被共享。在共享任何内容之前，RigOne 会把你的主文件夹替换为 <code>~</code>，删除看起来像机密的文本，并向你展示将离开你 Mac 的内容。',
             ],
             '为提供这些功能，我们处理：',
             [
               '账户数据：你的电子邮件地址、用户标识符和通过电子邮件发送的登录验证码，以及在你启用时的身份验证器应用验证码和恢复短语；',
-              'Boards：条目、评论、动态及其创建者；',
+              '早期版本 RigOne 中的 Boards：条目、评论、动态及其创建者。RigOne 已不再提供 Boards，但此前添加的内容可能仍保存在服务器上；',
               '组织和团队项目：名称、成员及其电子邮件地址和角色、邀请、项目设置，以及你共享的技能、智能体、工作流、资料和连接定义；',
               '组织成员的 Mac 之间的消息，服务器只在送达之前保存它们；',
               'Remote access：你配对的设备及其名称，以及在你允许通知时的推送通知令牌。',
@@ -1367,7 +1366,7 @@ export default {
           title: '目的和法律依据',
           blocks: [
             [
-              '提供你使用的账户功能（账户、Boards、组织、共享和 Remote access）并保障登录安全：履行合同，GDPR第6条第1款(b)项；',
+              '提供你使用的账户功能（账户、组织、共享、Remote access 以及早期版本中的 Boards）并保障登录安全：履行合同，GDPR第6条第1款(b)项；',
               '处理付费服务的付款和发票：履行合同，GDPR第6条第1款(b)项；以及履行税务和会计法规规定的法律义务，GDPR第6条第1款(c)项；',
               '向组织成员输入的电子邮件地址发送邀请，并让成员彼此可见：组织和我们在支持团队协作方面的正当利益，GDPR第6条第1款(f)项；',
               '提供网站、更新和插件列表并防止滥用：我们在提供正常、安全服务方面的正当利益，GDPR第6条第1款(f)项；',
@@ -1399,14 +1398,15 @@ export default {
           blocks: [
             [
               '你 Mac 上的文件：直到你删除为止；',
-              '账户、Boards 和组织数据：在你的账户存续且你使用这些功能期间。账户被删除时，我们会将其连同你的看板和推送通知令牌一并删除；',
+              '账户和组织数据：在你的账户存续且你使用这些功能期间。早期版本中的 Boards：最迟至你的账户被删除时。账户被删除时，我们会将其连同你的看板和推送通知令牌一并删除；',
               '服务器数据库的加密备份：自备份之日起 30 天，因此从服务器删除的数据最迟在此期限后也会从备份中消失；',
               '组织成员 Mac 之间的消息：直到送达为止，最长 7 天；',
+              '以链接形式发布的结果：保存至链接到期（最长 30 天）或你撤销链接为止。链接的标题和日期在此后 30 天删除；',
               '从 RigOne 发送的问题报告：12 个月；',
               '对网站的请求和下载：按照 GitHub 隐私声明的说明；',
               '有关你权利的往来通信：在我们答复和抗辩主张所需的期间内保存，并以波兰法律规定的时效期间为限。',
             ],
-            'RigOne 目前还没有删除 MonoOne 账户的按钮。如需删除账户，请联系我们（第 15 节）。',
+            'RigOne 目前还没有删除账户的按钮。如需删除你的 RigOne 账户，或你在早期版本中使用的 MonoOne 账户，请联系我们（第 15 节）。',
           ],
         },
         rights: {
@@ -1462,14 +1462,14 @@ export default {
         google: {
           title: 'Google 用户数据',
           blocks: [
-            '你可以在插件中将 Google 服务连接到 RigOne。每项服务均需单独登录，RigOne 仅请求该服务所需的权限。',
+            '你可以在 Settings → Connections 中将 Google 服务连接到 RigOne。每项服务均需单独登录，RigOne 仅请求该服务所需的权限。',
             [
               '<strong>RigOne 访问的内容：</strong>对于 Google 日历，包括你的日历列表及日程活动（标题、时间、说明与受邀者）；单独连接 Gmail 或 Google 云端硬盘时，则包括执行你所要求任务所需的邮件、草稿、标签或文件。',
               '<strong>RigOne 的使用方式：</strong>智能体仅在你提出要求时使用 Google 用户数据，例如查看日程、查找空闲时间，或添加、修改、回复、删除活动。在智能体修改任何数据前，除非你已事先允许此类操作，否则 RigOne 会先征求你的确认。',
               '<strong>数据接收方：</strong>请求从你的 Mac 直接发送到 Google 的 MCP 服务器。智能体从 Google 读取的内容会发送给你所选智能体应用的 AI 提供商（例如 Claude Code 对应的 Anthropic 或 Codex 对应的 OpenAI）以完成任务。如果你将对话共享给组织，其中的 Google 数据也会一并共享给组织成员。除法律要求外，我们不会将 Google 用户数据提供给任何其他方。',
               '<strong>令牌与数据的存储位置：</strong>OAuth 访问令牌和刷新令牌保存在你 Mac 的 macOS 钥匙串中。登录和续期时，授权码或刷新令牌仅通过 HTTPS 经由 MonoOne 服务器转发，以便附带 RigOne 的客户端密钥提交给 Google；服务器不存储令牌或 Google 内容。智能体读取的内容可能保留在你 Mac 的本地对话文件中。',
               '<strong>AI 训练：</strong>MonoOne 不使用 Google Workspace API 或从中获取的数据来开发、改进或训练非个性化的 AI 或机器学习模型。我们不出售 Google 用户数据，也不将其用于广告、信用评估或借贷。部分 AI 提供商若在个人账号中开启了模型训练设置，可能会用对话内容训练模型；连接 Google 前请在对应提供商账号中关闭该设置。',
-              '<strong>如何删除：</strong>在插件中移除 Google 连接，删除你 Mac 上的本地对话文件，并可随时在你的 <a href="https://myaccount.google.com/connections">Google 账号</a> 中撤销 RigOne 的访问权限。如需删除 AI 提供商处保存的数据，请在其设置中操作。',
+              '<strong>如何删除：</strong>在 Settings → Connections 中移除 Google 连接，删除你 Mac 上的本地对话文件，并可随时在你的 <a href="https://myaccount.google.com/connections">Google 账号</a> 中撤销 RigOne 的访问权限。如需删除 AI 提供商处保存的数据，请在其设置中操作。',
             ],
             '<strong>有限使用（Limited Use）。</strong>RigOne 对从 Google API 获取的信息的使用遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服务用户数据政策</a>，包括有限使用要求。对通过 Google Workspace 权限范围获取的信息的使用遵守 <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace API 用户数据政策</a>，包括有限使用要求。',
           ],

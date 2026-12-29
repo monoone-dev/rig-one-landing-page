@@ -61,11 +61,11 @@ export interface Docs {
 // docs/user-guide.md must be in exactly one group, or the build fails.
 const docsGroups: { title: string, pages: string[] }[] = [
   { title: 'Start here', pages: ['getting-started', 'tutorial-your-first-run-step-by-step', 'concepts'] },
-  { title: 'Your workspace', pages: ['the-window', 'projects-side-by-side', 'search-and-keyboard-shortcuts'] },
-  { title: 'Run the work', pages: ['tasks', 'auto', 'boards', 'team-projects', 'analytics-and-costs', 'triggers'] },
+  { title: 'Your workspace', pages: ['the-window', 'onebrain', 'today', 'projects-side-by-side', 'search-and-keyboard-shortcuts'] },
+  { title: 'Run the work', pages: ['tasks', 'auto', 'teams', 'team-projects', 'analytics-and-costs', 'triggers'] },
   { title: 'Review and trust', pages: ['reviewing-a-step', 'checks-and-reviews', 'where-the-changes-go', 'safety-model'] },
   { title: 'Build your rig', pages: ['agents', 'workflows', 'overview', 'score', 'lab'] },
-  { title: 'What agents know', pages: ['playbook', 'materials', 'skills'] },
+  { title: 'What agents know', pages: ['playbook', 'materials', 'skills', 'marketplace'] },
   { title: 'Settings and your phone', pages: ['settings', 'remote-access'] },
   { title: 'Maintain', pages: ['updating', 'files-on-disk', 'uninstall', 'troubleshooting'] },
 ]

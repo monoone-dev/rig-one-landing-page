@@ -32,7 +32,7 @@ export const features: { id: FeatureId, icon: string, shot?: ScreenId }[] = [
   { id: 'knowledge', icon: 'i-lucide-book-open', shot: 'knowledge' },
   { id: 'checks', icon: 'i-lucide-list-checks' },
   { id: 'branches', icon: 'i-lucide-git-branch' },
-  { id: 'boards', icon: 'i-lucide-square-kanban', shot: 'boards' },
+  { id: 'teams', icon: 'i-lucide-users-round', shot: 'teams' },
   { id: 'analytics', icon: 'i-lucide-chart-column', shot: 'analytics' },
   { id: 'remote', icon: 'i-lucide-smartphone', shot: 'settings-remote' },
   { id: 'triggers', icon: 'i-lucide-alarm-clock', shot: 'trigger-form' },
@@ -56,7 +56,7 @@ export const screens: { id: ScreenId, icon: string, width: number, height: numbe
   { id: 'agent-detail', icon: 'i-lucide-users', width: 1512, height: 950 },
   { id: 'knowledge', icon: 'i-lucide-book-open', width: 1512, height: 950 },
   { id: 'settings', icon: 'i-lucide-settings', width: 1512, height: 950 },
-  { id: 'boards', icon: 'i-lucide-square-kanban', width: 1512, height: 950 },
+  { id: 'teams', icon: 'i-lucide-users-round', width: 1512, height: 950 },
   { id: 'analytics', icon: 'i-lucide-chart-column', width: 1512, height: 950 },
   { id: 'trigger-form', icon: 'i-lucide-alarm-clock', width: 1512, height: 950 },
   { id: 'lab', icon: 'i-lucide-flask-conical', width: 1512, height: 950 },
@@ -69,7 +69,7 @@ export const screens: { id: ScreenId, icon: string, width: number, height: numbe
  * Projects are left out because the hero and the IDE section above already show them; the rest
  * appear beside their feature.
  */
-export const screenTabs: ScreenId[] = ['run', 'run-panel', 'canvas', 'score', 'boards', 'analytics']
+export const screenTabs: ScreenId[] = ['run', 'run-panel', 'canvas', 'score', 'teams', 'analytics']
 
 /** Icons of the four review cards in the IDE section, in the order of `ide.review`. */
 export const ideIcons = ['i-lucide-message-square-text', 'i-lucide-history', 'i-lucide-app-window', 'i-lucide-square-arrow-out-up-right'] as const
@@ -129,7 +129,7 @@ export const comparison: { group: ComparisonGroupId, rows: { id: ComparisonRowId
     group: 'workflows',
     rows: [
       { id: 'graph', verdict: 'ahead', values: ['yes', 'partial', 'partial', 'no', 'no', 'no', 'no', 'no'] },
-      { id: 'triggers', verdict: 'behind', values: ['partial', 'yes', 'yes', 'partial', 'unknown', 'unknown', 'yes', 'yes'] },
+      { id: 'triggers', verdict: 'behind', values: ['yes', 'yes', 'yes', 'partial', 'unknown', 'unknown', 'yes', 'yes'] },
       { id: 'concurrency', verdict: 'ahead', values: ['yes', 'unknown', 'unknown', 'unknown', 'unknown', 'unknown', 'unknown', 'no'] },
       { id: 'spend', verdict: 'behind', values: ['partial', 'partial', 'partial', 'unknown', 'unknown', 'unknown', 'partial', 'yes'] },
     ],
@@ -146,7 +146,7 @@ export const comparison: { group: ComparisonGroupId, rows: { id: ComparisonRowId
       { id: 'review', verdict: 'level', values: ['yes', 'yes', 'partial', 'yes', 'partial', 'partial', 'yes', 'partial'] },
       { id: 'preview', verdict: 'level', values: ['yes', 'yes', 'yes', 'yes', 'unknown', 'yes', 'yes', 'yes'] },
       { id: 'editor', verdict: 'behind', values: ['no', 'yes', 'yes', 'no', 'unknown', 'yes', 'unknown', 'yes'] },
-      { id: 'terminal', verdict: 'behind', values: ['no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'partial'] },
+      { id: 'terminal', verdict: 'level', values: ['yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'partial'] },
       { id: 'prs', verdict: 'behind', values: ['partial', 'yes', 'yes', 'yes', 'yes', 'partial', 'partial', 'yes'] },
     ],
   },
@@ -154,7 +154,7 @@ export const comparison: { group: ComparisonGroupId, rows: { id: ComparisonRowId
     group: 'team',
     rows: [
       { id: 'trackers', verdict: 'behind', values: ['partial', 'yes', 'partial', 'partial', 'yes', 'partial', 'yes', 'yes'] },
-      { id: 'boards', verdict: 'level', values: ['yes', 'partial', 'partial', 'unknown', 'partial', 'yes', 'no', 'unknown'] },
+      { id: 'boards', verdict: 'behind', values: ['no', 'partial', 'partial', 'unknown', 'partial', 'yes', 'no', 'unknown'] },
     ],
   },
   {
@@ -166,7 +166,7 @@ export const comparison: { group: ComparisonGroupId, rows: { id: ComparisonRowId
 ]
 
 /**
- * Parts of RigOne a person can turn on or off in Settings, Plugins: `included` comes installed,
+ * Parts of RigOne a person can add or remove in the Marketplace: `included` comes installed,
  * `store` is a signed package installed from the store, `soon` is not in a released build yet.
  */
 export const plugins: { id: PluginId, icon: string, status: PluginStatus }[] = [
@@ -176,8 +176,8 @@ export const plugins: { id: PluginId, icon: string, status: PluginStatus }[] = [
 
 export const legalDocuments: { id: LegalDocumentId, path: string, version: string, updated: string }[] = [
   { id: 'eula', path: '/eula', version: '1.0', updated: '2026-12-12' },
-  { id: 'terms', path: '/terms', version: '1.0', updated: '2026-12-12' },
-  { id: 'privacy', path: '/privacy', version: '1.0', updated: '2026-12-25' },
+  { id: 'terms', path: '/terms', version: '1.0', updated: '2026-12-30' },
+  { id: 'privacy', path: '/privacy', version: '1.0', updated: '2026-12-30' },
   { id: 'dpa', path: '/dpa', version: '1.0', updated: '2026-12-12' },
 ]
 

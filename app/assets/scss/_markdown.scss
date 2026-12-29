@@ -132,6 +132,12 @@
     vertical-align: top;
   }
 
+  // Short labels in the first column stay whole on a phone.
+  th,
+  td:first-child {
+    overflow-wrap: break-word;
+  }
+
   th {
     color: var(--text-primary);
     background: var(--surface-hover);

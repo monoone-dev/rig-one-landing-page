@@ -1,8 +1,8 @@
 # Using RigOne
 
-RigOne is a Mac app where coding agents — Claude Code, Codex, OpenCode and Gemini CLI — work for you as a team.
-You give them a job, they work in their own copies of your code, RigOne checks the result, and you
-decide what to keep. This guide describes RigOne 1.24.
+RigOne is a Mac app where coding agents — Claude Code, Codex, OpenCode, Gemini CLI and more — work
+for you as a team. You give them a job, they work in their own copies of your code, RigOne checks the
+result, and you decide what to keep. This guide describes RigOne 1.70.
 
 New here? Start with [Getting started](#getting-started), then follow the
 [tutorial](#tutorial-your-first-run-step-by-step). Everything else you can read when you need it.
@@ -14,9 +14,9 @@ Install RigOne and open it for the first time. It takes about five minutes.
 ### What you need
 
 - A Mac with **Apple Silicon** and **macOS 13** or later.
-- At least one agent app, installed and signed in: **Claude Code**, **Codex**, **OpenCode** or
-  **Gemini CLI**.
-  RigOne starts them for you, and runs use your own plan with each vendor.
+- At least one agent app: **Claude Code**, **Codex**, **OpenCode**, **Gemini CLI**, **Antigravity
+  CLI** or **GitHub Copilot CLI**. RigOne can install one and sign you in, and runs use your own plan
+  with each vendor.
 - A project folder on your Mac, usually a Git repository.
 
 ### Install
@@ -45,11 +45,11 @@ second must say `accepted` and `source=Notarized Developer ID`.
 
 ### First launch
 
-RigOne finds your agent apps on its own. To see that everything works, open **Settings → Health
-check**: each row says **OK**, **Attention** or **Optional**, with a button to fix what does not
-work.
+RigOne finds your agent apps on its own and shows a short tour, which you can replay from **Settings
+→ Runs**. To see that everything works, open **Settings → Health check**. It says whether anything
+important is missing, with a button to fix what does not work.
 
-![Settings → Health check: every agent app and tool RigOne needs with OK, Attention or Optional, and Run again.](../public/screenshots/settings-health.webp)
+![Settings → Health check: Everything important is working, with each agent app and tool RigOne uses, and Check again.](../public/screenshots/settings-health.webp)
 
 macOS asks for permissions the first time RigOne needs them — for example access to your project
 folders and notifications. The app follows your macOS language and speaks nine languages; change it
@@ -62,26 +62,26 @@ works. Plan on about fifteen minutes, most of it watching the agents.
 
 ### Step 1: open a project
 
-Open the project menu at the top of the side panel and choose **Add a workspace**. Give it a
-**Name**, press **Choose folder**, pick your project and press **Save**. RigOne opens a new task
-that asks **What should I do?**
+Press **⌘O**, or choose **Add a project folder…** in the project menu at the top of the side panel.
+Press **Choose folder**, pick your project, give it a **Name** and press **Save**. RigOne opens a new
+task that asks **What should I do?**
 
-![The new task screen of a project with no tasks yet: What should I do?, a goal typed in the box, and the Auto, Plan first and One agent modes with Materials, the agent app and the model under it.](../public/screenshots/tutorial-welcome.webp)
+![The new task screen of a project with no tasks yet: What should I do?, a goal typed in the box, and the modes, Materials, the agent app and the model under it.](../public/screenshots/tutorial-welcome.webp)
 
-If no agent app says **OK** in **Settings → Health check**, run `claude`, `codex`, `opencode`
-or `gemini` once in Terminal to sign in, then press **Run again**.
+If no agent app is ready, open **Settings → Agent apps**, install one there and sign in. Then press
+**Check again** in **Settings → Health check**.
 
 ### Step 2: make an agent with one job
 
-Open **Agents** (⌘1) and press **Create agent**. Give it a **Name**, a one-line **What it does**
-and **Instructions** in your own words. On the **Model** tab pick Claude Code, Codex, OpenCode or
-Gemini CLI with a model and effort. On **Access**, keep **Look only** unless the agent has to write code.
+Open **Project workshop** in the rail on the left, then **Agents** (⌘1), and press **Create agent**. Give it a **Name**, a one-line **What it does**
+and **Instructions** in your own words. On the **Model** tab pick an agent app
+with a model and effort. On **Access**, keep **Look only** unless the agent has to write code.
 
 ![The New agent form on the Role tab, with the tabs Model, Access, Skills and connections and Advanced beside it: an agent called Reviewer with what it does and its instructions filled in, and Cancel and Save.](../public/screenshots/tutorial-agent.webp)
 
 For a first workflow, make three agents: one that finds the cause, one that writes the fix, and a
 reviewer. Prefer to edit rather than write? **Create from description** drafts an agent from one
-sentence.
+sentence, and the [Marketplace](#marketplace) has ready ones.
 
 ### Step 3: put agents in a row
 
@@ -97,11 +97,10 @@ work, such as `npm test`. RigOne runs it itself; the agent does not get to say i
 ### Step 4: start the run
 
 Open a task in **Tasks** (⌘3) and type `/run` with the workflow's name, or press **Show workflow**.
-The plan on the right lists every step and what it waits for. **Run controls** (▷) at the bottom of
-the rail on the right holds **Run workflow** and **Agents**, how many may work at once. Press **Run
-workflow**.
+The plan on the right lists every step and what it waits for. At the bottom of the plan are **Agents**
+— how many may work at once — and **Run workflow**. Press **Run workflow**.
 
-![Ship a feature ready to run in its task: the plan on the right with four waiting steps, each naming the step it runs after, and Run controls open from the rail with Run workflow and Agents 3.](../public/screenshots/tutorial-ready.webp)
+![Ship a feature ready to run in its task: the plan on the right with four waiting steps, each naming the step it runs after, and Run workflow and Agents 3 at the bottom of the plan.](../public/screenshots/tutorial-ready.webp)
 
 Before the first step starts, RigOne checks the whole graph and tells you if a step's model,
 effort or permissions will not work — so no time or money is spent on a run that cannot finish.
@@ -110,7 +109,7 @@ effort or permissions will not work — so no time or money is spent on a run th
 
 The middle of the screen shows what every agent says and does. The plan shows each step's state.
 
-![The Tasks screen while Ship a feature runs: what each agent said in the stream with 1 needs you under it, and the plan on the right with three steps done, Second opinion waiting for an answer, the passed check and two changed files.](../public/screenshots/run.webp)
+![The Tasks screen while Ship a feature runs: what each agent said in the stream, and the plan on the right with three steps done, Second opinion waiting for an answer, the passed check and two changed files.](../public/screenshots/run.webp)
 
 When an agent asks something, the question appears with numbered answers. Everything that does not
 depend on your answer keeps going. **Stop** ends every agent of the run.
@@ -130,7 +129,7 @@ Press **＋** next to **Tasks** (⌘N), choose **Auto**, write the goal in one s
 
 ![The new task screen with Auto chosen: a goal asking RigOne to let people export their invoices as CSV from the billing page, with tests, the Auto profile next to the modes, and the line saying that RigOne plans the goal, chooses agents and coordinates their work.](../public/screenshots/tutorial-auto.webp)
 
-The Lead picks the agents, builds workflows for each part of the goal and keeps going until checks
+OneBrain picks the agents, builds workflows for each part of the goal and keeps going until checks
 and reviews prove the work. Questions for you collect in **Needs you**. Read [Auto](#auto) before
 you give agents full access in a project you care about.
 
@@ -142,6 +141,7 @@ you give agents full access in a project you care about.
 - **Mix vendors.** A second opinion from another vendor catches what one model misses.
 - **Watch the cost.** The spend beside the model shows what a task has cost so far; see
   [Analytics and costs](#analytics-and-costs).
+- **Not sure how to start?** Ask [OneBrain](#onebrain). It plans with you and chooses the way.
 - **Let RigOne draft the setup.** [Generate project setup](#generate-project-setup) proposes agents
   and workflows from your repository.
 
@@ -151,65 +151,75 @@ The same words appear on screen, in messages and in this guide.
 
 | Word | Meaning |
 | --- | --- |
-| **Project** | A folder on your Mac, added as a workspace. |
-| **Agent app** | The program that does the work: Claude Code, Codex, OpenCode or Gemini CLI. |
+| **Project** | A folder on your Mac that you added to RigOne. |
+| **Agent app** | The program that does the work, such as Claude Code or Codex. |
 | **Agent** | A role: one job, its instructions, an agent app, a model and permissions. |
 | **Workflow** | A saved graph of steps you can run again. |
 | **Step** | One tile in a workflow. An arrow between steps means "runs after". |
 | **Task** | One line of work in the side panel: a conversation, a run or an Auto goal. |
 | **Run** | One execution of a workflow. |
 | **Check** | A command RigOne runs itself to see whether the work holds. |
-| **Lead** | The agent you talk to in a task. It prepares; `/run` or Auto starts work. |
-| **Auto** | The Lead plans, runs and verifies a whole goal for you. |
+| **OneBrain** | One place per project that takes your request and hands work to the right agents. |
+| **Auto** | OneBrain plans, runs and verifies a whole goal for you. |
+| **Team** | Agents with roles that keep working on one area, with routines and results. |
+| **Routine** | Work a team repeats at a set time. |
+| **Today** | What waits for you and what your teams did, on one page. |
+| **Project workshop** | The place for a project's agents, workflows, triggers, Playbook and more. |
 | **Needs you** | One list of every decision waiting for you. |
 | **Note** | Something learned in a run, used in future prompts once you approve it. |
 | **Skill** | Instructions an agent uses when they fit, kept in a `SKILL.md` file. |
 | **Materials** | Named sets of text, images and PDFs prepared for the steps that need them. |
 | **Connection** | A tool server an agent may use, such as a browser or an issue tracker. |
-| **Board** | A shared list of work items — epics, features, stories, tasks and bugs. |
-| **Organization** | People who share boards, projects and a library of skills, agents and workflows. |
+| **Marketplace** | Ready agents, plugins, connections, skills and workflows to add. |
+| **Organization** | People who share projects, computers and a library of skills, agents and workflows. |
 | **Plugin** | A signed package that adds a part to RigOne, such as Lab or Discord. |
-| **Spend** | What agents cost, counted per task, per board item and in Analytics. |
+| **Spend** | What agents cost, counted per task and in Analytics. |
 
 ## The window
 
-On the left is a narrow **rail** of icons, then the **side panel** with your tasks and boards, then
-the screen you opened. With two or more projects open, project tabs run along the top.
+On the left is a narrow **rail** of icons, then the **side panel** with your project, then the screen
+you opened. Project tabs run along the top when more than one project is open.
 
-![The Go to anything list opened with ⌘K over the window: every section with its G shortcut, including Playbook and Materials, and the rail and side panel behind it.](../public/screenshots/search.webp)
+![The list opened with ⌘K over the window: every section with its G shortcut, including Today, Teams, Playbook and Materials, and the rail and side panel behind it.](../public/screenshots/search.webp)
 
 ### The rail
 
-Point at an icon to see its name.
-
-| Place | Shortcut | For |
-| --- | --- | --- |
-| **Search** | ⌘K | Jump to any place, workflow or agent |
-| **Home** | — | A fresh new task |
-| [Generate project setup](#generate-project-setup) | — | Draft agents and workflows from your repository |
-| [Workflows](#workflows) | ⌘2 | Steps in a row, on a canvas |
-| [Agents](#agents) | ⌘1 | The roles that do the work |
-| [Playbook](#playbook) | ⌘5 | Notes and skills that go into prompts |
-| [Materials](#materials) | ⌘6 | Material prepared for steps |
-| [Triggers](#triggers) | ⌘4 | Runs that start on their own |
-| [Lab](#lab) | ⌘7 | Test agents on your own cases (a plugin) |
-| [Analytics](#analytics-and-costs) | — | What agents spent, and on what |
-| [Overview](#overview) | G P | The whole project on one page |
-| [Skills](#skills) | — | The skills your project gives its agents |
-| [Settings](#settings) | ⌘8 | Defaults for runs, Auto, projects and the app |
-
-[Tasks](#tasks) (⌘3) and [Boards](#boards) (⌘9) open from the side panel.
+Point at an icon to see its name: **Search** (⌘K), **Home**, **Today**, **Project workshop**,
+**Terminal** (⌘`), voice, your phone and **Settings**. You can pin tools from the workshop next to
+Today. A question that waits for you shows here as a tile that grows into the question panel.
 
 ### The side panel
 
-- **The project menu** at the top switches workspaces and adds new ones.
-- **Tasks** lists your tasks; a coloured dot shows **Working**, **Needs you**, **Done**, **Failed**
-  or **Stopped**. **＋** (⌘N) starts a new one. Tasks come back after a restart.
-- **Boards** lists your boards.
-- **Plan limits** at the bottom show how much of each agent app's plan is used.
-- Below that: which folder RigOne works in and which GitHub account it uses.
+- **The project menu** at the top switches projects and adds new ones.
+- [OneBrain](#onebrain), [Today](#today), [Marketplace](#marketplace) and [Teams](#teams) come next.
+- **Tasks** lists your tasks, by state or by repository, with your pinned and recent ones. **＋** (⌘N)
+  starts a new one. Tasks come back after a restart.
+- At the bottom: plan limits of your agent apps.
 
-![The bottom of the side panel: plan limits for each agent app, the GitHub account acme-dev, and the branch main with Project branches open on the main folder and a step copy.](../public/screenshots/github-panel.webp)
+Under the message field you see the folder and the branch a task works on.
+
+![Project branches opened under the message field: main, and the branch of a step copy.](../public/screenshots/github-panel.webp)
+
+### Project workshop
+
+**Project workshop** holds everything you build for a project. You can pin it to the side panel.
+
+| Place | Shortcut | For |
+| --- | --- | --- |
+| [Overview](#overview) | G P | The whole project on one page |
+| [Agents](#agents) | ⌘1 | The roles that do the work |
+| [Workflows](#workflows) | ⌘2 | Steps in a row, on a canvas |
+| [Triggers](#triggers) | ⌘5 | Runs that start on their own |
+| [Playbook](#playbook) | ⌘6 | Notes and skills that go into prompts |
+| [Materials](#materials) | ⌘7 | Material prepared for steps |
+| [Skills](#skills) | — | The skills your project gives its agents |
+| [Lab](#lab) | ⌘8 | Test agents on your own cases (a plugin) |
+| [Analytics](#analytics-and-costs) | — | What agents spent, and on what |
+| [Generate project setup](#generate-project-setup) | — | Draft agents and workflows from your repository |
+
+### Terminal
+
+**⌘`** opens a terminal in your project folder, in a drawer under the screen you are on.
 
 ## Projects side by side
 
@@ -227,31 +237,81 @@ Tabs and panes come back after a restart. To rename or remove a project, use the
 
 ### Task windows (experimental)
 
-Turn on **Task windows** in **Settings → Experimental** to keep up to ten tasks, from any project, on
+Turn on **Task windows** in **Settings → Feature flags** to keep up to ten tasks, from any project, on
 one screen. Open a task in a window from its menu, then split, move, swap and resize the windows with
 keyboard shortcuts, much like panes in a terminal multiplexer. Settings set how many windows fit on
 one screen and how they are arranged. The feature is off until you turn it on.
 
 ## Search and keyboard shortcuts
 
-**⌘K** opens **Go to anything**: type part of a name to jump there, start a conversation or run a
-workflow. Press **?** anywhere outside a text field for every shortcut.
+**⌘K** opens a list of everything you can do: type part of a name to jump there, start a conversation
+or run a workflow. **⌘F** searches the conversation you have open, or all your conversations in every
+project. Press **?** outside a text field for a short list of shortcuts, and **⌘/** for all of them.
 
 | Keys | Does |
 | --- | --- |
-| ⌘K | Go to anything |
+| ⌘K | Things to do |
+| ⌘F | Find in the open conversation, or search RigOne |
 | ⌘N | New task |
-| ⌘1 … ⌘9 | Agents, Workflows, Tasks, Triggers, Playbook, Materials, Lab, Settings, Boards |
-| G, then a letter | Go to a place, such as G A for Agents or G P for Overview |
+| ⇧⌘N | New team |
+| ⌘1 … ⌘9 | Agents, Workflows, Tasks, Today, Triggers, Playbook, Materials, Lab, Settings |
+| G, then a letter | Go to a place, such as G A for Agents, G I for Today or G E for Teams |
+| ⌘T | Open a project |
+| ⌘O | Add a project folder |
 | ⌘⌥\\ | Show another project beside this one |
-| ⌘⌥1 … ⌘⌥9 | Pick a project tab |
+| ⌘⌥1 … ⌘⌥9 | Pick an open project |
+| ⌘` | Terminal |
+| ⌘, | Settings |
 | ⌘U | Add files or photos to your message |
 | Esc | Close |
 
+## OneBrain
+
+**OneBrain** is one place per project that takes your request and hands work to the right agents. It
+sits at the top of the side panel. Say what you need in your own words; you do not have to choose
+between a task, a goal and a team first.
+
+![OneBrain in client-website asking How can I help with this project?, with a request typed about a CSV export, an email when an invoice is paid and the date format, and Materials, Connections, Where and the branch under it.](../public/screenshots/one-brain.webp)
+
+- **It answers, plans or delegates.** It can work alone, plan with you, start [Auto](#auto) or propose
+  a [team](#teams). It also works with the teams your project already has.
+- **Changes go to tasks.** OneBrain does not edit files itself. Each change becomes a task in its own
+  copy of your code, and tasks can run side by side.
+- **It asks first.** Another agent app, account or premium model needs your OK, unless you named it.
+- **You choose where work runs.** With an organization connected, that is this Mac, a server or
+  automatic.
+
+### From a task to your branch
+
+A task card in OneBrain lets you merge the task's work, open its pull request or move the changes to
+your folder. **When a task is done** decides this for the whole project: **Merge it right away**,
+**Open the pull request and wait for me** or **Leave the changes in the folder**.
+
+### Results
+
+**Results** keeps every task's full report and OneBrain's long answers. Questions are cards you answer
+on the spot, live tasks have their own group, and finished work has one row per task, grouped by day.
+Search by file or pull request, and mark what you have read.
+
+### Start over
+
+**Start over** clears the OneBrain conversation. Its memory, earlier conversations and running tasks
+stay.
+
+## Today
+
+**Today** (⌘4) is one page to open in the morning.
+
+![Today: a question waiting under Waits for you, asking whether the page should open with monthly or yearly prices, with an answer for each and a field for your own words, then Since your last visit and Now.](../public/screenshots/today.webp)
+
+- **Waits for you** — questions, results and alarms from your teams. Answer them here.
+- **Since your last visit** — what finished while you were away.
+- **Now** — what is working, and which teams keep watch.
+
 ## Tasks
 
-**Tasks** is where you give work to agents: talk to the Lead, run a workflow, hand a goal to Auto
-and answer what agents ask.
+**Tasks** (⌘3) is where you give work to agents: talk to one agent, run a workflow, hand a goal to
+Auto and answer what agents ask.
 
 ### A new task
 
@@ -261,69 +321,64 @@ Write what you want under **What should I do?** and pick how it runs:
 - **Plan first** — RigOne writes a task list first; nothing runs until you start it.
 - **One agent** — one agent works on it in this folder.
 
-![A new task in client-website: a goal typed under What should I do?, the Auto, Plan first and One agent modes, Materials · None, the agent app, model and effort on the right, and three tasks in the side panel.](../public/screenshots/tasks.webp)
+With **Auto** you can also turn on **Design first**: RigOne studies your screens, asks questions and
+shows a preview you comment on. Building starts when you approve the design.
+
+![A new task in client-website: a goal typed under What should I do?, the modes, Materials · None, the agent app, model and effort, and the tasks in the side panel.](../public/screenshots/tasks.webp)
 
 Under the field:
 
 - **＋** adds files or photos (⌘U) or a folder. You can also drag them onto the field.
-- **Materials** attaches a set of materials.
-- The pill on the right picks the agent app, model and effort. The amount beside it is what this task
-  has spent so far.
-- The board icon files the task on a board.
+- **Materials** attaches a set of materials, and **Connections** picks the tools this task may use.
+- **Where** picks the computer the task runs on, and the branch on the right the folder it works in.
+- **Record screen** records up to 15 minutes; see [Screen recordings](#screen-recordings).
+- The model button picks the agent app, model and effort.
 
-![The pill under the message field opened: the tabs Claude Code, Codex, OpenCode and Gemini CLI, the models Claude Code offers, the effort and YOLO mode.](../public/screenshots/model-picker.webp)
+![The model button opened: the agent app, the models Claude Code offers, the effort slider and YOLO mode.](../public/screenshots/model-picker.webp)
 
-### Talking to the Lead
+### Talking to an agent
 
-The field at the bottom talks to the Lead. It can explain, plan and prepare; real work starts with
-`/run` or in Auto. Enter always takes your message: it leaves the field at once, and while the Lead
-is busy it waits in the conversation as **Not delivered yet**, with later messages behind it in
-order. If sending fails, your text comes back with the reason. Each reply shows the model and effort
-that wrote it. While an agent works, **Stop** takes the place of **Send**.
+Enter always takes your message. While the agent is busy, your messages wait in order, and you can
+edit, move or remove them before they go out. While an agent works, **Stop** takes the place of
+**Send**.
 
 | Command | Does |
 | --- | --- |
 | `/run` | Start a workflow |
 | `/ask` | Start one agent |
 | `/tasks` | Break the goal into tasks you review before anything runs |
-| `/history` | Past conversations in this folder |
+| `/start` | Start a command and keep it running |
+| `/history` | What has run in this folder |
 | `/stop` | Stop the run that is going |
 
 Type `/` for every command and skill, and **@** to point at a place in the project or to call one of
-your saved project agents. A called agent runs with its own settings, and its progress shows in the
-conversation and on your phone.
+your saved project agents.
+
+- **What changed.** Each answer lists the files it changed. Read the changes, comment on them, or
+  **Undo** them.
+- **Conversation length.** A ring shows how full the conversation is. When it fills up, the agent
+  keeps a summary and continues on a **Fresh page**.
 
 ### Past conversations
 
-**History** lists the past conversations of the project you have open. Search them, and reopen one
-to carry on where it stopped. A new conversation gets a clear generated title after its first
-finished reply; a name you set yourself is kept.
+**⌘F** searches all your conversations in every project. Reopen one to carry on where it stopped. A
+new conversation gets a title on its own; a name you set yourself is kept.
 
 ### Review a plan before it runs
 
-Ask the Lead for a plan and it can write one as an interactive page that opens in **Plan review**
-beside the conversation. Select text in the plan to comment on it, and send your comments to the
-agent; it revises the plan. When the plan is right, build it in Auto or **Break into tasks**.
+Ask for a plan and it opens on a canvas beside the conversation. Click a block or select text to
+comment on it, answer the agent's questions by picking an option, and send your notes; the agent
+revises the plan. When it is right, choose **Build it in Auto** or **Break into tasks**.
 
 ### Running a workflow
 
-Type `/run` or press **Show workflow** in a task's header. **Run controls** in the task's rail sets
-how many **Agents** may work at once — independent steps really do run in parallel up to that number. Press
+Type `/run` or press **Show workflow** in a task's header. **Agents** at the bottom of the plan sets
+how many may work at once — independent steps really do run in parallel up to that number. Press
 **Run workflow**.
 
 Before any step starts, RigOne checks every step's model, effort and permissions, and names the step
 that will not work. If you want a heads-up about cost, turn on **Warn about spending** in
 [Settings → Runs](#runs). RigOne warns; it does not stop the run.
-
-### The task rail
-
-A task has a narrow rail of icons on its right edge.
-
-- At the top: **Show plan** / **Hide plan**, then **All sections** and one icon per section of the
-  sidebar — **Needs attention**, **In progress**, **Up next**, **Finished**, **Checks**, **Changed
-  files**. An icon shows only its section; click the current one again to hide the sidebar.
-- At the bottom: **Conversations**, **Sidebar sections** (which sections to show), **Connections**,
-  **Open in** your editor, and **Run controls**.
 
 ### Watching a run
 
@@ -334,198 +389,138 @@ A task has a narrow rail of icons on its right edge.
 - **Outcomes** are honest: **done**, **failed**, **stopped** or **not run**.
 
 **Settings → Appearance → Conversation view** shows the stream as a **Terminal** log or as **Agent
-chat** bubbles. When a provider is busy or a usage limit is reached, the step waits and carries on.
+chat** bubbles.
+
+### When work is interrupted
+
+Work goes on by itself after a usage limit, a lost network, a crash, an update or a restart. Work you
+stopped or paused stays that way. Your Mac stays awake while an agent works. Turn this off with **Go
+on with interrupted work** in **Settings → Auto**.
 
 ### Stopping
 
 **Stop** ends every running agent and checks that the processes are really gone. **Interrupt**
-stops only what the Lead is doing now, so it can answer you.
+stops only what the agent is doing now, so it can answer you.
 
 ## Auto
 
-Give the Lead a goal in one sentence. It picks the agents and skills it needs, builds a workflow for
-each part of the goal, runs them and keeps going until every part is verified. You can keep talking
-to it while it works.
+Give OneBrain a goal in one sentence and choose **Auto**. It picks the agents and skills it needs,
+builds a workflow for each part of the goal, runs them and keeps going until every part is verified.
+You can keep talking to it while it works.
 
-![An Auto goal, Export invoices as CSV, at work: the Lead asking which date format the CSV should use, and Agents & work on the right with parts under Needs attention, In progress, Up next and Finished, one opened with Scope, Technical details and Open workflow.](../public/screenshots/run-panel.webp)
+![An Auto goal, Export invoices as CSV, at work: OneBrain asking which date format the CSV should use, and Agents & work on the right with 2 of 5 parts done under Needs you, Working now, Waiting to start and Done, and Open workflow.](../public/screenshots/run-panel.webp)
 
-- **RigOne decides when work is done, not the Lead.** A part counts as done only when checks and
+- **RigOne decides when work is done, not OneBrain.** A part counts as done only when checks and
   a review prove it.
-- **Agents & work** on the right shows every part of the goal under **Needs attention**, **In
-  progress**, **Up next** and **Finished**. Open a part to see what it does, what went wrong and how
-  long is left.
+- **Agents & work** on the right shows every part of the goal under **Needs you**, **Working now**,
+  **Waiting to start** and **Done**. Open a part to see what it does and what went wrong.
 - **Goals are saved.** A stopped goal can be resumed later, and a running goal carries on after
-  RigOne restarts. Up to three goals work in one folder at a time.
+  RigOne restarts.
 - **Results** wait on a branch. Auto can push and open a pull request only when you allow it.
-- **A sound** can play when a goal is finished — turn it on in **Settings → Runs**.
-- **One plan, one picture.** A goal's plan opens as one workflow with a start and an end, each part
-  in its own colour. Click a part in the list to zoom to its steps; **Show everything** shows the
-  whole plan again.
+- **One plan, one picture.** A goal's plan opens as one workflow with a start and an end. Click a part
+  in the list to zoom to its steps; **Show everything** shows the whole plan again.
 
 ### Auto profile
 
-**Auto profile** in the agent popover decides how strong the models Auto may give each kind of step
-are: **Low**, **Balanced**, **Max** or **Ultra**. Ultra also allows the strongest models for plans,
-analyses and final reviews. The choice is remembered per project, and Auto refuses a plan that
-breaks it. The profile limits Claude Code and Codex models only.
+**Auto profile** decides how strong the models Auto may give each kind of step are: **Low**,
+**Balanced**, **Max** or **Ultra**. Ultra also allows the strongest models for plans, analyses and
+final reviews. The choice is remembered per project.
 
 ### When an agent app runs out of usage
 
-When Claude Code or Codex reaches its usage limit in the middle of a step, RigOne saves the work so
-far and carries on the same step in another agent app you allowed for the goal. The new agent gets
-the previous agent's last words and the list of files it changed, and the switch does not count as a
-failed try. If no other app may take over, the step ends with the reason and its work stays in the
-step's copy. **Settings → Usage limits** sets from which percent of a plan RigOne warns and moves
-work to another app.
+RigOne saves the work so far and carries on in another agent app you allowed. Set the order under
+**Fallback models** in **Settings → Models**, or for one agent in its own form. **Settings → Auto**
+sets from which percent of a plan RigOne warns and switches agent apps. If no other app may take over,
+the work waits for the reset.
 
-### Approve everything
-
-Write "approve everything" in a goal's conversation and nothing in that goal waits for your
-approval again, also after a restart. The plan header shows it, with **Undo**.
+![Plan limits of Claude Code: the 5-hour limit at 34% and the weekly limit at 21%.](../public/screenshots/plan-limits.webp)
 
 ### Pause, take over, stop
 
-- **Take over** stops the Lead's current reply; the goal keeps going.
-- **Stop ▾ → Pause Auto** starts no new work until you press **Resume**.
-- **Stop ▾ → Stop Auto** asks first, then saves the goal where it reached.
+- **Take over** stops OneBrain's current reply; running workflows keep going.
+- **Pause Auto** starts no new work until you press **Resume**.
+- **Stop Auto** asks first, then saves the goal where it reached.
 
 ### Full access
 
-**Full access for agents (YOLO)** in **Settings → Auto** is on by default: agents skip their own
-permission prompts, like when you run them with YOLO in a terminal. Every step still works in its
-own copy of your code, and secrets stay out of command lines. Turn it off to let each agent app use
-its own safer permission mode. Outside Auto, **YOLO mode** in the model pill makes the same choice
-for one conversation.
+**Full access for agents (YOLO)** in **Settings → Auto** lets agents act without asking, using your
+sign-ins, like when you run them with YOLO in a terminal. It is on by default. Every step still works in its own copy of
+your code, and secrets stay out of command lines. Turn it off to let each agent app use its own safer
+permission mode. **YOLO mode** in the model button makes the same choice for one conversation.
 
 ### Needs you
 
-Every decision that waits for you sits in one list, **Needs you**. Each card says what happens after
-each answer. macOS tells you when a decision waits while RigOne is in the background.
-
-| Card | Asks |
-| --- | --- |
-| **Question** | Something the Lead needs to know |
-| **Approval** | Let a part write outside its copy, or take an outward action? |
-| **Retry** | Allow one more try? |
-| **Design review** | Look at a changed screen, comment on it, or approve it |
-| **Failing tests** | Tests outside this goal fail: fix them, update to main, or pause |
-| **Usage limit** | Wait for the reset, or use another agent app? |
-| **Recorded gap** | Accept a part with a known gap? |
+Every decision that waits for you sits in one list, **Needs you**: questions, approvals, design
+reviews and results to confirm. Send your answer, or **Dismiss** a question without answering it.
+macOS tells you when a decision waits while RigOne is in the background.
 
 ### Design review
 
-When a part changes the interface, **Needs you** shows **Design review**. It opens on the agent's
-screenshots: the agent captures each screen signed in, with realistic data, in its own copy, and the
-review says what changed and where to look in the app.
+When a part changes the interface, **Needs you** shows **Design review** with the agent's screenshots
+of each changed screen, before and after.
 
-- **Comment on a screenshot.** Pin comments on a screen and send them. The same agent fixes them
-  while the review stays open; new screenshots replace the old ones, and before and after are kept.
-- **Live.** In projects with a real web page, **Live** starts the app. **Pick an element**, click it
-  on the page and write what should change. A desktop app is reviewed on screenshots.
-- **Approve design** ends that design for good. Checks run on the approved version without asking
-  you again.
-- If the preview cannot start, the review still opens, says why and switches to screenshots, so a
-  goal never stalls on a design.
-- Turn the review off with **Review the design before interface changes are recorded** in
-  **Settings → Auto**.
+- **Comment on a spot.** Click the screenshot where something should change, write what, and send it.
+  The same agent fixes it.
+- **Open preview** starts the page, when the project has one, so you can try it.
+- Approve it when it is right.
 
 ### When a part keeps failing
 
-After three failed tries of one part, a card asks what next: **Try once more**, **Accept with a
-recorded gap**, **Carry it to the next stage** or **Exclude this part**. Tries stopped by a usage
-limit or by the computer do not count. A test that already passed on the same code is not run
-again, and before delivery one final check per repository verifies the whole goal; delivery is
-refused if it failed or the code moved since.
+RigOne stops repeating the same try and asks what to do. A part you accept as it is stays marked
+**Accepted with a recorded gap**, so the goal never looks more finished than it is. You can also set
+**A final check** for a project: commands RigOne runs once on the finished result, before the goal
+closes.
 
-## Boards
+## Teams
 
-**Boards** (⌘9) are shared lists of work — for you, your team and your agents. You plan work on a
-board, start it with an agent, and see what it did and what it cost. Boards need a MonoOne account;
-**Explore a preview** shows a demo board without one.
+A **team** is a group of agents with roles that keeps working on one area — a launch, customer
+replies, invoices. A team belongs to a project folder, and each member can use a different agent app
+and model.
 
-![A sprint board, Product roadmap: Sprint 12 with its dates, days left and progress, and columns To do, In progress, Needs attention and Done with epics, features, stories, tasks and bugs, each card with its kind, its ID and what it cost.](../public/screenshots/boards.webp)
+![The Website launch team on its Work tab: a task that needs attention with Stop, two tasks to do, two finished ones and the activity since the last visit, with the Launch lead, Copywriter, Page builder and Quality checker beside them.](../public/screenshots/teams.webp)
 
-- **One state for everyone.** Items, comments and activity are kept on the MonoOne server, so every
-  member sees the same board.
-- **People.** A board in an organization is open to everyone in it. A private board can be moved
-  into an organization with **Share with an organization**.
-- **Offline.** Changes wait on your Mac and are sent when the connection returns.
+### Start a team
 
-### Kinds of items
+Press **New team** (⇧⌘N) and say in one sentence what to look after or what to prepare. RigOne plans
+the team in about half a minute. You can also start from a template, found by role or by result.
+Check the members and press **Create team**.
 
-Each item has a kind, with its own icon and colour: **Epic**, **Feature**, **User story**,
-**Task** and **Bug**. Items nest the way most teams plan:
+### Work with a team
 
-- an **Epic** holds features,
-- a **Feature** holds user stories,
-- a **User story** holds tasks and bugs,
-- a **Bug** can also stand on its own.
+| Tab | Holds |
+| --- | --- |
+| **Results** | What the team finished. Accept a result or ask for changes |
+| **Work** | What needs you, what happens now, what comes next and what is finished |
+| **Calendar** | Routines and planned work |
+| **Chat** | Talk to the lead of the team, or to one member |
 
-When you create an item, choose its **Kind of item** and where it **Sits under**. An epic, feature or
-story lists its **Items inside** and offers to add only the kinds that fit, such as **Add user
-story** or **Add bug**.
+- **Routines** repeat work, such as every weekday morning. Agree on them in chat or press **Add
+  routine**. They run while RigOne is open; a team on a server runs without your Mac.
+- **Keeps watch** — a team can watch something and act only when it changes.
+- **Files.** Give the team materials and connections. Preview what it makes right in RigOne.
+- **Share with a link** publishes a read-only copy of a result. Anyone with the link can read it until
+  the link expires or you revoke it.
 
-![The feature Item types opened in its window: status, due date, priority, assignees, tags, what it depends on, repository, workflow and model, its description, Items inside with two user stories, a task and a bug, with Add user story, Add task and Add bug, and two comments in Activity.](../public/screenshots/board-item.webp)
+### Rules and costs
 
-### Cost on every card
+**Customize** opens the settings of a team: its people and models, tools, what it knows, costs and
+goals, where it works and what it may do. Tools that only read run straight away. Tools that write
+ask you first, and you can allow one for good or go back to **Ask me every time**. A team stops when
+it reaches its spending limit.
 
-Every card shows what the agents spent on it and the tokens they used — such as `$2.89 · 332.3k
-tokens` — even when it is $0.00. A story, feature or epic adds up everything under it, so you see
-what a whole feature cost at a glance.
-
-### Board, list and filters
-
-**Board** shows columns you drag cards between; **List** shows the same items as a table. **Filters**
-(the icon at the top right) narrows the board to one **Person** or one **Kind**. Each item gets a
-short ID such as `PRO-12`.
-
-### Sprints and board settings
-
-**Board settings** (the gear next to **New task**) has a side menu: **General**, **People**,
-**Planning** and **Templates**.
-
-- **Planning** — **How work is planned**: Kanban, where tasks flow across the board, or **Sprints**,
-  where you plan work in rounds. Set the **Sprint length**, what happens **After a sprint closes**
-  (archive or delete finished tasks), and your **Columns** — name, colour and what each one is for.
-- **Templates** — a starting text for each kind, so every new bug or story begins the same way.
-- **People** — the owner and everyone with access, with their role (**Admin**, **Editor** or
-  **Viewer**) and **Remove**. Handing the board to another owner sits in **General**, behind a
-  confirmation.
-
-![Board settings on Planning, with the side menu General, People, Planning and Templates: Kanban chosen, a sprint length of two weeks, Archive finished tasks after a sprint, and five columns with a name, a colour and a role.](../public/screenshots/board-settings.webp)
-
-With sprints on, a compact header shows the sprint with a switcher for active, planned and closed
-sprints, its dates, days left, progress and goal. The **Backlog** groups tasks into the active
-sprint, planned sprints and the backlog; move a task with **Move to…** or by dragging. **Create
-sprint**, **Start** and **Close sprint** move the work along, and unfinished tasks move to the next
-planned sprint. Only the
-owner changes these settings, and every member of a shared board sees the same ones.
-
-### Agents on a board
-
-- **Run with Auto** on a card, or the **Runs** tab of an item, starts it as a workflow or an Auto
-  goal in a folder on your Mac. Progress shows on the board for every member.
-- **From a conversation.** Ask the Lead to put the work on a board, and it creates the item itself,
-  with a short title, a structured description and acceptance criteria.
-- **Agent replies** appear in the item as a thread, apart from what people wrote.
-- A question from the agent appears in the item; any editor can answer it there.
-- On a board of a [team project](#team-projects), **Run with Auto** asks where it runs (**This
-  computer** or **Another member's computer**), the **Responsible person**, the folder of each
-  repository on that computer and the **Agent role**. **Show setup** lists the exact configuration
-  the task starts with; it does not change while the task runs.
+**Close team** puts a team away with its history, and **Restore** brings it back.
 
 ## Team projects
 
 A folder can stay private, or belong to a project of an organization so a team shares one setup.
-Both need a MonoOne account; a private folder works without one.
+This needs a RigOne account; a private folder works without one.
 
 ### Organizations
 
-**Settings → Organizations** lists **Your organizations**. **Create organization** makes one; open
-it to **Invite person** by email, see **Members** and **Invitations**, and **Revoke invitation**.
-The person gets an email asking them to sign in to RigOne with that address and accept in
-**Settings → Organizations**. People are **Owner**, **Admin** or **Member**; an invitation joins as a
-Member. Everyone in an organization opens every board, project and library item it owns.
+**Settings → Your organizations** lists your organizations and the invitations waiting for you.
+**Create organization** makes one; open it to **Invite person** by email and to see its members and
+invitations. People are **Owner**, **Admin** or **Member**. An organization also has pages for project
+access, its library, computers, connections, plan and payments, security and activity.
 
 ### Connect a folder
 
@@ -536,45 +531,38 @@ on this Mac. Where the folder lives is kept on each computer and never shared.
 
 ### Share skills, agents and workflows
 
-**Share** on Skills, Agents, Materials, Workflows and Settings → Connections offers a skill, an agent
-role, a set of materials, a workflow or a connection definition to others. Before anything is sent,
-RigOne replaces your home folder with `~` and removes text that looks like a secret.
+**Share** on a skill, an agent, a set of materials or a workflow offers it to the others. Pick the
+**Organization** and **Project**, then **Review files** shows exactly what leaves your Mac. RigOne
+stops when a file has something that looks like a secret or a path to a personal folder.
 
-- **Who can see it:** **Private**, **Project**, **Organization** or **Selected people**.
-- **What they may do:** **Use**, **Use · Edit**, **Use · Edit · Share** or **Use · Edit · Share ·
-  Publish**.
-- **Review files** shows exactly what leaves your Mac. Nothing is sent until you **Confirm sharing**.
+Members see it in the **Organization library** and add it to their own project. When you change it,
+**Update shared version** replaces the version they see.
 
-Shared items are versioned. A change is a draft first: **Send for approval**, and the owner can
-**Approve** or **Reject** it; **Publish** is a separate step. **Compare latest** shows what changed,
-and the share dialog updates a shared item to a new version. A shared skill you use lands in the
-project you have open, under its own name, with all its files.
+### Work on other computers
 
-### Boards in a team project
-
-A new board is a **Private board** or belongs to an **Organization** and **Project**, and follows
-that project's access. **Access and project** on the board adds guests as **Viewer** or **Editor**;
-viewers cannot start runs. Board content and organization projects are kept on the MonoOne
-server as plain data, so every member sees the same state.
+**Settings → Organization → Computers** lists the Macs and servers that can run your organization's
+tasks. Share your Mac there, or send a task to another computer. You can move a whole team between
+your Mac and the organization's server, with its rules, library and history. A team on the server
+keeps working while your Mac sleeps.
 
 ## Analytics and costs
 
-RigOne counts what your agents spend — per task, per board item, and over time in **Analytics**. You
+RigOne counts what your agents spend — per task and over time in **Analytics**. You
 always know what a piece of work cost, and where the money and tokens go.
 
 ### What a task has spent
 
-The amount beside the model, under the message field, is what this task has spent so far — $0.00
-included. Click it to see **Spent on this task**: the exact amount across the whole task, including
-the workflows it started, **Tokens**, how much came **From cache** and **Agent time**.
+**Task options** beside the message field show **Spent on this task**: the exact amount across the
+whole task, including the workflows it started, the tokens, how much came from cache and the agent
+time. The same panel shows the folder, where the task runs and who can see it.
 
-![Ship a feature at work, with Spent on this task opened above the message field: $0.60 from two agent turns across the whole task, 231k tokens with 82% from cache, and four minutes of agent time.](../public/screenshots/task-spend.webp)
+![Task options of Ship a feature: Materials, Repositories, Usage with Spent on this task $0.60, 231k tokens with 82% from cache and four minutes of agent time, and Task details.](../public/screenshots/task-spend.webp)
 
 A step shows its own cost in its header, too (see [Reviewing a step](#reviewing-a-step)).
 
 ### The Analytics screen
 
-Open **Analytics** from the rail or with ⌘K. Pick a **Period**: **7 days**, **30 days**, **90
+Open **Analytics** from the Project workshop or with ⌘K. Pick a **Period**: **7 days**, **30 days**, **90
 days**, **All time** or **Custom** — click two dates to set a range.
 
 ![The Analytics screen over 30 days: $183.52 spent in 408 agent turns, 44.3M tokens with 81% read from cache, 9 tasks and 11 hours of agent time, a bar chart of spend per day, Apps with Claude Code, Codex, Gemini CLI and OpenCode, Models, Effort and People, and Spend per task led by Export invoices as CSV.](../public/screenshots/analytics.webp)
@@ -589,18 +577,19 @@ days**, **All time** or **Custom** — click two dates to set a range.
 Good to know:
 
 - A turn whose price RigOne does not know is not in the total, and Analytics says so.
-- Lead turns record no person, so they show as **Not recorded** under people.
-- On a board, every card carries its own cost — see [Boards](#cost-on-every-card).
+- OneBrain's turns record no person, so they show as **Not recorded** under people.
 
 ## Triggers
 
-**Triggers** (⌘4) start a workflow without you pressing Run. The source is **Linear**, where an issue
-newly assigned to you starts one run, or **Discord**, where a mention of your bot starts one (with the
-[Discord plugin](#plugins) installed).
+**Triggers** (⌘5) start a workflow without you pressing Run. There are three sources: a **Schedule**,
+such as every hour, every 5 hours or every day at a set time; **Linear**, where an issue newly assigned
+to you starts one run; and **Discord**, where a mention of your bot starts one (with the Discord plugin
+from the [Marketplace](#marketplace)).
 
 ![Triggers › Edit Linear trigger on its own page: Connector Linear, the environment variable with Test connection, When an issue is assigned to you, the workspace, Check every and the workflow, with Delete, Cancel and Save.](../public/screenshots/trigger-form.webp)
 
-Press **Create trigger**, then set:
+Press **Create trigger** and choose the connector. A schedule needs only the time, the workspace and
+the workflow. For Linear, set:
 
 - **Environment variable name** — where your Linear key is. RigOne also reads it from
   `~/.rig-one/env` when the app has no such variable. **Test connection** checks it.
@@ -623,18 +612,18 @@ run can reply in Discord, and the bot never starts a run from its own messages.
 Click a step in the plan to open it. You see what it was given, what it said, what it changed and
 what it cost. Under **Changed lines** it reads like a review in your editor.
 
-![The Fix step of Ship a feature: the changed lines of validate.ts and its test, a comment on line 15 asking to strip zero-width spaces, and Send comments to the agent.](../public/screenshots/review.webp)
+![The Fix step of Ship a feature: the changed lines of validate.ts and its test, a comment on a line, and one comment waiting to be sent to the agent.](../public/screenshots/review.webp)
 
 - **Comment on a line.** Click a line, write a comment, then **Send comments to the agent**. The
   agent gets one message naming every file and line, and carries on.
 - **Open in editor** opens the file at that line in your own editor.
-- **Functions changed** lists each changed function and where it is used.
+- **Functions and types changed** are listed with every place that uses them.
 - **Preview this step.** Type your start command — such as `npm run dev -- --port $PORT` — and press
   **Start the app from this step**, then **Open preview**.
 - **Saved versions.** RigOne keeps a version after each turn. **Go back to this version** restores
   one, and keeps what is there now too.
 
-![The Fix step: two changed functions used in two places each, the app running from the step at a local address with Open preview, and three saved versions of the files.](../public/screenshots/review-tools.webp)
+![The Fix step: two functions and types changed, the sign-up page of the app running from the step under Preview this step, and three saved versions of the files.](../public/screenshots/review-tools.webp)
 
 If two steps changed the same file differently, nothing is mixed: RigOne names the step and the
 files, and keeps both versions.
@@ -655,13 +644,18 @@ approved**.
 A **review** is a step where another agent — often from another vendor — reads the work. In Auto, a
 failed review sends the work back for a fix.
 
+**Formal checks** is a plugin from the [Marketplace](#marketplace) that checks the rules of a project
+on demand from an Auto goal.
+
 ## Where the changes go
 
 Each step works in its own copy of your code, so agents never trip over each other. When the run
 ends, the work is combined on one new branch in your project.
 
-- A workflow pushes nothing. Only Auto pushes and opens a pull request, and only when you allow it.
-- Nothing reaches your own branch until you merge it.
+- A workflow pushes nothing. A pull request is opened only when you ask for it or allow it.
+- Nothing reaches your own branch until you merge it — or until you choose **Merge it right away** for
+  a project; see [OneBrain](#from-a-task-to-your-branch).
+- RigOne can watch an open pull request and tell you what happens to it.
 - If two steps changed one file differently, both copies are kept and RigOne tells you where.
 - Old copies are cleaned up on their own when the disk runs low (see [Storage](#storage)).
 
@@ -679,15 +673,17 @@ RigOne treats a failed run as a product failure, not terminal noise. It never do
 ### What leaves your Mac
 
 RigOne runs on your Mac and works in your folders. The agents it starts send what they read to
-their own providers, exactly as in a terminal. A trigger talks to Linear or Discord with your key.
-Boards and organizations keep their content on the MonoOne server, and Remote access connects your
-phone through the MonoOne relay. The plugin store reads its list from rig-one.io and keeps the last
-copy for offline use. RigOne itself sends no analytics anywhere — the Analytics screen is computed on your Mac.
+their own providers, exactly as in a terminal. A trigger or a connection talks to its service with
+your key or sign-in. Organizations keep what you share on the MonoOne server, and Remote access
+connects your phone through the MonoOne relay. A result you share with a link is stored in readable
+form until the link expires or you revoke it. The plugin store reads its list from rig-one.io and
+keeps the last copy for offline use. A problem report goes out only when you send it, and you see
+everything in it first. RigOne itself sends no analytics anywhere — the Analytics screen is computed on your Mac.
 
 ## Agents
 
-An agent is a role you define once and use in any workflow. **Agents** (⌘1) lists them with their
-access, model and effort. Click one to read it; press **Edit** to change it.
+An agent is a role you define once and use in any workflow. **Agents** (⌘1, in the Project workshop) lists them with
+their access, model and effort. Click one to read it; press **Edit** to change it.
 
 ![Builder opened read-only: its instructions, model, access, and skills and connections, with Share, Evaluate, Duplicate, Delete and Edit at the top.](../public/screenshots/agent-detail.webp)
 
@@ -695,7 +691,8 @@ access, model and effort. Click one to read it; press **Edit** to change it.
 
 - **Role** — a **Name**, **What it does** and **Instructions**.
 - **Model** — the agent app, model and effort. The list comes from your installed app. You can also
-  send it through your own **Model gateway**, or use a local model through Ollama.
+  send it through your own **Model gateway**, use a local model through Ollama or LM Studio, and set
+  **Fallback models** that take over at a usage limit.
 - **Access** — **Can it change files**: **Look only**, **Ask first** or **Work freely**. **Can it
   reach the web**: no, or read and search.
 - **Give up after** — 10 minutes, 30 minutes or no limit.
@@ -715,14 +712,14 @@ why, so you can fix it before you save.
 
 **Import setup** reads a project's own agent-app files — `.claude/`, `.codex/`, `.agents/` — and
 turns them into RigOne agents, skills and workflows. It only reads files; nothing runs. To copy from
-another RigOne project, choose **Import setup from project** in the project menu. Secrets and history
+another RigOne project, choose **Import setup from project** in the Project workshop. Secrets and history
 are never copied.
 
 ![The Agents screen: Scout, Builder, Needle and Second opinion in a list, each with its file access, model and effort, under Create from description.](../public/screenshots/agents.webp)
 
 ## Workflows
 
-A workflow is what you build on the canvas and run again. **Workflows** (⌘2) lists them with their
+A workflow is what you build on the canvas and run again. **Workflows** (⌘2, in the Project workshop) lists them with their
 steps and how the last run ended. The play button runs one straight away.
 
 ![The Workflows screen: Ship a feature, Fix a bug and Review a pull request under Saved workflows, each with its description, steps, agents, how often it was used and its last run, and Share, Run, Duplicate and Delete.](../public/screenshots/workflows.webp)
@@ -747,7 +744,7 @@ Pick a tile to set it up in the panel on the right: **Who does this**, a **Name*
 More settings — where it works, timeout, what happens **If this step does not pass** — fold away
 until you need them. A check step has its **Command to run** and the tests it must confirm.
 
-![The step Fix selected on the canvas of Ship a feature, with its panel beside it: Builder under Who does this, its name and what to do, Materials, Plan set to Off, 14 more settings and Delete step.](../public/screenshots/workflow-step.webp)
+![The step Fix selected on the canvas of Ship a feature, with its panel beside it: Builder under Who does this, its name and what to do, Materials, 13 more settings and Delete step.](../public/screenshots/workflow-step.webp)
 
 **Workflow settings** in the header sets which files a fresh copy brings along and the workflow's
 context.
@@ -756,11 +753,11 @@ context.
 
 ## Overview
 
-**Overview** (G P) shows the whole project on one page. **Summary** comes first: six tiles —
-**Score**, **Agents**, **Workflows**, **Playbook**, **Changes** and **Triggers** — and **Needs your
-attention**, a short list of what to look at. Tabs hold the details.
+**Overview** (G P) shows the whole project on one page. **Summary** comes first: **Needs your
+attention**, a short list of what to look at, and one line each for **Score**, **Agents**,
+**Workflows**, **Playbook**, **Changes** and **Triggers**. Tabs hold the details.
 
-![Overview of client-website on the Summary tab: six tiles — Score, Agents, Workflows, Playbook, Changes and Triggers — and Needs your attention below them.](../public/screenshots/project.webp)
+![Overview of client-website on the Summary tab: Needs your attention, and below it a line each for Score, Agents, Workflows, Playbook, Changes and Triggers.](../public/screenshots/project.webp)
 
 - **Score** — how easily agents find their way in this project; see [Score](#score).
 - **Repository** — branch, changes, branches, size on disk and largest folders.
@@ -774,7 +771,7 @@ attention**, a short list of what to look at. Tabs hold the details.
 
 ### Generate project setup
 
-**Generate project setup** — the sparkle in the rail — reads your repository and proposes agents,
+**Generate project setup**, in the [Project workshop](#project-workshop), reads your repository and proposes agents,
 skills and workflows for it. Add your own guidance if you like, press **Generate project setup**, and
 talk to the lead agent to adjust. Nothing changes until you choose **Apply setup**; **Undo** brings
 back the files from before.
@@ -827,13 +824,13 @@ criterion under 100 has at least one.
 
 The result also shows elsewhere:
 
-- The **Score** tile on the Overview **Summary**, with the verdict or **Not analysed yet**.
-- **Needs your attention**, when the weakest criterion is under 50: **Weakest point** with an
-  **Open** button.
+- The **Score** line on the Overview **Summary**, with the verdict or **Not analysed yet**.
+- **Needs your attention**, when the weakest criterion is under 50: **Weakest point** with its
+  name and score.
 
 ### Fix a weak spot
 
-**Run a fix** (▷) beside a criterion opens a new task named **Fix:** and the criterion, and hands the Lead
+**Run a fix** (▷) beside a criterion opens a new task named **Fix:** and the criterion, and hands the agent
 the finding and the recommendations, asking it to make the change and check that it works. It is an
 ordinary task: you watch it, answer its questions and review what it changed. Analyse again
 afterwards to see the new score.
@@ -860,8 +857,8 @@ choose Claude Code or Codex yourself. OpenCode is not used for Score.
 
 ## Lab
 
-**Lab** (⌘7) tells you whether a change to an agent, skill or workflow made the work better — on
-cases from your own code, not a generic benchmark. Lab is a [plugin](#plugins), installed by default;
+**Lab** (⌘8) tells you whether a change to an agent, skill or workflow made the work better — on
+cases from your own code, not a generic benchmark. Lab is a [plugin](#marketplace), installed by default;
 with it off, its screen and search entry are gone.
 
 ![The Lab set Scout on sign-up bugs on its own page: cases in two columns, Scout today and Scout with Opus, with passed and did-not-pass marks, What tells the columns apart and What did not pass.](../public/screenshots/lab.webp)
@@ -877,38 +874,39 @@ with it off, its screen and search entry are gone.
 
 ## Playbook
 
-**Playbook** (⌘5, called Knowledge before 1.15.5) is what agents carry into their prompts. You stay in control: nothing an agent
-learns is used until you approve it.
+**Playbook** (⌘6) is what agents carry into their prompts. You stay in control: nothing an agent learns
+is used until you approve it.
 
-![The Playbook screen: Health in good shape, the tabs Waiting for you, Always in context, Used when they fit, What agents passed to each other and Earlier project notes, and suggested notes waiting for Keep or Discard.](../public/screenshots/knowledge.webp)
+![The Playbook screen: Health above the tabs Waiting for you, Instructions and notes, Skills, Shared files and Earlier notes, and suggested notes waiting for Keep or Discard.](../public/screenshots/knowledge.webp)
 
 - **Waiting for you** — notes agents suggested. **Keep** or **Discard** each one.
-- **Always in context** — your instruction files (`AGENTS.md`, `CLAUDE.md`) and kept notes. They go
-  into every prompt. **Stop using** takes a note out.
-- **Used when they fit** — skills. **Add a skill** from a link, your own text, or a sentence.
-- **What agents passed to each other** — the handoffs between steps, as plain files.
+- **Instructions and notes** — your instruction files (`AGENTS.md`, `CLAUDE.md`) and kept notes. They
+  go into every prompt. **Stop using** takes a note out.
+- **Skills** — used when they fit the work. **Add a skill** from a link, your own text, or a sentence.
+- **Shared files** — what steps passed to each other, as plain files.
+- **Earlier notes** — notes this project kept before.
 
-![The Always in context tab of Playbook: AGENTS.md and CLAUDE.md with their sizes, and two notes in use, each with Stop using.](../public/screenshots/knowledge-always.webp)
+![The Instructions and notes tab of Playbook: AGENTS.md and CLAUDE.md with their sizes, and two notes in use, each with Stop using.](../public/screenshots/knowledge-always.webp)
 
 ### Health
 
-**Health** says how much every prompt carries — aim for under 40 KB — and flags knowledge that is
-**too much**, **out of date** or **not pulling its weight**, with a button to fix each finding.
+**Health** says how much every prompt carries and flags knowledge that is too much, out of date or not
+pulling its weight, with a button to fix each finding.
 
-![Playbook Health: five things to look at, each marked out of date or not pulling its weight, with the notes folded under each and Take out of prompts or Review them, above the tabs.](../public/screenshots/knowledge-health.webp)
+![Playbook Health: five things to look at, with the notes folded under each and Take out of prompts or Review them, above the tabs.](../public/screenshots/knowledge-health.webp)
 
 ## Materials
 
-**Materials** (⌘6, called Context before 1.15.5) holds named sets of material for agents: requirements, notes, screenshots, PDFs.
+**Materials** (⌘7) holds named sets of material for agents: requirements, notes, screenshots, PDFs.
 
 ![The Materials screen: Active and Archived, three sets — two ready, each with Share, and one not prepared yet — each with Archive, and the field to name a new set.](../public/screenshots/context.webp)
 
 1. Name a set and press **＋ Create**.
 2. Paste text or screenshots, or **Add files**.
-3. Press **Build context** — RigOne organises it into topics, findings and open questions.
+3. Press **Prepare materials** — an agent organises it into topics, findings and open questions.
 4. Attach the set to a step, a workflow or a conversation (**Materials** under the message field).
 
-A run keeps the version it started with, so rebuilding a set never changes a run in progress.
+A run keeps the version it started with, so preparing a set again never changes a run in progress.
 
 ## Skills
 
@@ -917,54 +915,81 @@ A run keeps the version it started with, so rebuilding a set never changes a run
 
 ![The Skills screen: three skills of the project in a list, and release-notes open on the right, read only, with its instructions and Share.](../public/screenshots/skills.webp)
 
+## Marketplace
+
+**Marketplace**, in the side panel, has ready parts for your project under **Agents**, **Plugins**,
+**Connections**, **Skills** and **Workflows**.
+
+![The Marketplace on its Agents tab: Who do you need today?, with Code reviewer, Bug hunter, Security auditor and Release manager, each with Add.](../public/screenshots/marketplace.webp)
+
+- **Agents** — read how one works before you **Add** it to your project. Ready agents only read
+  through your connections.
+- **Plugins** — signed packages that add a part to RigOne; RigOne refuses anything else. **Lab** comes
+  installed. A change works after RigOne restarts.
+- **Connections** — services such as GitHub or Linear. You sign in with the service or paste a key;
+  see [Connections](#connections).
+
 ## Settings
 
-**Settings** (⌘8) sets what RigOne does by default. Its pages come in five groups:
+**Settings** (⌘9 or ⌘,) sets what RigOne does by default. Its pages come in six groups:
 
 | Group | Pages |
 | --- | --- |
-| **Work** | Runs, Auto, Limits |
+| **Work** | Runs, Auto, Chrome, Limits, Screen recordings |
 | **Project** | Project, Score, Connections |
-| **Agents** | Agent apps, and a page each for Claude Code, Codex, OpenCode and Gemini CLI |
-| **Account** | Account, Organizations, GitHub, Remote access |
-| **App** | Appearance, Keyboard shortcuts, Storage, Health check, About |
-
-Newer pages sit beside them: **Usage limits**, **Plugins** and **Experimental**.
+| **Agents** | Agent apps, Models, and a page for each agent app |
+| **Account** | Account, About you, GitHub, Remote access |
+| **Organization** | Your organizations, and the pages of the one you pick |
+| **App** | Appearance, Voice, Keyboard shortcuts, Task windows, Feature flags, Storage, Health check, About |
 
 ### Runs
 
-- **Spending** — **Warn about spending** and the amount to warn at. Off by default.
-- **Sound** — play a sound when a run ends or an Auto goal is finished; pick one of five and listen.
-- **History** — how many past runs to keep, and whether to learn from runs.
+- **Warn about spending** and the amount to warn at. Off by default. RigOne warns; it does not stop
+  the run.
+- **Minutes for task planning** — breaking a goal into tasks stops after this long.
+- **Past runs to keep per project**, and **Learn from runs by default**.
+- **Sound** — play a sound when a run ends or an Auto goal is finished.
 
-![Settings → Runs: Warn about spending and the default budget warning, Minutes for task planning, Past runs to keep per project and Learn from runs by default.](../public/screenshots/settings-runs.webp)
+![Settings → Runs: Warn about spending, Minutes for task planning, Past runs to keep per project, Learn from runs by default, the sound and the tour.](../public/screenshots/settings-runs.webp)
 
 ### Auto
 
-What Auto may do: **Full access for agents (YOLO)**, the design review, and **Resume goals after
-RigOne restarts** — all on by default. **Allowed credential files** lists files steps may read, such
-as a private registry `.npmrc`.
+- **Access** — **Full access for agents (YOLO)** and **Go on with interrupted work**.
+- **Usage limits** — **Warn about usage limits**, and from which percent of a plan to **Switch agent
+  apps**.
+- **Computer and browser** — agents can use apps on your Mac and pages in a browser. Using apps needs
+  the macOS **Screen Recording** and **Accessibility** permissions, and you choose the apps. The
+  browser tools need Node.js and Google Chrome, and never touch your own Chrome profile.
+- **Allowed credential files** lists files steps may read, such as a private registry `.npmrc`.
 
-![Settings → Auto: under Access, Full access for agents (YOLO), the design review and Resume goals after RigOne restarts switched on, and the credential file exceptions.](../public/screenshots/settings-auto.webp)
+![Settings → Auto: Access with Full access for agents and Go on with interrupted work, Usage limits, and Computer and browser with the macOS permissions and the apps agents may control.](../public/screenshots/settings-auto.webp)
 
-### Usage limits
+### Chrome
 
-**Warn about usage limits** turns the warning on or off, and the percent (50 to 100) sets from where
-RigOne warns and moves Auto work to another agent app.
+Let agents work in your own Chrome, with your sign-ins. Press **Connect Chrome**, add the RigOne
+extension, then share one tab, a tab group or a whole Chrome profile you use for work from the RigOne
+panel in Chrome. Here you choose who may use each shared tab, and **Take the tab back** at any time.
+
+### Screen recordings
+
+Record your screen and voice in the message field to show an agent what you mean. The transcript is
+made on your Mac. The agent reads it and looks at the frames it needs. This page downloads the
+transcript model, shows the macOS permissions and deletes recordings. They are deleted with their
+conversation, or after 30 days.
 
 ### Limits
 
-How much runs at once on this Mac: agents, runs, light checks and builds. RigOne suggests numbers
-for your computer.
+How much runs at once on this Mac: agents, checks and builds. RigOne suggests numbers for your
+computer.
 
-![Settings → Limits: Computer limits with the CPU in use, How many agents at once?, How many runs at once on this computer?, Light checks at once and Builds at once.](../public/screenshots/settings-limits.webp)
+![Settings → Limits: Computer limits with the CPU in use, How many agents at once?, Checks at once, Builds at once and Other computers.](../public/screenshots/settings-limits.webp)
 
 ### Project
 
-The default agent app, model and effort for new conversations, and which instruction files
-(`AGENTS.md`, `CLAUDE.md`) agents read.
+The default agent app, model and effort for new conversations, the default agent for Auto, which
+instruction files (`AGENTS.md`, `CLAUDE.md`) agents read, and what happens **When a task is done**.
 
-![Settings → Project: Default conversation with the Claude Code, Codex, OpenCode and Gemini CLI tabs, the models and the effort, and Project instructions turned on.](../public/screenshots/settings-project.webp)
+![Settings → Project: Default conversation with a tab for each agent app, the models and the effort, Screen recordings and Default agent.](../public/screenshots/settings-project.webp)
 
 ### Score settings
 
@@ -976,58 +1001,86 @@ again** (only when you ask, every day, week or month) and which agent app, model
 
 ### Connections
 
-The tool servers (MCP) agents may use in this project, each with a switch. Add one directly, or
-**Import connections** from your Claude Code or Codex settings.
+The services and tool servers (MCP) agents may use in this project, each with a switch. **Add from
+catalog** offers common services; under **More options** you add your own server or **Import
+connections** from your Claude Code or Codex settings. Keys and sign-ins are kept in the macOS
+Keychain.
 
-![Settings → Connections: github, linear and playwright, each with a switch, its address and access key, and Import connections and Refresh list.](../public/screenshots/settings-connections.webp)
+You choose connections for each task, or turn on **Always add to new tasks**. Tools that only read run
+straight away. Tools that write ask you first.
+
+![Settings → Connections: Add from catalog, and github, linear and playwright, each with a switch.](../public/screenshots/settings-connections.webp)
 
 ### Agent apps
 
-Update your agent apps in one place — RigOne only updates an app nobody is using.
-Pick the editor **Open in** uses, and add **Model gateways**. Each agent app has its own page with its
-sign-in, default model, tool servers and how much of its plan is used.
+Install, sign in to and update your agent apps in one place — RigOne only updates an app nobody is
+using. Pick the editor **Open in** uses, and add **Model gateways** such as LiteLLM.
+
+![Settings → Agent apps: Claude Code, Codex, OpenCode, Gemini CLI, Antigravity CLI and GitHub Copilot CLI, with Update all, automatic updates and the editor.](../public/screenshots/settings-agent-apps.webp)
+
+| Agent app | Good to know |
+| --- | --- |
+| **Claude Code**, **Codex** | You can add several accounts and choose one for a project |
+| **OpenCode** | Uses the providers you signed in to there |
+| **Gemini CLI**, **Antigravity CLI** | With a Google AI Pro or Ultra plan, use Antigravity CLI |
+| **GitHub Copilot CLI** | Uses your Copilot plan |
+| **ACP agents** | Other agents that speak ACP, such as Cursor, Goose or Qwen, or your own |
+
+Each app has its own page with its sign-in, default model, tool servers and how much of its plan is
+used. **Models** sets the **Fallback models** that take over when an app reaches its limit.
 
 ![Settings → Claude Code: Setup with its version and sign-in, Updates, Usage with the 5-hour and weekly use of the plan, and the models, tool servers, plugins and skills Claude Code has set up.](../public/screenshots/settings-provider.webp)
 
 ### Account and GitHub
 
-**Account** is the MonoOne account for Boards, [team projects](#team-projects) and Remote access:
-**Sign in to your MonoOne account**, or **Create an account**. **Organizations** manages your
-organizations and their people. **GitHub** shows which GitHub account RigOne uses for this project
+**Account** is your RigOne account for [organizations](#team-projects), sharing and Remote access. **About
+you** shows what your agents remember about you, and lets you clear it. **GitHub** shows which GitHub account RigOne uses for this project
 and what it may do.
 
 ![Settings → GitHub: the account acme-dev with Open on GitHub and Refresh, and its username, name, account type, sign-in, permissions, the account for client-website and the accounts signed in on this Mac.](../public/screenshots/settings-github.webp)
 
 ### Appearance
 
-Choose the app language, **Light & dark** (**System**, **Light** or **Dark**), the **Accent color**,
-and the **Conversation view** (**Terminal** or **Agent chat**).
+![Settings → Appearance: Theme with Seasons, Desert, No background and Create your own, a theme for each place, Reduce motion, the app language, the mode and the accent color.](../public/screenshots/settings.webp)
+
+- **Theme** — **Seasons** follows the date, **Desert** is a world of its own, and **No background**
+  keeps it plain. Set one theme everywhere, or a different one for Marketplace, Teams, Conversations
+  and OneBrain.
+- **Create your own** — describe a world in one sentence and RigOne makes it, with a live preview. It
+  checks that text stays readable by day and by night.
+- The app language, light or dark mode, the accent color, **Reduce motion** and the **Conversation
+  view** (**Terminal** or **Agent chat**).
+
+### Voice
+
+Talk to RigOne instead of typing: open screens, press buttons, dictate messages and hear short
+answers. Turn voice on from the rail, or hold **Ctrl+Shift+Space** to talk. Here you choose the
+language, the voice that reads the answers and the model behind it. Voice needs macOS 26 or later.
 
 ### Storage
 
-How much disk RigOne uses, part by part — run records, boards, the build cache, each step's saved
-state and evidence — and at least how much can be freed. **Clean now** removes what builds can make
-again. Evidence of finished runs and goals is removed after three days, a finished Auto goal frees
+How much disk RigOne uses, part by part — work copies, the build cache, run records, evidence and
+conversations — and at least how much can be freed. **Clean now** removes what builds can make
+again. Old evidence is removed on its own, a finished Auto goal frees
 its temporary copies, and RigOne also cleans up on its own when the disk runs low.
 
-![Settings → Storage: the space each part uses — work copies, build cache, run records, evidence, conversations and lead workspaces — the free space on the disk, and Clean now with the last clean-up.](../public/screenshots/settings-storage.webp)
+![Settings → Storage: the space each part uses — work copies, build cache, run records, evidence, conversations and OneBrain workspaces — the free space on the disk, and Clean now with the last clean-up.](../public/screenshots/settings-storage.webp)
 
-### Plugins
+### Feature flags
 
-**Settings → Plugins** works like a store, with **Installed** and **Store** tabs and search. Each
-plugin has its own page with its author, what it needs, a description, screenshots and ratings, and
-**Install** or **Uninstall**. Packages are signed, and RigOne refuses anything else. A plugin can have
-its own settings, give agents tools and feed triggers; its keys stay in the plugin's own process. The
-change works after RigOne restarts. **Lab** comes installed; **Discord** is in the store.
+Parts of RigOne that are still being tried out, such as [Task windows](#task-windows-experimental) and
+**Whiteboard**. They are off until you turn them on, and may change or disappear.
 
 ### About
 
 Your version, **updates** (see [Updating](#updating)), and **Copy diagnostics** for a bug report.
+**Report a problem** sends a report to the RigOne team without an account, and shows you all of it
+before it goes out.
 
 ## Remote access
 
 Follow and steer your work from your phone or tablet while RigOne runs on your Mac. It needs a
-MonoOne account.
+RigOne account.
 
 ![Settings → Remote access: connected, one paired iPhone with View and control and Revoke, what your phone can do, Face ID or Touch ID always on, and the projects available remotely.](../public/screenshots/settings-remote.webp)
 
@@ -1043,22 +1096,16 @@ MonoOne account.
 
 ### What your phone can do
 
-The phone app has one menu: the project picker at the top, then the project's conversations with
-the Lead first, then **Overview**, **Work**, **Boards**, **Limits**, **Mac**, **This device** and
-**Settings**. A project opens on its Lead conversation.
-
-- Answer the questions the Lead passes on to you. Questions agents ask inside their own runs stay
-  with the Lead.
-- Start a conversation or an Auto goal, message the Lead, or stop work.
-- Read your boards and comment on items.
-- See plan limits and how busy your Mac is.
-- Choose **System**, **Light** or **Dark** in **Settings → Appearance** on the phone.
+- Answer questions and approvals waiting in **Needs you**, also those of your teams.
+- Start an Auto goal, message OneBrain, or stop work.
+- Start a conversation or plan work.
+- See usage limits and how busy your Mac is.
 
 A page says whether what it shows is confirmed by your Mac. Every action you send shows where it
 stands: saved on the phone, waiting for the Mac, accepted, applied, refused or result unknown. An
 action with an unknown result is never sent a second time on its own.
 
-Face ID or Touch ID is always on. Writing outside a copy and full Auto access can only be approved on
+Face ID or Touch ID is always on. Full Auto access can only be granted on
 the Mac. **Revoke** removes a device at any time, and **Projects available remotely** chooses what
 the phone can reach.
 
@@ -1073,6 +1120,8 @@ Coming from a version older than 1.13.3? Download the DMG from the
 [latest release](https://github.com/monoone-dev/rig-one-landing-page/releases/latest) once and
 replace the app in Applications. Your agents, workflows and projects stay where they are. What
 changed in each version is in the [changelog](https://rig-one.io/changelog/).
+
+After a crash RigOne opens again and offers to send one report about it.
 
 Agent apps are updated separately, in **Settings → Agent apps**.
 
@@ -1089,7 +1138,7 @@ Everything RigOne keeps is plain files you can read.
 | The search index — safe to delete, it is rebuilt | `.rig-one/rig-one.db` |
 
 Agents, workflows and notes are Markdown and JSON, so they are safe to commit and diff cleanly.
-Board keys are kept in the macOS Keychain.
+Connection keys and sign-ins are kept in the macOS Keychain.
 
 ## Uninstall
 
@@ -1102,14 +1151,14 @@ Branches left by runs are ordinary Git branches; delete them with Git if you no 
 
 ## Troubleshooting
 
-**An agent app is not ready.** Open **Settings → Health check**. Run `claude`, `codex`, `opencode` or
-`gemini` once in Terminal to sign in, then press **Run again**.
+**An agent app is not ready.** Open **Settings → Health check**. Install or sign in to the app in
+**Settings → Agent apps**, then press **Check again**.
 
 **A run refuses to start and names a step.** Usually a model your agent app no longer offers, or a
 connection that is off. Fix that step and start again.
 
-**I pressed Enter and nothing ran.** The Lead talks and prepares. Real work starts with `/run` or in
-Auto.
+**Gemini CLI does not answer with a Google AI Pro or Ultra plan.** Google no longer serves those plans
+there. Use **Antigravity CLI**.
 
 **Auto seems stuck.** Open **Needs you** — a question may be waiting. A step that waits says what
 for: a free place, a build, or a usage-limit reset.
@@ -1117,16 +1166,18 @@ for: a free place, a build, or a usage-limit reset.
 **A step cannot read a credential file.** Add it to **Allowed credential files** in **Settings →
 Auto**.
 
-**The spend says $0.00.** Nothing with a known price has run in this task yet. Analytics leaves out
+**A task says it spent $0.00.** Nothing with a known price has run in this task yet. Analytics leaves out
 turns whose price RigOne does not know.
 
-**Boards, organizations or Remote access ask me to sign in.** They are the only parts that need an
-account. Sign in
-under **Settings → Account**.
+**Organizations, sharing or Remote access ask me to sign in.** They are the parts that need an
+account. Sign in under **Settings → Account**.
+
+**Where are my boards?** Boards were removed in RigOne 1.67. Use [OneBrain](#onebrain),
+[Teams](#teams) and tasks to plan and follow work.
 
 **My phone shows the pairing screen again.** Remove the phone in **Settings → Remote access** and
 pair it again.
 
-**Something else.** [Open an issue](https://github.com/monoone-dev/rig-one-landing-page/issues/new)
+**Something else.** Press **Report a problem** in **Settings → About**, or [open an issue](https://github.com/monoone-dev/rig-one-landing-page/issues/new)
 with your RigOne and macOS versions and what you expected. Issues are public: never paste keys,
 private code or diagnostics you have not read.

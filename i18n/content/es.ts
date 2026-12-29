@@ -963,7 +963,7 @@ export default {
           title: 'Partes y objeto del contrato',
           blocks: [
             'El contrato se celebra entre el licenciante indicado arriba, que publica RigOne con la marca MonoOne (“MonoOne”, “nosotros”), y la persona o empresa que instala o abre RigOne (“tú”). Si lo aceptas en nombre de una empresa u otra organización, confirmas que puedes representarla a estos efectos.',
-            'El contrato cubre la app RigOne para macOS con sus actualizaciones, su documentación y los plugins incluidos en la app (el “Programa”). El Programa es contenido digital en el sentido de la Ley polaca de derechos del consumidor, es decir, datos producidos y suministrados en formato digital. Las funciones de una cuenta MonoOne son servicios digitales; las describe el apartado 6.',
+            'El contrato cubre la app RigOne para macOS con sus actualizaciones, su documentación y los plugins incluidos en la app (el “Programa”). El Programa es contenido digital en el sentido de la Ley polaca de derechos del consumidor, es decir, datos producidos y suministrados en formato digital. Las funciones de una cuenta RigOne son servicios digitales; las describe el apartado 6.',
             'Celebras el contrato al hacer clic en <strong>Accept</strong> en la ventana que RigOne muestra la primera vez que lo abres. La ventana enlaza con el texto completo del contrato, que también está en esta página y que puedes guardar o imprimir en cualquier momento.',
           ],
         },
@@ -971,7 +971,7 @@ export default {
           title: 'Versiones con licencia AGPL y versiones con este contrato',
           blocks: [
             'Todas las versiones de RigOne anteriores a la primera que exige aceptar este contrato en pantalla al iniciar la app por primera vez se publicaron con la licencia GNU Affero General Public License versión 3 (AGPL-3.0). Esas versiones siguen sujetas a la AGPL-3.0, también después de que se publiquen otras más nuevas, junto con los derechos que esa licencia da a quienes las reciben, incluido el derecho al código fuente de esas versiones.',
-            'Este contrato se aplica desde la primera versión que exige aceptarlo en pantalla al iniciar la app por primera vez. Al aceptarlo, usas esa versión en las condiciones de este contrato. Esto no cambia tus derechos sobre las copias de las versiones publicadas con la AGPL-3.0.',
+            'Este contrato se aplica desde la primera versión que exige aceptarlo en pantalla al iniciar la app por primera vez. Al aceptarlo, usas esa versión en las condiciones de este contrato. Esto no cambia tus derechos sobre las copias de las versiones publicadas con la AGPL-3.0. En este apartado, “este contrato” incluye también sus versiones anteriores.',
             'El kit de herramientas para autores de plugins (SDK) y los plugins de ejemplo se ponen a disposición con la licencia MIT, cuyo texto los acompaña. Este contrato no los cubre.',
           ],
         },
@@ -1012,9 +1012,9 @@ export default {
           ],
         },
         services: {
-          title: 'Cuenta MonoOne, servicios de pago y datos personales',
+          title: 'Cuenta RigOne, servicios de pago y datos personales',
           blocks: [
-            'El Programa funciona sin cuenta. Boards, las organizaciones, los proyectos de equipo, compartir y Remote access necesitan una cuenta MonoOne. Estas funciones son servicios digitales que prestamos gratis en las condiciones de este contrato.',
+            'El Programa funciona sin cuenta. Las organizaciones, los proyectos de equipo, compartir y Remote access necesitan una cuenta RigOne. Estas funciones son servicios digitales que prestamos gratis en las condiciones de este contrato.',
             'Los servicios de pago, como el plan Team y los servidores de MonoOne, se prestan según las <a href="{terms}">condiciones de los servicios de pago</a>. Cuando usas un servidor de MonoOne, tratamos los datos de tu organización como encargado del tratamiento según el <a href="{dpa}">contrato de encargo del tratamiento</a>.',
             'Cómo tratamos los datos personales se describe en la <a href="{privacy}">política de privacidad</a>.',
           ],

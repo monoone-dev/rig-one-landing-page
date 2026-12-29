@@ -963,7 +963,7 @@ export default {
           title: 'Vertragsparteien und Vertragsgegenstand',
           blocks: [
             'Der Vertrag wird geschlossen zwischen dem oben genannten Lizenzgeber, der RigOne unter der Marke MonoOne herausgibt („MonoOne“, „wir“), und der Person oder dem Unternehmen, die oder das RigOne installiert oder öffnet („Sie“). Wenn Sie den Vertrag im Namen eines Unternehmens oder einer anderen Organisation annehmen, erklären Sie, dass Sie es oder sie insoweit vertreten dürfen.',
-            'Der Vertrag umfasst die App RigOne für macOS mit ihren Updates, ihrer Dokumentation und den in der App enthaltenen Plugins (das „Programm“). Das Programm ist ein digitaler Inhalt im Sinne des polnischen Verbraucherrechtegesetzes, also Daten, die in digitaler Form erstellt und bereitgestellt werden. Die Funktionen eines MonoOne-Kontos sind digitale Dienstleistungen; Abschnitt 6 beschreibt sie.',
+            'Der Vertrag umfasst die App RigOne für macOS mit ihren Updates, ihrer Dokumentation und den in der App enthaltenen Plugins (das „Programm“). Das Programm ist ein digitaler Inhalt im Sinne des polnischen Verbraucherrechtegesetzes, also Daten, die in digitaler Form erstellt und bereitgestellt werden. Die Funktionen eines RigOne-Kontos sind digitale Dienstleistungen; Abschnitt 6 beschreibt sie.',
             'Sie schließen den Vertrag, indem Sie im Fenster, das RigOne beim ersten Öffnen zeigt, auf <strong>Accept</strong> klicken. Das Fenster führt zum vollständigen Vertragstext, der auch auf dieser Seite steht und den Sie jederzeit speichern oder drucken können.',
           ],
         },
@@ -971,7 +971,7 @@ export default {
           title: 'Versionen unter der AGPL und Versionen unter diesem Vertrag',
           blocks: [
             'Alle RigOne-Versionen vor der ersten Version, die beim ersten Start auf einem Bildschirm Ihre Zustimmung zu diesem Vertrag verlangt, wurden unter der GNU Affero General Public License Version 3 (AGPL-3.0) veröffentlicht. Diese Versionen bleiben unter AGPL-3.0, auch nachdem neuere erschienen sind, zusammen mit den Rechten, die diese Lizenz ihren Empfängern gibt, einschließlich des Rechts auf den Quellcode dieser Versionen.',
-            'Dieser Vertrag gilt ab der ersten Version, die beim ersten Start auf einem Bildschirm Ihre Zustimmung verlangt. Wenn Sie ihn annehmen, nutzen Sie eine solche Version zu den Bedingungen dieses Vertrags. Ihre Rechte an Kopien von Versionen, die unter AGPL-3.0 veröffentlicht wurden, ändert das nicht.',
+            'Dieser Vertrag gilt ab der ersten Version, die beim ersten Start auf einem Bildschirm Ihre Zustimmung verlangt. Wenn Sie ihn annehmen, nutzen Sie eine solche Version zu den Bedingungen dieses Vertrags. Ihre Rechte an Kopien von Versionen, die unter AGPL-3.0 veröffentlicht wurden, ändert das nicht. In diesem Abschnitt umfasst „dieser Vertrag“ auch seine früheren Fassungen.',
             'Das Toolkit für Plugin-Autoren (SDK) und die Beispiel-Plugins werden unter der MIT-Lizenz bereitgestellt, deren Text ihnen beiliegt. Dieser Vertrag umfasst sie nicht.',
           ],
         },
@@ -1012,9 +1012,9 @@ export default {
           ],
         },
         services: {
-          title: 'MonoOne-Konto, kostenpflichtige Dienste und personenbezogene Daten',
+          title: 'RigOne-Konto, kostenpflichtige Dienste und personenbezogene Daten',
           blocks: [
-            'Das Programm funktioniert ohne Konto. Boards, Organisationen, Teamprojekte, Teilen und Fernzugriff brauchen ein MonoOne-Konto. Diese Funktionen sind digitale Dienstleistungen, die wir kostenlos zu den Bedingungen dieses Vertrags erbringen.',
+            'Das Programm funktioniert ohne Konto. Organisationen, Teamprojekte, Teilen und Fernzugriff brauchen ein RigOne-Konto. Diese Funktionen sind digitale Dienstleistungen, die wir kostenlos zu den Bedingungen dieses Vertrags erbringen.',
             'Kostenpflichtige Dienste wie der Plan Team und Server von MonoOne erbringen wir nach den <a href="{terms}">Bedingungen für kostenpflichtige Dienste</a>. Wenn Sie einen Server von MonoOne nutzen, verarbeiten wir die Daten Ihrer Organisation als Auftragsverarbeiter nach dem <a href="{dpa}">Auftragsverarbeitungsvertrag</a>.',
             'Wie wir personenbezogene Daten verarbeiten, beschreibt die <a href="{privacy}">Datenschutzerklärung</a>.',
           ],

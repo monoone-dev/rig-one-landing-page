@@ -963,7 +963,7 @@ export default {
           title: 'Partes e objeto do contrato',
           blocks: [
             'O contrato é celebrado entre o licenciante indicado acima, que publica o RigOne com a marca MonoOne (“MonoOne”, “nós”), e a pessoa ou empresa que instala ou abre o RigOne (“você”). Se você o aceita em nome de uma empresa ou de outra organização, declara que pode representá-la para esse fim.',
-            'O contrato abrange o app RigOne para macOS com as suas atualizações, a sua documentação e os plugins incluídos no app (o “Programa”). O Programa é conteúdo digital no sentido da Lei polonesa de Direitos do Consumidor, ou seja, dados produzidos e fornecidos em formato digital. Os recursos de uma conta MonoOne são serviços digitais; a seção 6 os descreve.',
+            'O contrato abrange o app RigOne para macOS com as suas atualizações, a sua documentação e os plugins incluídos no app (o “Programa”). O Programa é conteúdo digital no sentido da Lei polonesa de Direitos do Consumidor, ou seja, dados produzidos e fornecidos em formato digital. Os recursos de uma conta RigOne são serviços digitais; a seção 6 os descreve.',
             'Você celebra o contrato clicando em <strong>Accept</strong> na janela que o RigOne mostra na primeira vez que você o abre. A janela leva ao texto completo do contrato, que também está nesta página e que você pode salvar ou imprimir a qualquer momento.',
           ],
         },
@@ -971,7 +971,7 @@ export default {
           title: 'Versões sob a AGPL e versões sob este contrato',
           blocks: [
             'Todas as versões do RigOne anteriores à primeira que exige o aceite deste contrato em uma tela ao abrir o app pela primeira vez foram lançadas sob a GNU Affero General Public License versão 3 (AGPL-3.0). Essas versões continuam sob a AGPL-3.0, também depois do lançamento de versões mais novas, junto com os direitos que essa licença dá a quem as recebe, incluindo o direito ao código-fonte dessas versões.',
-            'Este contrato se aplica a partir da primeira versão que exige o aceite em uma tela ao abrir o app pela primeira vez. Ao aceitá-lo, você usa uma dessas versões nos termos deste contrato. Isso não altera os seus direitos sobre cópias das versões lançadas sob a AGPL-3.0.',
+            'Este contrato se aplica a partir da primeira versão que exige o aceite em uma tela ao abrir o app pela primeira vez. Ao aceitá-lo, você usa uma dessas versões nos termos deste contrato. Isso não altera os seus direitos sobre cópias das versões lançadas sob a AGPL-3.0. Nesta seção, “este contrato” inclui também as suas versões anteriores.',
             'O kit de ferramentas para autores de plugins (SDK) e os plugins de exemplo são disponibilizados sob a licença MIT, cujo texto os acompanha. Este contrato não os abrange.',
           ],
         },
@@ -1012,9 +1012,9 @@ export default {
           ],
         },
         services: {
-          title: 'Conta MonoOne, serviços pagos e dados pessoais',
+          title: 'Conta RigOne, serviços pagos e dados pessoais',
           blocks: [
-            'O Programa funciona sem conta. Boards, organizações, projetos de equipe, compartilhamento e Remote access precisam de uma conta MonoOne. Esses recursos são serviços digitais que prestamos gratuitamente nos termos deste contrato.',
+            'O Programa funciona sem conta. Organizações, projetos de equipe, compartilhamento e Remote access precisam de uma conta RigOne. Esses recursos são serviços digitais que prestamos gratuitamente nos termos deste contrato.',
             'Os serviços pagos, como o plano Team e os servidores da MonoOne, são prestados segundo os <a href="{terms}">termos dos serviços pagos</a>. Quando você usa um servidor da MonoOne, tratamos os dados da sua organização como operador, segundo o <a href="{dpa}">contrato de tratamento de dados</a>.',
             'A forma como tratamos dados pessoais está descrita na <a href="{privacy}">política de privacidade</a>.',
           ],

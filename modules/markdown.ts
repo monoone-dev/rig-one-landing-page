@@ -60,14 +60,14 @@ export interface Docs {
 // How the left navigation groups the guide's "##" sections, in reading order. Every section of
 // docs/user-guide.md must be in exactly one group, or the build fails.
 const docsGroups: { title: string, pages: string[] }[] = [
-  { title: 'Start here', pages: ['getting-started', 'tutorial-your-first-run-step-by-step', 'concepts'] },
-  { title: 'Your workspace', pages: ['the-window', 'onebrain', 'today', 'projects-side-by-side', 'search-and-keyboard-shortcuts'] },
-  { title: 'Run the work', pages: ['tasks', 'auto', 'teams', 'team-projects', 'analytics-and-costs', 'triggers'] },
-  { title: 'Review and trust', pages: ['reviewing-a-step', 'checks-and-reviews', 'where-the-changes-go', 'safety-model'] },
-  { title: 'Build your rig', pages: ['agents', 'workflows', 'overview', 'score', 'lab'] },
-  { title: 'What agents know', pages: ['playbook', 'materials', 'skills', 'marketplace'] },
+  { title: 'Start here', pages: ['getting-started', 'tutorial-your-first-run-step-by-step', 'the-window', 'concepts'] },
+  { title: 'Give work to agents', pages: ['onebrain', 'tasks', 'auto', 'today', 'projects-side-by-side', 'search-and-keyboard-shortcuts'] },
+  { title: 'Check the result', pages: ['reviewing-a-step', 'checks-and-reviews', 'where-the-changes-go', 'analytics-and-costs'] },
+  { title: 'Set up a project', pages: ['agents', 'workflows', 'triggers', 'marketplace', 'overview', 'score', 'lab'] },
+  { title: 'What agents know', pages: ['playbook', 'materials', 'skills'] },
+  { title: 'Teams and organizations', pages: ['teams', 'team-projects'] },
   { title: 'Settings and your phone', pages: ['settings', 'remote-access'] },
-  { title: 'Maintain', pages: ['updating', 'files-on-disk', 'uninstall', 'troubleshooting'] },
+  { title: 'Safety and help', pages: ['safety-model', 'updating', 'files-on-disk', 'troubleshooting', 'uninstall'] },
 ]
 
 const slug = (text: string) =>

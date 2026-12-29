@@ -1310,7 +1310,7 @@ export default {
           title: 'O app RigOne no seu Mac',
           blocks: [
             'O RigOne roda no seu Mac e trabalha nas pastas que você abre. Seus agentes, workflows, skills, notas, configurações, histórico de execuções e logs são arquivos no seu Mac (<a href="{files}">Files on disk</a>).',
-            'Os tokens da conta, as chaves de dispositivo e as chaves de conexões ficam nas Chaves do macOS. Não recebemos nada disso, a menos que você use um recurso descrito na seção 5.',
+            'Os tokens da conta, as chaves de dispositivo e as chaves de conexões ficam nas Chaves do macOS. Não recebemos nada disso, a menos que você use um recurso descrito na seção 5 ou 16.',
             'A tela Analytics é calculada no seu Mac. <strong>Copy diagnostics</strong> em Settings → About apenas copia um relatório para a área de transferência; confira-o antes de colá-lo em um lugar público.',
             'O modo de voz reconhece a fala com o reconhecimento de fala integrado ao macOS, no seu Mac. O texto reconhecido vai para o app de agente que você usa, como qualquer outra mensagem (seção 4).',
             'Para apagar os dados do app, apague as pastas indicadas na documentação. Mover o app para o Lixo mantém os seus arquivos.',

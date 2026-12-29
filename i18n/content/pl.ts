@@ -1310,7 +1310,7 @@ export default {
           title: 'Aplikacja RigOne na Macu',
           blocks: [
             'RigOne działa na Twoim Macu i pracuje w otwieranych przez Ciebie folderach. Agenci, workflow, umiejętności, notatki, ustawienia, historia uruchomień i logi to pliki na Twoim Macu (<a href="{files}">Files on disk</a>).',
-            'Tokeny konta, klucze urządzeń i klucze połączeń są przechowywane w pęku kluczy macOS. Nie otrzymujemy żadnych z tych danych, chyba że korzystasz z funkcji opisanych w punkcie 5.',
+            'Tokeny konta, klucze urządzeń i klucze połączeń są przechowywane w pęku kluczy macOS. Nie otrzymujemy żadnych z tych danych, chyba że korzystasz z funkcji opisanych w punkcie 5 lub 16.',
             'Ekran Analytics jest liczony na Twoim Macu. <strong>Copy diagnostics</strong> w Settings → About tylko kopiuje raport do schowka; sprawdź go, zanim wkleisz go w publicznym miejscu.',
             'Tryb głosowy rozpoznaje mowę za pomocą rozpoznawania mowy wbudowanego w macOS, na Twoim Macu. Rozpoznany tekst trafia do używanej aplikacji agenta jak każda inna wiadomość (punkt 4).',
             'Aby usunąć dane aplikacji, usuń foldery wskazane w dokumentacji. Przeniesienie aplikacji do Kosza zostawia Twoje pliki.',

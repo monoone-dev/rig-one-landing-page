@@ -5,8 +5,8 @@
 # RigOne
 
 **A native macOS IDE for coding agents.** Define an agent once, place it on a canvas, connect the
-steps, and run the graph against a project on your Mac — Claude Code, Codex, OpenCode and
-Gemini CLI as first-class peers, in parallel, with checks RigOne runs itself. Then review every line a step
+steps, and run the graph against a project on your Mac — Claude Code, Codex, OpenCode, Gemini CLI,
+Antigravity CLI and GitHub Copilot CLI as first-class peers, in parallel, with checks RigOne runs itself. Then review every line a step
 changed, comment on it, preview the app, see what every task cost, and keep several projects open
 side by side.
 
@@ -49,7 +49,7 @@ RigOne's public home. The app's source code is not public and is not here.
 
 ## What RigOne does
 
-1. **Write an agent** — one job, one instruction. Pick Claude Code, Codex, OpenCode or Gemini CLI, the model, the effort
+1. **Write an agent** — one job, one instruction. Pick the agent app, the model, the effort
    and what it may touch: file access from *look only* upwards, web access, a timeout, tool
    servers and skills.
 2. **Put agents in a row** — that row is a workflow, saved as a graph. An arrow means "runs
@@ -61,7 +61,7 @@ RigOne's public home. The app's source code is not public and is not here.
 
 Each step works in its own copy of your code. When the run ends, what the agents changed waits on
 its own branch in your project: **a workflow pushes nothing, and nothing reaches your own branch
-until you take it** — only Auto pushes and opens a pull request, when you allow it. When a step
+until you take it** — a push or a pull request happens only when you ask for it or allow it. When a step
 finishes, RigOne runs the checks itself instead of asking the agent whether it worked, re-runs a red
 check without the change to tell old failures from new ones, and lets a review by the other vendor
 send the work back.
@@ -75,11 +75,15 @@ at its line in your editor, and says what the step cost.
 **Several projects at once.** Each project opens as a tab, and up to three sit side by side, each
 with its own tasks, runs and questions. Your tabs and panes come back after a restart.
 
-**Auto** goes one step further: hand the Lead a goal in a sentence, and it picks the roles and
+**OneBrain** is one place per project that takes your request and hands work to the right agents: it
+answers, plans with you, starts Auto or proposes a team. From a task's card you merge its work, open
+its pull request or move the changes to your folder.
+
+**Auto** takes a whole goal in a sentence: it picks the roles and
 skills it needs, builds ordinary workflows for each part and keeps going until checks and reviews
 prove the work. Every decision that waits for you — a question, an approval, a design review of
 the tester's screenshots — sits in one list, **Needs you**, and macOS tells you when one arrives.
-**Pause Auto** and **Resume** hold a whole goal, and up to three goals work in one folder at a time.
+**Pause Auto** and **Resume** hold a whole goal.
 
 **Overview** shows a project on one page — a summary of what needs your attention, then tabs for its score,
 repository, agents, workflows, knowledge and automation — and **Generate project setup** drafts a rig from the
@@ -88,27 +92,28 @@ an agent read the project and rate out of 100 how easily agents move through it,
 recommendations and a button that starts a fix.
 
 **Remote access** pairs your phone or tablet: answer what waits in Needs you, start an Auto goal,
-message the Lead or stop work from anywhere, with Face ID or Touch ID on every session.
+message OneBrain or stop work from anywhere, with Face ID or Touch ID on every session.
 
-**Boards** are shared boards for people and agents — Kanban or sprints with a backlog — kept on the
-MonoOne server so everyone with access sees the same board; a board in an organization is open to all its members. Plan epics, features, user stories, tasks and
-bugs that nest inside each other; every card shows what its work cost and the tokens it used, and a
-feature or epic adds up everything under it. Start an item as a workflow or an Auto goal, and its
-progress and the agents' replies show on the board for every member. Boards and Remote access are
-the only parts of RigOne that need an account (MonoOne).
+**Teams** keep working on one area — a launch, customer replies, invoices. Say in one sentence what a
+team should look after and RigOne plans it; each member has a role and can use a different agent app and
+model. Routines repeat the work, results wait for you to accept or send back, and **Today** shows on one
+page what waits for you. With an organization, a team can run on a server while your Mac sleeps.
+Organizations, sharing and Remote access are the only parts of RigOne that need an account.
 
-**Analytics** shows what your agents spent: every task carries its spend beside the model, and the
+**Marketplace** has ready agents, plugins, connections, skills and workflows to add to a project.
+
+**Analytics** shows what your agents spent: every task shows its spend in **Task options**, and the
 Analytics screen adds up spend, tokens, tasks and agent time over 7, 30 or 90 days or your own
 dates — per day, per app, model, effort, person and project, with the most expensive tasks first.
 It is worked out on your Mac from your own runs.
 
 Also included: project-scoped knowledge (notes you approve and skills), named context sets from
 text, Markdown, images and PDFs, a shared versioned plan across steps, a Lab that drafts test
-cases from your own code to evaluate an agent, Linear triggers, model gateways and local models,
+cases from your own code to evaluate an agent, triggers from a schedule, Linear or Discord, model gateways and local models,
 live plan limits for Claude Code and Codex, a Health check, updates for the agent apps themselves, and run
 evidence — receipts, handoffs, full answers and a diagnostic bundle — that outlives the terminal.
 The interface speaks English, Polish, German, Spanish, French, Italian, Portuguese, Chinese and
-Japanese, light or dark, with a frosted Surface window.
+Japanese, light or dark, with themes that follow the season or that you describe yourself.
 
 The full feature list is on the [website](https://rig-one.io/features/),
 and where RigOne is ahead of and behind Orca, Paseo, Superset, Conductor, Nimbalyst, the ChatGPT app and
@@ -118,23 +123,24 @@ Cursor Cloud Agents is [here](https://rig-one.io/compare/).
 
 | | |
 | --- | --- |
-| ![The Fix step: the changed lines of validate.ts and its test, with a comment on line 15 waiting to be sent to the agent](public/screenshots/review.webp) | ![The Fix step: changed functions with their uses, the app running from the step with Open preview, and three saved versions](public/screenshots/review-tools-light.webp) |
+| ![The Fix step: the changed lines of validate.ts and its test, with a comment waiting to be sent to the agent](public/screenshots/review.webp) | ![The Fix step: changed functions with their uses, the app running from the step with Open preview, and three saved versions](public/screenshots/review-tools-light.webp) |
 | **Review** — every changed line of a step; comment on a line and the agent picks it up. | **Preview and versions** — start the app from the step, go back to any version of its files. |
-| ![Overview of client-website: the Summary tab with six tiles and Needs your attention](public/screenshots/project.webp) | ![The canvas of Ship a feature: Reproduce, then Fix, then Tests pass and Second opinion side by side](public/screenshots/canvas-light.webp) |
+| ![Overview of client-website: the Summary tab with Needs your attention and a line for each part of the project](public/screenshots/project.webp) | ![The canvas of Ship a feature: Reproduce, then Fix, then Tests pass and Second opinion side by side](public/screenshots/canvas-light.webp) |
 | **Overview** — the whole project on one page: a summary, then score, repository, agents, workflows, knowledge and automation. | **Canvas** — steps joined by arrows that mean "runs after"; independent steps run at the same time. |
 | ![The Agents screen: Scout, Builder, Needle and Second opinion, each with its access, model and effort](public/screenshots/agents-light.webp) | ![The Playbook screen: suggested notes waiting for Keep or Discard, notes in context and skills](public/screenshots/knowledge.webp) |
 | **Agents** — the whole role on one screen: instructions, agent app, model and effort, file and web access, timeout. | **Playbook** — notes an agent suggests wait for you; approved notes go into every prompt. |
-| ![Settings → Appearance: the app language, Light & dark, window transparency and the accent colours](public/screenshots/settings.webp) | ![Settings → Remote access: allow remote access, paired devices and what your phone can do](public/screenshots/settings-remote-light.webp) |
-| **Settings** — light or dark, window transparency, an accent colour, and a Health check. | **Remote access** — pair a phone or tablet and follow your work from anywhere. |
-| ![A shared board: epics, features, stories, tasks and bugs, each card with its kind, its ID and what it cost](public/screenshots/boards.webp) | ![The Analytics screen: spend, tokens, tasks and agent time, spend per day and usage per app, model and project](public/screenshots/analytics-light.webp) |
-| **Boards** — epics down to bugs, sprints, and the cost of every card. | **Analytics** — where the money and tokens go, by day, app, model, person and project. |
+| ![Settings → Appearance: themes, the app language, light or dark mode and the accent colours](public/screenshots/settings.webp) | ![Settings → Remote access: allow remote access, paired devices and what your phone can do](public/screenshots/settings-remote-light.webp) |
+| **Settings** — themes, light or dark, an accent colour, and a Health check. | **Remote access** — pair a phone or tablet and follow your work from anywhere. |
+| ![The Website launch team on its Work tab: a task that needs attention, tasks to do, finished ones and the activity](public/screenshots/teams.webp) | ![The Analytics screen: spend, tokens, tasks and agent time, spend per day and usage per app, model and project](public/screenshots/analytics-light.webp) |
+| **Teams** — agents with roles that keep working on one area. | **Analytics** — where the money and tokens go, by day, app, model, person and project. |
 
 Every screen is in `public/screenshots/` in dark (`<screen>.webp`) and light (`<screen>-light.webp`).
 
 ## Install
 
 You need a Mac with Apple Silicon and macOS 13 or later, and at least one agent app installed and
-signed in: **Claude Code**, **Codex**, **OpenCode** or **Gemini CLI**. Runs use your own plan with each vendor.
+signed in: **Claude Code**, **Codex**, **OpenCode**, **Gemini CLI**, **Antigravity CLI** or **GitHub
+Copilot CLI**. Runs use your own plan with each vendor.
 
 1. Download `RigOne_<version>_aarch64.dmg` from the
    [latest release](https://github.com/monoone-dev/rig-one-landing-page/releases/latest).
@@ -178,11 +184,10 @@ RigOne treats orchestration failures as product failures, not terminal noise:
 | Count a green exit code as a pass when no tests ran | Shows "nothing ran" as its own outcome |
 | Treat its database as the truth | Keeps files as the truth; the SQLite index can be deleted and rebuilt |
 
-RigOne itself runs on your Mac and works in your folders. The agents it starts are Claude Code,
-Codex, OpenCode or Gemini CLI, so what they read goes to their providers exactly as when you run them in a
-terminal. Boards keeps tasks, comments and activity on the MonoOne server. In Auto,
-**Full access** (on by default) runs steps with the same access as the agent app in your terminal;
-switch it to **In its own copy** to keep them fenced in their copies. More:
+RigOne itself runs on your Mac and works in your folders. What the agents it starts read goes to their
+providers exactly as when you run them in a terminal. What you share with an organization is kept on the
+MonoOne server. In Auto, **Full access for agents (YOLO)** (on by default) lets agents act without
+asking; turn it off to use each agent app's own permission mode. More:
 [Safety model](https://rig-one.io/docs/safety-model/).
 
 ## Where your data lives
@@ -193,7 +198,7 @@ switch it to **In its own copy** to keep them fenced in their copies. More:
 | A project's own notes and its run history (plain files, safe to commit) | `.rig-one/` inside the project folder |
 | The work of a run | A branch in your project's own Git repository |
 | Access keys for model gateways | `~/.rig-one/env` |
-| Board keys | The macOS Keychain |
+| Keys and sign-ins of connections | The macOS Keychain |
 
 ## Updating
 

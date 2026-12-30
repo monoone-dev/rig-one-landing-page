@@ -4,11 +4,9 @@
 
 # RigOne
 
-**A native macOS IDE for coding agents.** Define an agent once, place it on a canvas, connect the
-steps, and run the graph against a project on your Mac — Claude Code, Codex, OpenCode, Gemini CLI,
-Antigravity CLI and GitHub Copilot CLI as first-class peers, in parallel, with checks RigOne runs itself. Then review every line a step
-changed, comment on it, preview the app, see what every task cost, and keep several projects open
-side by side.
+**A Mac app where coding agents work for you as a team.** Give Claude Code, Codex, OpenCode, Gemini CLI,
+Antigravity CLI or GitHub Copilot CLI a job. They work in their own copies of your code, RigOne checks
+the result, and you decide what to keep.
 
 [Download for macOS](https://github.com/monoone-dev/rig-one-landing-page/releases/latest) ·
 [Website](https://rig-one.io/) ·
@@ -20,121 +18,64 @@ macOS 13+ · Apple Silicon · signed and notarized · free · in nine languages
 
 ![Two projects side by side: client-website, where Ship a feature waits for an answer from Second opinion, and docs-site, with a new Auto task being written](public/screenshots/projects.webp)
 
+## Quick start
+
+You need a Mac with Apple Silicon, macOS 13 or later, and an account with at least one agent app.
+
+1. [Download](https://github.com/monoone-dev/rig-one-landing-page/releases/latest) the DMG and drag
+   **RigOne** into **Applications**.
+2. Open RigOne, accept the license agreement and let it install an agent app for you.
+3. Press **⌘O** and choose your project folder.
+4. Open **OneBrain** and ask: "Explain how this project works and how to run its tests."
+
+RigOne is free. The agents use your own plan with each vendor. Next:
+[build your first workflow](https://rig-one.io/docs/tutorial-your-first-run-step-by-step/).
+
 ## Contents
 
-- [This repository](#this-repository)
 - [What RigOne does](#what-rigone-does)
-- [Screens](#screens)
+- [Find what you need](#find-what-you-need)
 - [Install](#install)
-- [Built to fail honestly](#built-to-fail-honestly)
+- [Safety](#safety)
 - [Where your data lives](#where-your-data-lives)
-- [Updating](#updating)
-- [Uninstall](#uninstall)
+- [Updating and uninstalling](#updating-and-uninstalling)
+- [This repository](#this-repository)
 - [Working on the website](#working-on-the-website)
 - [Support](#support)
 - [Authors and license](#authors-and-license)
 
-## This repository
-
-RigOne's public home. The app's source code is not public and is not here.
-
-| Path | What it is |
-| --- | --- |
-| [Releases](https://github.com/monoone-dev/rig-one-landing-page/releases) | The signed, notarized DMG of every release, with its notes and `SHA256SUMS.txt` |
-| [`release-notes/`](release-notes/) | The same release notes, as Markdown — the website's changelog is built from them |
-| [`docs/user-guide.md`](docs/user-guide.md) | The documentation — the website's docs pages are built from it, one per `##` section |
-| [`public/screenshots/`](public/screenshots/) | Screens of the shipped app, shown on the website and below |
-| [`app/`](app/), [`i18n/`](i18n/), [`modules/`](modules/), [`public/`](public/), [`server/`](server/) | The website — Nuxt, statically generated |
-| [Issues](https://github.com/monoone-dev/rig-one-landing-page/issues) | Bug reports, ideas and questions |
-
 ## What RigOne does
 
-1. **Write an agent** — one job, one instruction. Pick the agent app, the model, the effort
-   and what it may touch: file access from *look only* upwards, web access, a timeout, tool
-   servers and skills.
-2. **Put agents in a row** — that row is a workflow, saved as a graph. An arrow means "runs
-   after"; steps that do not depend on each other run at the same time. A step can be an agent, a
-   check or a checkpoint where you decide.
-3. **Run it and watch** — point the graph at a folder on your Mac and set how many agents may work
-   at once. What every agent said reads in the middle, the plan on the right, and the question that
-   stopped the run is pinned where you will answer it.
-
-Each step works in its own copy of your code. When the run ends, what the agents changed waits on
-its own branch in your project: **a workflow pushes nothing, and nothing reaches your own branch
-until you take it** — a push or a pull request happens only when you ask for it or allow it. When a step
-finishes, RigOne runs the checks itself instead of asking the agent whether it worked, re-runs a red
-check without the change to tell old failures from new ones, and lets a review by the other vendor
-send the work back.
-
-**Review a step like in an IDE.** Open a step and read what it changed as files, hunks and lines.
-Click a line to comment on it and send the comments to the agent — a finished step carries on in
-its own folder. RigOne keeps a version of the step's files after every turn, shows which functions
-changed and where they are used, starts the app from the step's folder for a preview, opens a file
-at its line in your editor, and says what the step cost.
-
-**Several projects at once.** Each project opens as a tab, and up to three sit side by side, each
-with its own tasks, runs and questions. Your tabs and panes come back after a restart.
-
-**OneBrain** is one place per project that takes your request and hands work to the right agents: it
-answers, plans with you, starts Auto or proposes a team. From a task's card you merge its work, open
-its pull request or move the changes to your folder.
-
-**Auto** takes a whole goal in a sentence: it picks the roles and
-skills it needs, builds ordinary workflows for each part and keeps going until checks and reviews
-prove the work. Every decision that waits for you — a question, an approval, a design review of
-the tester's screenshots — sits in one list, **Needs you**, and macOS tells you when one arrives.
-**Pause Auto** and **Resume** hold a whole goal.
-
-**Overview** shows a project on one page — a summary of what needs your attention, then tabs for its score,
-repository, agents, workflows, knowledge and automation — and **Generate project setup** drafts a rig from the
-repository for you to review. **Score** has
-an agent read the project and rate out of 100 how easily agents move through it, weakest areas first, each with
-recommendations and a button that starts a fix.
-
-**Remote access** pairs your phone or tablet: answer what waits in Needs you, start an Auto goal,
-message OneBrain or stop work from anywhere, with Face ID or Touch ID on every session.
-
-**Teams** keep working on one area — a launch, customer replies, invoices. Say in one sentence what a
-team should look after and RigOne plans it; each member has a role and can use a different agent app and
-model. Routines repeat the work, results wait for you to accept or send back, and **Today** shows on one
-page what waits for you. With an organization, a team can run on a server while your Mac sleeps.
-Organizations, sharing and Remote access are the only parts of RigOne that need an account.
-
-**Marketplace** has ready agents, plugins, connections, skills and workflows to add to a project.
-
-**Analytics** shows what your agents spent: every task shows its spend in **Task options**, and the
-Analytics screen adds up spend, tokens, tasks and agent time over 7, 30 or 90 days or your own
-dates — per day, per app, model, effort, person and project, with the most expensive tasks first.
-It is worked out on your Mac from your own runs.
-
-Also included: project-scoped knowledge (notes you approve and skills), named context sets from
-text, Markdown, images and PDFs, a shared versioned plan across steps, a Lab that drafts test
-cases from your own code to evaluate an agent, triggers from a schedule, Linear or Discord, model gateways and local models,
-live plan limits for Claude Code and Codex, a Health check, updates for the agent apps themselves, and run
-evidence — receipts, handoffs, full answers and a diagnostic bundle — that outlives the terminal.
-The interface speaks English, Polish, German, Spanish, French, Italian, Portuguese, Chinese and
-Japanese, light or dark, with themes that follow the season or that you describe yourself.
-
-The full feature list is on the [website](https://rig-one.io/features/),
-and where RigOne is ahead of and behind Orca, Paseo, Superset, Conductor, Nimbalyst, the ChatGPT app and
-Cursor Cloud Agents is [here](https://rig-one.io/compare/).
-
-## Screens
+- **You say what you need.** [OneBrain](https://rig-one.io/docs/onebrain/) answers, plans with you or
+  hands the work to agents. [Auto](https://rig-one.io/docs/auto/) takes a whole goal and works until
+  checks and reviews prove it is done.
+- **You build your own agents.** Each agent has one job. Connect agents into a workflow on a canvas;
+  steps that do not depend on each other run at the same time.
+- **RigOne checks the work.** It runs the tests itself instead of asking the agent whether they pass.
+- **You review and decide.** Read every changed line, comment on it, preview the app and see what each
+  step cost.
 
 | | |
 | --- | --- |
-| ![The Fix step: the changed lines of validate.ts and its test, with a comment waiting to be sent to the agent](public/screenshots/review.webp) | ![The Fix step: changed functions with their uses, the app running from the step with Open preview, and three saved versions](public/screenshots/review-tools-light.webp) |
-| **Review** — every changed line of a step; comment on a line and the agent picks it up. | **Preview and versions** — start the app from the step, go back to any version of its files. |
-| ![Overview of client-website: the Summary tab with Needs your attention and a line for each part of the project](public/screenshots/project.webp) | ![The canvas of Ship a feature: Reproduce, then Fix, then Tests pass and Second opinion side by side](public/screenshots/canvas-light.webp) |
-| **Overview** — the whole project on one page: a summary, then score, repository, agents, workflows, knowledge and automation. | **Canvas** — steps joined by arrows that mean "runs after"; independent steps run at the same time. |
-| ![The Agents screen: Scout, Builder, Needle and Second opinion, each with its access, model and effort](public/screenshots/agents-light.webp) | ![The Playbook screen: suggested notes waiting for Keep or Discard, notes in context and skills](public/screenshots/knowledge.webp) |
-| **Agents** — the whole role on one screen: instructions, agent app, model and effort, file and web access, timeout. | **Playbook** — notes an agent suggests wait for you; approved notes go into every prompt. |
-| ![Settings → Appearance: themes, the app language, light or dark mode and the accent colours](public/screenshots/settings.webp) | ![Settings → Remote access: allow remote access, paired devices and what your phone can do](public/screenshots/settings-remote-light.webp) |
-| **Settings** — themes, light or dark, an accent colour, and a Health check. | **Remote access** — pair a phone or tablet and follow your work from anywhere. |
-| ![The Website launch team on its Work tab: a task that needs attention, tasks to do, finished ones and the activity](public/screenshots/teams.webp) | ![The Analytics screen: spend, tokens, tasks and agent time, spend per day and usage per app, model and project](public/screenshots/analytics-light.webp) |
-| **Teams** — agents with roles that keep working on one area. | **Analytics** — where the money and tokens go, by day, app, model, person and project. |
+| ![OneBrain in client-website with a request typed in its message field](public/screenshots/one-brain.webp) | ![The canvas of Ship a feature: Reproduce, then Fix, then Tests pass and Second opinion side by side](public/screenshots/canvas-light.webp) |
+| **OneBrain** — one place per project for every request. | **Workflows** — steps joined by arrows that mean "runs after". |
+| ![The Fix step: the changed lines of validate.ts and its test, with a comment waiting to be sent to the agent](public/screenshots/review.webp) | ![The Website launch team on its Work tab: a task that needs attention, tasks to do, finished ones and the activity](public/screenshots/teams-light.webp) |
+| **Review** — comment on a line and the agent picks it up. | **Teams** — agents with roles that keep working on one area. |
 
-Every screen is in `public/screenshots/` in dark (`<screen>.webp`) and light (`<screen>-light.webp`).
+## Find what you need
+
+| I want to… | Read |
+| --- | --- |
+| Give an agent a task or a whole goal | [OneBrain](https://rig-one.io/docs/onebrain/), [Tasks](https://rig-one.io/docs/tasks/), [Auto](https://rig-one.io/docs/auto/) |
+| Build agents and workflows | [Agents](https://rig-one.io/docs/agents/), [Workflows](https://rig-one.io/docs/workflows/), [Marketplace](https://rig-one.io/docs/marketplace/) |
+| Review changes | [Reviewing a step](https://rig-one.io/docs/reviewing-a-step/), [Checks and reviews](https://rig-one.io/docs/checks-and-reviews/) |
+| Repeat work or start it on its own | [Teams](https://rig-one.io/docs/teams/), [Triggers](https://rig-one.io/docs/triggers/) |
+| Work with other people | [Team projects](https://rig-one.io/docs/team-projects/) |
+| See what it costs | [Analytics and costs](https://rig-one.io/docs/analytics-and-costs/) |
+| Work from my phone | [Remote access](https://rig-one.io/docs/remote-access/) |
+| Know what leaves my Mac | [Safety model](https://rig-one.io/docs/safety-model/), [Privacy policy](https://rig-one.io/privacy/) |
+
+[All features](https://rig-one.io/features/) · [RigOne compared with other apps](https://rig-one.io/compare/)
 
 ## Install
 
@@ -171,49 +112,51 @@ sending events to other applications, the microphone if a workflow drives an app
 notifications for decisions that wait for you.
 Details: [Getting started](https://rig-one.io/docs/getting-started/).
 
-## Built to fail honestly
+## Safety
 
-RigOne treats orchestration failures as product failures, not terminal noise:
+- Agents work in copies of your code. You merge their branch yourself, unless you choose to have
+  finished tasks merged for you in **Settings → Project → When a task is done**.
+- A workflow pushes nothing. A pull request is opened only when you ask for it or allow it.
+- **Full access for agents (YOLO) is on by default:** agents act without asking and use your sign-ins.
+  Turn it off in **Settings → Auto** to use each agent app's own permission mode.
+- What an agent reads goes to its provider, exactly as in a terminal. What you share with an
+  organization is kept on the MonoOne server.
 
-| RigOne refuses to… | Instead |
-| --- | --- |
-| Combine two steps that changed one file differently | Does not start the next step, and keeps both copies |
-| Leave processes behind after Stop or a timeout | Ends the whole process group, then verifies it is dead |
-| Put prompts or secrets on a command line | Sends them through stdin; child environments are rebuilt from an allowlist unless YOLO gives full access |
-| Crash on a vendor event it does not know | Records it and carries on |
-| Count a green exit code as a pass when no tests ran | Shows "nothing ran" as its own outcome |
-| Treat its database as the truth | Keeps files as the truth; the SQLite index can be deleted and rebuilt |
-
-RigOne itself runs on your Mac and works in your folders. What the agents it starts read goes to their
-providers exactly as when you run them in a terminal. What you share with an organization is kept on the
-MonoOne server. In Auto, **Full access for agents (YOLO)** (on by default) lets agents act without
-asking; turn it off to use each agent app's own permission mode. More:
-[Safety model](https://rig-one.io/docs/safety-model/).
+More: [Safety model](https://rig-one.io/docs/safety-model/).
 
 ## Where your data lives
 
 | What | Where |
 | --- | --- |
-| Your library: agents, workflows, skills, notes, triggers, context sets, settings | `~/.rig-one/` |
-| A project's own notes and its run history (plain files, safe to commit) | `.rig-one/` inside the project folder |
+| Your agents, workflows, skills, notes, triggers, materials and settings | `~/.rig-one/` |
+| A project's notes, run history and score | `.rig-one/` in the project folder |
 | The work of a run | A branch in your project's own Git repository |
-| Access keys for model gateways | `~/.rig-one/env` |
+| Keys for model gateways and triggers | `~/.rig-one/env` |
 | Keys and sign-ins of connections | The macOS Keychain |
 
-## Updating
+Look at `.rig-one/` before you commit it: run history holds prompts, answers and logs, which can
+contain private information.
 
-RigOne updates itself: **Settings → About** checks for, downloads and installs new versions, each
-verified against RigOne's signing key, and waits for running work to finish. From a version before
-1.13.3, download the new DMG once from the
-[latest release](https://github.com/monoone-dev/rig-one-landing-page/releases/latest) and replace
-the app. Your library and project folders stay put.
+## Updating and uninstalling
 
-## Uninstall
+**Settings → About** checks for updates, downloads them and installs them now or when nothing runs.
+See [Updating](https://rig-one.io/docs/updating/).
 
-1. Quit RigOne and move `/Applications/RigOne.app` to the Trash. Your library stays.
-2. To remove your data too, delete `~/.rig-one/` and the `.rig-one/` folders inside your projects —
-   **this permanently deletes your agents, workflows, notes and run history.** Branches that runs
-   left in your repositories are ordinary Git branches; delete them with Git.
+To remove RigOne, revoke your paired devices, quit the app and move it to the Trash. To delete your
+data too, follow [Uninstall](https://rig-one.io/docs/uninstall/).
+
+## This repository
+
+RigOne's public home. The app's source code is not public and is not here.
+
+| Path | What it is |
+| --- | --- |
+| [Releases](https://github.com/monoone-dev/rig-one-landing-page/releases) | The signed, notarized DMG of every release, with its notes and `SHA256SUMS.txt` |
+| [`release-notes/`](release-notes/) | The same release notes, as Markdown — the website's changelog is built from them |
+| [`docs/user-guide.md`](docs/user-guide.md) | The documentation — the website's docs pages are built from it, one per `##` section |
+| [`public/screenshots/`](public/screenshots/) | Screens of the shipped app, shown on the website and above |
+| [`app/`](app/), [`i18n/`](i18n/), [`modules/`](modules/), [`public/`](public/), [`server/`](server/) | The website — Nuxt, statically generated |
+| [Issues](https://github.com/monoone-dev/rig-one-landing-page/issues) | Bug reports, ideas and questions |
 
 ## Working on the website
 
@@ -282,7 +225,10 @@ RigOne is made by **[MonoOne](https://monoone.dev)** ([GitHub](https://github.co
 the same house as [IndexOne](https://github.com/monoone-dev/index-one-landing-page).
 
 - This repository — the website, the documentation and the release notes — is licensed under the
-  [GNU AGPL-3.0](LICENSE), the same licence as the application.
+  [GNU AGPL-3.0](LICENSE).
+- The RigOne app is free to use under its own
+  [license agreement](https://rig-one.io/eula/). Older releases without the agreement screen stay
+  under AGPL-3.0.
 - Fonts in `app/assets/fonts/` are under the SIL Open Font License 1.1; each family's licence sits
   next to it.
 - The RigOne name and logo belong to MonoOne.

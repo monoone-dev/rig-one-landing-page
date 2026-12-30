@@ -1310,7 +1310,7 @@ export default {
           title: 'L’app RigOne sur votre Mac',
           blocks: [
             'RigOne fonctionne sur votre Mac et travaille dans les dossiers que vous ouvrez. Vos agents, workflows, skills, notes, réglages, historique d’exécution et journaux sont des fichiers sur votre Mac (<a href="{files}">Files on disk</a>).',
-            'Les jetons du compte, les clés des appareils et les clés des connexions sont conservés dans le trousseau macOS. Nous ne recevons rien de tout cela, sauf si vous utilisez une fonction décrite à la section 5.',
+            'Les jetons du compte, les clés des appareils et les clés des connexions sont conservés dans le trousseau macOS. Nous ne recevons rien de tout cela, sauf si vous utilisez une fonction décrite à la section 5 ou 16.',
             'L’écran Analytics est calculé sur votre Mac. <strong>Copy diagnostics</strong> dans Settings → About copie seulement un rapport dans le presse-papiers ; vérifiez-le avant de le coller dans un lieu public.',
             'Le mode vocal reconnaît la parole grâce à la reconnaissance vocale intégrée à macOS, sur votre Mac. Le texte reconnu est envoyé à l’app d’agent que vous utilisez, comme tout autre message (section 4).',
             'Pour supprimer les données de l’app, supprimez les dossiers indiqués dans la documentation. Placer l’app dans la Corbeille conserve vos fichiers.',

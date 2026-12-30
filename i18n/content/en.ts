@@ -1310,7 +1310,7 @@ export default {
           title: 'The RigOne app on your Mac',
           blocks: [
             'RigOne runs on your Mac and works in the folders you open. Your agents, workflows, skills, notes, settings, run history and logs are files on your Mac (<a href="{files}">Files on disk</a>).',
-            'Account tokens, device keys and connection keys are kept in the macOS Keychain. We do not receive any of this unless you use a feature described in section 5.',
+            'Account tokens, device keys and connection keys are kept in the macOS Keychain. We do not receive any of this unless you use a feature described in section 5 or 16.',
             'The Analytics screen is computed on your Mac. <strong>Copy diagnostics</strong> in Settings → About only copies a report to your clipboard; check it before you paste it anywhere public.',
             'Voice mode recognizes speech with the speech recognition built into macOS, on your Mac. The recognized text goes to the agent app you use, like any other message (section 4).',
             'To delete the app’s data, delete the folders listed in the documentation. Moving the app to the Trash keeps your files.',

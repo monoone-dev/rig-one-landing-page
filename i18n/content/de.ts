@@ -1310,7 +1310,7 @@ export default {
           title: 'Die App RigOne auf Ihrem Mac',
           blocks: [
             'RigOne läuft auf Ihrem Mac und arbeitet in den Ordnern, die Sie öffnen. Ihre Agenten, Workflows, Skills, Notizen, Einstellungen, der Verlauf der Läufe und die Protokolle sind Dateien auf Ihrem Mac (<a href="{files}">Files on disk</a>).',
-            'Konto-Token, Geräteschlüssel und Verbindungsschlüssel liegen im macOS-Schlüsselbund. Nichts davon erreicht uns, außer Sie nutzen eine in Abschnitt 5 beschriebene Funktion.',
+            'Konto-Token, Geräteschlüssel und Verbindungsschlüssel liegen im macOS-Schlüsselbund. Nichts davon erreicht uns, außer Sie nutzen eine in Abschnitt 5 oder 16 beschriebene Funktion.',
             'Der Bildschirm Analytics wird auf Ihrem Mac berechnet. <strong>Copy diagnostics</strong> unter Settings → About kopiert nur einen Bericht in die Zwischenablage; prüfen Sie ihn, bevor Sie ihn an einer öffentlichen Stelle einfügen.',
             'Der Sprachmodus erkennt Sprache mit der in macOS eingebauten Spracherkennung, auf Ihrem Mac. Der erkannte Text geht wie jede andere Nachricht an die Agenten-App, die Sie nutzen (Abschnitt 4).',
             'Um die Daten der App zu löschen, löschen Sie die in der Dokumentation genannten Ordner. Wenn Sie die App in den Papierkorb legen, bleiben Ihre Dateien erhalten.',

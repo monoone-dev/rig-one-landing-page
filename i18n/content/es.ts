@@ -1310,7 +1310,7 @@ export default {
           title: 'La app RigOne en tu Mac',
           blocks: [
             'RigOne se ejecuta en tu Mac y trabaja en las carpetas que abres. Tus agentes, workflows, skills, notas, ajustes, historial de ejecuciones y registros son archivos en tu Mac (<a href="{files}">Files on disk</a>).',
-            'Los tokens de la cuenta, las claves de dispositivo y las claves de conexiones se guardan en el llavero de macOS. No recibimos nada de esto salvo que uses una función descrita en el apartado 5.',
+            'Los tokens de la cuenta, las claves de dispositivo y las claves de conexiones se guardan en el llavero de macOS. No recibimos nada de esto salvo que uses una función descrita en el apartado 5 o 16.',
             'La pantalla Analytics se calcula en tu Mac. <strong>Copy diagnostics</strong> en Settings → About solo copia un informe al portapapeles; revísalo antes de pegarlo en un sitio público.',
             'El modo de voz reconoce el habla con el reconocimiento de voz integrado en macOS, en tu Mac. El texto reconocido va a la app de agente que uses, como cualquier otro mensaje (apartado 4).',
             'Para borrar los datos de la app, borra las carpetas indicadas en la documentación. Mover la app a la Papelera conserva tus archivos.',

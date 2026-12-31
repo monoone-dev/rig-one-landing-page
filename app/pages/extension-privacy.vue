@@ -145,10 +145,11 @@ usePageSeo({
             Closing the panel clears this panel memory.
           </li>
           <li>
-            <strong>Outside the extension:</strong> RigOne temporarily holds image parts in memory
-            while receiving them. If a message waits to be delivered, RigOne may keep its images in
-            private files on your Mac and tries to remove those waiting copies when the message is
-            delivered or removed. RigOne may also save images in the project’s
+            <strong>Outside the extension:</strong> the RigOne app and the configured agent can keep
+            their own conversation records on your Mac or with the provider. RigOne temporarily holds
+            image parts in memory while receiving them. If a message waits to be delivered, RigOne may
+            keep its images in private files on your Mac and tries to remove those waiting copies when
+            the message is delivered or removed. RigOne may also save images in the project’s
             <code>.rig-one/conversations/images</code> folder for conversation history. RigOne does
             not delete these history files automatically. The configured agent app or provider may
             keep its own copies under its own terms.

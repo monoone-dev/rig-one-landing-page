@@ -167,11 +167,14 @@ usePageSeo({
           requirements. Data from shared tabs is used only to provide the extension’s single purpose:
           letting the agent you choose in RigOne work in the tabs you share. It is not sold, not used
           for advertising, not used to determine creditworthiness or for lending, and not transferred
-          except to the RigOne app, the provider you configure and, when you work in an organization,
-          that organization’s members and computers through MonoOne servers. What you share with an
-          organization, including messages and results based on a shared tab, is kept on the MonoOne
-          server. Unless the organization turns on encryption, the server can read it. See the
-          <NuxtLink :to="to('/privacy')">RigOne Privacy Policy</NuxtLink> for details.
+          except to the RigOne app, the provider you configure and the people you choose to share
+          with: when you work in an organization, its members and computers through MonoOne servers,
+          and when you publish a result as a link, anyone who has the link. Conversations, tasks and
+          results you share with an organization can be based on a shared tab and are kept on the
+          MonoOne server. Unless the organization turns on encryption, the server can read them. The
+          server can also read a result you publish as a link. The
+          <NuxtLink :to="to('/privacy')">RigOne Privacy Policy</NuxtLink> explains what is end-to-end
+          encrypted and what the server can read.
         </p>
 
         <h2 id="choices">

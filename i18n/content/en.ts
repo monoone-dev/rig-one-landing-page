@@ -1333,7 +1333,7 @@ export default {
               'when an owner or admin turns on encryption for the organization, only approved computers can read its shared conversations and library. The server still reads the data it needs to run the service, such as the organization’s name, members and roles;',
               'when you publish a result as a link, anyone who has the link can read that copy without signing in. The server keeps it in readable form;',
               'messages that RigOne exchanges between the Macs of an organization’s members, and messages between your Mac and your phone in Remote access, can be read only by those devices. They are end-to-end encrypted: the server forwards them and cannot read them;',
-              'where a folder lives on your Mac is never shared. Before anything is shared, RigOne replaces your home folder with <code>~</code>, removes text that looks like a secret and shows you what will leave your Mac.',
+              'RigOne does not record in the organization where a folder lives on your Mac, but a path can appear in text that you or an agent write. RigOne tries to replace your home folder with <code>~</code> and to remove text that looks like a secret. It does this automatically, not in everything you send, and can miss something. It also does not always show you the full text first. Do not put secrets in what you share.',
             ],
             'For these features we process:',
             [

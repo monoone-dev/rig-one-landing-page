@@ -1333,7 +1333,7 @@ export default {
               'lorsqu’un propriétaire ou un administrateur active le chiffrement de l’organisation, seuls les ordinateurs approuvés peuvent lire ses conversations partagées et sa bibliothèque. Le serveur lit toujours les données nécessaires au service, comme le nom de l’organisation, ses membres et leurs rôles ;',
               'lorsque vous publiez un résultat sous forme de lien, toute personne disposant du lien peut lire cette copie sans se connecter. Le serveur la conserve en clair ;',
               'les messages que RigOne échange entre les Mac des membres d’une organisation, et ceux entre votre Mac et votre téléphone avec l’accès à distance, ne peuvent être lus que par ces appareils. Ils sont chiffrés de bout en bout : le serveur les transmet et ne peut pas les lire ;',
-              'l’emplacement d’un dossier sur votre Mac n’est jamais partagé. Avant tout partage, RigOne remplace votre dossier personnel par <code>~</code>, supprime le texte qui ressemble à un secret et vous montre ce qui quittera votre Mac.',
+              'RigOne n’enregistre pas dans l’organisation où se trouve un dossier sur votre Mac, mais un chemin peut apparaître dans le texte que vous ou un agent écrivez. RigOne essaie de remplacer votre dossier personnel par <code>~</code> et de supprimer le texte qui ressemble à un secret. Il le fait automatiquement, pas dans tout ce que vous envoyez, et peut laisser passer quelque chose. Il ne vous montre pas non plus toujours le texte complet au préalable. Ne mettez pas de secrets dans ce que vous partagez.',
             ],
             'Pour ces fonctions, nous traitons :',
             [

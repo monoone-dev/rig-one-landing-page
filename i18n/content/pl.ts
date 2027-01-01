@@ -1333,7 +1333,7 @@ export default {
               'gdy właściciel lub administrator włączy szyfrowanie organizacji, jej udostępnione rozmowy i bibliotekę mogą odczytać tylko zatwierdzone komputery. Serwer nadal odczytuje dane potrzebne do działania usługi, takie jak nazwa organizacji, członkowie i role;',
               'gdy publikujesz wynik jako link, każdy, kto ma ten link, może odczytać kopię bez logowania. Serwer przechowuje ją w postaci jawnej;',
               'wiadomości, które RigOne wymienia między Macami członków organizacji, oraz wiadomości między Twoim Macem a telefonem w dostępie zdalnym mogą odczytać tylko te urządzenia. Są szyfrowane end-to-end: serwer je przekazuje i nie może ich odczytać;',
-              'położenie folderu na Twoim Macu nigdy nie jest udostępniane. Zanim cokolwiek zostanie udostępnione, RigOne zastępuje folder domowy znakiem <code>~</code>, usuwa tekst wyglądający na sekret i pokazuje, co opuści Twojego Maca.',
+              'RigOne nie zapisuje w organizacji, gdzie na Twoim Macu leży folder, ale ścieżka może pojawić się w tekście, który piszesz Ty lub agent. RigOne stara się zastąpić folder domowy znakiem <code>~</code> i usunąć tekst wyglądający na sekret. Robi to automatycznie, nie we wszystkim, co wysyłasz, i może coś przeoczyć. Nie zawsze też pokazuje wcześniej pełną treść. Nie umieszczaj sekretów w tym, co udostępniasz.',
             ],
             'W ramach tych funkcji przetwarzamy:',
             [

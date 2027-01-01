@@ -1333,7 +1333,7 @@ export default {
               'schaltet ein Eigentümer oder Administrator die Verschlüsselung der Organisation ein, können nur freigegebene Computer die geteilten Unterhaltungen und die Bibliothek lesen. Der Server liest weiterhin die Daten, die er für den Dienst braucht, etwa Name, Mitglieder und Rollen der Organisation;',
               'veröffentlichen Sie ein Ergebnis als Link, kann jeder mit dem Link diese Kopie ohne Anmeldung lesen. Der Server speichert sie im Klartext;',
               'Nachrichten, die RigOne zwischen den Macs der Mitglieder einer Organisation austauscht, und Nachrichten zwischen Ihrem Mac und Ihrem Telefon beim Fernzugriff können nur diese Geräte lesen. Sie sind Ende-zu-Ende-verschlüsselt: Der Server leitet sie weiter und kann sie nicht lesen;',
-              'wo ein Ordner auf Ihrem Mac liegt, wird nie geteilt. Bevor etwas geteilt wird, ersetzt RigOne Ihren Benutzerordner durch <code>~</code>, entfernt Text, der wie ein Geheimnis aussieht, und zeigt Ihnen, was Ihren Mac verlässt.',
+              'RigOne speichert in der Organisation nicht, wo ein Ordner auf Ihrem Mac liegt, aber ein Pfad kann in Text erscheinen, den Sie oder ein Agent schreiben. RigOne versucht, Ihren Benutzerordner durch <code>~</code> zu ersetzen und Text zu entfernen, der wie ein Geheimnis aussieht. Es tut dies automatisch, nicht bei allem, was Sie senden, und kann etwas übersehen. Zudem zeigt es Ihnen vorher nicht immer den vollständigen Text. Schreiben Sie keine Geheimnisse in das, was Sie teilen.',
             ],
             'Für diese Funktionen verarbeiten wir:',
             [

@@ -1333,7 +1333,7 @@ export default {
               'quando um proprietário ou administrador ativa a criptografia da organização, só os computadores aprovados conseguem ler as conversas compartilhadas e a biblioteca. O servidor continua lendo os dados necessários ao serviço, como o nome da organização, os membros e as funções;',
               'quando você publica um resultado como link, qualquer pessoa com o link pode ler essa cópia sem entrar em uma conta. O servidor a guarda em formato legível;',
               'as mensagens que o RigOne troca entre os Macs dos membros de uma organização, e as mensagens entre o seu Mac e o seu celular no Remote access, só podem ser lidas por esses dispositivos. Elas são criptografadas de ponta a ponta: o servidor as repassa e não consegue lê-las;',
-              'a localização de uma pasta no seu Mac nunca é compartilhada. Antes de compartilhar qualquer coisa, o RigOne substitui sua pasta pessoal por <code>~</code>, remove o texto que parece um segredo e mostra o que vai sair do seu Mac.',
+              'O RigOne não registra na organização onde uma pasta está no seu Mac, mas um caminho pode aparecer no texto que você ou um agente escrevem. O RigOne tenta substituir sua pasta pessoal por <code>~</code> e remover o texto que parece um segredo. Ele faz isso automaticamente, não em tudo o que você envia, e pode deixar passar algo. Também nem sempre mostra o texto completo antes. Não coloque segredos no que você compartilha.',
             ],
             'Para esses recursos, tratamos:',
             [

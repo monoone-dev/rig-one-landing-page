@@ -1333,7 +1333,7 @@ export default {
               'cuando un propietario o administrador activa el cifrado de la organización, solo los ordenadores aprobados pueden leer sus conversaciones compartidas y su biblioteca. El servidor sigue leyendo los datos necesarios para prestar el servicio, como el nombre de la organización, los miembros y los roles;',
               'cuando publicas un resultado como enlace, cualquiera que tenga el enlace puede leer esa copia sin iniciar sesión. El servidor la guarda sin cifrar;',
               'los mensajes que RigOne intercambia entre los Mac de los miembros de una organización, y los mensajes entre tu Mac y tu teléfono en Remote access, solo pueden leerlos esos dispositivos. Están cifrados de extremo a extremo: el servidor los reenvía y no puede leerlos;',
-              'la ubicación de una carpeta en tu Mac nunca se comparte. Antes de compartir nada, RigOne sustituye tu carpeta de inicio por <code>~</code>, elimina el texto que parece un secreto y te muestra lo que saldrá de tu Mac.',
+              'RigOne no guarda en la organización dónde está una carpeta en tu Mac, pero una ruta puede aparecer en el texto que escribes tú o un agente. RigOne intenta sustituir tu carpeta de inicio por <code>~</code> y eliminar el texto que parece un secreto. Lo hace automáticamente, no en todo lo que envías, y puede pasar algo por alto. Tampoco te muestra siempre el texto completo antes. No pongas secretos en lo que compartes.',
             ],
             'Para estas funciones tratamos:',
             [

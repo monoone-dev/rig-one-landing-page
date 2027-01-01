@@ -5,7 +5,7 @@ import { site } from '~/data/site'
 // It is written in English only, like the documentation; every language prefix shows the same text.
 
 const title = 'RigOne for Chrome Privacy Policy'
-const updated = { iso: '2026-12-27', label: 'December 27, 2026' }
+const updated = { iso: '2026-12-31', label: 'December 31, 2026' }
 const to = useLocalLink()
 
 usePageSeo({
@@ -94,23 +94,31 @@ usePageSeo({
           tab. The page button turns this off.
         </p>
         <p>
+          You can add images to a OneBrain message or a private agent conversation by choosing a
+          file, pasting it or dragging it into the panel. You can also add a screenshot of the current
+          tab. The extension reads the images you add and may reduce their size before sending them
+          with your message to RigOne on your Mac.
+        </p>
+        <p>
           The side panel shows OneBrain conversations, tasks, results and questions from the RigOne
-          app on your Mac. The extension keeps only which project you chose last.
+          app on your Mac. It also keeps the message draft and images you add in the panel’s memory
+          while the panel is open, and temporarily keeps images loaded for conversation history. The
+          project you chose last is kept in local extension storage.
         </p>
 
         <h2 id="transfer">
           How data is transferred
         </h2>
         <p>
-          The extension sends commands and results between Chrome and the RigOne app on the same Mac
-          through Chrome Native Messaging. The extension itself does not send data to MonoOne or to any
-          other server.
+          The extension sends commands, messages and their images, and results between Chrome and the
+          RigOne app on the same Mac through Chrome Native Messaging. The extension itself does not
+          send this data to MonoOne or to another server.
         </p>
         <p>
-          The RigOne app may include data from a shared tab in a conversation with the agent or model
-          provider you configure in RigOne. That provider’s privacy terms govern its handling of the
-          data. The extension’s purpose is to operate the tabs you share and show you the related
-          activity.
+          When RigOne delivers a message to the agent app or model you configured, it may pass the
+          message and images to that app or provider. If you configured a model gateway, that service
+          may also handle them. RigOne may also include content from a shared tab in a conversation
+          with the agent or model provider. Their privacy terms govern how they handle the data.
         </p>
 
         <h2 id="storage">
@@ -130,8 +138,21 @@ usePageSeo({
             storage when the browser closes.
           </li>
           <li>
+            <strong>Panel memory:</strong> Image drafts and their previews stay in the panel while it
+            is open. Removing an image or successfully sending its draft removes it from the draft.
+            Images fetched for conversation history are cached in panel memory; unused images are
+            removed when the cache exceeds its limits. Images still in view are kept while displayed.
+            Closing the panel clears this panel memory.
+          </li>
+          <li>
             <strong>Outside the extension:</strong> the RigOne app and the configured agent can keep
-            their own conversation records on your Mac or with the provider.
+            their own conversation records on your Mac or with the provider. RigOne temporarily holds
+            image parts in memory while receiving them. If a message waits to be delivered, RigOne may
+            keep its images in private files on your Mac and tries to remove those waiting copies when
+            the message is delivered or removed. RigOne may also save images in the project’s
+            <code>.rig-one/conversations/images</code> folder for conversation history. RigOne does
+            not delete these history files automatically. The configured agent app or provider may
+            keep its own copies under its own terms.
           </li>
         </ul>
 
@@ -146,8 +167,15 @@ usePageSeo({
           requirements. Data from shared tabs is used only to provide the extension’s single purpose:
           letting the agent you choose in RigOne work in the tabs you share. It is not sold, not used
           for advertising, not used to determine creditworthiness or for lending, and not transferred
-          except to the RigOne app and the provider you configure, as described above. MonoOne does
-          not receive this data, so no one at MonoOne reads it.
+          except to the RigOne app, the agent and model providers you configure, services you connect
+          to RigOne for the agent to use, and the people you choose to share with: when you work in an
+          organization, its members and computers through MonoOne servers,
+          and when you publish a result as a link, anyone who has the link. Conversations, tasks and
+          results you share with an organization can be based on a shared tab and are kept on the
+          MonoOne server. Unless the organization turns on encryption, the server can read them. The
+          server can also read a result you publish as a link. The
+          <NuxtLink :to="to('/privacy')">RigOne Privacy Policy</NuxtLink> explains what is end-to-end
+          encrypted and what the server can read.
         </p>
 
         <h2 id="choices">
